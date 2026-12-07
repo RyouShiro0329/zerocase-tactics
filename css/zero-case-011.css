@@ -1,0 +1,15 @@
+
+#combat .combatCategories{
+display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:6px!important;
+}
+#combat .combatCategories button,#combat .combatSubmenu button{
+background:linear-gradient(180deg,#292a26,#0d0e0c)!important;color:#ddd8cb!important;
+border:1px solid #555248!important;box-shadow:inset 0 0 12px #000,0 2px 7px #000!important;
+min-height:52px!important;font-size:14px!important;
+}
+.statusBlock{border-top:1px solid #45433c;padding-top:11px;margin-top:11px}
+.statusTitle{color:#c8ad70;letter-spacing:1px;margin-bottom:8px}
+.conditionRow{display:flex;flex-direction:column;gap:3px;padding:9px 0;border-bottom:1px solid #302f2b}
+.conditionRow b{color:#d76b62}.conditionRow span,.noCondition{color:#aaa79d;font-size:13px;line-height:1.45}
+#combat .combatCategories button:active,#combat .combatSubmenu button:active{transform:translateY(1px);background:#38372f!important}
+@media(max-width:620px){#combat .combatCategories button{font-size:13px!important;min-height:49px!important}}

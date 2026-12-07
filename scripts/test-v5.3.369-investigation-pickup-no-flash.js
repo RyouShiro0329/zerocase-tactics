@@ -1,0 +1,25 @@
+#!/usr/bin/env node
+'use strict';
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const source=fs.readFileSync('js/exploration/region-system.js','utf8');
+assert(source.includes('animation:encounterIn')===false,'進場動畫由既有共用 CSS 管理');
+let cardCreations=0,claimed=0,combatRenders=0,completed=0;
+const nodes={},status={textContent:''},close={textContent:''};
+const button={dataset:{investigationLoot:'0'},disabled:false,textContent:'拾取',hasAttribute:name=>false,closest(){return this;}};
+const overlay={id:'zeroCaseInvestigationLootOverlay',style:{},setAttribute(){},addEventListener(type,fn){this.click=fn;},querySelector(selector){if(selector==='.zcInvestigationLootStatus')return status;if(selector==='[data-investigation-close]')return close;if(selector==='[data-investigation-loot="0"]')return button;return null;},set innerHTML(value){this.html=value;cardCreations++;},get innerHTML(){return this.html;}};
+const document={head:{appendChild(el){nodes[el.id]=el;}},body:{appendChild(el){nodes[el.id]=el;}},getElementById:id=>nodes[id]||null,createElement:tag=>tag==='div'?overlay:{id:'',textContent:''}};
+const S={materials:{cloth:0}};
+const window={S,ZERO_CASE_ITEM_REGISTRY:{get:id=>({id,name:'可回收布料'}),iconSource:()=>'',add(state,id,n){state.materials[id]+=n;claimed++;return n;}},ZERO_CASE_INVENTORY_SLOTS:{canAccept:()=>true},playLocalSfx:()=>{},clog:()=>{},renderCombat:()=>{combatRenders++;}};
+const context={window,document,console};vm.createContext(context);
+vm.runInContext(source.replace(/\}\)\(\);\s*$/,'window.__showInvestigationLoot=showInvestigationLoot;})();'),context,{filename:'region-system.js'});
+const claims={},entry={key:'material:cloth',itemId:'cloth',name:'可回收布料',count:1,desc:'布料',kind:'material'};
+window.__showInvestigationLoot({},'衣櫃','找到布料',[entry],claims,()=>completed++);
+assert.equal(cardCreations,1,'開啟調查結果時應建立一次卡片');
+overlay.click({target:button,preventDefault(){},stopPropagation(){}});
+assert.equal(claimed,1);assert.equal(S.materials.cloth,1);assert.equal(claims[entry.key],true);assert.equal(completed,1);assert.equal(combatRenders,1);
+assert.equal(cardCreations,1,'拾取後不可重建卡片並重新播放 encounterIn 淡入動畫');
+assert.equal(button.disabled,true);assert.equal(button.textContent,'已拾取');
+assert.equal(status.textContent,'物品已全部拾取。');assert.equal(close.textContent,'收起結果');
+overlay.click({target:button,preventDefault(){},stopPropagation(){}});
+assert.equal(claimed,1,'已拾取項目不可重複領取');
+console.log('v5.4.7 調查拾取不重建卡片、不閃動且領取狀態正常：通過');

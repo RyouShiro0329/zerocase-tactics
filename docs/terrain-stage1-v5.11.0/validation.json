@@ -1,0 +1,29 @@
+{
+  "node_required": {
+    "passed": 231,
+    "failed": 0,
+    "untested": 0
+  },
+  "syntax": {
+    "passed": 343,
+    "failed": 0
+  },
+  "runtime_owners": {
+    "event_scopes": 5,
+    "critical_apis": 58,
+    "result": "通過"
+  },
+  "external_http": {
+    "modules": 84,
+    "styles": 72,
+    "media": 211,
+    "result": "通過"
+  },
+  "save_schema": 17,
+  "browser_matrix": "browser-results.json",
+  "android_device": {
+    "result": "未測試",
+    "reason": "沒有實體Android設備"
+  },
+  "release_zip_and_saved_retrieval": "必須由最後外部交付報告記錄實際執行結果，本來源記錄不冒充封裝後全驗。"
+}

@@ -1,0 +1,254 @@
+[
+  {
+    "legacy_index": 0,
+    "id": "v3_41_inventory_real_icons",
+    "path": "js/inventory/v3_41_inventory_real_icons.js",
+    "original_bytes": 595,
+    "migrated_bytes": 595
+  },
+  {
+    "legacy_index": 1,
+    "id": "ZERO_CASE_INIT_REGISTRY",
+    "path": "js/core/init-registry.js",
+    "original_bytes": 496,
+    "migrated_bytes": 496
+  },
+  {
+    "legacy_index": 2,
+    "id": "",
+    "path": "js/core/game-runtime.js",
+    "original_bytes": 12850082,
+    "migrated_bytes": 12850082
+  },
+  {
+    "legacy_index": 3,
+    "id": "v3-5-architecture",
+    "path": "js/ui/scoped-ui-controller.js",
+    "original_bytes": 2854,
+    "migrated_bytes": 2854
+  },
+  {
+    "legacy_index": 4,
+    "id": "combat-audio-init",
+    "path": "js/audio/combat-audio-init.js",
+    "original_bytes": 635,
+    "migrated_bytes": 635
+  },
+  {
+    "legacy_index": 5,
+    "id": "combat-audio-controls",
+    "path": "js/audio/combat-audio-controls.js",
+    "original_bytes": 236,
+    "migrated_bytes": 236
+  },
+  {
+    "legacy_index": 6,
+    "id": "",
+    "path": "js/audio/local-sfx-registry.js",
+    "original_bytes": 208303,
+    "migrated_bytes": 208303
+  },
+  {
+    "legacy_index": 7,
+    "id": "ZERO_CASE_BERETTA_SHOT_SFX_V1",
+    "path": "js/audio/beretta-shot-sfx.js",
+    "original_bytes": 77017,
+    "migrated_bytes": 77017
+  },
+  {
+    "legacy_index": 8,
+    "id": "ZERO_CASE_BERETTA_RELOAD_SFX_V1",
+    "path": "js/audio/beretta-reload-sfx.js",
+    "original_bytes": 94853,
+    "migrated_bytes": 94853
+  },
+  {
+    "legacy_index": 9,
+    "id": "",
+    "path": "js/audio/melee-sfx.js",
+    "original_bytes": 189398,
+    "migrated_bytes": 189398
+  },
+  {
+    "legacy_index": 10,
+    "id": "",
+    "path": "js/audio/shotgun-sfx.js",
+    "original_bytes": 134617,
+    "migrated_bytes": 134617
+  },
+  {
+    "legacy_index": 11,
+    "id": "",
+    "path": "js/weapons/remington-870-data.js",
+    "original_bytes": 346,
+    "migrated_bytes": 346
+  },
+  {
+    "legacy_index": 12,
+    "id": "",
+    "path": "js/weapons/remington-870-sfx-bridge.js",
+    "original_bytes": 366,
+    "migrated_bytes": 366
+  },
+  {
+    "legacy_index": 13,
+    "id": "",
+    "path": "js/weapons/remington-870-assets.js",
+    "original_bytes": 3801638,
+    "migrated_bytes": 3801638
+  },
+  {
+    "legacy_index": 14,
+    "id": "",
+    "path": "js/weapons/remington-870-renderer.js",
+    "original_bytes": 570,
+    "migrated_bytes": 570
+  },
+  {
+    "legacy_index": 15,
+    "id": "",
+    "path": "js/equipment/shotgun-equipment-patch.js",
+    "original_bytes": 667,
+    "migrated_bytes": 667
+  },
+  {
+    "legacy_index": 16,
+    "id": "",
+    "path": "js/audio/ui-click-sfx.js",
+    "original_bytes": 85894,
+    "migrated_bytes": 85894
+  },
+  {
+    "legacy_index": 17,
+    "id": "v3_35_death_and_stairs",
+    "path": "js/audio/death-and-stairs-sfx.js",
+    "original_bytes": 84260,
+    "migrated_bytes": 84260
+  },
+  {
+    "legacy_index": 18,
+    "id": "ZERO_CASE_ITEM_ASSETS_V2",
+    "path": "js/inventory/item-assets-v2.js",
+    "original_bytes": 378508,
+    "migrated_bytes": 378482
+  },
+  {
+    "legacy_index": 19,
+    "id": "ZERO_CASE_ITEM_ASSETS_V1",
+    "path": "js/inventory/item-assets-v1-legacy.js",
+    "original_bytes": 19012348,
+    "migrated_bytes": 19012400
+  },
+  {
+    "legacy_index": 20,
+    "id": "v3_45_unified_item_visuals_js",
+    "path": "js/inventory/unified-item-visuals.js",
+    "original_bytes": 6700,
+    "migrated_bytes": 6700
+  },
+  {
+    "legacy_index": 21,
+    "id": "ZERO_CASE_MODULAR_CORE_V4",
+    "path": "js/core/modular-core-v4.js",
+    "original_bytes": 9886,
+    "migrated_bytes": 9886
+  },
+  {
+    "legacy_index": 22,
+    "id": "ZERO_CASE_CHARACTER_INPUT_V5_2_1",
+    "path": "js/characters/character-selection-input.js",
+    "original_bytes": 1311,
+    "migrated_bytes": 1405
+  },
+  {
+    "legacy_index": 23,
+    "id": "ZERO_CASE_MODAL_PORTAL_V5_2_4",
+    "path": "js/ui/modal-portal.js",
+    "original_bytes": 560,
+    "migrated_bytes": 654
+  },
+  {
+    "legacy_index": 24,
+    "id": "v5-2-8-combat-map-pan-only-final-script",
+    "path": "js/combat/combat-map-pan.js",
+    "original_bytes": 4588,
+    "migrated_bytes": 4684
+  },
+  {
+    "legacy_index": 25,
+    "id": "",
+    "path": "js/audio/bgm-registry.js",
+    "original_bytes": 916916,
+    "migrated_bytes": 916916
+  },
+  {
+    "legacy_index": 26,
+    "id": "zeroCaseCharacterIntroLogicV18",
+    "path": "js/characters/character-intro.js",
+    "original_bytes": 3175,
+    "migrated_bytes": 3175
+  },
+  {
+    "legacy_index": 27,
+    "id": "zeroCaseCharacterDetailV22",
+    "path": "js/characters/character-detail.js",
+    "original_bytes": 4114,
+    "migrated_bytes": 4114
+  },
+  {
+    "legacy_index": 28,
+    "id": "zeroCaseMaggieSkillPrototypeV23",
+    "path": "js/characters/maggie-skill-prototype.js",
+    "original_bytes": 6265,
+    "migrated_bytes": 6265
+  },
+  {
+    "legacy_index": 29,
+    "id": "zeroCaseMaggieIntroTextV23",
+    "path": "js/characters/maggie-intro-text.js",
+    "original_bytes": 460,
+    "migrated_bytes": 460
+  },
+  {
+    "legacy_index": 30,
+    "id": "ZERO_CASE_EXPLORATION_CONTROLLER_V2",
+    "path": "js/exploration/exploration-controller.js",
+    "original_bytes": 3915,
+    "migrated_bytes": 3915
+  },
+  {
+    "legacy_index": 38,
+    "id": "v5-2-8-combat-scroll-init",
+    "path": "js/combat/combat-scroll-init.js",
+    "original_bytes": 591,
+    "migrated_bytes": 687
+  },
+  {
+    "legacy_index": 39,
+    "id": "ZERO_CASE_V6_12X12_TERRAIN-script",
+    "path": "js/terrain/terrain-assets.js",
+    "original_bytes": 8328801,
+    "migrated_bytes": 8328801
+  },
+  {
+    "legacy_index": 40,
+    "id": "ZERO_CASE_EXPLORATION_INPUT_FINAL_V3",
+    "path": "js/exploration/exploration-input.js",
+    "original_bytes": 3252,
+    "migrated_bytes": 3348
+  },
+  {
+    "legacy_index": 41,
+    "id": "zero-case-combat-cinematic-camera-v9-2",
+    "path": "js/combat/cinematic-camera.js",
+    "original_bytes": 17424,
+    "migrated_bytes": 17424
+  },
+  {
+    "legacy_index": 42,
+    "id": "zero-case-combat-ui-cleanup-v2-script",
+    "path": "js/combat/combat-ui-cleanup.js",
+    "original_bytes": 905,
+    "migrated_bytes": 1001
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "name": "CSS尺寸預算：360px視窗四個狀態及污染完整數字放同排",
+    "status": "失敗",
+    "message": "圖示仍太大"
+  },
+  {
+    "name": "CSS狀態區高度有界且更多圖示可局部捲動，事件欄保留原可見高度",
+    "status": "失敗",
+    "message": "狀態數越多角色卡持續增高"
+  },
+  {
+    "name": "五格同步完整下降與完整地面幀，只一次音效／觸地通知",
+    "status": "失敗",
+    "message": "格11缺完整下降"
+  },
+  {
+    "name": "正式邊界只播放合法格，完整五格下降不追蹤玩家",
+    "status": "失敗",
+    "message": "The expression evaluated to a falsy value:\n\n  assert(e.frames.some(x=>x.slot===n&&x.index===0&&x.drop<=-1.5))\n"
+  },
+  {
+    "name": "五格演出下降／等音訊／觸地延遲期間取消與換圖無殘留、無傷害通知",
+    "status": "通過"
+  }
+]

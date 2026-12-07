@@ -1,0 +1,21 @@
+#!/usr/bin/env node
+const zcExternal=require('./test-utils/external-source');
+'use strict';
+const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert');
+const root=path.resolve(__dirname,'..');
+const legacyPath=path.join(root,'js/inventory/item-assets-v1-legacy.js');
+const v2Path=path.join(root,'js/inventory/item-assets-v2.js');
+const registryPath=path.join(root,'js/items/item-registry.js');
+const legacy=zcExternal.readFile(legacyPath,'utf8');
+const v2=zcExternal.readFile(v2Path,'utf8');
+const registry=zcExternal.readFile(registryPath,'utf8');
+assert(!/pistol:\"data:image\/png;base64,/.test(legacy),'legacy pistol bytes must be removed');
+assert(v2.includes("pistol:'assets/weapons/beretta-92f.jpg'"),'canonical item pistol path missing');
+assert(registry.includes('window.ZERO_CASE_WEAPON_VISUAL_ASSETS?.[def.weaponId]'),'firearm icon must prefer weapon visual owner');
+const context={window:{},console};vm.createContext(context);vm.runInContext(v2,context);vm.runInContext(legacy,context);
+assert.strictEqual(context.window.ZERO_CASE_ITEM_ASSETS.pistol,'assets/weapons/beretta-92f.jpg','legacy module overwrote canonical Beretta asset');
+const html=zcExternal.readFile(path.join(root,'index.html'),'utf8');
+const bytes=zcExternal.readFile(path.join(root,'assets/weapons/beretta-92f.jpg'));
+const uri='data:image/jpeg;base64,'+bytes.toString('base64');
+assert(zcExternal.containsMedia(html,bytes),'standalone canonical Beretta bytes missing');
+console.log('v5.3.298 Beretta visual owner: PASS');

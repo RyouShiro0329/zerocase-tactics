@@ -1,0 +1,17 @@
+《零號病例》 v5.3.180
+Inventory empty-slot drag stability
+
+母檔：v5.3.179 完整專案
+
+預期修改檔案：
+- index.html
+- js/inventory/inventory-grid.js
+
+本版只修正背包「道具丟到 0 後空格無法接收拖曳」以及由此造成的 runtime DOM 節點遺失。
+
+修正：
+1. 丟棄至 0 的核心道具列保留在 20 格網格內，不再被 applyOrder 從 DOM 移除。
+2. 空掉的道具列直接作為可放置的空格，保留 ammoInv / medInv / cellInv / saveRibbonInv 等原有 runtime 節點。
+3. 真正的空格與空掉的道具列都可成為拖曳目標。
+4. 拖曳交換時保留空掉的核心道具列，避免移動後 render() 找不到計數 DOM。
+5. 不修改探索、戰鬥、狀態判定、裝備與素材。

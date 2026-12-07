@@ -1,0 +1,13 @@
+'use strict';
+const fs=require('fs');
+const assert=require('assert');
+const cam=fs.readFileSync('js/combat/cinematic-camera.js','utf8');
+const reg=fs.readFileSync('js/enemies/enemy-registry.js','utf8');
+assert(cam.includes('function aiHumanFirelineAllies(e)'),'missing fireline ally helper');
+assert(cam.includes('function aiHumanIsFlanker(e)'),'missing flanker selection');
+assert(cam.includes("const role=aiHumanSquadRole(e),flanker=!reloading&&role==='flanker'"),'flanker must come from shared squad role');
+assert(cam.includes('if(hasShot||reloading)return null;'),'anchor/support gunner must keep firing');
+assert(cam.includes('score>bestScore+(hasShot?18:2)'),'flank move must require a meaningful improvement');
+assert(reg.includes('crossfireWeight:8'),'pistol crossfire weight missing');
+assert(reg.includes('crossfireWeight:7'),'shotgun crossfire weight missing');
+console.log('v5.3.222 human crossfire regression OK');

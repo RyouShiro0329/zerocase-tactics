@@ -1,0 +1,26 @@
+
+/* v1.0 combat: one-screen mobile layout, enemy art only inside the 9-grid */
+#combat{min-height:calc(100vh - 70px);box-sizing:border-box;overflow:hidden}
+#combat .combatHead{padding:10px 14px!important;height:48px;box-sizing:border-box}
+#combat main{padding:6px 12px 10px!important;display:flex;flex-direction:column;gap:6px;height:calc(100vh - 118px);box-sizing:border-box;overflow:hidden}
+#combat .card{margin:0!important;padding:7px!important}
+#combat .grid{display:grid!important;grid-template-columns:repeat(3,1fr);gap:5px!important;flex:0 0 auto}
+#combat .cell{height:74px!important;min-height:74px!important;padding:3px!important;box-sizing:border-box}
+#combat .cell .num{font-size:10px!important}
+#combat .combatEnemyThumb{height:49px!important;width:100%!important;margin:1px 0!important;border:0!important;background:transparent!important}
+#combat .combatEnemyThumb img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;filter:brightness(.95) contrast(1.1) saturate(.7)!important}
+#combat .cell .mname{font-size:11px!important;line-height:1!important;white-space:nowrap}
+#combat .cell .mini{height:3px!important;margin:2px 0!important}
+#combat .cell .intent{font-size:8px!important;white-space:nowrap;overflow:hidden}
+#combat #combatLog{height:64px!important;min-height:64px!important;overflow:auto;font-size:13px!important;line-height:1.45!important}
+#combat .combatStatus{min-height:55px!important}
+#combat .combatBtns{display:grid!important;grid-template-columns:repeat(2,1fr)!important;gap:6px!important}
+#combat .combatBtns button{min-height:58px!important;height:58px!important}
+#combat .combatPhotoBtn img{opacity:.6}
+#combat .combatPhotoBtn span{font-size:14px}
+@media(max-width:620px){
+  #combat .grid{gap:4px!important}
+  #combat .cell{height:72px!important;min-height:72px!important}
+  #combat .combatEnemyThumb{height:47px!important}
+  #combat #combatLog{height:58px!important;min-height:58px!important}
+}

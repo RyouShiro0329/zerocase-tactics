@@ -1,0 +1,50 @@
+{
+  "status": "通過（指定視覺範圍的 Chromium 實際渲染與 DOM 操作）",
+  "run_timezone": "Asia/Taipei",
+  "browser": "Chromium 具備真實 Canvas / Phaser3.90 渲染，Android 模擬視窗與觸控；瀏覽器導覽被系統管理政策限制，因此以 set_content + 本機 HTTP 資源攔截填入，非真實 HTTP 導航驗收",
+  "portrait": {
+    "viewport": {
+      "width": 412,
+      "height": 915,
+      "devicePixelRatio": 2.75
+    },
+    "viewport_css": {
+      "width": 394,
+      "height": 258
+    },
+    "canvas_px": {
+      "width": 1084,
+      "height": 710
+    },
+    "before": "window-intact-portrait.png",
+    "after": "window-shattered-portrait.png",
+    "verified": "完整玻璃內有框；破裂後有破洞、殘留碎玻璃與裂痕，不只是隱藏圖層；同場景同格位比較，沒有程式錯誤"
+  },
+  "landscape": {
+    "viewport": {
+      "width": 915,
+      "height": 412,
+      "devicePixelRatio": 2.75
+    },
+    "viewport_css": {
+      "width": 893,
+      "height": 173
+    },
+    "canvas_px": {
+      "width": 2456,
+      "height": 476
+    },
+    "screenshot": "window-shattered-landscape.png",
+    "known_limit": "原有 5×5 方格在寬螢幕為非正方比例，素材依既有格位縮放；保留既有相機與戰鬥幾何，不以本輪牆窗修正重構整體格位比例"
+  },
+  "game": "麥琪三樓 20×20 啟動；窗口中間首發破裂並維持阻擋，已驗證地形畫布同步重繪",
+  "browser_errors": [],
+  "failed_requests": [],
+  "touch": "Chromium 合成點選角色及確認選擇通過；無真實 Android 觸控",
+  "android": "未測試，環境未提供 Android 實機",
+  "limitations": [
+    "沒有在真正 Android 裝置操作",
+    "Chrome 本輪安全政策禁止直接導航至本機 HTTP，改以原生 Chromium 渲染加本機資源攔截",
+    "此項測試呼叫 Region 正式破窗 API，並非手動觸發實際槍枝按鍵後擷取即時彈道動畫；槍枝觸發入口另由回歸鎖定"
+  ]
+}

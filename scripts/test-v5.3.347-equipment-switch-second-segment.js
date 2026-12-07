@@ -1,0 +1,12 @@
+const zcExternal=require('./test-utils/external-source');
+const fs=require('fs'),path=require('path'),assert=require('assert'),crypto=require('crypto');
+const root=path.resolve(__dirname,'..');
+const wav=fs.readFileSync(path.join(root,'assets/audio/ui/equipment-switch.wav'));
+const sfx=fs.readFileSync(path.join(root,'js/audio/equipment-switch-sfx.js'),'utf8');
+assert(wav.slice(0,4).toString()==='RIFF'&&wav.slice(8,12).toString()==='WAVE','equipment switch asset must remain WAV');
+const uri=(sfx.match(/const EQUIPMENT_SWITCH_URI="(assets\/[^"]+)";/)||[])[1];
+assert(uri,'canonical owner must embed equipment WAV');
+assert(zcExternal.mediaBuffer(uri).equals(wav),'embedded WAV must equal the second-segment source asset');
+assert(sfx.includes("version:'5.7.5'"),'equipment SFX owner must report current version');
+assert(fs.readFileSync(path.join(root,'history/audit/UPDATE_AUDIT_V5_3_347_EQUIPMENT_SWITCH_SECOND_SEGMENT.md'),'utf8').includes('1.45–2.50'),'audit must lock the selected second-segment range');
+console.log('v5.3.359 equipment switch second-segment regression OK',crypto.createHash('sha256').update(wav).digest('hex'));

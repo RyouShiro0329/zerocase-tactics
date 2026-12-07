@@ -1,0 +1,13 @@
+'use strict';
+const fs=require('fs');const assert=require('assert');
+const cam=fs.readFileSync('js/combat/cinematic-camera.js','utf8');
+assert(cam.includes('function aiBuildHumanSquadPlan()'),'missing shared human squad plan');
+assert(cam.includes("anchor._humanSquadRole='anchor'"),'missing anchor assignment');
+assert(cam.includes("flanker._humanSquadRole='flanker'"),'missing flanker assignment');
+assert(cam.includes("g._humanSquadRole='support'"),'missing support assignment');
+assert(cam.includes("m._humanSquadRole='ambusher'"),'missing ambusher assignment');
+assert(cam.includes('aiSanitizePositions();aiBuildHumanSquadPlan();'),'squad plan must be built once at enemy-turn start');
+assert(cam.includes("if(hasShot||reloading)return null;"),'anchor/support must keep attack priority');
+assert(cam.includes('score>bestScore+(hasShot?18:2)'),'flanker must require high-value move before giving up a shot');
+assert(cam.includes('if(!currentLos&&currentCorner>0&&d>=ambMin&&d<=ambMax)return -1;'),'v218 melee ambush must remain');
+console.log('v5.3.222 human squad plan regression OK');

@@ -1,0 +1,11 @@
+{
+  "source_zip_sha256": "8f7572df35cc05dd9ebbc54e898fbbb4deb0029098137dca4ffdd56b5e97f8d3",
+  "original_source_formal_changes": false,
+  "original_extra_file": "assets/maps/shared/structure/.wall-window.png.El07GU",
+  "extra_not_in_zip": true,
+  "action": "重新由同一完整ZIP解壓至verified-source；原目錄不作正式修改來源",
+  "fresh_files": 2278,
+  "fresh_extra": [],
+  "fresh_missing": [],
+  "fresh_byte_mismatches": []
+}

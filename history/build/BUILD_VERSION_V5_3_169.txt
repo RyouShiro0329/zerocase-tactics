@@ -1,0 +1,2 @@
+v5.3.169
+Inventory detail popup viewport anchoring fix.

@@ -1,0 +1,24 @@
+
+/* v5.3.86：爪擊改用內嵌 data URI，避免手機/本機載入路徑造成 broken-image；效果限制在目標格框內。 */
+#combatFx .fxZombieClawBurst{overflow:hidden!important;z-index:90!important;}
+#combatFx .fxZombieClawBurst .zombieClawSprite{
+  position:absolute!important;
+  left:50%!important;top:50%!important;
+  width:92%!important;height:92%!important;
+  max-width:92%!important;max-height:92%!important;
+  margin:0!important;padding:0!important;border:0!important;
+  display:block!important;pointer-events:none!important;
+  object-fit:contain!important;object-position:center!important;
+  transform:translate(-50%,-50%) rotate(-7deg)!important;
+  transform-origin:center center!important;
+  opacity:1!important;
+  filter:drop-shadow(0 0 5px rgba(255,18,28,.82))!important;
+  will-change:opacity,transform!important;
+  animation:zeroCaseZombieClawSpriteFade86 .72s ease-out forwards!important;
+}
+@keyframes zeroCaseZombieClawSpriteFade86{
+  0%{opacity:.15;transform:translate(-50%,-50%) rotate(-7deg) scale(.68)}
+  12%{opacity:1;transform:translate(-50%,-50%) rotate(-7deg) scale(.82)}
+  5{opacity:1;transform:translate(-50%,-50%) rotate(-7deg) scale(.92)}
+  100%{opacity:0;transform:translate(-50%,-50%) rotate(-7deg) scale(.92)}
+}

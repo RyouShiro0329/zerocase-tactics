@@ -1,0 +1,13 @@
+/* 地形由 Phaser 繪製；DOM 格位只提供輸入、迷霧、角色與特效的既有幾何。 */
+#gridViewport{position:relative!important;isolation:isolate}
+#zcPhaserTerrainSurface{position:sticky;left:0;top:0;z-index:0;pointer-events:none;overflow:hidden;line-height:0;contain:paint}
+#zcPhaserTerrainSurface canvas{display:block;pointer-events:none;max-width:none;max-height:none}
+#combat #grid{position:relative!important;z-index:1;background:transparent!important}
+#combat #grid .cell{background:transparent!important;box-shadow:none!important}
+#grid .combatStaticLayer,#grid .combatDynamicLayer{position:absolute;inset:0}
+#grid .combatStaticLayer{z-index:1;pointer-events:none}
+#grid .combatDynamicLayer{z-index:2;pointer-events:none}
+#grid .combatDynamicLayer button{pointer-events:auto}
+
+.zcTerrainTestEntry{position:absolute;left:12px;right:12px;top:8px;z-index:5;min-height:44px;justify-content:center}
+#navOptions{position:relative}

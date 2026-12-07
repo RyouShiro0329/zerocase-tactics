@@ -1,0 +1,11 @@
+const fs=require('fs'),assert=require('assert');
+const terrain=fs.readFileSync('js/terrain/terrain-assets.js','utf8');
+const region=fs.readFileSync('js/exploration/region-system.js','utf8');
+assert(terrain.includes("activeNode==='hotel_3f'"),'程式繪製必須只鎖定旅館三樓');
+for(const token of ['hotel-wall','hotel-window','hotel-bed','hotel-wardrobe','hotel-luggage','hotel-sofa','hotel-table','hotel-chair','hotel-cabinet'])assert(terrain.includes(token),`缺少三樓程式繪製元素 ${token}`);
+assert(terrain.includes("if(conn&&!conn.hidden)return null"),'樓層切換 connector 必須交回既有資產 renderer');
+assert(terrain.includes("<img src=\"'+a.escape+'\""),'既有 escape 資產必須保留');
+assert(/hotel_3f:\{name:'旅館三樓',type:'building',player:(?:17|48)/.test(region),'三樓玩家起點必須是正式 authored 值');
+assert(/(?:slot:119|\"slot\":134).*?(?:to:'hotel_2f'|\"to\":\"hotel_2f\")/.test(region),'三樓必須保留下樓連接');
+assert(region.includes('"slot":18')&&region.includes('散落行李'),'三樓調查點不得改變');
+console.log('PASS v5.3.304 hotel 3F procedural terrain');

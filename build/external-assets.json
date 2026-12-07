@@ -1,0 +1,2577 @@
+{
+  "schema_version": 1,
+  "description": "既有媒體原始位元組保留；新增編輯器正式共用旅館素材，逐項記錄來源與 SHA-256。",
+  "assets": [
+    {
+      "path": "assets/ammo/12-gauge.jpg",
+      "mime": "image/jpeg",
+      "size": 376951,
+      "sha256": "6552e2c765efd49722c12b1b5cfdd166ae4384481b6673f6405f0b49ba40bbfc",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/ammo/308-winchester.jpg",
+      "mime": "image/jpeg",
+      "size": 403761,
+      "sha256": "fb2fa3121a1f237469e3a4a6d788cfd414416882c7663640d4430d0ae2db0862",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/ammo/500-sw-magnum.jpg",
+      "mime": "image/jpeg",
+      "size": 544662,
+      "sha256": "70ba2c5c39aaae9e1a404fea64450697cf6c583958bc00e248251fd0ad217cab",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/ammo/7.62x51-nato.jpg",
+      "mime": "image/jpeg",
+      "size": 378249,
+      "sha256": "a1a4ae5f31531be9248e51aef542501ba866cb38be89cc9fffb30eb8f004bea7",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/ammo/9x19mm.jpg",
+      "mime": "image/jpeg",
+      "size": 319891,
+      "sha256": "a871a3dd11c00acff9df66a528f1d0fbf3b99c54978c4446417e7c72335ab5b0",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/audio/door-close.mp3",
+      "mime": "audio/mpeg",
+      "size": 5084,
+      "sha256": "6ad40038b36b99aed48f5836cf5cdafe6b5f7ffb8077b194f004449787709bec",
+      "sources": [
+        "js/audio/door-sfx.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/audio/door-open.mp3",
+      "mime": "audio/mpeg",
+      "size": 5060,
+      "sha256": "d7a3587e935e016b4409f7321e5e139c21220f77cbf6715142e3c8f068132c02",
+      "sources": [
+        "js/audio/door-sfx.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/audio/enemies/boss/boss-entrance-v5.10.6.wav",
+      "mime": "audio/wav",
+      "size": 1058444,
+      "sha256": "b1de63396a8a2a07bb0cfa92af3dd5564cd19cd07a495d152243e02df3e9c1df",
+      "sources": [
+        "js/audio/local-sfx-registry.js"
+      ]
+    },
+    {
+      "path": "assets/audio/enemies/boss/owlchief-radio-v5.10.6.wav",
+      "mime": "audio/wav",
+      "size": 264678,
+      "sha256": "bfaa82b7e084a2c73a0a1353dc1b8ab6958f5116eec6274a9758639af2f273a2",
+      "sources": [
+        "js/audio/local-sfx-registry.js"
+      ]
+    },
+    {
+      "path": "assets/audio/enemies/oldhunter/oldhunter_bolt_load.mp3",
+      "mime": "audio/mpeg",
+      "size": 44452,
+      "sha256": "01c58570613e70dd2fde80a6cf1acc1b4449b7601f6b58c359cd94d68f0f627f",
+      "sources": [
+        "js/audio/local-sfx-registry.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/audio/enemies/oldhunter/oldhunter_rifle_fire.mp3",
+      "mime": "audio/mpeg",
+      "size": 35048,
+      "sha256": "2d0f03b402c423fca443cd0aa5096e7f027c730bf685de7377274df24c16dce5",
+      "sources": [
+        "js/audio/local-sfx-registry.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/audio/enemies/quickdraw/model10_revolver_cock.mp3",
+      "mime": "audio/mpeg",
+      "size": 48000,
+      "sha256": "3eb64b713ed222f07a768c91171e134a31978288d6c3872799fba620e0570dbe",
+      "sources": [
+        "js/audio/model10-sfx.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/audio/enemies/quickdraw/model10_revolver_fire.mp3",
+      "mime": "audio/mpeg",
+      "size": 49920,
+      "sha256": "b1e432f8ddb3284ed080ce6cbe548f18722cfe4bb8d3c8376d4ee91a28561f49",
+      "sources": [
+        "js/audio/model10-sfx.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/audio/enemies/zombies/experiment-attack.wav",
+      "mime": "audio/wav",
+      "size": 469716,
+      "sha256": "9a5aaf81c3c0ad3383aa777a12313b6d19b0a8c5f8c14dbe469ed775231fde49",
+      "sources": [
+        "js/audio/local-sfx-registry.js"
+      ]
+    },
+    {
+      "path": "assets/audio/enemies/zombies/footstep-v5.10.9.wav",
+      "mime": "audio/wav",
+      "size": 62280,
+      "sha256": "24a9f900a47fd79cfdfa9fc0cf1bbb89920e578e21c7ce5c410876e8c9c798cf",
+      "sources": [
+        "js/audio/local-sfx-registry.js"
+      ]
+    },
+    {
+      "path": "assets/audio/enemies/zombies/incubator-fall.wav",
+      "mime": "audio/wav",
+      "size": 558788,
+      "sha256": "c4d169fefa2a9e9d5d32d51bc47a59c332dfb3caa24a6ca517f78f260fff0da4",
+      "sources": [
+        "js/audio/local-sfx-registry.js"
+      ]
+    },
+    {
+      "path": "assets/audio/enemies/zombies/incubator-throw.wav",
+      "mime": "audio/wav",
+      "size": 720068,
+      "sha256": "68e881d26d8b6646cb3ee6ee15f91867f23ab42cfab1ecf23ff90df35a202728",
+      "sources": [
+        "js/audio/local-sfx-registry.js"
+      ]
+    },
+    {
+      "path": "assets/audio/enemies/zombies/source/423010__ogsoundfx__monster-bite-on-armor-wav.wav",
+      "mime": "audio/wav",
+      "size": 656320,
+      "sha256": "ef99699d21d366fa7c7870c812497f1f338500f72728564885d9c588d8f96b86",
+      "sources": [
+        "THIRD_PARTY_AUDIO_CREDITS.md"
+      ]
+    },
+    {
+      "path": "assets/audio/enemies/zombies/source/470586__silverillusionist__headshot-2.wav",
+      "mime": "audio/wav",
+      "size": 308744,
+      "sha256": "7430062a6c23006f037d9ab91d19a88a110f7650014e6b016989910ca341e78d",
+      "sources": [
+        "THIRD_PARTY_AUDIO_CREDITS.md"
+      ]
+    },
+    {
+      "path": "assets/audio/enemies/zombies/source/641040__magnuswaker__gross-impact.wav",
+      "mime": "audio/wav",
+      "size": 152250,
+      "sha256": "79267d8b291b8b8ee4b8c964ca7d30680494eb7d74ffe8378183714d1401b6e5",
+      "sources": [
+        "THIRD_PARTY_AUDIO_CREDITS.md"
+      ]
+    },
+    {
+      "path": "assets/audio/enemies/zombies/source/674223__silverillusionist__acid-breath-attack.wav",
+      "mime": "audio/wav",
+      "size": 6019708,
+      "sha256": "165c82c25299c89fedcfb5ec719462a1be4e2751bf0f941ac09a39ed756347c6",
+      "sources": [
+        "THIRD_PARTY_AUDIO_CREDITS.md"
+      ]
+    },
+    {
+      "path": "assets/audio/medical/bottle-medicine-use.wav",
+      "mime": "audio/wav",
+      "size": 153184,
+      "sha256": "70184991f2e633ce52072e2cc7aca9db9b8684df0069651673faa896d6bfffb6",
+      "sources": [
+        "js/audio/local-sfx-registry.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/audio/medical/heal-use.wav",
+      "mime": "audio/wav",
+      "size": 59690,
+      "sha256": "3f8474351c991a7fe5f9d355f8957159e74488b08ff43e1022713375d7464bd3",
+      "sources": [
+        "js/audio/local-sfx-registry.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/audio/molotov/impact-v5.10.2.wav",
+      "mime": "audio/wav",
+      "size": 1014344,
+      "sha256": "d45ffcd4218e675f9dc50180e94cdfbc91d47cec8511d005be31de0aded13050",
+      "sources": [
+        "js/core/game-runtime.js"
+      ]
+    },
+    {
+      "path": "assets/audio/molotov/impact-v5.10.3.wav",
+      "mime": "audio/wav",
+      "size": 894392,
+      "sha256": "6fd51cbaabfffebf6be5ca830074be5a99c5d047384461f220d869ad9c9e62fb",
+      "sources": [
+        "js/core/game-runtime.js"
+      ]
+    },
+    {
+      "path": "assets/audio/molotov/throw-v5.10.2.wav",
+      "mime": "audio/wav",
+      "size": 396944,
+      "sha256": "a2f311eb710963efb961e8df8a78b2b6441ec7c487b7141be274db3f392b816b",
+      "sources": [
+        "js/core/game-runtime.js"
+      ]
+    },
+    {
+      "path": "assets/audio/player/fal-reload.wav",
+      "mime": "audio/wav",
+      "size": 165162,
+      "sha256": "f402a64af570cb02df3676b9baab613a4de424e5671e458109d8c9ef73a7a423",
+      "sources": [
+        "js/audio/fal-sfx.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/audio/player/fal-shot.mp3",
+      "mime": "audio/mpeg",
+      "size": 32795,
+      "sha256": "600e63d5969c35cf3439a28f8ded40b092dd1318a7af56b6fee03467deb9cd23",
+      "sources": [
+        "js/audio/fal-sfx.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/audio/player/model500/reload.wav",
+      "mime": "audio/wav",
+      "size": 299278,
+      "sha256": "ad1ce91510e0de743f569f33d75388be4459bc3f6a80525774be4209cb0d2c8c",
+      "sources": [
+        "js/weapons/model500-effects.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/audio/player/model500/shot.wav",
+      "mime": "audio/wav",
+      "size": 159392,
+      "sha256": "be1a462060cc0a51f7028a10cc8534f26183d142c18aa77ccfa809d66d8efb34",
+      "sources": [
+        "js/weapons/model500-effects.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/audio/player/model70-casing.wav",
+      "mime": "audio/wav",
+      "size": 156332,
+      "sha256": "a03d377323bfd1ad2f3d453ebcf78e016aa5b2588655e793a6687a38d559f4ab",
+      "sources": [
+        "js/audio/fal-sfx.js",
+        "js/audio/local-sfx-registry.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/audio/player/mp5/9mm-casing.mp3",
+      "mime": "audio/mpeg",
+      "size": 3825,
+      "sha256": "97e6967675e6e886b9a9706dce9077478be055f00036f2fa39f0e7708d9007f5",
+      "sources": [
+        "js/audio/mp5-sfx.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/audio/player/mp5/mp5-reload.mp3",
+      "mime": "audio/mpeg",
+      "size": 84480,
+      "sha256": "1981a07aff6b4a4cba44214c62803e052a79fa27c6439310a5d89d043ec78da0",
+      "sources": [
+        "js/audio/mp5-sfx.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/audio/player/mp5/mp5-shot.mp3",
+      "mime": "audio/mpeg",
+      "size": 56160,
+      "sha256": "05be5a0b7becc38fa179dfac13975fe9e637b6893d51d8df6818b23be7b69c22",
+      "sources": [
+        "js/audio/mp5-sfx.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/audio/ui/equipment-switch.wav",
+      "mime": "audio/wav",
+      "size": 185298,
+      "sha256": "c2984e3a3ff16a1959ea9aaf2c3d69cf9781a5a275c750af68f283e5f8fd7c59",
+      "sources": [
+        "js/audio/equipment-switch-sfx.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/characters/maggie-combat.png",
+      "mime": "image/png",
+      "size": 2060035,
+      "sha256": "318453951140b3bfc13f2fcb5144d95c553a2d0cf8cb742cf66b1bd3868e1de4",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/enemies/arsonist/arsonist-v5.10.0-transparent.png",
+      "mime": "image/png",
+      "size": 1443099,
+      "sha256": "af392e536aeea924b534824ae0c1a5e902e39c3ab4217e42a6cc7b7d473c5424",
+      "sources": [
+        "js/enemies/enemy-registry.js"
+      ],
+      "preserved_original_file": "docs/raiders-v5.10.0/source-images/arsonist.png"
+    },
+    {
+      "path": "assets/enemies/boss/owlchief-v5.10.0-transparent.png",
+      "mime": "image/png",
+      "size": 1547144,
+      "sha256": "21802e39e37060336c78cf9b2dcb87cf4eb5aa1ff0d7f36fe173ee6447345ca9",
+      "sources": [
+        "js/enemies/enemy-registry.js"
+      ],
+      "preserved_original_file": "docs/raiders-v5.10.0/source-images/owlchief.png"
+    },
+    {
+      "path": "assets/enemies/experiment/breacher-transparent.png",
+      "mime": "image/png",
+      "size": 2381537,
+      "sha256": "c49156f50f0bad8e9ed74d007bf3a0a60bbe5c1a3621b34bef2520a02336abc4",
+      "sources": [
+        "js/enemies/enemy-registry.js"
+      ],
+      "original_source": "assets/enemies/experiment/breacher.png",
+      "processing": "只改 Alpha；原尺寸與 RGB 像素完全保留；原始檔案不變。"
+    },
+    {
+      "path": "assets/enemies/feral/predator-transparent.png",
+      "mime": "image/png",
+      "size": 2107961,
+      "sha256": "dff8df5f9115b329bf4c187284594ab4582fb58ba6fe5a1c4221c4f9648a8cb2",
+      "sources": [
+        "js/enemies/enemy-registry.js"
+      ],
+      "original_source": "assets/enemies/feral/predator.png",
+      "processing": "只改 Alpha；原尺寸與 RGB 像素完全保留；原始檔案不變。"
+    },
+    {
+      "path": "assets/enemies/harvester/harvester-transparent.png",
+      "mime": "image/png",
+      "size": 1481830,
+      "sha256": "f08ab3a5a469a86d3d0ea408c898b9c0b3c2fc7338e8aa151b1cce369966791a",
+      "sources": [
+        "js/enemies/enemy-registry.js"
+      ],
+      "original_source": "assets/enemies/harvester/harvester.png",
+      "processing": "只改 Alpha；原尺寸與 RGB 像素完全保留；原始檔案不變。"
+    },
+    {
+      "path": "assets/enemies/incubator/incubator-transparent.png",
+      "mime": "image/png",
+      "size": 2389719,
+      "sha256": "8b962285f9c92ab6ebff780f4ab1de27515cf00396581ea6dc33c6ef0322ce20",
+      "sources": [
+        "js/enemies/enemy-registry.js"
+      ],
+      "original_source": "assets/enemies/incubator/incubator.png",
+      "processing": "只改 Alpha；原尺寸與 RGB 像素完全保留；原始檔案不變。"
+    },
+    {
+      "path": "assets/enemies/infected/infected_female-transparent.png",
+      "mime": "image/png",
+      "size": 1231727,
+      "sha256": "a4f135f36bab6503fd8d2f550045fee84186f2a897cd614f53184211578780ae",
+      "sources": [
+        "js/enemies/enemy-registry.js"
+      ],
+      "original_source": "assets/enemies/infected/infected_female.png",
+      "processing": "只改 Alpha；原尺寸與 RGB 像素完全保留；原始檔案不變。"
+    },
+    {
+      "path": "assets/enemies/infected/infected_male-transparent.png",
+      "mime": "image/png",
+      "size": 1216718,
+      "sha256": "18bd508fcfce7eaebeac27feae63dce45bbee198c34ee53e9eb5374d24a06296",
+      "sources": [
+        "js/enemies/enemy-registry.js"
+      ],
+      "original_source": "assets/enemies/infected/infected_male.png",
+      "processing": "只改 Alpha；原尺寸與 RGB 像素完全保留；原始檔案不變。"
+    },
+    {
+      "path": "assets/enemies/knife/throatcutter-transparent.png",
+      "mime": "image/png",
+      "size": 1537244,
+      "sha256": "a700e19f4b17045686a14ddb182c6d42c6ef4a99614d890cd3e1ef431ec9a731",
+      "sources": [
+        "js/enemies/enemy-registry.js"
+      ],
+      "original_source": "assets/enemies/knife/throatcutter.png",
+      "processing": "只改 Alpha；原尺寸與 RGB 像素完全保留；原始檔案不變。"
+    },
+    {
+      "path": "assets/enemies/oldhunter/old_hunter-transparent.png",
+      "mime": "image/png",
+      "size": 1812842,
+      "sha256": "f5690e90d7ff99c0552c10eec4017107b3db3b99b88fcab8b042298198db13e2",
+      "sources": [
+        "js/enemies/enemy-registry.js"
+      ],
+      "original_source": "assets/enemies/oldhunter/old_hunter.png",
+      "processing": "只改 Alpha；原尺寸與 RGB 像素完全保留；原始檔案不變。"
+    },
+    {
+      "path": "assets/enemies/pistol/quickdraw-transparent.png",
+      "mime": "image/png",
+      "size": 1513293,
+      "sha256": "d9439f6c25a18e682089eb88c7bfa83a8fd8685e773e26b3054f2fba57b41519",
+      "sources": [
+        "js/enemies/enemy-registry.js"
+      ],
+      "original_source": "assets/enemies/pistol/quickdraw.png",
+      "processing": "只改 Alpha；原尺寸與 RGB 像素完全保留；原始檔案不變。"
+    },
+    {
+      "path": "assets/enemies/shotgun/collector-transparent.png",
+      "mime": "image/png",
+      "size": 1374973,
+      "sha256": "5558e5856d00c133ee5391a49d373f6ffc153b1d3cf64d7dc86212d33b0be519",
+      "sources": [
+        "js/enemies/enemy-registry.js"
+      ],
+      "original_source": "assets/enemies/shotgun/collector.png",
+      "processing": "只改 Alpha；原尺寸與 RGB 像素完全保留；原始檔案不變。"
+    },
+    {
+      "path": "assets/enemies/shotgun/collector-v5.10.0-transparent.png",
+      "mime": "image/png",
+      "size": 1676552,
+      "sha256": "5b28185ec4303f5e94540eb8803a904eac743f699a3239281ff847d9c49c6cbe",
+      "sources": [
+        "js/enemies/enemy-registry.js"
+      ],
+      "preserved_original_file": "docs/raiders-v5.10.0/source-images/collector.png"
+    },
+    {
+      "path": "assets/exploration/world-map-satellite.png",
+      "mime": "image/png",
+      "size": 4144019,
+      "sha256": "e7c56a4d4bd0487f40a89ce1fd81df961d17a369a32b97a8d303aa6059384d7f",
+      "sources": [
+        "index.html",
+        "css/zero-case-040.css"
+      ]
+    },
+    {
+      "path": "assets/extracted/audio/beretta-reload-sfx-001.mp3",
+      "mime": "audio/mpeg",
+      "size": 71053,
+      "sha256": "03270f9eacaca96284f8690e77d9169d194b541ccac4ae6ba3df75da847cea80",
+      "sources": [
+        "js/audio/beretta-reload-sfx.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/audio/beretta-shot-sfx-001.mp3",
+      "mime": "audio/mpeg",
+      "size": 57678,
+      "sha256": "9fc875f6806baf2a583ac46c64391cf3db0933fde29c1397bcdd85bdc16230f8",
+      "sources": [
+        "js/audio/beretta-shot-sfx.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/audio/bgm-registry-001.ogg",
+      "mime": "audio/ogg",
+      "size": 687306,
+      "sha256": "00a1dbb05c6d122f1909d2c7c20666b4367b14a4c13469dce86983ad51579c1b",
+      "sources": [
+        "js/audio/bgm-registry.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/audio/death-and-stairs-sfx-001.mp3",
+      "mime": "audio/mpeg",
+      "size": 62252,
+      "sha256": "c4c3ef8c010fec539f4c1180ee285ff5eeee7d692bbe14506ef7e65e4a630d18",
+      "sources": [
+        "js/audio/death-and-stairs-sfx.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/audio/local-sfx-registry-003.mp3",
+      "mime": "audio/mpeg",
+      "size": 31440,
+      "sha256": "0f79d946841261a7ab4020f1bf29d660a04067dce7b6372e46464163bffc01e4",
+      "sources": [
+        "js/audio/local-sfx-registry.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/audio/local-sfx-registry-004.mp3",
+      "mime": "audio/mpeg",
+      "size": 57260,
+      "sha256": "3b807c7754eb67897cf1f0a0e33b9d6c866dbad7108d46cd69c4eb3281d9e431",
+      "sources": [
+        "js/audio/local-sfx-registry.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/audio/local-sfx-registry-005.mp3",
+      "mime": "audio/mpeg",
+      "size": 45600,
+      "sha256": "d2e2c48f5b97db5e4f472ce592542daf59a37e2d61c2491993eb0c33f96fbb10",
+      "sources": [
+        "js/audio/local-sfx-registry.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/audio/local-sfx-registry-006.mp3",
+      "mime": "audio/mpeg",
+      "size": 13374,
+      "sha256": "7323ad0d5ab199632685d72460781f9bcd24cf8375ebffb215fa6dd811e27479",
+      "sources": [
+        "js/audio/local-sfx-registry.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/audio/local-sfx-registry-007.mp3",
+      "mime": "audio/mpeg",
+      "size": 28416,
+      "sha256": "1a641e4c4505f93536f3d2d360141d96748c706372048ed45303e5b6f9dc01eb",
+      "sources": [
+        "js/audio/local-sfx-registry.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/audio/local-sfx-registry-008.mp3",
+      "mime": "audio/mpeg",
+      "size": 10560,
+      "sha256": "bab708cf7ceb3be73382af2826683bcaa5f0ac91a84be9947fc27d47fa8de78a",
+      "sources": [
+        "js/audio/local-sfx-registry.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/audio/melee-sfx-001.mp3",
+      "mime": "audio/mpeg",
+      "size": 25077,
+      "sha256": "a8146d8fbf06ae7c9faab684424407626c39ae76048f85b96962ade07530476e",
+      "sources": [
+        "js/audio/melee-sfx.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/audio/melee-sfx-002.mp3",
+      "mime": "audio/mpeg",
+      "size": 96768,
+      "sha256": "acd4c3f5adf39ea34562e16100e4a684bf0ee54232eecd5ebc58b2e19e0beaa8",
+      "sources": [
+        "js/audio/melee-sfx.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/audio/melee-sfx-003.mp3",
+      "mime": "audio/mpeg",
+      "size": 19680,
+      "sha256": "a9aaaad797fe2066a0a930b30ec8e8678b876eb08ad0abdffc45992cc9d2a52c",
+      "sources": [
+        "js/audio/melee-sfx.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/audio/shotgun-sfx-001.mp3",
+      "mime": "audio/mpeg",
+      "size": 39360,
+      "sha256": "d277f8642795240cc42e3320057603603e75ff2dbff516935f5ebe495f6975f4",
+      "sources": [
+        "js/audio/shotgun-sfx.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/audio/shotgun-sfx-002.mp3",
+      "mime": "audio/mpeg",
+      "size": 33452,
+      "sha256": "762733903e4f300be41e48207be1d392f0b3bcbea764d5e57a287832211ebd82",
+      "sources": [
+        "js/audio/shotgun-sfx.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/audio/shotgun-sfx-003.mp3",
+      "mime": "audio/mpeg",
+      "size": 27648,
+      "sha256": "abe242da09281387448948079f5aaa1c0ac5646a9dbdffc0237d32715f6c54fd",
+      "sources": [
+        "js/audio/shotgun-sfx.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/audio/ui-click-sfx-001.wav",
+      "mime": "audio/wav",
+      "size": 62562,
+      "sha256": "0a38265f932837141d9fc6a1da560a919139ed621d330418090d4ddf6cb8e824",
+      "sources": [
+        "js/audio/ui-click-sfx.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/breacher-3617a0a4.jpg",
+      "mime": "image/jpeg",
+      "size": 396216,
+      "sha256": "3617a0a4db1f83ce879a5534e0f25560ec386bf4979a3085dab7434cc4563d19",
+      "sources": [
+        "js/enemies/enemy-registry.js",
+        "index.html"
+      ],
+      "original_declared_mime": "image/png",
+      "preserved_original_file": "assets/enemies/experiment/breacher.png"
+    },
+    {
+      "path": "assets/extracted/images/collector-cb2dbe76.jpg",
+      "mime": "image/jpeg",
+      "size": 230083,
+      "sha256": "cb2dbe763b79d40c086d27e8882f3283e8acc510430f84091bae2540fc5a4481",
+      "sources": [
+        "js/enemies/enemy-registry.js",
+        "index.html"
+      ],
+      "original_declared_mime": "image/png",
+      "preserved_original_file": "assets/enemies/shotgun/collector.png"
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-001.png",
+      "mime": "image/png",
+      "size": 2006477,
+      "sha256": "14d16d166092f18d0f114de896673b866c0d1dad059d1b837c8881beed34e298",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-002.png",
+      "mime": "image/png",
+      "size": 985926,
+      "sha256": "f15280a3f1bbc72bcef3af3befb086dbdd279221668925700ecaeaa64fa59e8d",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-003.png",
+      "mime": "image/png",
+      "size": 80179,
+      "sha256": "789fc527aa150751f6c242608d0e0be5dc0e3e51868c5432b8d15cd84cbe214c",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-004.png",
+      "mime": "image/png",
+      "size": 49141,
+      "sha256": "6113652c2e042218f3d3685947698b15786d99f4bbe6199f335c21424f557e87",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-005.png",
+      "mime": "image/png",
+      "size": 34249,
+      "sha256": "20c2613452c7fc24c12c3a1f1d8d53a3eccdc877f85f0ae8226a71761200a633",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-006.png",
+      "mime": "image/png",
+      "size": 82304,
+      "sha256": "188b34cee04b8e82d159bad0d490c64b7eba6b057ccd33a8f071c95c7941faa9",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-007.png",
+      "mime": "image/png",
+      "size": 75474,
+      "sha256": "382ef8931f4d72f2cf110e8309fc2ef279fc2bae994ad4c33176947eb0be91df",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-008.png",
+      "mime": "image/png",
+      "size": 49530,
+      "sha256": "fd6b7975ec76221f2fcce4d9ea65c4715bd34f57beb98fae6e7a5a41f678b071",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-009.png",
+      "mime": "image/png",
+      "size": 80895,
+      "sha256": "8d21b2ae4921fdabf45e184457b6f56dfc5faa60e498668f01fc93efed2bd48e",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-011.png",
+      "mime": "image/png",
+      "size": 90769,
+      "sha256": "8951bbf6e1ebbc47e763677d880de23e0f7a345e3868d773a16f4433b3613755",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-012.png",
+      "mime": "image/png",
+      "size": 106863,
+      "sha256": "a72bc1ec84c9961397f15f4b145ab79a64b9823b229d53e4b0e8908c82361c72",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-013.png",
+      "mime": "image/png",
+      "size": 88950,
+      "sha256": "9e44c5cbccdbbd8ed443bb9f982ba2654cc57f9902724a5390a36907cc9e0bb7",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-014.png",
+      "mime": "image/png",
+      "size": 57041,
+      "sha256": "da25d19d17984105b81cf3d990f0b57052e49d8390e06beedd7776bb1f9d3032",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-015.png",
+      "mime": "image/png",
+      "size": 63987,
+      "sha256": "c4d7d210ee4710149982abe3ceda99482a68704829fd1fd136994b261cda6a04",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-016.png",
+      "mime": "image/png",
+      "size": 61567,
+      "sha256": "0366b739393b5cf8e7ead0a126266deb911d5e62fda25b4e3bc9d7fd3acb29a9",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-017.png",
+      "mime": "image/png",
+      "size": 90678,
+      "sha256": "d5ee3c0e924311142e9a6d3f3a1078a509a692db6931ffe2ac7a588e8ca58648",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-019.png",
+      "mime": "image/png",
+      "size": 63810,
+      "sha256": "e5226f75a7afe962fc0ecadb84cdacad6882a033a84d4763168dc0f5c05f987a",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-021.png",
+      "mime": "image/png",
+      "size": 77989,
+      "sha256": "c9dcf4ac59952c1b6bcf274f389b99b0e7077231a20f1d9075cfac648b5318bb",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-023.png",
+      "mime": "image/png",
+      "size": 119903,
+      "sha256": "8f31ed06fa5e9a45cd617b88dd5b75b27e4426352283421f3734ac1331f0ed04",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-024.png",
+      "mime": "image/png",
+      "size": 64608,
+      "sha256": "70a7ecc52d2379c29706a52b0b47a522e24ee37ac41a2cba3b438caa233a58e3",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-025.png",
+      "mime": "image/png",
+      "size": 64173,
+      "sha256": "d0f8964746eebc44aedb043e924cb6468e50659a8723bacc409292390b2a7af4",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-026.png",
+      "mime": "image/png",
+      "size": 41092,
+      "sha256": "8f013332d7d397542540f1a7785039a51fd18861b1e5818d53a25068cdcb75c5",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-027.png",
+      "mime": "image/png",
+      "size": 14212,
+      "sha256": "da4e662f1210106cf0c3ccc22596f2556df0f81d638630638737d0582471dbea",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-028.png",
+      "mime": "image/png",
+      "size": 24510,
+      "sha256": "37122ce3ce11c16ac36b0365857f8d174fd01979cda10d0df3e9b6b21ff76783",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-029.png",
+      "mime": "image/png",
+      "size": 26792,
+      "sha256": "2ad59aace0bde256ecefd147860abb305a2eedefb1f1c448895dcca1c703a83f",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-030.png",
+      "mime": "image/png",
+      "size": 24262,
+      "sha256": "e2ba00e246b9c79b72db8ae7f71ab1ddc89b264e397369a46496bc32dd3d9f71",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-031.png",
+      "mime": "image/png",
+      "size": 18277,
+      "sha256": "bccf59a8a8ed277da381e8467a0f94b473db32484126d292563513db35fd059e",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-032.png",
+      "mime": "image/png",
+      "size": 11295,
+      "sha256": "865c748f885c5cb6c99c960b8280244a46bad9f97cb10641bdb8790376b79add",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-033.png",
+      "mime": "image/png",
+      "size": 2121,
+      "sha256": "1c2c0de17424253dc43e67ac11ef41b2b7d29fb5eadad71b5bbf5b3df31ee7c3",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-034.png",
+      "mime": "image/png",
+      "size": 45255,
+      "sha256": "92e280cf71ce5667a24056a5b05f814394cf410d677746d08c35eff27c399feb",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-036.png",
+      "mime": "image/png",
+      "size": 69009,
+      "sha256": "ec4401af758a433691ac0f58f28713f66f5b7def31fc51598270fa127d05a2ae",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-037.png",
+      "mime": "image/png",
+      "size": 63006,
+      "sha256": "67c3012f30e50b8e496b8ae0f9a144bd2c5fa46dbe026e6162329bda95128b1f",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-039.png",
+      "mime": "image/png",
+      "size": 22184,
+      "sha256": "f456d7f0d706020bbbe927521f4cb93d94cca51869eb481950653831b66e6d6c",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-040.png",
+      "mime": "image/png",
+      "size": 29498,
+      "sha256": "2026f75f7e96f7ee2876bd181b88c5bb819d914d499207297decb0a8c3741220",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-041.png",
+      "mime": "image/png",
+      "size": 32004,
+      "sha256": "dc59faa34b11df1a860708ab75ca57e7d7e5a6a457f8dc3f37d8cd1d14662fc5",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-042.png",
+      "mime": "image/png",
+      "size": 28529,
+      "sha256": "d1bd961ca3c9e8ba81f9c012ad0b82609b7bab86a27019607af3f447ae15bb7f",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-043.png",
+      "mime": "image/png",
+      "size": 334,
+      "sha256": "3c6c50f94ab35e9f96c772731fe6b7950048179bc81b8ab0396cc1edbde89163",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-044.png",
+      "mime": "image/png",
+      "size": 13608,
+      "sha256": "a9c84e7f67c0ebb7f5337562f536640d909e5b827e2756e68de890175ba2c15e",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-045.png",
+      "mime": "image/png",
+      "size": 17423,
+      "sha256": "ca82ae705da26f5520e98f1dac649c9f6dd172d217289578aae745ab69bc5c0d",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-046.png",
+      "mime": "image/png",
+      "size": 16999,
+      "sha256": "1c3967be874c26dfa1b9d9373cfe7eadc56e260739c262ef4416fddd71ea5ed1",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-047.png",
+      "mime": "image/png",
+      "size": 17312,
+      "sha256": "3d0e536c6ec32b2b6870eaccc2393e9fe8b4520500a848802eba6e8a055e95cd",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-048.png",
+      "mime": "image/png",
+      "size": 16785,
+      "sha256": "f6537a75e99551216eb0b01efcd75c7f8c4a087dc47175073c50b8ae3f98d96e",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-049.png",
+      "mime": "image/png",
+      "size": 19978,
+      "sha256": "7347018c91aca97247f6bd4a8e843c6142be2f68235921f429f0a7c864468536",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-050.png",
+      "mime": "image/png",
+      "size": 14788,
+      "sha256": "5371a407fee88a859862449b9446e8325c26b9df3acb072f8d594e84c82f09ae",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-051.png",
+      "mime": "image/png",
+      "size": 20803,
+      "sha256": "9edc407982ef6b6e55ae16cf1b807404111dbd56a0db8d5d0222c681a7df860e",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-052.png",
+      "mime": "image/png",
+      "size": 20075,
+      "sha256": "8b5b097265ecc2d10b9bc5de946b312fb303856413637f00e951c9b200bbb367",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-053.png",
+      "mime": "image/png",
+      "size": 19381,
+      "sha256": "2012e968592299b33f5eb475ab5d0ddb509fff985a9093c03cebcab2f44af5bf",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-054.png",
+      "mime": "image/png",
+      "size": 15774,
+      "sha256": "1ce8c0d96ad608b1d00a82250ffd9e76358eb17fde2ad74c8dc384440a5ea127",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-055.png",
+      "mime": "image/png",
+      "size": 13659,
+      "sha256": "21a37e3e0c9978c358b4d248c27d73f6b04659df2d77c3c2b4e10d9b57dba901",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-056.png",
+      "mime": "image/png",
+      "size": 67715,
+      "sha256": "989fcc2cedd540aab7701a0335ee903483c3d30db587f23bd093d718a05b530e",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-058.png",
+      "mime": "image/png",
+      "size": 82387,
+      "sha256": "5ba511f6a193b2375284d79cb62fc555472d5e1adb434a3386e6ac0092853de6",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-060.png",
+      "mime": "image/png",
+      "size": 70216,
+      "sha256": "8e4dbe009b6a1fbb8b6a4f2e66f22f09973c611a2f7514f55c7ea0f9ee2c0928",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-061.png",
+      "mime": "image/png",
+      "size": 45772,
+      "sha256": "1a6de5c99450fe3a80d625856c8b744d916e44ebcbe2d3a7a5402b1f90163af0",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-062.png",
+      "mime": "image/png",
+      "size": 39756,
+      "sha256": "20b3f420d4074b85f7c988c4f9d392c9c718c3e82284e793e8425f1ef4ea5325",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-064.png",
+      "mime": "image/png",
+      "size": 60187,
+      "sha256": "1ff429e2c5f642d7189bc8241a197dbcb56924cb2dc29494103c93e1ad2d543a",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-065.png",
+      "mime": "image/png",
+      "size": 50400,
+      "sha256": "fdc7853c4aa616d8fa6fb0831fd5c16a9b2583c0d65cb97befde65e9a8826a6c",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-066.png",
+      "mime": "image/png",
+      "size": 42797,
+      "sha256": "917531b9142fd11856560b0582def2cc93dabf05ade0220f88e658023c583c02",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-067.png",
+      "mime": "image/png",
+      "size": 36721,
+      "sha256": "042b5a15e29dd066eb0cf27e0b30f128ec2e3b5ee2cb7678991c75566a1d0dc1",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-068.png",
+      "mime": "image/png",
+      "size": 75002,
+      "sha256": "a6ad007d5ef5af9682b92407b1cfc8f692c81e5a511123f2e637ca08759b7f8b",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-070.png",
+      "mime": "image/png",
+      "size": 113426,
+      "sha256": "e0af6b4b1e641490244447176682813243f8a3604411f417fc2c6bece9df1be0",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-071.png",
+      "mime": "image/png",
+      "size": 121373,
+      "sha256": "6b6d965e8aa3a3f3e069bf8c612ea5e18daef398458b0556d6972ff1da7576b4",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/game-runtime-073.png",
+      "mime": "image/png",
+      "size": 36423,
+      "sha256": "ac4d9b7372b1d73d9732942aae5b0dad4b2b7b861866eefff4e849d1feaed1e0",
+      "sources": [
+        "js/core/game-runtime.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/harvester-6552be0c.jpg",
+      "mime": "image/jpeg",
+      "size": 275938,
+      "sha256": "6552be0c8e68233ac3364c313b562c91926bab4328448814e78ce038b3af4c3a",
+      "sources": [
+        "js/enemies/enemy-registry.js",
+        "index.html"
+      ],
+      "original_declared_mime": "image/png",
+      "preserved_original_file": "assets/enemies/harvester/harvester.png"
+    },
+    {
+      "path": "assets/extracted/images/incubator-b3d5526d.jpg",
+      "mime": "image/jpeg",
+      "size": 425149,
+      "sha256": "b3d5526d889a0e482fd08b3308eb90d69cbd8156af22789d82841c8cfde8786e",
+      "sources": [
+        "js/enemies/enemy-registry.js",
+        "index.html"
+      ],
+      "original_declared_mime": "image/png",
+      "preserved_original_file": "assets/enemies/incubator/incubator.png"
+    },
+    {
+      "path": "assets/extracted/images/index-001.jpg",
+      "mime": "image/jpeg",
+      "size": 181365,
+      "sha256": "0f83110602b4f9c51575e9375c3d13027d7fffbcd4e01f8a4ab9ef2eecb46a7a",
+      "sources": [
+        "index.html",
+        "css/zero-case-002.css"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/index-003.png",
+      "mime": "image/png",
+      "size": 2067312,
+      "sha256": "18efee2f058146ea3e6ea662be2d36cf3d83b13b0c849eca7c0d1a2ae2db8e36",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/index-004.png",
+      "mime": "image/png",
+      "size": 2343443,
+      "sha256": "f3bc4927d46079e21434d2c39b5e487cf5cbe2e2073c2c49b62f6171adea6821",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/infected_female-efe647ad.jpg",
+      "mime": "image/jpeg",
+      "size": 220807,
+      "sha256": "efe647ad7d8a894792036c5f63c3fc7ff906c60a104822108685efb2b40cfa9d",
+      "sources": [
+        "js/enemies/enemy-registry.js",
+        "index.html"
+      ],
+      "original_declared_mime": "image/png",
+      "preserved_original_file": "assets/enemies/infected/infected_female.png"
+    },
+    {
+      "path": "assets/extracted/images/infected_male-b67a3bb2.jpg",
+      "mime": "image/jpeg",
+      "size": 228331,
+      "sha256": "b67a3bb2f1f504652ab57c48ebca59abc703cdbb163d6f7db6add8528f0fc30b",
+      "sources": [
+        "js/enemies/enemy-registry.js",
+        "index.html"
+      ],
+      "original_declared_mime": "image/png",
+      "preserved_original_file": "assets/enemies/infected/infected_male.png"
+    },
+    {
+      "path": "assets/extracted/images/item-assets-v1-legacy-001.png",
+      "mime": "image/png",
+      "size": 2203960,
+      "sha256": "90edf6cf1f35d9204dc38761ed15461b5379dd0b1bab863c40c4ecefcffb315e",
+      "sources": [
+        "js/inventory/item-assets-v1-legacy.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/item-assets-v1-legacy-002.png",
+      "mime": "image/png",
+      "size": 1919720,
+      "sha256": "ade7ebe9b70b068baf0ab46321c9637c5e62fdcbca404f95d647f272c41293f0",
+      "sources": [
+        "js/inventory/item-assets-v1-legacy.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/item-assets-v1-legacy-003.png",
+      "mime": "image/png",
+      "size": 512416,
+      "sha256": "718a4fc1b2402c8bcbcd890632cb778a0e3a3747944431eaf7834b0038e1d8e5",
+      "sources": [
+        "js/inventory/item-assets-v1-legacy.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/item-assets-v1-legacy-004.png",
+      "mime": "image/png",
+      "size": 2246669,
+      "sha256": "7f57d6919bf9d6fa72ad719d35ea4f52af01e51cf83eca6454c50920e1e47972",
+      "sources": [
+        "js/inventory/item-assets-v1-legacy.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/item-assets-v1-legacy-005.png",
+      "mime": "image/png",
+      "size": 2178945,
+      "sha256": "9b3aed0ffcb376df1ed7601363a7094a0911cdc8c5e41388fa2dc2addd16df74",
+      "sources": [
+        "js/inventory/item-assets-v1-legacy.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/item-assets-v1-legacy-006.png",
+      "mime": "image/png",
+      "size": 2625113,
+      "sha256": "5255d1d695e4aa051ec00cae5e58be8a26e61544b5d9c1b70fe086a4fdae353e",
+      "sources": [
+        "js/inventory/item-assets-v1-legacy.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/item-assets-v2-001.webp",
+      "mime": "image/webp",
+      "size": 61406,
+      "sha256": "ad94edc309b42754a0789283bb1bfcda04b28dce01925e11880d2761ae9da49a",
+      "sources": [
+        "js/inventory/item-assets-v2.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/item-assets-v2-002.webp",
+      "mime": "image/webp",
+      "size": 35810,
+      "sha256": "9e5e5d8ad09853c1ef9aa4482f0d3951ac71a3440006f2f68f7c0879bc1fb1cd",
+      "sources": [
+        "js/inventory/item-assets-v2.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/item-assets-v2-003.webp",
+      "mime": "image/webp",
+      "size": 41760,
+      "sha256": "848aa9dae95ff01c09bf426eed6c46a5fe0f3c5592cc8f5670e195f87a3d71d1",
+      "sources": [
+        "js/inventory/item-assets-v2.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/item-assets-v2-004.webp",
+      "mime": "image/webp",
+      "size": 26480,
+      "sha256": "76b4552d9a1b60527220e25b1c10a93b8aaeb4eb06a0c06960f19056ca9361f3",
+      "sources": [
+        "js/inventory/item-assets-v2.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/extracted/images/old_hunter-0b928375.jpg",
+      "mime": "image/jpeg",
+      "size": 303213,
+      "sha256": "0b928375488a08c7524d48d4a9c6a96b6727b9558ffb8f1e4f42ecdfdb83abce",
+      "sources": [
+        "js/enemies/enemy-registry.js",
+        "index.html"
+      ],
+      "original_declared_mime": "image/png",
+      "preserved_original_file": "assets/enemies/oldhunter/old_hunter.png"
+    },
+    {
+      "path": "assets/extracted/images/predator-c85d96e2.jpg",
+      "mime": "image/jpeg",
+      "size": 344333,
+      "sha256": "c85d96e228ec1165254bb941b2c35fb62b284e7ef1db9247d516494d62b842b1",
+      "sources": [
+        "js/enemies/enemy-registry.js",
+        "index.html"
+      ],
+      "original_declared_mime": "image/png",
+      "preserved_original_file": "assets/enemies/feral/predator.png"
+    },
+    {
+      "path": "assets/extracted/images/quickdraw-40cfd058.jpg",
+      "mime": "image/jpeg",
+      "size": 257729,
+      "sha256": "40cfd05899cdd89b89576534e337468f1350bc8bbea93e10317b8cd87510a03c",
+      "sources": [
+        "js/enemies/enemy-registry.js",
+        "index.html"
+      ],
+      "original_declared_mime": "image/png",
+      "preserved_original_file": "assets/enemies/pistol/quickdraw.png"
+    },
+    {
+      "path": "assets/extracted/images/throatcutter-29b341bc.jpg",
+      "mime": "image/jpeg",
+      "size": 256182,
+      "sha256": "29b341bc0b036789cbd73492c12e38d91c45de111568d176d02c11bfbe45d353",
+      "sources": [
+        "js/enemies/enemy-registry.js",
+        "index.html"
+      ],
+      "original_declared_mime": "image/png",
+      "preserved_original_file": "assets/enemies/knife/throatcutter.png"
+    },
+    {
+      "path": "assets/items/champion-knuckles.jpg",
+      "mime": "image/jpeg",
+      "size": 345579,
+      "sha256": "84352a1662c713398abd36babf386081305b719d11d94cd45025c74a5e46e029",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/items/first-aid-dressing.png",
+      "mime": "image/png",
+      "size": 2475525,
+      "sha256": "8fa29e8dd68ab55a22952526bc461aacadc205a88d36be4f09a61a6c9af4a991",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/items/medical-bag.png",
+      "mime": "image/png",
+      "size": 2782055,
+      "sha256": "8ae2245d70b23e42f5ebc183aa15fbe8fcc96116a4b91af9a551a7e1abdbbad3",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/items/painkiller.jpg",
+      "mime": "image/jpeg",
+      "size": 300343,
+      "sha256": "c4ca95bd792ee3f14d30139b990d4518c6f379d02800a862b910b8c06226f5f2",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/items/save-ribbon.jpg",
+      "mime": "image/jpeg",
+      "size": 363687,
+      "sha256": "f6a95474ab8b39801881bd9fab6ad97b7801ed1cbdde111f7b0f4a82f11ad281",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/items/trauma-kit.jpg",
+      "mime": "image/jpeg",
+      "size": 611566,
+      "sha256": "0e2f4176795933deee6ab8d407bfb5f39b4abe905829f3c8d5aae81b4f605035",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/materials/chemicals.png",
+      "mime": "image/png",
+      "size": 2742732,
+      "sha256": "d43cf2b4cff3bee1588cfdec7fcb764e7d36b505c13b957f8612a4ccb5d253ee",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/materials/cloth.png",
+      "mime": "image/png",
+      "size": 3128403,
+      "sha256": "218b20ae577f49f526e21758e8d168b37b7611a43ad30d184b881f6dce3bc614",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/materials/electronics.png",
+      "mime": "image/png",
+      "size": 2768881,
+      "sha256": "9039a11460f438d8a62ddc71fb0406374bb163de552fafef7d1f7ca334986abd",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/materials/fuel.png",
+      "mime": "image/png",
+      "size": 3224706,
+      "sha256": "5e848d606fb83a15981265f634760da8663085ce4379290f52b06d595ebefe2a",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/materials/gunpowder.png",
+      "mime": "image/png",
+      "size": 2115123,
+      "sha256": "cae05cb883a7a7a6434d90f113eb4f24647e06c3aab4d9db12bc141c3a3c0285",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/materials/metal_parts.png",
+      "mime": "image/png",
+      "size": 2127122,
+      "sha256": "6d6fd51224f226d650dba08d6a28d54b28675fe8d8d4520c5d96cf1a7b9b038f",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/medical/antibiotic.png",
+      "mime": "image/png",
+      "size": 490472,
+      "sha256": "310c2f3e45e758bc9c196391f175d7fa167b3f5faf8892f45a5debbf742921e9",
+      "sources": [
+        "js/inventory/item-assets-v2.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/medical/bandage.png",
+      "mime": "image/png",
+      "size": 334844,
+      "sha256": "6f5920dff0b9f76e004f0aaac097f0a5f54ae8b8bc505f6a8e1645b4093cc66e",
+      "sources": [
+        "js/inventory/item-assets-v2.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/medical/splint.png",
+      "mime": "image/png",
+      "size": 316517,
+      "sha256": "677a4b2e37f50f69fe063f47c402de99bc14b3d9239b7f40586dca0e7b905166",
+      "sources": [
+        "js/inventory/item-assets-v2.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/procedural/bed-d0.png",
+      "mime": "image/png",
+      "size": 78347,
+      "sha256": "637802714f64dfc0a32f6743291d313c60d7f5313b5d50d868acf05d7601dcd7",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/blood-d0.png",
+      "mime": "image/png",
+      "size": 12816,
+      "sha256": "840f79490956f60b80159aa3996ba7ecac59ed41ea9f95fa43ea0325411467f2",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/bloodtrail-d0.png",
+      "mime": "image/png",
+      "size": 5269,
+      "sha256": "0cd9c9497555bc53bccdf52a45e8360ada39aae576a5583160830e83f43ee7a5",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/bloodtrail-d180.png",
+      "mime": "image/png",
+      "size": 5247,
+      "sha256": "249d6dd5765718d6ccf2ee046c422ed7c1e0a88f28b6c2809104fb9f63eab11c",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/body-d0.png",
+      "mime": "image/png",
+      "size": 13940,
+      "sha256": "585d44a6e30a62db990448eaf6df6f9b5dba6b490e61f4263a5c66bece241aa2",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/body-d180.png",
+      "mime": "image/png",
+      "size": 13301,
+      "sha256": "38da60efc47528a7c9a0ca93b631a3efaedb2421e0f306b87f51b79dfe2e3234",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/cabinet-d180.png",
+      "mime": "image/png",
+      "size": 30120,
+      "sha256": "dc7804f8d0d4568c10c7d5ea58cde89b969250d2b2bc179c6cf77be8d8caa273",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/cabinet-wide-d180.png",
+      "mime": "image/png",
+      "size": 60364,
+      "sha256": "b2ee2c99fbbd1c4ee87f25d7c36888c1c82c921f352cbeec40494435b96d458e",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/cart-d180.png",
+      "mime": "image/png",
+      "size": 34398,
+      "sha256": "5b9cfdd05cb0142e7dd4e6a7f2a42bbc909dcec6345e11185a26ff81a03133d8",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/cart-d270.png",
+      "mime": "image/png",
+      "size": 33367,
+      "sha256": "ddfb1d1b7958c452097742893755d7c20e02df21a3410262e0141d42b861925b",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/casings-d0.png",
+      "mime": "image/png",
+      "size": 1789,
+      "sha256": "1f4066f545bb485d7ee8bc477637d6c3e385255dfe90e2fa36f4aca57ad9b7e7",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/chair-d0.png",
+      "mime": "image/png",
+      "size": 23722,
+      "sha256": "48dd547def30c4f641b8ef0590eac29226c9c57d9ab76602a10b794e862ffea2",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/chair-d180.png",
+      "mime": "image/png",
+      "size": 31788,
+      "sha256": "30365f6a36aafde4ef6e62d3371ac974914301d56175b52c98f4635f3cae4dfb",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/chair-d270.png",
+      "mime": "image/png",
+      "size": 25784,
+      "sha256": "37abab41a0bce63fff0779b82de87e13ddb1315ee72910e8a7d9c7120b74b5e3",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/chair-d90.png",
+      "mime": "image/png",
+      "size": 25675,
+      "sha256": "a6b7005f2ae2910768e26deca9c7931d8f01e88977e3d5b28c2ceca757c947fe",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/counter-d0.png",
+      "mime": "image/png",
+      "size": 84530,
+      "sha256": "3daa1551b6b3210413c78e00035b9870d6e927923a58526b4c3ceac6bf9ba1d5",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/crate-d180.png",
+      "mime": "image/png",
+      "size": 28885,
+      "sha256": "f21b34b80d6caab02c7579d96a80622ac6ede0d3d62984be9db08b4a525d5b1d",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/crate-d270.png",
+      "mime": "image/png",
+      "size": 29319,
+      "sha256": "bfb69b2bae0fea4b81a80ab09e2ce5054e52b13363c52d888b09f2a33ae5eaf9",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/desk-d180.png",
+      "mime": "image/png",
+      "size": 57392,
+      "sha256": "389cfb6b15b81f80669053d513939fbdaa2a30187108941e9278b4c4c077973a",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/desk-d270.png",
+      "mime": "image/png",
+      "size": 78386,
+      "sha256": "ed84d4a1d1d59bd4a558551e30727515d41ffc14d64d37b0ebfa879cc6eb06b6",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/desk-d90.png",
+      "mime": "image/png",
+      "size": 74858,
+      "sha256": "44b5fdaf33ca5179c7bf4d5b8867fb366cf2168039e5d52ba61dc77a05e949b9",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/document-d0.png",
+      "mime": "image/png",
+      "size": 21397,
+      "sha256": "1d9412279dcb8b5cd838747c6f2397d8520d039655a57e2194b7b6c026aecad6",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/document-d270.png",
+      "mime": "image/png",
+      "size": 21268,
+      "sha256": "b34603482f38221985e106308d48a64b79fa361836656aae54916bee2801539a",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/document-d90.png",
+      "mime": "image/png",
+      "size": 21000,
+      "sha256": "34767278ba3dd85f9c49e00ee230fd5a7f6d6f38f9915f514e684ae6f01776f5",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/door-closed-d0.png",
+      "mime": "image/png",
+      "size": 2465,
+      "sha256": "f981edfef91aaf5aced50959e5b2c1ee14a8e583f39a02f79ec17109b26e1335",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/door-open-d0.png",
+      "mime": "image/png",
+      "size": 645,
+      "sha256": "56157729d190fbd7f158074ccf63f4411504284deb759166d1e18d65e5686389",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/exit-d0.png",
+      "mime": "image/png",
+      "size": 2647,
+      "sha256": "2685eab99b3fcaeca91ac68d761fdf56bfdd4c59793d36686825a03bfb276565",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/fridge-d180.png",
+      "mime": "image/png",
+      "size": 34975,
+      "sha256": "eec80caf7f036f6bafaa3ae6dcba13b0255bd37d179f5414000b09bc02297681",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/light-d0.png",
+      "mime": "image/png",
+      "size": 9993,
+      "sha256": "03dd0ffc4466b7b3e2bd8ab8d4d795b2c74773269aa7f60f043f88f2ce8535b2",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/luggage-d0.png",
+      "mime": "image/png",
+      "size": 21777,
+      "sha256": "08770e4cc8fd2f8194eea690407adb9083d1d1d3421b08827ba60d558cb35905",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/luggage-d180.png",
+      "mime": "image/png",
+      "size": 23429,
+      "sha256": "04712847e3ec029b43d79d991b5a8a4e4baf427c5e9b0eae4813483750c44cde",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/luggage-d90.png",
+      "mime": "image/png",
+      "size": 21861,
+      "sha256": "746ccc412d78ec38a347b91c2ee7cb2e67eeb584331b786a05e0c3f72f2cd2d3",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/nightstand-d180.png",
+      "mime": "image/png",
+      "size": 30943,
+      "sha256": "bc5de9a49c34c34c17214817fbb4549005d1402f3bb8c25582dfac0673742c8f",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/plant-d0.png",
+      "mime": "image/png",
+      "size": 18823,
+      "sha256": "9f0fc0c4e9eeee549eb0f2c7300ecf10b1f284b9e09b933b9ed9c525058c4b37",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/powered-door-d0.png",
+      "mime": "image/png",
+      "size": 4136,
+      "sha256": "b60d1af7b66e179a9b58d42c865e588bdc981dedb66f38ee186d4066a3628e8f",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/shelf-d180.png",
+      "mime": "image/png",
+      "size": 69024,
+      "sha256": "e64291f30b5d8f64835a2b1df1ca6b3678773f78d58212324d8d86981a56bdec",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/shower-d0.png",
+      "mime": "image/png",
+      "size": 33796,
+      "sha256": "fbc458fd4db15bdeb68f08cc55c660e4e2e6471521823b882ec4ded542ff1485",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/sink-d180.png",
+      "mime": "image/png",
+      "size": 24785,
+      "sha256": "d0bd7f94eade2a7e7cdda60a80cd954826b145081fc3521157d41b67f5dc6259",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/sofa-d0.png",
+      "mime": "image/png",
+      "size": 50706,
+      "sha256": "d9fe74bf55d0a9e06a9f55b5d137370f4a2a38734d39c4dc3d59fdbb43742744",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/sofa-d180.png",
+      "mime": "image/png",
+      "size": 68652,
+      "sha256": "7db861ffc4591ba63af2686fd3e4b6ffc2c0869c305bf8357ace74ecde16d222",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/stairs-d0.png",
+      "mime": "image/png",
+      "size": 150725,
+      "sha256": "c0ac0b3f46f515f5bba999949a89c96cc6ed4af13990a42b58df06a5eef54acd",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/table-d180.png",
+      "mime": "image/png",
+      "size": 55818,
+      "sha256": "1198f01606ff789944b0173b56979d9eb9d9e54a66bd3d28e477eab8f0090246",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/tile-concrete-d0.png",
+      "mime": "image/png",
+      "size": 2807,
+      "sha256": "b6872c6d875fb32a77c714007acabcdd165a41da35c7a3eaeeff9ef8778a4ec3",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/tile-tile-d0.png",
+      "mime": "image/png",
+      "size": 11045,
+      "sha256": "d65e895ad8532f44059fa89447310eea831280b95bdec6c433856369255aee19",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/tile-void-d0.png",
+      "mime": "image/png",
+      "size": 448,
+      "sha256": "20f2a8f5643f14ebe927906988b0096c7ff77a2f3676c534dc9c30c85d37b295",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/tile-wall-d0.png",
+      "mime": "image/png",
+      "size": 4077,
+      "sha256": "3faba1468938f0e42128e059c3cd1bb3255b4ada55c4db916c7b75f6713c2bff",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/tile-window-d0.png",
+      "mime": "image/png",
+      "size": 3309,
+      "sha256": "e63e489309a657905cdee43180a1ce8a2caf670060d54b7e9f2c69aee3018808",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/tile-wood-d0.png",
+      "mime": "image/png",
+      "size": 126515,
+      "sha256": "811fd924e8bda49f8d5cecc217dab72084f84df6e5bf0ee87d00964ebcd3afe2",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/toilet-d180.png",
+      "mime": "image/png",
+      "size": 10992,
+      "sha256": "3fce3357e437698a010c0b97374b531735dc5add416649553141533eb7d17e51",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/procedural/wardrobe-d180.png",
+      "mime": "image/png",
+      "size": 36523,
+      "sha256": "dcd9a3c8339d7743b57feb25ee3ad73360ee8958284027cef9496ef0432bc4b7",
+      "sources": [
+        "js/exploration/hotel-layout-data.js",
+        "js/terrain/phaser-terrain.js"
+      ]
+    },
+    {
+      "path": "assets/status/aim-v5.9.10.svg",
+      "mime": "image/svg+xml",
+      "size": 245,
+      "sha256": "637250d1110a28b55d70fa3f11d043c3bb8d19f7792668ab6a51660e1d833dea",
+      "sources": [
+        "js/status/status-system-v1.js"
+      ],
+      "sourceStatus": "本次小尺寸完整透明圓形十字準星；前版PNG原位元組保留。"
+    },
+    {
+      "path": "assets/status/aim-v5.9.11.png",
+      "mime": "image/png",
+      "size": 438068,
+      "sha256": "b26ddd0786049493302ed496f32d169c815d2676dc175e1a42872311a54faaee",
+      "sources": [
+        "js/status/status-system-v1.js"
+      ]
+    },
+    {
+      "path": "assets/status/aim-v5.9.9.png",
+      "mime": "image/png",
+      "size": 293116,
+      "sha256": "5753d2d7e1adf703d46d726bcfe393c4eb272bd4613e811645aece4ce3d47a6e",
+      "sources": [
+        "js/terrain/terrain-assets.js"
+      ]
+    },
+    {
+      "path": "assets/status/bleeding.png",
+      "mime": "image/png",
+      "size": 223117,
+      "sha256": "4cccf62ef3f8930d4dadc95bc2af7415e096665b8460afd5cedb96f3beb8be9c",
+      "sources": [
+        "js/status/status-system-v1.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/status/foot-injury-v5.9.8.png",
+      "mime": "image/png",
+      "size": 2370801,
+      "sha256": "bad2b8d47938caaeaaaed7d966146c7cfb1d3d9f574dbb15742a9af5bcef502c",
+      "sources": [
+        "js/status/status-system-v1.js"
+      ]
+    },
+    {
+      "path": "assets/status/foot-injury.png",
+      "mime": "image/png",
+      "size": 300333,
+      "sha256": "1868f1cbc1a78bba82084ef6c583f007493f82cb86aab7a4dd286ac40c55304a",
+      "sources": [
+        "js/status/status-system-v1.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/status/hand-injury-v5.9.8.png",
+      "mime": "image/png",
+      "size": 2218579,
+      "sha256": "00571a596ade1d4ca5675e9a82d5b218ba2e83a51d05c7f20c38a29b4a666553",
+      "sources": [
+        "js/status/status-system-v1.js"
+      ]
+    },
+    {
+      "path": "assets/status/hand-injury.png",
+      "mime": "image/png",
+      "size": 293977,
+      "sha256": "129d5c15f955a977103c9ed32b0554f7389c36e44204dc09431aed9162b8c3a0",
+      "sources": [
+        "js/status/status-system-v1.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/status/head-injury.png",
+      "mime": "image/png",
+      "size": 1738126,
+      "sha256": "61e37e6d7c8d016b341d6b535d5c9bf1da885d9d1fde5951eeceadd0a4e48482",
+      "sources": [
+        "js/status/status-system-v1.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/status/infection.png",
+      "mime": "image/png",
+      "size": 377129,
+      "sha256": "4104dada28604c9a35a1ce91cbe64580fdeee095c28617e2b4619d888181250d",
+      "sources": [
+        "js/status/status-system-v1.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/status/torso-injury.png",
+      "mime": "image/png",
+      "size": 2343443,
+      "sha256": "1febf56191eb00eda92868bb3ee9cf2e9dd1a5e7f1b3442f729617c573f4533a",
+      "sources": [
+        "js/status/status-system-v1.js",
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/vfx/fal/fal_impact_1.png",
+      "mime": "image/png",
+      "size": 469340,
+      "sha256": "5af367cfde2bac36a45c117eb7102186c006956ddbaf325b97e3f7d418ddf5c6",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/vfx/fal/fal_impact_2.png",
+      "mime": "image/png",
+      "size": 390348,
+      "sha256": "c5b0c7510aaf95059d647e580ff9fc0894672beea812fa8f18d3d85c5b1bccad",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/vfx/fal/fal_impact_3.png",
+      "mime": "image/png",
+      "size": 274336,
+      "sha256": "1da3f59aaebecbf6bc1dbd1a131e0af16fb5137d7929eb20cf4b3d3af2f70503",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/vfx/fal/fal_muzzle_1.png",
+      "mime": "image/png",
+      "size": 411667,
+      "sha256": "c75d141b511968cf763937d40f6cc4662bdc9560bdaf1b0c1c0f1a56ab153e37",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/vfx/fal/fal_muzzle_2.png",
+      "mime": "image/png",
+      "size": 288546,
+      "sha256": "5bce5419469428ee83276002b0a9b8e7eeb4d02796f490d368f3407cb278b358",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/vfx/fal/fal_muzzle_3.png",
+      "mime": "image/png",
+      "size": 212284,
+      "sha256": "7618c0811cf842d881b5b5f44074014515ab65d8ee406158160afd39a7bb9678",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/vfx/fal/fal_projectile_1.png",
+      "mime": "image/png",
+      "size": 182943,
+      "sha256": "b871ea91106e8c94d8b41eb97cddcb7506cb80900f9fe74a666646cb7a26ad9d",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/vfx/fal/fal_projectile_2.png",
+      "mime": "image/png",
+      "size": 160204,
+      "sha256": "fc0b900a43ddc55c09a0994a4447211861152bab3318e376799510ad41d183fb",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/vfx/fal/fal_projectile_3.png",
+      "mime": "image/png",
+      "size": 117368,
+      "sha256": "e7538713a565a6a473b5c5d4279bb9c66aa4bc154c52d9ff19ea8a063373cfaa",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/vfx/model70/shot-atlas-v5.9.13.png",
+      "mime": "image/png",
+      "size": 736285,
+      "sha256": "f55b8d3fa97ad42b0ef7001cc8fbb3782e4853415e9ff261d87e3bc73124f4dd",
+      "sources": [
+        "js/weapons/model70-effects.js"
+      ]
+    },
+    {
+      "path": "assets/vfx/model70/source-preview-v5.9.13.png",
+      "mime": "image/png",
+      "size": 2056934,
+      "sha256": "d2f05ea9590c0d18c0d4462307c0e1f7fe8d5376a75bd708ed834194ae57951c",
+      "sources": [
+        "docs/model70-v5.9.13/asset-contract.json"
+      ]
+    },
+    {
+      "path": "assets/vfx/molotov/fire-v5.10.1.png",
+      "mime": "image/png",
+      "size": 1741127,
+      "sha256": "8216cd4996706d10f76a2037d551f4f94a11dfc8b1028197a1cfe3a3d55e483e",
+      "sources": [
+        "js/core/game-runtime.js"
+      ]
+    },
+    {
+      "path": "assets/vfx/molotov/flight-v5.10.1.png",
+      "mime": "image/png",
+      "size": 910516,
+      "sha256": "975621ef009b2619fcc5be58a2498a9edaca1dafac4098214d8d1c0cbb205ec5",
+      "sources": [
+        "js/core/game-runtime.js"
+      ]
+    },
+    {
+      "path": "assets/vfx/molotov/impact-v5.10.1.png",
+      "mime": "image/png",
+      "size": 1940348,
+      "sha256": "ef4a65516d136fb19cfc2cb7ee771a58616694d86ba36b5fc22a71bb6b919000",
+      "sources": [
+        "js/core/game-runtime.js"
+      ]
+    },
+    {
+      "path": "assets/vfx/mp5/mp5_impact.png",
+      "mime": "image/png",
+      "size": 16305,
+      "sha256": "1229159a893359b2a5e498092a688a1f3a8a5b83b4338dab9723cfe72153fb8e",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/vfx/mp5/mp5_muzzle.png",
+      "mime": "image/png",
+      "size": 7441,
+      "sha256": "746961e5236e814e324d894bef6cb6f5c0d37e2a1da9fa84d48cfb97563e8461",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/vfx/mp5/mp5_projectile.png",
+      "mime": "image/png",
+      "size": 4550,
+      "sha256": "9f5d19c54e6b466dc6f053cd9926be36bd785682a4e7a934677ebf63be3be0a8",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/vfx/zombies/experiment.png",
+      "mime": "image/png",
+      "size": 2634379,
+      "sha256": "0ea4cf213d35c7b48fe331fba966b551714ac8d1164ad47ee1556483a655846e",
+      "sources": [
+        "js/core/game-runtime.js"
+      ]
+    },
+    {
+      "path": "assets/vfx/zombies/feral.png",
+      "mime": "image/png",
+      "size": 2005618,
+      "sha256": "319cdb4be0d6e4e10518682c2c6ab650cae286058c2f88e6cde610a2d50e7980",
+      "sources": [
+        "js/core/game-runtime.js"
+      ]
+    },
+    {
+      "path": "assets/vfx/zombies/harvester.png",
+      "mime": "image/png",
+      "size": 2135465,
+      "sha256": "165a76b84dfc7cc89a7c885ea55d7ec4cabba86361c3ba80dfd28879af6f61a5",
+      "sources": [
+        "js/core/game-runtime.js"
+      ]
+    },
+    {
+      "path": "assets/vfx/zombies/incubator.png",
+      "mime": "image/png",
+      "size": 1691612,
+      "sha256": "565ffa999c980fd5ef18f548bbc321b63847037738a28e960d6101292c230bec",
+      "sources": [
+        "js/core/game-runtime.js"
+      ]
+    },
+    {
+      "path": "assets/vfx/zombies/infected.png",
+      "mime": "image/png",
+      "size": 1364999,
+      "sha256": "c65b66de58ea5e2dadffd90f44a13c4bdd226b9699cc60023eb5adbbeb7341ac",
+      "sources": [
+        "js/core/game-runtime.js"
+      ]
+    },
+    {
+      "path": "assets/weapons/beretta-92f.jpg",
+      "mime": "image/jpeg",
+      "size": 230343,
+      "sha256": "7bcd9ca10f01b076b5902883702982483089c53a0a858b29c9e9ac0ae8b7400e",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/weapons/fal.jpg",
+      "mime": "image/jpeg",
+      "size": 91785,
+      "sha256": "a7f32040e8f91b7bc721bd6a4f0a9c826fba93036bd4072fcc49ab05bbf37aa0",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/weapons/model500-muzzle.png",
+      "mime": "image/png",
+      "size": 1649244,
+      "sha256": "d0feed46aeb573fe95072bcf43a5502531c3176cc1b904707d5cd3713cf2c9b0",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/weapons/model500-penetration.png",
+      "mime": "image/png",
+      "size": 1511871,
+      "sha256": "ae5e47390f5615527c7a85859b2b2dfecb2bbed661c9b8ee9ff2a59c3185f514",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/weapons/model500-single.png",
+      "mime": "image/png",
+      "size": 1341481,
+      "sha256": "0722f5f796ce3a48e5a37d6ca0338f6b2e2e46b8d180262cc720db499fbee62c",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/weapons/model500-terminal.png",
+      "mime": "image/png",
+      "size": 1168727,
+      "sha256": "65dcb091099d032ed47bc87e8761adfe3c72c503a73c0c0916d2ee3703b38983",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/weapons/model500-tracer.png",
+      "mime": "image/png",
+      "size": 679477,
+      "sha256": "2ab8c1193fac548d4c4b8a972916dc0179510a2e307ade0859d7bb81e114476b",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/weapons/mp5.jpg",
+      "mime": "image/jpeg",
+      "size": 133035,
+      "sha256": "48c519280ca421f33f1b695bdca8c3da81801115e41a1af3def0a8136409047a",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/weapons/remington-870.jpg",
+      "mime": "image/jpeg",
+      "size": 90096,
+      "sha256": "bb47fdf675adc7ef846dee0daf10a80a698b63a53bb8dba9c7a24a838dcfaf14",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/weapons/sw-500.jpg",
+      "mime": "image/jpeg",
+      "size": 135871,
+      "sha256": "e53ee03e1390da46243ad4deac8ab35a0f32828f33701f7fe18d5817312a609f",
+      "sources": [
+        "index.html"
+      ]
+    },
+    {
+      "path": "assets/weapons/winchester-model-70.jpg",
+      "mime": "image/jpeg",
+      "size": 76725,
+      "sha256": "59c4e17af1fba5312240f59677815deddba3409970a212e504b81d9507830eef",
+      "sources": [
+        "index.html"
+      ]
+    }
+  ]
+}

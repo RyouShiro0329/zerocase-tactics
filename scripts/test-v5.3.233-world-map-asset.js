@@ -1,0 +1,13 @@
+const zcExternal=require('./test-utils/external-source');
+const fs=require('fs');
+const assert=require('assert');
+const html=zcExternal.readFile('index.html','utf8');
+const runtime=zcExternal.readFile('js/core/game-runtime.js','utf8');
+assert(fs.existsSync('assets/exploration/world-map-satellite.png'),'world map asset missing');
+assert(html.includes("url('data:image/png;base64,")||html.includes("url('assets/exploration/world-map-satellite.png')"),'world map background not wired');
+assert(html.includes('grid-template-columns:repeat(10,var(--zc-world-cell))'),'world grid must stay 10x10');
+assert(html.includes('width:calc(var(--zc-world-cell)*5)'),'viewport must expose five cells');
+assert(html.includes('height:calc(var(--zc-world-cell)*5)'),'viewport must expose five rows');
+assert(!runtime.includes('if(opts)opts.innerHTML=""'),'world rendering must not erase event/investigation content');
+assert(html.includes('id="investigationPanel"'),'event/investigation panel must remain present');
+console.log('v5.3.266 world map asset/event preservation tests OK');

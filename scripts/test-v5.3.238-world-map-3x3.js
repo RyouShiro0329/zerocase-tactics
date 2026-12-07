@@ -1,0 +1,10 @@
+const zcExternal=require('./test-utils/external-source');
+'use strict';
+const assert=require('assert'),fs=require('fs');
+const html=zcExternal.readFile('index.html','utf8');
+const handoff=zcExternal.readFile('CURRENT_HANDOFF.md','utf8');
+assert(!html.includes('max-width:60vw!important'),'v5.3.238 的 3×3/60vw 規則已由 v5.3.266 正式取代');
+assert(html.includes('.worldMapGrid{width:200%!important;height:200%!important}'),'目前手機世界探索 grid 必須形成 5×5 視野');
+assert(html.includes('repeat(10,1fr)'),'完整世界探索棋盤必須維持 10×10');
+assert(handoff.includes('手機世界探索視窗：5×5'),'handoff 必須記錄目前 5×5 視野');
+console.log('v5.3.238 historical world-map regression superseded by v5.3.266: OK');

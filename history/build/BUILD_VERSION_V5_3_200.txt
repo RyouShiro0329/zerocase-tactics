@@ -1,0 +1,5 @@
+ZeroCase_v5.3.200
+Base checkpoint: ZeroCase_v5.3.199.zip
+Original uploaded base: ZeroCase_v5.3.199.zip
+Feature: combat loot live reindex, inventory capacity gate, scrollable loot list and read-only inventory inspection
+Standalone modules: 54

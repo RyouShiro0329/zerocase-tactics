@@ -1,0 +1,82 @@
+# ZeroCase v5.3.367 更新稽核｜麥琪快速測試全槍械背包
+
+- 唯一母檔：`ZeroCase_v5.3.366.zip`，SHA-256 `2d5547ec1c6306fa457f732f8fa735bd3ff78a949895e93921cee65c21525ee9`，141,984,024 位元組；保存後取回解壓；完整 SHA、版本、owner、standalone 與 159 項基準測試通過。
+- `seedModel70Combat` 的開發用 `ownedItems` 新增貝瑞塔 92F、HK MP5、FN FAL、S&W Model 500、雷明頓 870，保留 Model 70 與冠軍指虎。各槍獨立已裝填彈量與可用備彈，9×19mm 共用備彈仍在 pistol pool。進場仍持 Model 70 的 5＋25 發。
+- 正常麥琪開局、Inventory／Item／Weapon Registry、槍械數值、戰鬥、存檔 schema 與素材皆不變。`scripts/test-v5.3.367-quick-test-all-firearms.js` 修正前重現貝瑞塔未入包，修正後以正式 registry 驗證六槍、彈池、背包 20 格容量與原 Model 70 起始條件。
+- 母檔 1153 檔／249 JS；建立本稽核與 SHA 前新版 1155 檔／250 JS；既有修改 67、新增 2、刪除 0。
+- 既有修改：
+  - `ARCHITECTURE.md`
+  - `CURRENT_HANDOFF.md`
+  - `DEVELOPMENT_RULES.md`
+  - `build/runtime-owners.json`
+  - `build/standalone-modules.json`
+  - `index.html`
+  - `js/audio/door-sfx.js`
+  - `js/audio/equipment-switch-sfx.js`
+  - `js/audio/fal-sfx.js`
+  - `js/audio/mp5-sfx.js`
+  - `js/core/module-manifest.js`
+  - `js/core/runtime-health.js`
+  - `js/crafting/recipe-registry.js`
+  - `js/dev/quick-test.js`
+  - `js/enemies/enemy-registry.js`
+  - `js/exploration/region-system.js`
+  - `js/items/item-registry.js`
+  - `js/save/save-system.js`
+  - `js/weapons/model500-effects.js`
+  - `js/weapons/model70-effects.js`
+  - `js/weapons/weapon-registry.js`
+  - `scripts/test-v5.3.194-weapon-registry.js`
+  - `scripts/test-v5.3.195-enemy-registry.js`
+  - `scripts/test-v5.3.196-item-registry.js`
+  - `scripts/test-v5.3.199-runtime-health-item-registry.js`
+  - `scripts/test-v5.3.207-predator.js`
+  - `scripts/test-v5.3.208-breacher.js`
+  - `scripts/test-v5.3.209-breacher-armor.js`
+  - `scripts/test-v5.3.210-devourer.js`
+  - `scripts/test-v5.3.211-devourer-armor.js`
+  - `scripts/test-v5.3.212-devourer-tank.js`
+  - `scripts/test-v5.3.213-harvester.js`
+  - `scripts/test-v5.3.214-incubator.js`
+  - `scripts/test-v5.3.215-incubator-asset-text.js`
+  - `scripts/test-v5.3.216-human-tactics.js`
+  - `scripts/test-v5.3.217-human-survival.js`
+  - `scripts/test-v5.3.218-human-coordination.js`
+  - `scripts/test-v5.3.222-armed-raiders.js`
+  - `scripts/test-v5.3.224-encounter-confirm.js`
+  - `scripts/test-v5.3.227-encounter-lore.js`
+  - `scripts/test-v5.3.228-encounter-lore-cleanup.js`
+  - `scripts/test-v5.3.229-persistent-regions.js`
+  - `scripts/test-v5.3.230-interaction-connectors.js`
+  - `scripts/test-v5.3.232-world-exploration.js`
+  - `scripts/test-v5.3.237-release-layout.js`
+  - `scripts/test-v5.3.242-exploration-viewport.js`
+  - `scripts/test-v5.3.266-crafting-safehouse-contract.js`
+  - `scripts/test-v5.3.284-quick-test.js`
+  - `scripts/test-v5.3.296-medical-items.js`
+  - `scripts/test-v5.3.319-save-slots.js`
+  - `scripts/test-v5.3.320-save-export-import.js`
+  - `scripts/test-v5.3.321-ui-cleanup-settings-save.js`
+  - `scripts/test-v5.3.322-safehouse-key-equipment.js`
+  - `scripts/test-v5.3.323-ammo-crafting-tier.js`
+  - `scripts/test-v5.3.324-police-weapon-shop-reloading-press.js`
+  - `scripts/test-v5.3.325-mp5.js`
+  - `scripts/test-v5.3.331-mp5-short-projectile.js`
+  - `scripts/test-v5.3.338-fal-cinematic-audio.js`
+  - `scripts/test-v5.3.340-fal-dedicated-vfx.js`
+  - `scripts/test-v5.3.341-fal-vfx-runtime-audio.js`
+  - `scripts/test-v5.3.347-equipment-switch-second-segment.js`
+  - `scripts/test-v5.3.350-model500-maggie-portrait.js`
+  - `scripts/test-v5.3.352-backup-retirement.js`
+  - `scripts/test-v5.3.363-model70-casing.js`
+  - `scripts/test-v5.3.364-injury-action-guards.js`
+  - `scripts/test-v5.3.365-equipment-maggie-visuals.js`
+  - `scripts/test-v5.3.366-mp5-animation.js`
+- 新增：
+  - `BUILD_VERSION_V5_3_367.txt`
+  - `scripts/test-v5.3.367-quick-test-all-firearms.js`
+  - `UPDATE_AUDIT_V5_3_367_QUICK_TEST_ALL_FIREARMS.md`
+  - `SHA256SUMS_v5.3.367.txt`
+  - `SHA256SUMS_v5.3.367.txt.sha256`
+- 未實測：Android `content://` 實機、觸控、背包與切換槍械操作、音畫與完整遊戲流程。
+- 驗證結果：160 條接手必要回歸通過、失敗 0、SKIP 0；250 個 JS 與 81 段 standalone script 語法、owner 5 事件範圍／53 API、81 模組同步通過。醫療／負面狀態、存讀檔與媒體閘門包含在接手測試。正式 ZIP 解壓與保存後取回驗證另見交付紀錄。

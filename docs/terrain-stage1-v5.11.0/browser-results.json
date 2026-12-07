@@ -1,0 +1,299 @@
+{
+  "browser": "Chromium 134",
+  "mode": "實際瀏覽器／手機尺寸／合成觸控，非Android實機",
+  "root": "/workspace/scratch/d2e4e0d40af6/work",
+  "results": [
+    {
+      "config": {
+        "width": 412,
+        "height": 915,
+        "dpr": 1
+      },
+      "status": "通過",
+      "geometry": {
+        "vp": {
+          "width": 394,
+          "height": 258,
+          "x": 8,
+          "y": 68
+        },
+        "cell": {
+          "width": 77.84375,
+          "height": 50.546875
+        },
+        "playerVisible": true,
+        "slot": 821,
+        "ap": 2,
+        "rows": 40,
+        "cols": 40,
+        "cells": 1600,
+        "numbers": 0,
+        "terrainImages": 0,
+        "canvasCount": 1,
+        "engine": {
+          "owner": "js/terrain/phaser-terrain.js",
+          "engine": "3.90.0",
+          "ready": true,
+          "cssWidth": 394,
+          "cssHeight": 258,
+          "pixelRatio": 1,
+          "canvasWidth": 394,
+          "canvasHeight": 258
+        },
+        "scroll": [
+          1418,
+          927
+        ]
+      },
+      "referenceCell": [
+        77.84375,
+        50.546875
+      ],
+      "checks": [
+        "實際Phaser畫面",
+        "DPR畫布尺寸",
+        "原版格尺寸",
+        "1600格無格號",
+        "玩家取景",
+        "合成觸控拖曳不扣AP",
+        "多指切換取消",
+        "點格只移動一次並扣1AP",
+        "直橫向重建單一canvas"
+      ],
+      "performance": {
+        "frameMedianMs": 16.699999999999818,
+        "domCells": 1600
+      },
+      "errors": []
+    },
+    {
+      "config": {
+        "width": 412,
+        "height": 915,
+        "dpr": 3
+      },
+      "status": "通過",
+      "geometry": {
+        "vp": {
+          "width": 394,
+          "height": 258,
+          "x": 8,
+          "y": 68
+        },
+        "cell": {
+          "width": 77.84375,
+          "height": 50.546875
+        },
+        "playerVisible": true,
+        "slot": 821,
+        "ap": 2,
+        "rows": 40,
+        "cols": 40,
+        "cells": 1600,
+        "numbers": 0,
+        "terrainImages": 0,
+        "canvasCount": 1,
+        "engine": {
+          "owner": "js/terrain/phaser-terrain.js",
+          "engine": "3.90.0",
+          "ready": true,
+          "cssWidth": 394,
+          "cssHeight": 258,
+          "pixelRatio": 3,
+          "canvasWidth": 1182,
+          "canvasHeight": 774
+        },
+        "scroll": [
+          1418,
+          927
+        ]
+      },
+      "referenceCell": [
+        77.84375,
+        50.546875
+      ],
+      "checks": [
+        "實際Phaser畫面",
+        "DPR畫布尺寸",
+        "原版格尺寸",
+        "1600格無格號",
+        "玩家取景",
+        "合成觸控拖曳不扣AP",
+        "多指切換取消",
+        "點格只移動一次並扣1AP",
+        "直橫向重建單一canvas"
+      ],
+      "performance": {
+        "frameMedianMs": 16.699999999999818,
+        "domCells": 1600
+      },
+      "errors": []
+    },
+    {
+      "status": "通過",
+      "entry": "一般選角／取消／確認",
+      "character": "maggie",
+      "config": {
+        "width": 412,
+        "height": 915,
+        "dpr": 3
+      }
+    },
+    {
+      "status": "通過",
+      "entry": "保留舊區域快照與角色的測試場重入",
+      "character": "maggie",
+      "config": {
+        "width": 412,
+        "height": 915,
+        "dpr": 3
+      }
+    },
+    {
+      "config": {
+        "width": 360,
+        "height": 800,
+        "dpr": 2
+      },
+      "status": "通過",
+      "geometry": {
+        "vp": {
+          "width": 342,
+          "height": 225,
+          "x": 8,
+          "y": 68
+        },
+        "cell": {
+          "width": 67.4375,
+          "height": 44
+        },
+        "playerVisible": true,
+        "slot": 821,
+        "ap": 2,
+        "rows": 40,
+        "cols": 40,
+        "cells": 1600,
+        "numbers": 0,
+        "terrainImages": 0,
+        "canvasCount": 1,
+        "engine": {
+          "owner": "js/terrain/phaser-terrain.js",
+          "engine": "3.90.0",
+          "ready": true,
+          "cssWidth": 342,
+          "cssHeight": 225,
+          "pixelRatio": 2,
+          "canvasWidth": 684,
+          "canvasHeight": 450
+        },
+        "scroll": [
+          1231,
+          809
+        ]
+      },
+      "referenceCell": [
+        67.4375,
+        44
+      ],
+      "checks": [
+        "實際Phaser畫面",
+        "DPR畫布尺寸",
+        "原版格尺寸",
+        "1600格無格號",
+        "玩家取景",
+        "合成觸控拖曳不扣AP",
+        "多指切換取消",
+        "點格只移動一次並扣1AP",
+        "直橫向重建單一canvas"
+      ],
+      "performance": {
+        "frameMedianMs": 16.699999999999818,
+        "domCells": 1600
+      },
+      "errors": []
+    },
+    {
+      "config": {
+        "width": 915,
+        "height": 412,
+        "dpr": 3
+      },
+      "status": "通過",
+      "geometry": {
+        "vp": {
+          "width": 893,
+          "height": 173,
+          "x": 10,
+          "y": 68
+        },
+        "cell": {
+          "width": 177.640625,
+          "height": 33.640625
+        },
+        "playerVisible": true,
+        "slot": 821,
+        "ap": 2,
+        "rows": 40,
+        "cols": 40,
+        "cells": 1600,
+        "numbers": 0,
+        "terrainImages": 0,
+        "canvasCount": 1,
+        "engine": {
+          "owner": "js/terrain/phaser-terrain.js",
+          "engine": "3.90.0",
+          "ready": true,
+          "cssWidth": 893,
+          "cssHeight": 173,
+          "pixelRatio": 3,
+          "canvasWidth": 2679,
+          "canvasHeight": 519
+        },
+        "scroll": [
+          3215,
+          623
+        ]
+      },
+      "referenceCell": [
+        177.640625,
+        33.640625
+      ],
+      "checks": [
+        "實際Phaser畫面",
+        "DPR畫布尺寸",
+        "原版格尺寸",
+        "1600格無格號",
+        "玩家取景",
+        "合成觸控拖曳不扣AP",
+        "多指切換取消",
+        "點格只移動一次並扣1AP",
+        "直橫向重建單一canvas"
+      ],
+      "performance": {
+        "frameMedianMs": 16.699999999999818,
+        "domCells": 1600
+      },
+      "errors": []
+    },
+    {
+      "status": "通過",
+      "entry": "一般選角／取消／確認",
+      "character": "liao",
+      "config": {
+        "width": 915,
+        "height": 412,
+        "dpr": 3
+      }
+    },
+    {
+      "status": "通過",
+      "entry": "保留舊區域快照與角色的測試場重入",
+      "character": "liao",
+      "config": {
+        "width": 915,
+        "height": 412,
+        "dpr": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+ZeroCase_v5.3.276
+Mother: ZeroCase_v5.3.275.zip
+Scope: interaction prompt cleanup + investigate-before-memo + drag auto-scroll/swap + safehouse return/background + unified connector icons
+Save schema: 9

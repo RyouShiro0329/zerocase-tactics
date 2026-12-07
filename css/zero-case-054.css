@@ -1,0 +1,27 @@
+
+/* Unified combat FX layer: body-level portal, independent from combat log scrolling. */
+#combatFx{position:fixed!important;left:0!important;top:0!important;width:100vw!important;height:100vh!important;inset:0!important;z-index:2000!important;pointer-events:none!important;overflow:hidden!important}
+.combatFx .fxLine{position:absolute;height:4px!important;animation:none!important;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,244,185,1) 25%,rgba(255,255,255,.95) 65%,rgba(255,255,255,0));transform-origin:left center;transform:rotate(var(--fx-angle)) scaleX(.02);filter:drop-shadow(0 0 7px rgba(255,215,130,.95));animation:fxLineTravel .24s ease-out forwards}
+.combatFx .fxBullet{position:absolute;width:10px;height:10px;border-radius:50%;animation:none!important;background:#fff8cf;box-shadow:0 0 8px 3px rgba(255,220,120,.95),0 0 16px rgba(255,170,60,.55);animation:fxBulletTravel .24s cubic-bezier(.18,.75,.25,1) forwards}
+.combatFx .fxMuzzle{position:absolute;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,235,1) 0,rgba(255,228,125,1) 15%,rgba(255,137,35,.8) 34%,rgba(255,65,15,0) 72%);filter:drop-shadow(0 0 10px rgba(255,155,55,.9));animation:fxMuzzle .18s ease-out forwards}
+.combatFx .fxSmoke{position:absolute;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle,rgba(205,205,190,.48),rgba(100,100,95,.2) 4,transparent 72%);filter:blur(3px);animation:fxSmoke .45s ease-out forwards}
+.combatFx .fxTargetPulse{position:absolute;width:76px;height:76px;border:2px solid rgba(255,70,70,.9);border-radius:12px;box-shadow:0 0 22px rgba(255,40,40,.55),inset 0 0 16px rgba(255,40,40,.2);animation:fxTargetPulse .45s ease-out forwards}
+.combatFx .fxHit{position:absolute;width:58px;height:58px;border-radius:50%;border:3px solid rgba(255,225,180,.95);box-shadow:0 0 18px rgba(255,170,80,.9),inset 0 0 14px rgba(255,95,50,.6);animation:fxHit .3s ease-out forwards}
+.combatFx .fxSpark{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffe5a0;box-shadow:0 0 6px #fff0b5;animation:fxSpark .28s ease-out forwards}
+.combatFx .fxShell{position:absolute;width:6px;height:12px;background:linear-gradient(90deg,#80652e,#e6c56d,#765a25);border-radius:2px;box-shadow:0 0 6px rgba(235,200,110,.8);animation:fxShell .58s ease-out forwards}
+.combatFx .fxSlash{position:absolute;width:100px;height:12px;border-top:5px solid rgba(240,240,225,.98);border-radius:50%;filter:drop-shadow(0 0 7px rgba(255,255,255,.8));animation:fxSlash .28s ease-out forwards}
+.combatFx .fxClaw{position:absolute;width:86px;height:8px;border-top:5px solid rgba(235,235,225,.98);border-radius:55% 0 0 0;filter:drop-shadow(0 0 5px rgba(245,245,235,.8));animation:fxClaw .34s ease-out forwards}
+.combatFx .fxBlood{position:absolute;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle,rgba(190,25,25,.85),rgba(130,15,15,.42) 42%,transparent 72%);animation:fxBlood .36s ease-out forwards}
+.combatFx .fxBloodDot{position:absolute;width:5px;height:5px;border-radius:50%;background:rgba(190,30,30,.95);box-shadow:0 0 5px rgba(170,20,20,.7);animation:fxBloodDot .38s ease-out forwards}
+@keyframes fxLineTravel{0%{opacity:0;transform:rotate(var(--fx-angle)) scaleX(.02)}1{opacity:1}100%{opacity:0;transform:rotate(var(--fx-angle)) scaleX(1)}}
+@keyframes fxBulletTravel{0%{opacity:0;transform:translate(0,0) scale(.55)}12%{opacity:1}100%{opacity:0;transform:translate(var(--fx-dx),var(--fx-dy)) scale(1)}}
+@keyframes fxMuzzle{0%{opacity:1;transform:scale(.35)}35%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:scale(1.7)}}
+@keyframes fxSmoke{0%{opacity:.1;transform:translate(0,0) scale(.5)}35%{opacity:.65}100%{opacity:0;transform:translate(15px,-18px) scale(1.8)}}
+@keyframes fxTargetPulse{0%{opacity:0;transform:scale(.72)}1{opacity:1;transform:scale(.92)}100%{opacity:0;transform:scale(1.2)}}
+@keyframes fxHit{0%{opacity:1;transform:scale(.25)}35%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.75)}}
+@keyframes fxSpark{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--fx-tx),var(--fx-ty)) scale(.1)}}
+@keyframes fxShell{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(28px,55px) rotate(220deg)}}
+@keyframes fxSlash{0%{opacity:0;transform:rotate(-28deg) scaleX(.15)}30%{opacity:1}100%{opacity:0;transform:rotate(20deg) scaleX(1)}}
+@keyframes fxClaw{0%{opacity:0;transform:rotate(var(--fx-claw-angle)) translateX(22px) scaleX(.2)}25%{opacity:1}100%{opacity:0;transform:rotate(var(--fx-claw-angle)) translateX(-18px) scaleX(1)}}
+@keyframes fxBlood{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(1.8)}}
+@keyframes fxBloodDot{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--fx-tx),var(--fx-ty))}}

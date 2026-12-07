@@ -1,0 +1,50 @@
+
+/* v2.7 — combat fits the phone viewport; controls stay reachable */
+#combat{
+  height:100dvh!important;min-height:0!important;box-sizing:border-box!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+  padding:0 8px calc(76px + env(safe-area-inset-bottom))!important;
+  -webkit-overflow-scrolling:touch!important;
+}
+#combat .combatHead{position:sticky!important;top:0!important;z-index:30!important}
+#combat .grid{grid-template-columns:repeat(3,1fr)!important;gap:4px!important;margin:7px auto!important}
+#combat .cell{height:82px!important;border-radius:7px!important;padding:0!important;overflow:hidden!important}
+#combat .combatUnit{
+  position:absolute;inset:6px 4px 5px;width:calc(100% - 8px);
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  border:0;background:transparent;color:#fff;padding:0;min-width:0
+}
+#combat .combatUnit img{
+  width:100%;height:49px;object-fit:contain;object-position:center bottom;
+  filter:brightness(.78) contrast(1.16) saturate(.72);mix-blend-mode:screen
+}
+#combat .playerUnit img{height:52px;filter:brightness(.84) contrast(1.08) saturate(.8)}
+#combat .unitName{color:#fff!important;font-size:10px!important;font-weight:900!important;
+  line-height:1!important;text-shadow:0 2px 4px #000;margin-top:1px;z-index:3}
+#combat .mini{width:calc(100% + 8px)!important;margin-left:-4px!important;height:5px!important;
+  margin-top:auto!important;border-radius:0!important;background:#151515!important}
+#combat .mini i{display:block;height:100%;background:#c95656}
+#combat .playerMini i{background:#628ac0}
+#combat .selectedEnemy{outline:1px solid #d26b63!important;box-shadow:inset 0 0 14px rgba(200,70,60,.25)!important}
+#combat .playerCell{border-color:#536276!important}
+#combat .meleeReach{box-shadow:inset 0 0 0 1px rgba(198,173,112,.45)!important}
+#combat .emptyCell{align-self:center;justify-self:center;opacity:.12;font-size:20px}
+#combat .card{margin:5px 0!important}
+#combat .card .log{height:58px!important;min-height:58px!important;padding:7px 9px!important;
+  font-size:12px!important;line-height:1.35!important}
+#combat .player{margin:5px 0!important;padding:8px 10px!important}
+#combat .player .muted{font-size:12px!important}
+#combat .combatCategories{
+  position:sticky!important;bottom:0!important;z-index:25!important;
+  margin:6px -8px 0!important;padding:6px 8px calc(6px + env(safe-area-inset-bottom))!important;
+  background:rgba(7,8,8,.96)!important;border-top:1px solid #49463f!important;
+  display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:5px!important;
+}
+#combat .combatCategories button{
+  min-height:43px!important;font-size:13px!important;padding:7px 3px!important
+}
+#combatMenuOverlay{z-index:999!important}
+#combat .combatMenuCard{max-height:82dvh!important;overflow-y:auto!important}
+@media(max-width:430px){
+  #combat .combatCategories button{font-size:12px!important;min-height:41px!important}
+}

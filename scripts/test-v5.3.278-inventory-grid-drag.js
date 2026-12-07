@@ -1,0 +1,14 @@
+const fs=require('fs'),path=require('path'),assert=require('assert');
+const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const safe=read('js/safehouse/safehouse-controller.js'),inv=read('js/inventory/inventory-grid.js');
+assert(safe.includes("const VERSION='5.3.324'"));
+assert(safe.includes('.zcSafehouseBagGrid,.zcStorageGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))'),'safehouse bag/storage must share five-column grid geometry');
+assert(!safe.includes('grid-template-columns:repeat(10,var(--zc-slot))'),'legacy ten-column safehouse bag must be removed');
+assert(safe.includes('pos%5+w>5'),'safehouse bag packing must wrap at five columns');
+assert(safe.includes("'zcBagSlot',i,5"),'safehouse bag item geometry must use five columns');
+assert(safe.includes('card.scrollTop+=7')&&safe.includes('card.scrollTop-=7'),'safehouse edge auto-scroll must be slowed');
+assert(inv.includes('modal.scrollTop+=7')&&inv.includes('modal.scrollTop-=7'),'inventory edge auto-scroll must be slowed');
+assert(inv.includes('function pointerSlotIndex(el,clientX)'),'inventory must resolve pointer position inside multi-slot target');
+assert(inv.includes('start+Math.floor(ratio*width)'),'multi-slot target must map either occupied cell');
+assert(inv.includes('to=pointerSlotIndex(target,ev.clientX)'),'drop exchange must use touched occupied cell');
+console.log('PASS v5.3.283 safehouse 5x4 bag + slower drag auto-scroll + multi-slot hit-side exchange');

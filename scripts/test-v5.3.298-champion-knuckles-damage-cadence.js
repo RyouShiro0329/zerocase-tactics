@@ -1,0 +1,14 @@
+const fs=require('fs'),assert=require('assert');
+const runtime=fs.readFileSync('js/core/game-runtime.js','utf8');
+const combat=fs.readFileSync('js/combat/cinematic-camera.js','utf8');
+const items=fs.readFileSync('js/items/item-registry.js','utf8');
+const formula="championKnuckles?30+Math.floor(Math.random()*11):18+Math.floor(Math.random()*13)";
+assert(runtime.includes(formula),'runtime knuckles base damage must be 30..40');
+assert(combat.includes(formula),'cinematic knuckles base damage must be 30..40');
+assert(items.includes('武器基礎傷害 35±5'),'item description must expose 35±5 base damage');
+assert(combat.includes("clog('<b>冠軍指虎・還擊　第 '+(hit+1)+' 拳</b>"),'counter hits must log independently');
+assert(combat.includes('await sleep(220)'),'counter hit interval must be 220ms');
+assert(combat.includes("playPlayerMeleeSound();window.ZERO_CASE_NOISE?.emit?.({slot:from,intensity:2,kind:'melee',source:'player',label:'近身搏鬥聲'});playMeleeFx(from,to);"),'each cinematic hit must replay attack sound/fx and emit melee noise');
+assert(combat.includes('showDamagePopup(to,d);playHitSound();'),'each damaging hit must replay hit feedback');
+assert(combat.includes('for(let hit=0;hit<hits&&e.hp>0;hit++)'),'second hit must stop if first hit kills target');
+console.log('PASS v5.3.298 champion knuckles damage + cadence');

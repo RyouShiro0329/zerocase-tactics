@@ -1,0 +1,63 @@
+
+/* v5.3.161 — 戰鬥回合／行動預告：純文字、戰棋視窗中央、無任何背景。 */
+body.combatMode #combat .combatGridSection{position:relative!important;overflow:visible!important;}
+#turnEffectOverlay.turnEffectOverlay{
+  position:absolute!important;
+  z-index:80!important;
+  display:none;
+  align-items:center!important;
+  justify-content:center!important;
+  pointer-events:none!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+}
+#turnEffectOverlay .turnEffectText{
+  display:block!important;
+  width:auto!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+  padding:0!important;
+  text-align:center!important;
+  white-space:normal!important;
+  line-height:1.18!important;
+  font-family:Georgia,"Noto Serif TC","Noto Sans TC",serif!important;
+  font-size:clamp(22px,6.2vw,34px)!important;
+  font-weight:700!important;
+  letter-spacing:3px!important;
+  color:#f2f0e8!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  text-shadow:0 2px 9px rgba(0,0,0,.95)!important;
+  animation:zeroCaseTurnBannerIn161 .22s ease-out both!important;
+}
+#turnEffectOverlay .turnEffectText.player{color:#f2f0e8!important;}
+#turnEffectOverlay .turnEffectText.enemy{color:#e05252!important;}
+#turnEffectOverlay .turnSub{
+  display:block!important;
+  margin:8px 0 0!important;
+  padding:0!important;
+  text-align:center!important;
+  font-size:clamp(17px,4.8vw,25px)!important;
+  line-height:1.2!important;
+  letter-spacing:2px!important;
+  color:inherit!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+@keyframes zeroCaseTurnBannerIn161{
+  from{opacity:0;transform:translateY(4px)}
+  to{opacity:1;transform:none}
+}
+@media(max-width:430px){
+  #turnEffectOverlay .turnEffectText{font-size:clamp(21px,6.8vw,30px)!important;letter-spacing:2px!important;}
+  #turnEffectOverlay .turnSub{font-size:clamp(16px,5vw,22px)!important;letter-spacing:1px!important;}
+}

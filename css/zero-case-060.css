@@ -1,0 +1,28 @@
+
+/* v24: mobile character file fits entirely inside the browser's usable viewport. */
+@media(max-width:650px){
+  .zcCharacterConfirm{padding:5px!important;align-items:center!important;}
+  .zcCharacterPanel{
+    width:calc(100vw - 10px)!important;
+    height:88dvh!important;
+    max-height:88dvh!important;
+    padding:10px!important;
+  }
+  .zcCharConfirmLayout{
+    grid-template-rows:40dvh minmax(0,1fr)!important;
+    gap:7px!important;
+  }
+  .zcCharPortrait{height:40dvh!important;min-height:0!important;background-size:contain!important;}
+  .zcCharInfo{overflow:hidden!important;}
+  .zcCharInfo p{-webkit-line-clamp:3!important;line-height:1.48!important;}
+  .zcCharMeta{line-height:1.5!important;padding:5px 0!important;margin-bottom:5px!important;}
+  .zcConfirmActions{margin-top:auto!important;}
+}
+@media(max-width:380px){
+  .zcCharacterPanel{height:87dvh!important;max-height:87dvh!important;padding:9px!important;}
+  .zcCharConfirmLayout{grid-template-rows:38dvh minmax(0,1fr)!important;gap:6px!important;}
+  .zcCharPortrait{height:38dvh!important;}
+  .zcCharInfo p{-webkit-line-clamp:2!important;font-size:12.5px!important;}
+  .zcCharMeta{font-size:11px!important;}
+  .zcConfirmActions button{min-height:39px!important;}
+}

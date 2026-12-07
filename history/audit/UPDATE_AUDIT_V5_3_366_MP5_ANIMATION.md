@@ -1,0 +1,90 @@
+# ZeroCase v5.3.366 更新稽核｜MP5 9 毫米彈頭散射動畫
+
+- 母檔：`ZeroCase_v5.3.365.zip`，SHA-256 `1978279ee55ead8d8b63a3d05ea5d9c2ccd5246101f43db08ca941288faecc5f`，141,878,121 位元組，保存後取回解壓；完整 SHA、版本、owner、standalone 及 158 項基準測試通過。
+- 使用者授權重做 MP5 射擊動畫。以現有 Weapon Registry 9×19mm 彈藥為 9 毫米彈頭視覺規格；無文字展示。重新繪製透明 PNG 彈頭與槍口焰，新增終點小火花及三份可追溯 SVG 原稿。
+- `playMp5BurstFx` 每發維持獨立彈頭／95ms 排程／64～82ms 飛行時間，五發終點以錯開的窄散射加小幅亂數落在目標附近；每發有槍口及終點效果。數值、耗彈、LOS、高地、音效、save schema 及 Beretta VFX 不變。
+- 直接測試 `scripts/test-v5.3.366-mp5-animation.js` 修正前在缺少每發終點效果失敗，修正後驗證實際 1～5 顆彈頭、固定亂數時五發仍分散、95ms 排程與真透明 PNG。
+- 母檔 1144 檔／248 JS；建立本稽核與 SHA 前新版 1150 檔／249 JS；既有修改 70、新增 6、刪除 0。
+- 既有修改：
+  - `ARCHITECTURE.md`
+  - `CURRENT_HANDOFF.md`
+  - `DEVELOPMENT_RULES.md`
+  - `assets/vfx/mp5/mp5_muzzle.png`
+  - `assets/vfx/mp5/mp5_projectile.png`
+  - `build/runtime-owners.json`
+  - `build/standalone-modules.json`
+  - `index.html`
+  - `js/audio/door-sfx.js`
+  - `js/audio/equipment-switch-sfx.js`
+  - `js/audio/fal-sfx.js`
+  - `js/audio/mp5-sfx.js`
+  - `js/core/game-runtime.js`
+  - `js/core/module-manifest.js`
+  - `js/core/runtime-health.js`
+  - `js/crafting/recipe-registry.js`
+  - `js/dev/quick-test.js`
+  - `js/enemies/enemy-registry.js`
+  - `js/exploration/region-system.js`
+  - `js/items/item-registry.js`
+  - `js/save/save-system.js`
+  - `js/weapons/model500-effects.js`
+  - `js/weapons/model70-effects.js`
+  - `js/weapons/weapon-registry.js`
+  - `scripts/build-standalone.js`
+  - `scripts/test-v5.3.194-weapon-registry.js`
+  - `scripts/test-v5.3.195-enemy-registry.js`
+  - `scripts/test-v5.3.196-item-registry.js`
+  - `scripts/test-v5.3.199-runtime-health-item-registry.js`
+  - `scripts/test-v5.3.207-predator.js`
+  - `scripts/test-v5.3.208-breacher.js`
+  - `scripts/test-v5.3.209-breacher-armor.js`
+  - `scripts/test-v5.3.210-devourer.js`
+  - `scripts/test-v5.3.211-devourer-armor.js`
+  - `scripts/test-v5.3.212-devourer-tank.js`
+  - `scripts/test-v5.3.213-harvester.js`
+  - `scripts/test-v5.3.214-incubator.js`
+  - `scripts/test-v5.3.215-incubator-asset-text.js`
+  - `scripts/test-v5.3.216-human-tactics.js`
+  - `scripts/test-v5.3.217-human-survival.js`
+  - `scripts/test-v5.3.218-human-coordination.js`
+  - `scripts/test-v5.3.222-armed-raiders.js`
+  - `scripts/test-v5.3.224-encounter-confirm.js`
+  - `scripts/test-v5.3.227-encounter-lore.js`
+  - `scripts/test-v5.3.228-encounter-lore-cleanup.js`
+  - `scripts/test-v5.3.229-persistent-regions.js`
+  - `scripts/test-v5.3.230-interaction-connectors.js`
+  - `scripts/test-v5.3.232-world-exploration.js`
+  - `scripts/test-v5.3.237-release-layout.js`
+  - `scripts/test-v5.3.242-exploration-viewport.js`
+  - `scripts/test-v5.3.266-crafting-safehouse-contract.js`
+  - `scripts/test-v5.3.284-quick-test.js`
+  - `scripts/test-v5.3.296-medical-items.js`
+  - `scripts/test-v5.3.319-save-slots.js`
+  - `scripts/test-v5.3.320-save-export-import.js`
+  - `scripts/test-v5.3.321-ui-cleanup-settings-save.js`
+  - `scripts/test-v5.3.322-safehouse-key-equipment.js`
+  - `scripts/test-v5.3.323-ammo-crafting-tier.js`
+  - `scripts/test-v5.3.324-police-weapon-shop-reloading-press.js`
+  - `scripts/test-v5.3.325-mp5.js`
+  - `scripts/test-v5.3.331-mp5-short-projectile.js`
+  - `scripts/test-v5.3.338-fal-cinematic-audio.js`
+  - `scripts/test-v5.3.340-fal-dedicated-vfx.js`
+  - `scripts/test-v5.3.341-fal-vfx-runtime-audio.js`
+  - `scripts/test-v5.3.347-equipment-switch-second-segment.js`
+  - `scripts/test-v5.3.350-model500-maggie-portrait.js`
+  - `scripts/test-v5.3.352-backup-retirement.js`
+  - `scripts/test-v5.3.363-model70-casing.js`
+  - `scripts/test-v5.3.364-injury-action-guards.js`
+  - `scripts/test-v5.3.365-equipment-maggie-visuals.js`
+- 新增：
+  - `BUILD_VERSION_V5_3_366.txt`
+  - `assets/vfx/mp5/mp5_impact.png`
+  - `assets/vfx/mp5/mp5_impact.svg`
+  - `assets/vfx/mp5/mp5_muzzle.svg`
+  - `assets/vfx/mp5/mp5_projectile.svg`
+  - `scripts/test-v5.3.366-mp5-animation.js`
+  - `UPDATE_AUDIT_V5_3_366_MP5_ANIMATION.md`
+  - `SHA256SUMS_v5.3.366.txt`
+  - `SHA256SUMS_v5.3.366.txt.sha256`
+- 未實測：Android `content://` 實機畫面、觸控、動畫速度／辨識度、音效與完整遊戲流程。
+- 驗證結果：159 條接手必要回歸通過、失敗 0、SKIP 0；249 個 JS 與 81 段 standalone script 語法、owner 5 事件範圍／53 API、81 模組同步通過；媒體資產結構與動畫序列閘門納入接手測試。正式 ZIP 解壓與保存後取回結果見交付紀錄。

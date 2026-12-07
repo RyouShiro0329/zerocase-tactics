@@ -1,0 +1,14 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+global.window=global;window.S={materials:{},regionState:{activeTheme:'hotel',activeNode:'hotel_3f',nodes:{hotel_3f:{investigated:{}}}}};
+vm.runInThisContext(fs.readFileSync('js/crafting/material-registry.js','utf8'));
+vm.runInThisContext(fs.readFileSync('js/crafting/material-source-registry.js','utf8'));
+assert.strictEqual(ZERO_CASE_MATERIAL_SOURCES.owner,'js/crafting/material-source-registry.js');
+assert.deepStrictEqual([...ZERO_CASE_MATERIAL_SOURCES.identity('police_station')],['gunpowder','metal_parts','electronics']);
+assert.deepStrictEqual([...ZERO_CASE_MATERIAL_SOURCES.identity('hospital')],['chemicals','cloth']);
+assert.deepStrictEqual([...ZERO_CASE_MATERIAL_SOURCES.identity('power_plant')],['electronics']);
+assert.deepStrictEqual([...ZERO_CASE_MATERIAL_SOURCES.identity('farm')],['fuel','cloth']);
+let r=ZERO_CASE_MATERIAL_SOURCES.collect('hotel_linen',S);assert(r.ok);assert.strictEqual(S.materials.cloth,1);
+r=ZERO_CASE_MATERIAL_SOURCES.collect('laboratory_supplies',S);assert(r.ok);assert.strictEqual(S.materials.chemicals,1);
+const region=fs.readFileSync('js/exploration/region-system.js','utf8');assert(region.includes("if(c?.materialSource)"));assert(region.includes("kind:'material'"));assert(!region.includes("first&&c.materialSource"));
+const save=fs.readFileSync('js/save/save-system.js','utf8');assert(save.includes('const CURRENT_SCHEMA=17'));
+console.log('v5.3.282 material sources OK');

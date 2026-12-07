@@ -1,0 +1,11 @@
+{
+  "來源": "使用者核准接近原音第二版",
+  "原檔名": "喪屍腳步_接近原音第二版.wav",
+  "library_file_id": "libfile_c81f68b530bc8191901ce98ca8d21cdf",
+  "路徑": "assets/audio/enemies/zombies/footstep-v5.10.9.wav",
+  "size_bytes": 62280,
+  "sha256": "24a9f900a47fd79cfdfa9fc0cf1bbb89920e578e21c7ce5c410876e8c9c798cf",
+  "格式": "44100Hz mono PCM16",
+  "製作": "使用玩家原腳步及使用者血肉素材；未加入原遊戲音效PCM；此版不再調音",
+  "授權範圍": "使用者指定接入全部喪屍陣營；非第三方權利清算證明"
+}

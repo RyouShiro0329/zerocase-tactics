@@ -1,0 +1,32 @@
+
+/* v5.3.77: melee is a close-range 3x3 attack; FX is target-local and does not move the camera. */
+#combatFx .fxPlayerSlash,
+#combatFx .fxZombieClaw{
+  position:absolute!important;
+  width:82px!important;height:7px!important;
+  border-top:5px solid currentColor!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  transform-origin:center center!important;
+  pointer-events:none!important;
+}
+#combatFx .fxPlayerSlash{
+  color:rgba(242,238,220,.98)!important;
+  filter:drop-shadow(0 0 5px rgba(255,244,210,.8))!important;
+  animation:zeroCasePlayerSlash .30s ease-out forwards!important;
+}
+#combatFx .fxZombieClaw{
+  color:rgba(225,38,48,.98)!important;
+  filter:drop-shadow(0 0 5px rgba(255,35,45,.9))!important;
+  animation:zeroCaseZombieClaw .36s ease-out forwards!important;
+}
+@keyframes zeroCasePlayerSlash{
+  0%{opacity:0;transform:rotate(var(--fx-slash-angle)) scaleX(.15)}
+  1{opacity:1;transform:rotate(var(--fx-slash-angle)) scaleX(.55)}
+  100%{opacity:0;transform:rotate(var(--fx-slash-angle)) scaleX(1.05) translateX(8px)}
+}
+@keyframes zeroCaseZombieClaw{
+  0%{opacity:0;transform:rotate(var(--fx-claw-angle)) scaleX(.12)}
+  16%{opacity:1;transform:rotate(var(--fx-claw-angle)) scaleX(.52)}
+  100%{opacity:0;transform:rotate(var(--fx-claw-angle)) scaleX(1.08) translateX(9px)}
+}

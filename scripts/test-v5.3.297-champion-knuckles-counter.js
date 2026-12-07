@@ -1,0 +1,15 @@
+const fs=require('fs'),assert=require('assert');
+const read=p=>fs.readFileSync(p,'utf8');
+const visuals=read('js/inventory/unified-item-visuals.js');
+const combat=read('js/combat/cinematic-camera.js');
+const runtime=read('js/core/game-runtime.js');
+const items=read('js/items/item-registry.js');
+assert(visuals.includes("if(String(name||'')==='冠軍指虎')return asset('knuckle')"),'equipment melee visual must use canonical knuckle asset');
+assert(visuals.includes("firearmAsset(name)||meleeAsset(name)"),'equipment picker must support melee visual');
+assert(combat.includes("String(S.equipment?.melee||'')==='冠軍指虎'&&S.knuckleCounterReady!==true"),'counter acquisition must require equipped knuckles and no existing stack');
+assert(combat.includes("if(counter)S.knuckleCounterReady=false"),'counter must be consumed before attack resolution');
+assert(combat.includes('const hits=counter?2:1'),'counter attack must resolve as two hits');
+assert(combat.includes('for(let hit=0;hit<hits&&e.hp>0;hit++)'),'second hit must stop after target dies');
+assert(runtime.includes('S.knuckleCounterReady=false;SW.turnOwner'),'combat start must clear counter state');
+assert(items.includes('狀態不可疊加'),'item description must explain no stacking');
+console.log('PASS v5.3.298 champion knuckles counter');

@@ -1,0 +1,9 @@
+# 獨立程式審查與修正
+
+審查者以source/對照work/，唯讀檢查Terrain／Phaser／Region／Audio／Input與測試變更；另實際執行Terrain、Region、連續操作測試。
+
+發現1項Important（無Critical）：openNode在驗證無效舊目的地前先snapshot，可能把舊activeNode快照覆寫成測試場；useConnector同類路徑會先清combatLoot與轉場。
+
+處理：先以新增測試分別重現兩條失敗，再於任何副作用前驗證nodeDef；snapshotCurrent只准正式測試場，Terrain經Region.activateTestMap切換暫態目前區域，不清舊nodes／claims。兩組相同測試修正後通過，完整suite另見validation.json。無尚未處理Important／Critical，未新增無關重構。
+
+另外直接回歸抓到兩項地形接入問題：40×40初次無敵人開場在layout完成前取景、重新取景少了1px格距補償。已改等待實際requestAnimationFrame排版完成、沿單一Terrain尺寸provider；手機實際瀏覽器矩陣重新驗證。新敵人生成不得讀舊20×20暫態map幾何，同樣先紅後綠。

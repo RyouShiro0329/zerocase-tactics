@@ -1,0 +1,786 @@
+[
+  {
+    "名稱": "bed",
+    "尺寸": [
+      887,
+      1774
+    ],
+    "模式": "RGBA",
+    "alpha": [
+      0,
+      255
+    ],
+    "主體比例": [
+      0.938,
+      0.979
+    ],
+    "角落alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "SHA256": "5c217f6ce18c8483c16d5bf6456689cfe6ff9c10f834ab917be76a8764bbf5d0",
+    "正式路徑": "assets/terrain/hotel-ps1/bed.png",
+    "來源": "本次先前生成並保存的同一張PNG，重置後取回",
+    "來源ID": "libfile_0e4c612f30d08191b7a780646e728e65"
+  },
+  {
+    "名稱": "wardrobe",
+    "尺寸": [
+      1086,
+      1448
+    ],
+    "模式": "RGBA",
+    "alpha": [
+      0,
+      255
+    ],
+    "主體比例": [
+      0.936,
+      0.947
+    ],
+    "角落alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "SHA256": "d720252bd9d229ecb73550909fb4adac6b7e694b2921d0b1428f3a34b1d6089e",
+    "正式路徑": "assets/terrain/hotel-ps1/wardrobe.png",
+    "本次生成提示": "Edit target: Preserve this exact image object, textures, lighting and facing. ONLY tighten transparent canvas around object to 3:4 portrait, entire unchanged object nearly touches all four bounds without clipping. No stretching. No UI, logos, text labels or watermark.",
+    "生成方式": "內建圖片生成／修邊"
+  },
+  {
+    "名稱": "cabinet",
+    "尺寸": [
+      1254,
+      1254
+    ],
+    "模式": "RGBA",
+    "alpha": [
+      0,
+      255
+    ],
+    "主體比例": [
+      0.903,
+      0.906
+    ],
+    "角落alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "SHA256": "5ee6e4687bf201e5fe70a1ebd764dc5e6856d3186b5e4887312a3b26048e439a",
+    "正式路徑": "assets/terrain/hotel-ps1/cabinet.png",
+    "來源": "本次先前生成並保存的同一張PNG，重置後取回",
+    "來源ID": "libfile_613002029f948191acec1748607154a5"
+  },
+  {
+    "名稱": "cabinet-wide",
+    "尺寸": [
+      1536,
+      1024
+    ],
+    "模式": "RGBA",
+    "alpha": [
+      0,
+      254
+    ],
+    "主體比例": [
+      0.959,
+      0.904
+    ],
+    "角落alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "SHA256": "805ddc3591157373c6f1dcdb9daa747a285c9d03e3fe3c49f2a8ca252881d4d3",
+    "正式路徑": "assets/terrain/hotel-ps1/cabinet-wide.png",
+    "來源": "本次先前生成並保存的同一張PNG，重置後取回",
+    "來源ID": "libfile_9b56b47165ac8191b55f723428b218cd"
+  },
+  {
+    "名稱": "nightstand",
+    "尺寸": [
+      1254,
+      1254
+    ],
+    "模式": "RGBA",
+    "alpha": [
+      0,
+      255
+    ],
+    "主體比例": [
+      0.895,
+      0.947
+    ],
+    "角落alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "SHA256": "5818e7f6a563e30ca2e4b39cadc208e19231a37114e4b1c2a322e54ea8f16c7e",
+    "正式路徑": "assets/terrain/hotel-ps1/nightstand.png",
+    "來源": "本次先前生成並保存的同一張PNG，重置後取回",
+    "來源ID": "libfile_344f502f659481918dbe7e1a1f122333"
+  },
+  {
+    "名稱": "desk",
+    "尺寸": [
+      1774,
+      887
+    ],
+    "模式": "RGBA",
+    "alpha": [
+      0,
+      255
+    ],
+    "主體比例": [
+      0.982,
+      0.89
+    ],
+    "角落alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "SHA256": "1cd220b2a8371bfa5fbad89c485874b07a0c1c2cb8c9b0235fb01c15ecc2d9b9",
+    "正式路徑": "assets/terrain/hotel-ps1/desk.png",
+    "來源": "本次先前生成並保存的同一張PNG，重置後取回",
+    "來源ID": "libfile_96ff08c6442c819199af681de3ba462c"
+  },
+  {
+    "名稱": "chair",
+    "尺寸": [
+      887,
+      1774
+    ],
+    "模式": "RGBA",
+    "alpha": [
+      0,
+      255
+    ],
+    "主體比例": [
+      0.933,
+      0.968
+    ],
+    "角落alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "SHA256": "cb0ccd6fe82c807745cf2636037bb12f9b6948d9a4b3c82377701715720c342a",
+    "正式路徑": "assets/terrain/hotel-ps1/chair.png",
+    "本次生成提示": "Edit target: Preserve this exact image object, textures, lighting and facing. ONLY tighten transparent canvas around object to 1:2 portrait, entire unchanged object nearly touches all four bounds without clipping. No stretching. No UI, logos, text labels or watermark.",
+    "生成方式": "內建圖片生成／修邊"
+  },
+  {
+    "名稱": "counter",
+    "尺寸": [
+      2172,
+      724
+    ],
+    "模式": "RGBA",
+    "alpha": [
+      0,
+      255
+    ],
+    "主體比例": [
+      0.984,
+      0.851
+    ],
+    "角落alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "SHA256": "89e1fbfbec1b1bdd7072665a2f1c189bcedaebdba8aba2199c02f945cf460a80",
+    "正式路徑": "assets/terrain/hotel-ps1/counter.png",
+    "來源": "本次先前生成並保存的同一張PNG，重置後取回",
+    "來源ID": "libfile_f626ccdeeba88191aa6e2e147bc4d84f"
+  },
+  {
+    "名稱": "sofa",
+    "尺寸": [
+      1774,
+      887
+    ],
+    "模式": "RGBA",
+    "alpha": [
+      0,
+      255
+    ],
+    "主體比例": [
+      0.971,
+      0.861
+    ],
+    "角落alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "SHA256": "6eb45972a3cebf9cd0cdd9acc3e947884a2815ba0b0ca780a50ab64e7d621ecf",
+    "正式路徑": "assets/terrain/hotel-ps1/sofa.png",
+    "來源": "本次先前生成並保存的同一張PNG，重置後取回",
+    "來源ID": "libfile_4a0766ebeae08191aa4d88ccaed54598"
+  },
+  {
+    "名稱": "table",
+    "尺寸": [
+      1774,
+      887
+    ],
+    "模式": "RGBA",
+    "alpha": [
+      0,
+      255
+    ],
+    "主體比例": [
+      0.972,
+      0.899
+    ],
+    "角落alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "SHA256": "150c29cf7ee5aa07ba95dd40273a27d539e9d9413f1d35ce4003a4c4513568c3",
+    "正式路徑": "assets/terrain/hotel-ps1/table.png",
+    "來源": "本次先前生成並保存的同一張PNG，重置後取回",
+    "來源ID": "libfile_6ce83873340881918ff52b5d7e3a6c4d"
+  },
+  {
+    "名稱": "cart",
+    "尺寸": [
+      1254,
+      1254
+    ],
+    "模式": "RGBA",
+    "alpha": [
+      0,
+      255
+    ],
+    "主體比例": [
+      0.951,
+      0.915
+    ],
+    "角落alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "SHA256": "eb1c44d148a4bd0b4e21f68cdcc5343ce2731b09879e56ec4e6522abc12ad30c",
+    "正式路徑": "assets/terrain/hotel-ps1/cart.png",
+    "來源": "本次先前生成並保存的同一張PNG，重置後取回",
+    "來源ID": "libfile_c82ac75103bc8191b1cff973bd41b91d"
+  },
+  {
+    "名稱": "shelf",
+    "尺寸": [
+      1774,
+      887
+    ],
+    "模式": "RGBA",
+    "alpha": [
+      0,
+      255
+    ],
+    "主體比例": [
+      0.975,
+      0.981
+    ],
+    "角落alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "SHA256": "22bd5dd0a28e94f8020ad594b44e8030447625da59c17b6357019de41ad859e6",
+    "正式路徑": "assets/terrain/hotel-ps1/shelf.png",
+    "來源": "本次先前生成並保存的同一張PNG，重置後取回",
+    "來源ID": "libfile_d3cf753e5e7c8191a8e20bbfd0b647cb"
+  },
+  {
+    "名稱": "toilet",
+    "尺寸": [
+      887,
+      1774
+    ],
+    "模式": "RGBA",
+    "alpha": [
+      0,
+      255
+    ],
+    "主體比例": [
+      0.958,
+      0.954
+    ],
+    "角落alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "SHA256": "250c63c62d08de0f3c7e56cf3eb90a1470afbe9bec7ff29800d715afceb5198d",
+    "正式路徑": "assets/terrain/hotel-ps1/toilet.png",
+    "本次生成提示": "Edit target: Preserve this exact image object, textures, lighting and facing. ONLY tighten transparent canvas around object to 1:2 portrait, entire unchanged object nearly touches all four bounds without clipping. No stretching. No UI, logos, text labels or watermark.",
+    "生成方式": "內建圖片生成／修邊"
+  },
+  {
+    "名稱": "sink",
+    "尺寸": [
+      1254,
+      1254
+    ],
+    "模式": "RGBA",
+    "alpha": [
+      0,
+      255
+    ],
+    "主體比例": [
+      0.939,
+      0.877
+    ],
+    "角落alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "SHA256": "fcad8dab83e78e31453cac13b36d5fa7d08ffdc9b3401e8464b9f5c1c1f3a042",
+    "正式路徑": "assets/terrain/hotel-ps1/sink.png",
+    "來源": "本次先前生成並保存的同一張PNG，重置後取回",
+    "來源ID": "libfile_c937aa6a81f88191982c8830ef343968"
+  },
+  {
+    "名稱": "shower",
+    "尺寸": [
+      1254,
+      1254
+    ],
+    "模式": "RGBA",
+    "alpha": [
+      0,
+      255
+    ],
+    "主體比例": [
+      0.898,
+      0.884
+    ],
+    "角落alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "SHA256": "d7315e0742ee2d443d13792de0f59d2b67e471f6d4e8fe78aeac97fce8dd1f98",
+    "正式路徑": "assets/terrain/hotel-ps1/shower.png",
+    "來源": "本次先前生成並保存的同一張PNG，重置後取回",
+    "來源ID": "libfile_a6dbb5ddbc5081918e387689cb3f913a"
+  },
+  {
+    "名稱": "plant",
+    "尺寸": [
+      1086,
+      1448
+    ],
+    "模式": "RGBA",
+    "alpha": [
+      0,
+      255
+    ],
+    "主體比例": [
+      0.986,
+      0.992
+    ],
+    "角落alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "SHA256": "0eb1436585e74a8e14341b1e06e864e90ddcb61d092aded87ff7cf4f0eb7933a",
+    "正式路徑": "assets/terrain/hotel-ps1/plant.png",
+    "本次生成提示": "Use case: stylized-concept. Asset type: ZeroCase hotel game sprite, PS1 Resident Evil 2/3 era. Angular low-poly mesh, visibly coarse pixelated 64-128px texture appearance, baked shadows, muted brown/grey palette, no modern photorealistic or glossy rendering. Disaster just began, intact furnishings. Subject: A modest green hotel indoor plant in a dark ceramic pot, front visible from slightly above. Canvas 3:4 portrait. Single isolated object only, true transparent alpha background, no floor or ground shadow, no checkerboard pixels. The object should fill 95-99% of the canvas bounds in both dimensions; choose tight natural aspect ratio, not excessive square padding. Entire object visible. No UI, logos, text labels or watermark.",
+    "生成方式": "內建圖片生成／修邊"
+  },
+  {
+    "名稱": "luggage",
+    "尺寸": [
+      1254,
+      1254
+    ],
+    "模式": "RGBA",
+    "alpha": [
+      0,
+      255
+    ],
+    "主體比例": [
+      0.981,
+      0.855
+    ],
+    "角落alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "SHA256": "fba8b7a8680f082df26317d3e5fff1f26850352a94d77639aa8d925ad7cca8ad",
+    "正式路徑": "assets/terrain/hotel-ps1/luggage.png",
+    "本次生成提示": "Use case: stylized-concept. Asset type: ZeroCase hotel game sprite, PS1 Resident Evil 2/3 era. Angular low-poly mesh, visibly coarse pixelated 64-128px texture appearance, baked shadows, muted brown/grey palette, no modern photorealistic or glossy rendering. Disaster just began, intact furnishings. Subject: One compact worn brown closed suitcase, top-down three-quarter view, square canvas. Single isolated object only, true transparent alpha background, no floor or ground shadow, no checkerboard pixels. The object should fill 95-99% of the canvas bounds in both dimensions; choose tight natural aspect ratio, not excessive square padding. Entire object visible. No UI, logos, text labels or watermark.",
+    "生成方式": "內建圖片生成／修邊"
+  },
+  {
+    "名稱": "document",
+    "尺寸": [
+      1254,
+      1254
+    ],
+    "模式": "RGBA",
+    "alpha": [
+      0,
+      255
+    ],
+    "主體比例": [
+      0.97,
+      0.967
+    ],
+    "角落alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "SHA256": "01ada65ee5fd53d7eeea8fe037dfa21eecd0078e651dc056881a98f3af0d40ab",
+    "正式路徑": "assets/terrain/hotel-ps1/document.png",
+    "本次生成提示": "Use case: stylized-concept. Asset type: ZeroCase hotel game sprite, PS1 Resident Evil 2/3 era. Angular low-poly mesh, visibly coarse pixelated 64-128px texture appearance, baked shadows, muted brown/grey palette, no modern photorealistic or glossy rendering. Disaster just began, intact furnishings. Subject: A single small stack of cream papers with folded corner, top down, square canvas. No legible text. Single isolated object only, true transparent alpha background, no floor or ground shadow, no checkerboard pixels. The object should fill 95-99% of the canvas bounds in both dimensions; choose tight natural aspect ratio, not excessive square padding. Entire object visible. No UI, logos, text labels or watermark.",
+    "生成方式": "內建圖片生成／修邊"
+  },
+  {
+    "名稱": "blood",
+    "尺寸": [
+      1271,
+      1238
+    ],
+    "模式": "RGBA",
+    "alpha": [
+      0,
+      255
+    ],
+    "主體比例": [
+      0.989,
+      0.98
+    ],
+    "角落alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "SHA256": "933e7e78e93b5d27270ce9bc22f5269bd9237c31817761490715329f7f0d61f5",
+    "正式路徑": "assets/terrain/hotel-ps1/blood.png",
+    "本次生成提示": "Use case: stylized-concept. Asset type: ZeroCase hotel game sprite, PS1 Resident Evil 2/3 era. Angular low-poly mesh, visibly coarse pixelated 64-128px texture appearance, baked shadows, muted brown/grey palette, no modern photorealistic or glossy rendering. Disaster just began, intact furnishings. Subject: A small dark red blood puddle decal, top down, roughly square silhouette. No body. Single isolated object only, true transparent alpha background, no floor or ground shadow, no checkerboard pixels. The object should fill 95-99% of the canvas bounds in both dimensions; choose tight natural aspect ratio, not excessive square padding. Entire object visible. No UI, logos, text labels or watermark.",
+    "生成方式": "內建圖片生成／修邊"
+  },
+  {
+    "名稱": "light",
+    "尺寸": [
+      887,
+      1774
+    ],
+    "模式": "RGBA",
+    "alpha": [
+      0,
+      255
+    ],
+    "主體比例": [
+      0.822,
+      0.985
+    ],
+    "角落alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "SHA256": "a1b0b6e9a4b68b94d4af3ce61a5f647704ab75a26df321672d3babf2d799997c",
+    "正式路徑": "assets/terrain/hotel-ps1/light.png",
+    "本次生成提示": "Use case: stylized-concept. Asset type: ZeroCase hotel game sprite, PS1 Resident Evil 2/3 era. Angular low-poly mesh, visibly coarse pixelated 64-128px texture appearance, baked shadows, muted brown/grey palette, no modern photorealistic or glossy rendering. Disaster just began, intact furnishings. Subject: One brass hotel standing floor lamp with cream fabric shade, front from slightly above. Tight 1:2 portrait canvas. Single isolated object only, true transparent alpha background, no floor or ground shadow, no checkerboard pixels. The object should fill 95-99% of the canvas bounds in both dimensions; choose tight natural aspect ratio, not excessive square padding. Entire object visible. No UI, logos, text labels or watermark.",
+    "生成方式": "內建圖片生成／修邊"
+  },
+  {
+    "名稱": "stairs",
+    "尺寸": [
+      1254,
+      1254
+    ],
+    "模式": "RGBA",
+    "alpha": [
+      0,
+      255
+    ],
+    "主體比例": [
+      0.967,
+      0.978
+    ],
+    "角落alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "SHA256": "853cb434b1fd8dfcffef54eec746e064b1a14463c0aae04d2a961489f9f46c76",
+    "正式路徑": "assets/terrain/hotel-ps1/stairs.png",
+    "本次生成提示": "Use case: stylized-concept. Asset type: ZeroCase hotel game sprite, PS1 Resident Evil 2/3 era. Angular low-poly mesh, visibly coarse pixelated 64-128px texture appearance, baked shadows, muted brown/grey palette, no modern photorealistic or glossy rendering. Disaster just began, intact furnishings. Subject: A compact hotel staircase opening with descending steps and railing, top-down gameplay perspective. Square canvas, represents 2x2 game squares. Single isolated object only, true transparent alpha background, no floor or ground shadow, no checkerboard pixels. The object should fill 95-99% of the canvas bounds in both dimensions; choose tight natural aspect ratio, not excessive square padding. Entire object visible. No UI, logos, text labels or watermark.",
+    "生成方式": "內建圖片生成／修邊"
+  },
+  {
+    "名稱": "exit",
+    "尺寸": [
+      1086,
+      1448
+    ],
+    "模式": "RGBA",
+    "alpha": [
+      0,
+      255
+    ],
+    "主體比例": [
+      0.988,
+      0.99
+    ],
+    "角落alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "SHA256": "3ca30e13e35a7421e475878af49fbd68b95b93ac25b034de98fc6df9627f8ade",
+    "正式路徑": "assets/terrain/hotel-ps1/exit.png",
+    "本次生成提示": "Use case: stylized-concept. Asset type: ZeroCase hotel game sprite, PS1 Resident Evil 2/3 era. Angular low-poly mesh, visibly coarse pixelated 64-128px texture appearance, baked shadows, muted brown/grey palette, no modern photorealistic or glossy rendering. Disaster just began, intact furnishings. Subject: One simple hotel front exit doorway, front facing viewer from slightly above, muted dark wood frame. Tight 3:4 portrait canvas. Single isolated object only, true transparent alpha background, no floor or ground shadow, no checkerboard pixels. The object should fill 95-99% of the canvas bounds in both dimensions; choose tight natural aspect ratio, not excessive square padding. Entire object visible. No UI, logos, text labels or watermark.",
+    "生成方式": "內建圖片生成／修邊"
+  },
+  {
+    "名稱": "body",
+    "尺寸": [
+      1254,
+      1254
+    ],
+    "模式": "RGBA",
+    "alpha": [
+      0,
+      255
+    ],
+    "主體比例": [
+      0.979,
+      0.937
+    ],
+    "角落alpha": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "SHA256": "ebce17aa64d846277595098094fab55b5153b4678e9465a67f9758072fc9dec5",
+    "正式路徑": "assets/terrain/hotel-ps1/body.png",
+    "本次生成提示": "Use case: stylized-concept. Asset type: ZeroCase hotel game sprite, PS1 Resident Evil 2/3 era. Angular low-poly mesh, visibly coarse pixelated 64-128px texture appearance, baked shadows, muted brown/grey palette, no modern photorealistic or glossy rendering. Disaster just began, intact furnishings. Subject: One fully clothed motionless adult hotel guest on the floor, top-down, knees slightly bent and compact diagonal pose. Non-graphic, no wounds, no gore. Entire body fits ONE game square. Tight square canvas. Single isolated object only, true transparent alpha background, no floor or ground shadow, no checkerboard pixels. The object should fill 95-99% of the canvas bounds in both dimensions; choose tight natural aspect ratio, not excessive square padding. Entire object visible. No UI, logos, text labels or watermark.",
+    "生成方式": "內建圖片生成／修邊"
+  },
+  {
+    "名稱": "door-closed",
+    "尺寸": [
+      971,
+      1619
+    ],
+    "模式": "RGBA",
+    "alpha": [
+      0,
+      255
+    ],
+    "主體比例": [
+      0.902,
+      0.981
+    ],
+    "角落alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "SHA256": "f34d011d1e2afdfbba47b31d66ae2acc4a875e6983e9844d805f4a4ca2c82a4c",
+    "正式路徑": "assets/terrain/hotel-ps1/door-closed.png",
+    "本次生成提示": "Use case: stylized-concept. Asset type: ZeroCase hotel game sprite, PS1 Resident Evil 2/3 era. Angular low-poly mesh, visibly coarse pixelated 64-128px texture appearance, baked shadows, muted brown/grey palette, no modern photorealistic or glossy rendering. Disaster just began, intact furnishings. Subject: One single closed hotel wooden door with brown frame and brass knob on the right. Exact frontal view from slightly above, front faces screen bottom. Tight 3:5 portrait canvas. Entire door and frame. Single isolated object only, true transparent alpha background, no floor or ground shadow, no checkerboard pixels. The object should fill 95-99% of the canvas bounds in both dimensions; choose tight natural aspect ratio, not excessive square padding. Entire object visible. No UI, logos, text labels or watermark.",
+    "生成方式": "內建圖片生成／修邊"
+  },
+  {
+    "名稱": "door-open",
+    "尺寸": [
+      1230,
+      1278
+    ],
+    "模式": "RGBA",
+    "alpha": [
+      0,
+      255
+    ],
+    "主體比例": [
+      0.806,
+      0.993
+    ],
+    "角落alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "SHA256": "bc18368d8d751750ae4d4cbd65ef551c51d5cc5113c958522f16cb17879e680e",
+    "正式路徑": "assets/terrain/hotel-ps1/door-open.png",
+    "本次生成提示": "Use case: stylized-concept. Asset type: ZeroCase hotel game sprite, PS1 Resident Evil 2/3 era. Angular low-poly mesh, visibly coarse pixelated 64-128px texture appearance, baked shadows, muted brown/grey palette, no modern photorealistic or glossy rendering. Disaster just began, intact furnishings. Subject: One single open hotel wooden door, matching dark brown frame and brass knob, door panel swings inward to left, open passage is alpha transparent. Exact frontal view from slightly above. Tight near-square canvas, full frame and leaf. Single isolated object only, true transparent alpha background, no floor or ground shadow, no checkerboard pixels. The object should fill 95-99% of the canvas bounds in both dimensions; choose tight natural aspect ratio, not excessive square padding. Entire object visible. No UI, logos, text labels or watermark.",
+    "生成方式": "內建圖片生成／修邊"
+  },
+  {
+    "名稱": "powered-door",
+    "尺寸": [
+      1086,
+      1448
+    ],
+    "模式": "RGBA",
+    "alpha": [
+      0,
+      255
+    ],
+    "主體比例": [
+      0.833,
+      0.979
+    ],
+    "角落alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "SHA256": "84eadb5c409b2a93249c42292ac3e941e5e8a58ed9924b7e13cb848c9ec14c5c",
+    "正式路徑": "assets/terrain/hotel-ps1/powered-door.png",
+    "本次生成提示": "Use case: stylized-concept. Asset type: ZeroCase hotel game sprite, PS1 Resident Evil 2/3 era. Angular low-poly mesh, visibly coarse pixelated 64-128px texture appearance, baked shadows, muted brown/grey palette, no modern photorealistic or glossy rendering. Disaster just began, intact furnishings. Subject: One closed grey metal basement security door, full front facing viewer, electronic reader on right with dark unpowered indicator, small conduit and metal frame. Tight 3:4 portrait canvas. Recognizable powered access door, no readable text. Single isolated object only, true transparent alpha background, no floor or ground shadow, no checkerboard pixels. The object should fill 95-99% of the canvas bounds in both dimensions; choose tight natural aspect ratio, not excessive square padding. Entire object visible. No UI, logos, text labels or watermark.",
+    "生成方式": "內建圖片生成／修邊"
+  },
+  {
+    "名稱": "tile-wood",
+    "尺寸": [
+      1254,
+      1254
+    ],
+    "模式": "RGB",
+    "alpha": null,
+    "主體比例": [
+      1.0,
+      1.0
+    ],
+    "角落alpha": null,
+    "SHA256": "a7070e20420a0902b2042d491b2797a39dfbd8c75520dd01362c63f5e70dce1c",
+    "正式路徑": "assets/terrain/hotel-ps1/tile-wood.png",
+    "本次生成提示": "Use case: stylized-concept. Asset type: ZeroCase hotel game sprite, PS1 Resident Evil 2/3 era. Angular low-poly mesh, visibly coarse pixelated 64-128px texture appearance, baked shadows, muted brown/grey palette, no modern photorealistic or glossy rendering. Disaster just began, intact furnishings. Subject: Top-down hotel wooden plank floor texture, subdued brown, even lighting. Square seamless tile full bleed. Opaque texture fills EVERY pixel to all four edges, no border, no margins, no perspective room scene. No UI, logos, text labels or watermark.",
+    "生成方式": "內建圖片生成／修邊"
+  },
+  {
+    "名稱": "tile-tile",
+    "尺寸": [
+      1254,
+      1254
+    ],
+    "模式": "RGB",
+    "alpha": null,
+    "主體比例": [
+      1.0,
+      1.0
+    ],
+    "角落alpha": null,
+    "SHA256": "0da8779e0600b1b6766f259729c1b4d10ecfc8b98197d14a3f8f52fdf44f5d35",
+    "正式路徑": "assets/terrain/hotel-ps1/tile-tile.png",
+    "本次生成提示": "Use case: stylized-concept. Asset type: ZeroCase hotel game sprite, PS1 Resident Evil 2/3 era. Angular low-poly mesh, visibly coarse pixelated 64-128px texture appearance, baked shadows, muted brown/grey palette, no modern photorealistic or glossy rendering. Disaster just began, intact furnishings. Subject: Top-down grey cream bathroom ceramic floor square tiles, subtle grout and dirt, early disaster intact. Square seamless tile full bleed. Opaque texture fills EVERY pixel to all four edges, no border, no margins, no perspective room scene. No UI, logos, text labels or watermark.",
+    "生成方式": "內建圖片生成／修邊"
+  },
+  {
+    "名稱": "tile-concrete",
+    "尺寸": [
+      1254,
+      1254
+    ],
+    "模式": "RGB",
+    "alpha": null,
+    "主體比例": [
+      1.0,
+      1.0
+    ],
+    "角落alpha": null,
+    "SHA256": "e28ca245d5d1005d548bfa15c6cbcfb0928fb68c70749da229c042391cfb4760",
+    "正式路徑": "assets/terrain/hotel-ps1/tile-concrete.png",
+    "本次生成提示": "Use case: stylized-concept. Asset type: ZeroCase hotel game sprite, PS1 Resident Evil 2/3 era. Angular low-poly mesh, visibly coarse pixelated 64-128px texture appearance, baked shadows, muted brown/grey palette, no modern photorealistic or glossy rendering. Disaster just began, intact furnishings. Subject: Top-down grey concrete service corridor floor texture, fine old stains, intact. Square seamless tile full bleed. Opaque texture fills EVERY pixel to all four edges, no border, no margins, no perspective room scene. No UI, logos, text labels or watermark.",
+    "生成方式": "內建圖片生成／修邊"
+  },
+  {
+    "名稱": "tile-wall",
+    "尺寸": [
+      1254,
+      1254
+    ],
+    "模式": "RGB",
+    "alpha": null,
+    "主體比例": [
+      1.0,
+      1.0
+    ],
+    "角落alpha": null,
+    "SHA256": "46186ba568c7e3f15214d28c200b66aee273c0f975cea26db97bae5aec1365a8",
+    "正式路徑": "assets/terrain/hotel-ps1/tile-wall.png",
+    "本次生成提示": "Use case: stylized-concept. Asset type: ZeroCase hotel game sprite, PS1 Resident Evil 2/3 era. Angular low-poly mesh, visibly coarse pixelated 64-128px texture appearance, baked shadows, muted brown/grey palette, no modern photorealistic or glossy rendering. Disaster just began, intact furnishings. Subject: Hotel wall gameplay block texture from top-down perspective: completely filled dark grey plaster and brown wood trim surface, no floor margin, no empty area. Square full bleed. Opaque texture fills EVERY pixel to all four edges, no border, no margins, no perspective room scene. No UI, logos, text labels or watermark.",
+    "生成方式": "內建圖片生成／修邊"
+  },
+  {
+    "名稱": "tile-window",
+    "尺寸": [
+      1254,
+      1254
+    ],
+    "模式": "RGB",
+    "alpha": null,
+    "主體比例": [
+      1.0,
+      1.0
+    ],
+    "角落alpha": null,
+    "SHA256": "2f4f10aec24f4b985b84bf4c622a7aa0d1b248cbdca84dd7078ca41334069713",
+    "正式路徑": "assets/terrain/hotel-ps1/tile-window.png",
+    "本次生成提示": "Use case: stylized-concept. Asset type: ZeroCase hotel game sprite, PS1 Resident Evil 2/3 era. Angular low-poly mesh, visibly coarse pixelated 64-128px texture appearance, baked shadows, muted brown/grey palette, no modern photorealistic or glossy rendering. Disaster just began, intact furnishings. Subject: Hotel exterior wall gameplay block with inset dirty glass window feature, top-down style, surrounding wall fills entire square. No sky, no transparency. Square full bleed. Opaque texture fills EVERY pixel to all four edges, no border, no margins, no perspective room scene. No UI, logos, text labels or watermark.",
+    "生成方式": "內建圖片生成／修邊"
+  },
+  {
+    "名稱": "tile-void",
+    "尺寸": [
+      1254,
+      1254
+    ],
+    "模式": "RGB",
+    "alpha": null,
+    "主體比例": [
+      1.0,
+      1.0
+    ],
+    "角落alpha": null,
+    "SHA256": "60660ade4b1cfcfcc6c74ef7c7dcec6850a16c8178a6be77461b3706b081c6f4",
+    "正式路徑": "assets/terrain/hotel-ps1/tile-void.png",
+    "本次生成提示": "Use case: stylized-concept. Asset type: ZeroCase hotel game sprite, PS1 Resident Evil 2/3 era. Angular low-poly mesh, visibly coarse pixelated 64-128px texture appearance, baked shadows, muted brown/grey palette, no modern photorealistic or glossy rendering. Disaster just began, intact furnishings. Subject: Uniform very dark desaturated charcoal black void texture, subtle PS1 dithering, absolutely full square opacity. Opaque texture fills EVERY pixel to all four edges, no border, no margins, no perspective room scene. No UI, logos, text labels or watermark.",
+    "生成方式": "內建圖片生成／修邊"
+  }
+]

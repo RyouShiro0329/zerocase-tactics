@@ -1,0 +1,6 @@
+# 完成前審查
+原事件owner modular-core-v4透過clearCombatMenus預設清理，不新增路由。原Region與Terrain來源完整保持，結果overlay收起不會呼叫command清理，因此連續點選能維持。可用connector在showMapTransition前清理，沒有重複啟動視窗；locked點依原S.flags仍拒絕與保留互動。setCombatVisible確保換圖／退出／載入清除模式。原SW物件及schema17保持。
+
+19組直接回歸先紅後綠，含真實Region逐項領取／容量不足／重複點／收起後選下一物件；原必要回歸不能略過。原正確测试未改任何玩法斷言，48份來源僅現行版號同步。CSS／全部assets原SHA保持。
+
+未測試：Android、真實觸控與人工完整遊玩；無實體裝置及目標Chromium。喪屍腳步音效只建議拖步與鞋底磨地，不修改素材與聽覺規則。

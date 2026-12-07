@@ -1,0 +1,88 @@
+[
+  {
+    "項目": "原始詳情丟棄在左、使用在右",
+    "結果": "失敗",
+    "原因": "原始詳情按鈕順序"
+  },
+  {
+    "項目": "正式浮窗丟棄在左、使用在右",
+    "結果": "失敗",
+    "原因": "浮窗按鈕順序"
+  },
+  {
+    "項目": "探索複數選擇先關閉背包與詳情、不消耗",
+    "結果": "失敗",
+    "原因": "背包關閉\n\n'block' !== 'none'\n"
+  },
+  {
+    "項目": "探索複數選擇治療handInjury只消耗一次並播放補血聲",
+    "結果": "失敗",
+    "原因": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   'heal'\n- ]\n"
+  },
+  {
+    "項目": "探索複數選擇治療footInjury只消耗一次並播放補血聲",
+    "結果": "失敗",
+    "原因": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   'heal'\n- ]\n"
+  },
+  {
+    "項目": "戰鬥複數選擇先關閉背包與詳情、不消耗",
+    "結果": "失敗",
+    "原因": "背包關閉\n\n'block' !== 'none'\n"
+  },
+  {
+    "項目": "戰鬥複數選擇治療handInjury只消耗一次並播放補血聲",
+    "結果": "失敗",
+    "原因": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   'heal'\n- ]\n"
+  },
+  {
+    "項目": "戰鬥複數選擇治療footInjury只消耗一次並播放補血聲",
+    "結果": "失敗",
+    "原因": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   'heal'\n- ]\n"
+  },
+  {
+    "項目": "單一handInjury以splint成功處置播放一次補血聲",
+    "結果": "失敗",
+    "原因": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   'heal'\n- ]\n"
+  },
+  {
+    "項目": "單一handInjury以splint#1成功處置播放一次補血聲",
+    "結果": "失敗",
+    "原因": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   'heal'\n- ]\n"
+  },
+  {
+    "項目": "單一footInjury以splint成功處置播放一次補血聲",
+    "結果": "失敗",
+    "原因": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   'heal'\n- ]\n"
+  },
+  {
+    "項目": "單一footInjury以splint#1成功處置播放一次補血聲",
+    "結果": "失敗",
+    "原因": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   'heal'\n- ]\n"
+  },
+  {
+    "項目": "單一傷勢戰鬥使用沿原流程結算一次",
+    "結果": "失敗",
+    "原因": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   'heal'\n- ]\n"
+  },
+  {
+    "項目": "沒有傷勢不消耗、不播放醫療音效",
+    "結果": "通過"
+  },
+  {
+    "項目": "沒有夾板不開選擇、不消耗、不播音效",
+    "結果": "通過"
+  },
+  {
+    "項目": "選擇後道具歸零，拒絕處置與結算",
+    "結果": "通過"
+  },
+  {
+    "項目": "同一按鈕重複事件不重複消耗或播放",
+    "結果": "失敗",
+    "原因": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   'heal'\n- ]\n"
+  },
+  {
+    "項目": "繃帶保留原音效邊界、抗生素保留瓶裝藥聲",
+    "結果": "通過"
+  }
+]

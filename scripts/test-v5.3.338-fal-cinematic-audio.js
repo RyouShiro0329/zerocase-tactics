@@ -1,0 +1,25 @@
+#!/usr/bin/env node
+const zcExternal=require('./test-utils/external-source');
+'use strict';
+const fs=require('fs'),crypto=require('crypto'),assert=require('assert');
+const read=p=>zcExternal.readFile(p,'utf8'),sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+const registry=read('js/weapons/weapon-registry.js'),runtime=read('js/core/game-runtime.js'),cine=read('js/combat/cinematic-camera.js'),sfx=read('js/audio/fal-sfx.js');
+assert(registry.includes("assetKey:'fal',sfx:'fal'"),'FAL registry must own fal SFX');
+assert(cine.includes('async function cinematicFalBurst(e)'),'canonical cinematic FAL burst missing');
+assert(cine.includes('async function cinematicCurrentGun(e)'),'canonical firearm dispatcher missing');
+assert(cine.includes('if(isFal())return cinematicFalBurst(e);'),'canonical dispatcher must route FAL before Beretta fallback');
+assert(cine.includes("window.ZERO_CASE_WEAPON_REGISTRY.get('fal')"),'cinematic FAL must read FAL registry values');
+const falBody=cine.slice(cine.indexOf('async function cinematicFalBurst(e)'),cine.indexOf('async function cinematicCurrentGun(e)'));assert(falBody.includes('Math.min(Number(firearm.combat.burstSize)||3,Math.max(0,Number(S.ammo)||0))'),'canonical FAL must consume up to three actual rounds');assert(falBody.includes("ZERO_CASE_WEAPON_REGISTRY.hitChance(firearm.id,dist,'player',S)"),'canonical FAL must use registry hit table');assert(falBody.includes('for(let i=0;i<shots;i++)'),'canonical FAL must resolve the burst per round');assert(falBody.includes('firearm.combat.playerDamage.min')&&falBody.includes('firearm.combat.playerDamage.max'),'canonical FAL must roll registry damage per hit');assert(!falBody.includes("get('beretta92f')"),'canonical FAL must never read Beretta combat values');
+assert(cine.includes("window.playFalSfx('shot',.86)"),'cinematic FAL must play dedicated shot SFX per round');
+assert(runtime.includes("if(window.playFalSfx)window.playFalSfx('shot',.86)"),'fallback FAL must play dedicated shot SFX');
+assert(runtime.includes("else if(isFal()){if(window.playFalSfx)window.playFalSfx('reload',.9);}"),'FAL reload must not use Beretta reload SFX');
+const currentGunBody=cine.slice(cine.indexOf('async function cinematicCurrentGun(e)'),cine.indexOf('async function cinematicShotgun(e)'));assert(currentGunBody.includes('if(isFal())return cinematicFalBurst(e);'),'FAL route missing from current firearm dispatcher');assert(!/if\(isFal\(\)\)return cinematicGun\(e\)/.test(currentGunBody),'FAL must not fall through to pistol cinematic');
+const uris=[...sfx.matchAll(/(shot|reload):'(assets\/[^']+\.(?:mp3|wav))'/g)];assert.strictEqual(uris.length,2,'FAL SFX module must embed shot + reload');
+const map=Object.fromEntries(uris.map(m=>[m[1],zcExternal.mediaBuffer(m[2])]));
+assert.strictEqual(sha(map.shot),'600e63d5969c35cf3439a28f8ded40b092dd1318a7af56b6fee03467deb9cd23','embedded FAL shot bytes changed');
+assert.strictEqual(sha(map.reload),'f402a64af570cb02df3676b9baab613a4de424e5671e458109d8c9ef73a7a423','embedded FAL reload bytes changed');
+assert.strictEqual(sha(zcExternal.readFile('assets/audio/player/fal-shot.mp3')),'600e63d5969c35cf3439a28f8ded40b092dd1318a7af56b6fee03467deb9cd23','preserved FAL shot asset changed');
+assert.strictEqual(sha(zcExternal.readFile('assets/audio/player/fal-reload.wav')),'f402a64af570cb02df3676b9baab613a4de424e5671e458109d8c9ef73a7a423','preserved FAL reload asset changed');
+const cfg=JSON.parse(read('build/standalone-modules.json'));assert.strictEqual(cfg.version,'5.12.1');assert.strictEqual(cfg.modules.length,85);assert(cfg.modules.includes('js/audio/fal-sfx.js'));
+const html=read('index.html');assert(html.includes('src="js/audio/fal-sfx.js?v=5.12.1"'),'standalone missing FAL SFX module');assert(html.includes('async function cinematicFalBurst(e)'),'standalone missing cinematic FAL burst');
+console.log('PASS v5.3.359 FAL canonical burst + dedicated user-provided shot/reload SFX');

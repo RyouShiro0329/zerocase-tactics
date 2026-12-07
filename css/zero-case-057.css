@@ -1,0 +1,11 @@
+
+/* v3.17: modal and audio reliability fixes. */
+#inventoryModal{display:none!important;position:fixed!important;inset:0!important;z-index:10000!important;pointer-events:auto!important;}
+/* v5.3.133 — status modal visibility fix: the status window is a real fixed overlay.
+   It must not inherit the legacy .inventoryModal hidden rule. */
+#statusModal{display:none!important;position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;box-sizing:border-box!important;z-index:10001!important;pointer-events:auto!important;overflow:auto!important;padding:18px 12px!important;background:rgba(0,0,0,.86)!important;backdrop-filter:blur(3px)!important;align-items:flex-start!important;justify-content:center!important;}
+#statusModal.status-open{display:flex!important;}
+#statusModal.status-open .inventory-panel{width:min(850px,100%)!important;max-height:calc(100dvh - 36px)!important;overflow:auto!important;box-sizing:border-box!important;}
+
+#inventoryModal[style*="display: block"]{display:block!important;}
+#inventoryModal .inventory-panel{position:relative;z-index:5001;}

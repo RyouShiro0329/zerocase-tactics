@@ -1,0 +1,8 @@
+const zcExternal=require('./test-utils/external-source');
+const assert=require('assert');const fs=require('fs');const vm=require('vm');
+const registry=fs.readFileSync('js/enemies/enemy-registry.js','utf8');const ctx={window:{},console};vm.createContext(ctx);vm.runInContext(registry,ctx);const api=ctx.window.ZERO_CASE_ENEMY_REGISTRY;
+assert.strictEqual(api.version,'5.12.1');const e=api.create('harvester',1),p=api.profile('harvester');assert.strictEqual(e.name,'收割者');assert.strictEqual(e.hp,150);assert.strictEqual(e.maxHp,150);assert.strictEqual(e.damageMin,25);assert.strictEqual(e.damageMax,35);assert.strictEqual(p.rangedRange,3);assert.strictEqual(p.guaranteedInjury,true);assert.strictEqual(p.bloodFrenzy,true);assert.strictEqual(p.infectionCarrier,false);assert.strictEqual(p.actionsPerTurn,undefined);assert(api.spawnPools.zombie.includes('harvester'));assert(zcExternal.isImage(e.image));assert.strictEqual(p.gridClass,'harvesterUnit');
+const ai=fs.readFileSync('js/combat/cinematic-camera.js','utf8');assert(ai.includes('canSpecialRanged'));assert(ai.includes('enemyProfile.guaranteedInjury'));assert(ai.includes('forceRandomInjury'));assert(ai.includes('profile.bloodFrenzy'));assert(ai.includes('hasNegativeStatus'));assert(ai.includes('action>0&&profile.bloodFrenzy'));
+const status=fs.readFileSync('js/status/status-system-v1.js','utf8');assert(status.includes('function forceRandomInjury'));assert(status.includes('function hasNegativeStatus(){return activeList().length>0;}'));
+const terrain=fs.readFileSync('js/terrain/terrain-assets.js','utf8');assert(terrain.includes('enemyUnit.harvesterUnit img'));
+console.log('v5.3.214 harvester regression: PASS');

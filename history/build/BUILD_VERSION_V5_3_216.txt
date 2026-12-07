@@ -1,0 +1,3 @@
+ZeroCase_v5.3.216
+Base: ZeroCase_v5.3.215
+Change: first human tactical AI pass; human enemies value weapon distance, nearby cover and high ground before attacking or advancing.

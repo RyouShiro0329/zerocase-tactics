@@ -1,0 +1,7 @@
+
+.inventoryModal{display:none!important}
+#statusModal,#equipmentModal,#inventoryModal{display:none}
+#statusModal,#inventoryModal{z-index:10000!important}
+#statusModal[style*="block"],#equipmentModal[style*="block"],#inventoryModal[style*="block"]{display:block!important;z-index:10000!important}
+.save-card{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.save-card button{background:linear-gradient(180deg,#292a26,#0d0e0c)!important;color:#ddd8cb!important;border:1px solid #555248!important;border-radius:3px;padding:12px 16px;font-weight:800}

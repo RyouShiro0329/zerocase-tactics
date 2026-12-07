@@ -1,0 +1,23 @@
+#!/usr/bin/env node
+const zcExternal=require('./test-utils/external-source');
+'use strict';
+const assert=require('assert'),fs=require('fs'),vm=require('vm');
+const wcode=fs.readFileSync('js/weapons/weapon-registry.js','utf8'),ecode=fs.readFileSync('js/enemies/enemy-registry.js','utf8');
+const ctx={window:{},console};vm.createContext(ctx);vm.runInContext(wcode,ctx);vm.runInContext(ecode,ctx);
+const W=ctx.window.ZERO_CASE_WEAPON_REGISTRY,E=ctx.window.ZERO_CASE_ENEMY_REGISTRY;
+assert.strictEqual(E.version,'5.12.1');
+const knife=E.create('knife',1),pistol=E.create('pistol',2),shotgun=E.create('shotgun',3),hunter=E.create('oldhunter',4);
+assert.deepStrictEqual([knife.name,knife.hp,knife.damageMin,knife.damageMax,knife.weaponLabel],['割喉者',80,30,40,'獵刀／生存刀']);
+assert.strictEqual(E.profile('knife').onMeleeHit.bleedingChance,1);assert.strictEqual(E.profile('knife').doubleDamageVsNegativeStatus,true);
+assert.deepStrictEqual([pistol.name,pistol.hp,pistol.damageMin,pistol.damageMax,pistol.enemyAmmo],['快槍手',50,30,40,6]);
+assert.strictEqual(W.range('sw_model10'),5);assert.deepStrictEqual([1,2,3,4,5].map(d=>W.hitChance('sw_model10',d,'enemy')),[.80,.75,.70,.65,.55]);assert.strictEqual(E.profile('pistol').quickDraw.secondShotPenalty,.15);
+assert.deepStrictEqual([shotgun.name,shotgun.hp,shotgun.damageMin,shotgun.damageMax,shotgun.enemyAmmo],['索命客',90,12,18,1]);
+assert.strictEqual(W.range('hr_topper88'),4);assert.strictEqual(W.get('hr_topper88').combat.pellets,8);assert.deepStrictEqual([1,2,3,4].map(d=>W.hitChance('hr_topper88',d,'enemy')),[.85,.70,.65,.60]);assert.strictEqual(E.profile('shotgun').injuryChance,.25);
+assert.deepStrictEqual([hunter.name,hunter.hp,hunter.damageMin,hunter.damageMax,hunter.enemyAmmo],['老獵人',50,50,60,5]);
+assert.strictEqual(W.range('win_model70'),7);assert.deepStrictEqual([1,2,3,4,5,6,7].map(d=>W.hitChance('win_model70',d,'enemy')),[.50,.55,.60,.65,.70,.75,.80]);assert.strictEqual(E.profile('oldhunter').quickReloadChance,.35);assert(E.spawnPools.human.includes('oldhunter'));
+for(const e of [knife,pistol,shotgun,hunter])assert(zcExternal.isImage(e.image));
+for(const f of ['assets/enemies/knife/throatcutter.png','assets/enemies/pistol/quickdraw.png','assets/enemies/shotgun/collector.png','assets/enemies/oldhunter/old_hunter.png'])assert(fs.existsSync(f));
+const ai=fs.readFileSync('js/combat/cinematic-camera.js','utf8'),status=fs.readFileSync('js/status/status-system-v1.js','utf8');
+for(const token of ["firearm?.id==='sw_model10'","firearm?.id==='hr_topper88'","firearm?.id==='win_model70'",'hadNegativeStatus','injuryChance'])assert(ai.includes(token),token);
+assert(status.includes("sourceLabel='收割者'"));
+console.log('v5.3.222 armed raiders regression: PASS');

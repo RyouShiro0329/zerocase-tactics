@@ -1,0 +1,20 @@
+const fs=require('fs');
+function ok(x,m){if(!x)throw new Error(m)}
+const rt=fs.readFileSync('js/core/game-runtime.js','utf8');
+const cine=fs.readFileSync('js/combat/cinematic-camera.js','utf8');
+const sfx=fs.readFileSync('js/audio/mp5-sfx.js','utf8');
+const sm=JSON.parse(fs.readFileSync('build/standalone-modules.json','utf8'));
+ok(/shot:'assets\/[^']+\.mp3'/.test(sfx),'MP5 shot embedded');
+ok(/reload:'assets\/[^']+\.mp3'/.test(sfx),'MP5 reload embedded');
+ok(/casing:'assets\/[^']+\.mp3'/.test(sfx),'MP5 casing embedded');
+ok(rt.includes("playMp5Sfx('shot',.92)"),'burst uses MP5 shot');
+ok(rt.includes("playMp5Sfx('casing',.42"),'fallback burst schedules casing');
+ok(cine.includes("playMp5Sfx('shot',.92"),'cinematic burst uses MP5 shot');
+ok(cine.includes("playMp5Sfx('casing',.42"),'cinematic burst schedules casing');
+ok(rt.includes("if(isMp5()){if(window.playMp5Sfx)window.playMp5Sfx('reload',.9)"),'combat reload uses MP5 reload');
+ok(rt.includes("if(weapon.id==='mp5'){if(window.playMp5Sfx)window.playMp5Sfx('reload',.9)"),'inventory reload uses MP5 reload');
+ok(sm.modules.includes('js/audio/mp5-sfx.js'),'standalone includes MP5 SFX module');
+ok(fs.existsSync('assets/audio/player/mp5/mp5-shot.mp3'),'shot asset exists');
+ok(fs.existsSync('assets/audio/player/mp5/mp5-reload.mp3'),'reload asset exists');
+ok(fs.existsSync('assets/audio/player/mp5/9mm-casing.mp3'),'casing asset exists');
+console.log('v5.3.359 MP5 audio regression: PASS');

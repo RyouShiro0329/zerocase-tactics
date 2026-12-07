@@ -1,0 +1,12 @@
+{
+  "finding": "完整差異稽核遇到非ZIP成員的環境複製暫存；未當作正式內容或新母檔。",
+  "temporary_files": [
+    {
+      "path": "assets/materials/.fuel.png.BdnSOX",
+      "size": 1835008,
+      "sha256": "808feeeccf010a15a5aacf9c048604702deafec3bd7f6bc256399538c6065fdf",
+      "in_formal_zip": false
+    }
+  ],
+  "correction": "記錄後僅移除非正式暫存；再逐檔對同一正式ZIP驗證全部2278成員，以下母檔基準直接取ZIP成員而非掃描暫存檔。"
+}

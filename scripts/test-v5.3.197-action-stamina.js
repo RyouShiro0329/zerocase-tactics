@@ -1,0 +1,24 @@
+#!/usr/bin/env node
+const zcExternal=require('./test-utils/external-source');
+'use strict';
+const assert=require('assert'),fs=require('fs'),path=require('path'),vm=require('vm');
+const root=path.resolve(__dirname,'..'),read=file=>zcExternal.readFile(path.join(root,file),'utf8');
+const context={window:{}};context.window.window=context.window;vm.createContext(context);vm.runInContext(read('js/combat/player-action-system.js'),context,{filename:'player-action-system.js'});
+const api=context.window.ZERO_CASE_PLAYER_ACTIONS;
+assert(api);assert.strictEqual(api.owner,'js/combat/player-action-system.js');assert.strictEqual(api.DEFAULT_AP,2);assert.strictEqual(api.DEFAULT_STAMINA,100);
+const state={fear:90,battery:1,maxBattery:30,cells:4};api.normalize(state,{resetLegacyStamina:true});
+assert.deepStrictEqual(JSON.parse(JSON.stringify(state)),{maxStamina:100,stamina:100,maxActionPoints:2,actionPoints:2});
+let result=api.consume(state);assert.strictEqual(result.remaining,1);assert.strictEqual(result.ended,false);assert.strictEqual(state.actionsTaken,1);
+result=api.consume(state);assert.strictEqual(result.remaining,0);assert.strictEqual(result.ended,true);assert.strictEqual(api.consume(state).ok,false);
+api.beginPlayerTurn(state);assert.strictEqual(state.actionPoints,2);
+state.stamina=50;result=api.catchBreath(state);assert.strictEqual(result.ok,true);assert.strictEqual(result.restored,20);assert.strictEqual(state.stamina,70);assert.strictEqual(state.actionPoints,1);
+result=api.catchBreath(state);assert.strictEqual(result.ok,true);assert.strictEqual(state.stamina,90);assert.strictEqual(state.actionPoints,0);
+api.beginPlayerTurn(state);state.stamina=100;assert.strictEqual(api.catchBreath(state).reason,'full');assert.strictEqual(state.actionPoints,2);
+state.stamina=95;assert.strictEqual(api.restoreVictory(state),5);assert.strictEqual(state.stamina,100);
+const runtime=read('js/core/game-runtime.js'),items=read('js/items/item-registry.js'),html=read('index.html');
+for(const legacy of ['S.fear','S.battery','S.cells'])assert(!runtime.includes(legacy),'runtime 仍含舊欄位 '+legacy);
+assert(!items.includes("cell:{id:'cell'"),'電池道具定義仍存在');assert(!items.includes("lootItem('cell'"),'電池掉落仍存在');
+assert(!html.includes('data-zc-value="cell"'),'standalone HTML 仍有電池列');assert(html.includes('id="staminaTxt"'));assert(html.includes('id="actionTxt"'));
+assert(runtime.includes('["playerCatchBreath","喘息（體力 +20）"]'));assert(runtime.includes('["playerEndTurn","提前結束回合"]'));
+const owners=JSON.parse(read('build/runtime-owners.json'));assert.strictEqual(owners.criticalApis.ZERO_CASE_PLAYER_ACTIONS,'js/combat/player-action-system.js');
+console.log('v5.3.197 action/stamina OK: AP lifecycle, catch breath, victory cap, legacy removal, owner and UI');

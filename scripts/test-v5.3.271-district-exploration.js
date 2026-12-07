@@ -1,0 +1,10 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+global.window=global;window.S={materials:{},regionState:{activeTheme:'district',activeNode:'district_street',nodes:{district_street:{investigated:{}}},unlockedThemes:{hotel:true,district:true},layoutVersion:231}};
+vm.runInThisContext(fs.readFileSync('js/crafting/material-registry.js','utf8'));
+vm.runInThisContext(fs.readFileSync('js/crafting/material-source-registry.js','utf8'));
+assert.deepStrictEqual([...ZERO_CASE_MATERIAL_SOURCES.identity('district')],['cloth','metal_parts']);
+let r=ZERO_CASE_MATERIAL_SOURCES.collect('district_toolbox',S);assert(r.ok);assert.strictEqual(S.materials.metal_parts,1);
+r=ZERO_CASE_MATERIAL_SOURCES.collect('district_textiles',S);assert(r.ok);assert.strictEqual(S.materials.cloth,1);
+const region=fs.readFileSync('js/exploration/region-system.js','utf8');
+const save=fs.readFileSync('js/save/save-system.js','utf8');assert(save.includes('const CURRENT_SCHEMA=17'));
+console.log('v5.3.282 district exploration OK');

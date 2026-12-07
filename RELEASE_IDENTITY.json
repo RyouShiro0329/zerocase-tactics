@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "project": "ZeroCase",
+  "version": "5.12.1",
+  "build": 453,
+  "released_at": "2026-10-29T02:19:44+08:00",
+  "timezone": "Asia/Taipei",
+  "parent": {
+    "version": "5.12.0",
+    "build": 452,
+    "zip": "ZeroCase_v5.12.0.zip",
+    "sha256": "5dfb89bf8bd35cf45f0d08ac205afc05c91f6db691704814314384c97417e362",
+    "size_bytes": 177866158
+  },
+  "release": {
+    "zip": "ZeroCase_v5.12.1.zip",
+    "sha256_location": "final_delivery_report"
+  }
+}

@@ -1,0 +1,2 @@
+ZeroCase_v5.3.257
+Investigation connector audio dispatch fix.

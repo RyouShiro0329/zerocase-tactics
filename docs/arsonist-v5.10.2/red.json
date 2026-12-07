@@ -1,0 +1,84 @@
+[
+  {
+    "項目": "已預警格固定，躲開後只完成一次，不再重丟舊目擊位置",
+    "結果": "失敗",
+    "原因": "43 == null"
+  },
+  {
+    "項目": "隊友當輪通報可越低障礙支援看不見的目標",
+    "結果": "通過"
+  },
+  {
+    "項目": "排序較晚隊友的上一輪新通報仍能支援，兩輪前情報不得重投",
+    "結果": "失敗",
+    "原因": "43 == null"
+  },
+  {
+    "項目": "舊通報缺時間與聲響不提供新投擲授權",
+    "結果": "失敗",
+    "原因": "43 == undefined"
+  },
+  {
+    "項目": "仍由實際收到的位置瞄準，不讀隱藏玩家新位置",
+    "結果": "通過"
+  },
+  {
+    "項目": "通報目標超過射程不投，貼身仍沿原小刀流程",
+    "結果": "通過"
+  },
+  {
+    "項目": "牆壁／建築／關閉房門阻擋新通報投擲",
+    "結果": "失敗",
+    "原因": "43 == undefined"
+  },
+  {
+    "項目": "預警後房門關閉會取消未丟出瓶子，沒有音效與傷害",
+    "結果": "失敗",
+    "原因": "Expected values to be loosely deep-equal:\n\n[\n  43\n]\n\nshould loosely deep-equal\n\n[]"
+  },
+  {
+    "項目": "Terrain斜角不穿牆，高地不越基地牆，沙包與低障礙可越",
+    "結果": "失敗",
+    "原因": "'undefined' == 'function'"
+  },
+  {
+    "項目": "矩形地圖與開門通道合法，關門後阻擋",
+    "結果": "失敗",
+    "原因": "t.canThrow is not a function"
+  },
+  {
+    "項目": "簡短瞄準提示，動畫不重複播報，實際傷害紀錄保留",
+    "結果": "失敗",
+    "原因": "The expression evaluated to a falsy value:\n\n  assert(c.logs.some(s=>s.replace(/<[^>]+>/g,'')==='縱火客瞄準了你的位置。'))\n"
+  },
+  {
+    "項目": "正式外部WAV沿原音量與靜音設定，音量0不播",
+    "結果": "失敗",
+    "原因": "The expression evaluated to a falsy value:\n\n  assert(a&&a.started)\n"
+  },
+  {
+    "項目": "退出／換圖／死亡停止尾音；施放者死亡不影響已投出音效",
+    "結果": "失敗",
+    "原因": "The expression evaluated to a falsy value:\n\n  assert(s)\n"
+  },
+  {
+    "項目": "播放失敗只讓聲音失敗，handle仍可取消",
+    "結果": "失敗",
+    "原因": "Cannot read properties of undefined (reading 'started')"
+  },
+  {
+    "項目": "實際投擲動畫等點燃後才飛行，碎裂同步impact，預警不播",
+    "結果": "失敗",
+    "原因": "The expression evaluated to a falsy value:\n\n  assert(events.some(x=>x[0]==='wait'&&x[1]===1100))\n"
+  },
+  {
+    "項目": "確認版精確分割成兩WAV，後段原bytes保持，原始三音檔完整留存",
+    "結果": "失敗",
+    "原因": "Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/wave.py\", line 649, in open\n    return Wave_read(f)\n           ^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/wave.py\", line 282, in __init__\n    f = builtins.open(f, 'rb')\n        ^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/531241b31cc3/baseline-arsonist-20261010/docs/arsonist-v5.10.2/source-audio/confirmed-preview.wav'\n"
+  },
+  {
+    "項目": "音訊啟動逾時有限取消，不阻塞投擲",
+    "結果": "失敗",
+    "原因": "'卡住' == false"
+  }
+]

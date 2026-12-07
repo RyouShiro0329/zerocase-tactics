@@ -1,0 +1,318 @@
+{
+  "修改": {
+    "CURRENT_HANDOFF.md": {
+      "之前": "b5b915e10584dab9d59578871b2f1d751c26569119f4c8f4fa92edf0f2d92995",
+      "之後": "72a2e968a075106e95f21eabc4b5c95f9805eabf2cca7d37b500e78e460ca537"
+    },
+    "index.html": {
+      "之前": "d20981688cbf6633fc2ff8d22edc26ebcd81ebc134de3ae3df238b4c90fdee05",
+      "之後": "49b708ceb8cbadd66e29cee75b442861cf64ae8b589981760b7ebd79901a4530"
+    },
+    "RELEASE_IDENTITY.json": {
+      "之前": "f98b800d586d6600c4b05abbb4d9222bf0a4c533938f7ac473657cdffeee7f1d",
+      "之後": "1e9fda51016a493347b54f78f7cb94ffe6792222334c6e5f85cd879cecfd71d8"
+    },
+    "ARCHITECTURE.md": {
+      "之前": "913c3cd05b98f332d53cf3c77881ced343d64b3c31634c26e642050df9f8dd16",
+      "之後": "0c81c0a9a1e947a521b8600d594bc22b752779358ebbec87c84bb18f67ea90f9"
+    },
+    "DEVELOPMENT_RULES.md": {
+      "之前": "02cc08754c5a844329e7c58e5873a9035f4cff6d929f843e8ac3a871a8c1ee3c",
+      "之後": "9752e4f0be0db0db41fcefb84ee0db72416957c73b79c44a9449628074d783de"
+    },
+    "scripts/test-v5.3.324-police-weapon-shop-reloading-press.js": {
+      "之前": "e03be02e6d82e1862c06baefba21c71510143665d82cc24ef6a7ad77a21566c1",
+      "之後": "3b069e7de98f369ea776e1c75cd1af6e42526765195991193acaf9ba3dd51af8"
+    },
+    "scripts/test-v5.3.266-crafting-safehouse-contract.js": {
+      "之前": "7caa4be8ff409d7d53b781f96e6a71fca589b60e9a4b599961363c7d6981150d",
+      "之後": "4a46a5b7d765c44ea6eca8385e41dcc097bb8f3b35b2d7f9036015a3cdba5dc7"
+    },
+    "scripts/test-v5.3.338-fal-cinematic-audio.js": {
+      "之前": "a572d29ca106a89510a94369f61be03c6277dd71531b28a64ee774a67d306ebf",
+      "之後": "e1d3383398bb470a6eb96f9561f50f2cc56da5b24997f94a1c52cc5223e46a41"
+    },
+    "scripts/test-v5.3.320-save-export-import.js": {
+      "之前": "61a9e45e7c58ccc5682e8ac8f8f9808098f1d2674035fd8c5c54477904a5c8d6",
+      "之後": "ac103153f347736a580a0a84d45e537e36d30d54e04153b3c14cb8138b3eb0cb"
+    },
+    "scripts/test-v5.3.322-safehouse-key-equipment.js": {
+      "之前": "1aeb50a29c71ffa3be026e255b9233e06db162b30eb12a3bd8031225d12f994f",
+      "之後": "b9b246664b74f2f25b3a6f0d7b1dbccf8573d85ba9776e5064242b32e9687925"
+    },
+    "scripts/test-v5.3.199-runtime-health-item-registry.js": {
+      "之前": "38e76de996dd204ce25fde68fd5f0d3c1cae53a4cba526f8b47e6d1f9ab78a35",
+      "之後": "4a623141f61a839fd36fcf21db08090eb9daf91d8ca759e42f73f102253bb44a"
+    },
+    "scripts/test-v5.3.331-mp5-short-projectile.js": {
+      "之前": "481afd579e33e1daa2017431339bba9618275b48dc8db3bb1d61f9a27693f35c",
+      "之後": "24438e65166cd9e0f735a72ae9390f2f39a4eb91aa73072c61feb18fbc64fee5"
+    },
+    "scripts/test-v5.3.237-release-layout.js": {
+      "之前": "0ca30840e3f2cf696a58dc2d34a9b43c868ff87cfbacfa1525feb1953c7bbd0d",
+      "之後": "7458f642e3b8d608fb9055f94ebebaf88c5e9e8e9680f11011d3c0f73553760e"
+    },
+    "scripts/test-v5.3.196-item-registry.js": {
+      "之前": "57621df2616133893ce1c6b191ecc1de7801f8f2f589bf25623e7d3e3d28d46d",
+      "之後": "82be6aad5f168c3848f23543aa6800d24d7f2dcef73a0649bd6b047a0e0142e5"
+    },
+    "scripts/test-v5.3.218-human-coordination.js": {
+      "之前": "0c4994a107e455e8ecb7e3100ac6a4a14626a74c6fc620b0f484ba32255b06a7",
+      "之後": "76110be1a5fb2aa72ce76b99e392e08a7a98517b98029f3f45e7f0939d0cfd62"
+    },
+    "scripts/test-v5.3.211-devourer-armor.js": {
+      "之前": "75de0a196892278de895ae003ec3dd61b8081a838cc9b54ac307b76c1ef2acc0",
+      "之後": "52a794689f7131649f2d45b124ebf4f3ff3357bf63c6d469b2d2c7d828715f2c"
+    },
+    "scripts/test-v5.3.325-mp5.js": {
+      "之前": "7eed7da8062c08dbedb65a9379a9b347a6115af452a000362d6c22cbcb2981a4",
+      "之後": "ef83f7e3aca321e5020abb7b3b442ddfe3ef11544681c12c36072edc795273d3"
+    },
+    "scripts/test-v5.3.321-ui-cleanup-settings-save.js": {
+      "之前": "1e986468c5f8bbe1a39fd36b79575fc75e8172c9c7b13667dfcfd8f2172400ef",
+      "之後": "b7550c65f4f86282850842af0f63e147f49e2e84114c3d4bdf1b401c739ec2de"
+    },
+    "scripts/test-v5.3.195-enemy-registry.js": {
+      "之前": "60b19361371c00cf9d84f908260edb1908db3c25a88b8e8d64fa73e7c4840125",
+      "之後": "926f9d454fa60818d5862436386ca9d91c2d5304b587397d77421cc00b22c937"
+    },
+    "scripts/test-v5.8.2-hotel-labels-pickup-facing.js": {
+      "之前": "b75fdba9a5c97e393474ac42904dcb2a71f400cd1d09509ca62abc5a6698d0e3",
+      "之後": "cce32edfec291a19ee715a4dc58bf4f81e8f692d20cb940932290b569911e008"
+    },
+    "scripts/test-v5.3.284-quick-test.js": {
+      "之前": "4d6d34d7baafae8874481512708eaadd441fd2d964d7408c15d976e4ef1b3d55",
+      "之後": "2ff8dafd0dbede5af469d607fc656fb8ff655e46e8fe962b6185dfb03bc85535"
+    },
+    "scripts/test-v5.3.208-breacher.js": {
+      "之前": "91b3169c229eab167885202ce729301428d23cd7f14b25d2b143c048a30b59d2",
+      "之後": "926e6dff5b8799a14d4d695748c0581087ab3cb25973db0377361e812fce76d0"
+    },
+    "scripts/test-v5.3.209-breacher-armor.js": {
+      "之前": "1b6fd5d04fbb0d6ab64b75dda649cc1b7f23664c4169da2d42faff1c97e04dd6",
+      "之後": "3df6adb2a83ae62579d6d63782ca5cde9a904925176b6870694342f42ad580f9"
+    },
+    "scripts/test-v5.3.228-encounter-lore-cleanup.js": {
+      "之前": "98f7904d8aacbdbd80df9eecf07c09bfc5e969c42eafb207f09cf525f2f0996b",
+      "之後": "ad8c835fb5fc5d08d595aa6f53bc56b52743c3b726d9757fd817453626c8176c"
+    },
+    "scripts/test-v5.3.207-predator.js": {
+      "之前": "0662c5e8100a7930e6060b48e371665ba9f4cc071227b273721440244a2de4b1",
+      "之後": "914954060ba90d5aa34b0a18f6c644cf2f0136acf3c121af5a60ec58b90a6bff"
+    },
+    "scripts/test-v5.3.212-devourer-tank.js": {
+      "之前": "84b798448d75b70cf0aca3c8647686aeb6d066756cd991f1e16dd352556862aa",
+      "之後": "e07979105bc7593273f835320278682b3dd79650af12a025792e5d8af986b361"
+    },
+    "scripts/test-v5.3.242-exploration-viewport.js": {
+      "之前": "502a1ba5cb0b9d731d77ae9e7fc0211500f0c5693707042102feef3b19674b3c",
+      "之後": "b892d1858f8e9398e56b42e5fa639595381b2d9a0dca1362a807edf04fe82253"
+    },
+    "scripts/test-v5.10.11-hotel-ps1.js": {
+      "之前": "5084395b3d0f0038b327d09df31354bc7cd1c4329a26f43af1543de94eca754f",
+      "之後": "92dcb7de15d1b2ee1f6a92b7e624d461181d6bc88c0dac4cf907f97e15435a34"
+    },
+    "scripts/test-v5.3.210-devourer.js": {
+      "之前": "101eab18d918c1ab7fea139ee539510b69cf69286abea937de16d158d005cb06",
+      "之後": "d1d6ae17eb0836cb2aaa95e3e32fd7e2159a6759399b3ab8d8c804ff49c6f6dd"
+    },
+    "scripts/test-v5.3.215-incubator-asset-text.js": {
+      "之前": "faf7ed4155f45fd21c4edeb6264c029567a5b94fe1aabfdb47a4529631d04ee7",
+      "之後": "ee3afb9927d70242384f8e3fa6a3b416795aa0a77516636efbd3565ab8b8c5b4"
+    },
+    "scripts/test-v5.3.214-incubator.js": {
+      "之前": "ee75ed5883c0e40679f06f5ed75e83cb4b0c468bcd361414844f20f826aab32f",
+      "之後": "acc913f4d70aba0acb721c6350740496a378a5a7f978740891fbb079ec4609eb"
+    },
+    "scripts/test-v5.3.224-encounter-confirm.js": {
+      "之前": "9abeb270c524a50f7e40c4d75279b6e3e7dadde3a240136bddaf97c2ee0dbf4d",
+      "之後": "ee23c10a89ba4e03059d23930ee09b3bc13e02b161cbfde38e5890068e7c152c"
+    },
+    "scripts/test-v5.3.296-medical-items.js": {
+      "之前": "2922b9fc12243534a3c9750e34f317d8f2978cf625a593c9153fc56ecf7cf84c",
+      "之後": "8ae2f5ae3aa89bc73a44f5a864426c7e99e822142f05ff8952bdc71ce1cc505c"
+    },
+    "scripts/test-v5.3.227-encounter-lore.js": {
+      "之前": "afbceeb0a1557639e47b42b2729e16ad53fdbb39e06bc9b21f551225cc213ec4",
+      "之後": "1768e8df72ae69d8411f38facdf19b1006a65cc9a4471542e3ee81cabc113910"
+    },
+    "scripts/test-v5.3.370-medical-resource-inventory.js": {
+      "之前": "0c7e8490e93e32387d06ea6657c2803d0a88278f9745d484f3388afcd76a5e2b",
+      "之後": "51c1b056e941292bd1aeedda33178e271e844e66928130653a041470a751c6a5"
+    },
+    "scripts/test-v5.3.341-fal-vfx-runtime-audio.js": {
+      "之前": "0c524d3c269df5f5e0c0837ba45c29ce9d7de370a7e71329705ef601c67c72cf",
+      "之後": "b3ec836fbed8ea251f263ac31de4781f8e02c916d48f8f10020ef501c0ccf94e"
+    },
+    "scripts/test-v5.3.352-backup-retirement.js": {
+      "之前": "410cb7159563db0d8d2660d33fe4b20a4b9d2b9729c1204bc5e154b784a0b509",
+      "之後": "a644491d22712cd8f5dcad5a67c9bae8edbeee7fa806ac368f710229aa407e47"
+    },
+    "scripts/test-v5.3.194-weapon-registry.js": {
+      "之前": "5d9866977645603c4c6de0d1020c43fbf46c114da064dbb6925a1ea34175699e",
+      "之後": "a79192fe2de567210dd2420e14d794e1e33713f935ecf353eecaa5007a6596dc"
+    },
+    "scripts/test-v5.3.216-human-tactics.js": {
+      "之前": "e049aa0f2cd083e485c03538fc96e56d7bfc56ee2b22b910834c78c7f6164d95",
+      "之後": "f558c8331b5f47346e85b8a71d1222c74f2db3e529d740221e3c09075c153b82"
+    },
+    "scripts/test-v5.3.323-ammo-crafting-tier.js": {
+      "之前": "797323f690056dbf7b7d0dcac9581a7f2b99fbd694767f1516fc1d16529c85d5",
+      "之後": "535d3e77ba9e809171a646cbcdcf25da0027bbd79f01cdaf47c9edd369662e8a"
+    },
+    "scripts/test-v5.3.340-fal-dedicated-vfx.js": {
+      "之前": "073c12f3d845f39dc1654cbf5a70ae8ffed82966018eac8605d66a01f626d781",
+      "之後": "486767dc03eb20a102a4678f3e8b1d52980b5a78249a9214665507bbed9d23fe"
+    },
+    "scripts/test-v5.3.213-harvester.js": {
+      "之前": "9507d057ea013992c74dd30f0916cdfdbdb22fc3172d9ef4a7d4ff8e4f4dc704",
+      "之後": "b7be4228df0e7c742e2a6efaac4242fd5a4cfa994216421082814fdc5fff3dc0"
+    },
+    "scripts/test-v5.3.217-human-survival.js": {
+      "之前": "7de69293f5cba67c06624d83d95136a5fe0ac78be492a131f1b9013b726ab0a7",
+      "之後": "8c6b86d096a280bad183c611a485c8ae86e034da3e356fa511e1c41b3478024a"
+    },
+    "scripts/test-v5.3.319-save-slots.js": {
+      "之前": "2807bd1ebcab6e445056c508c0bc1c4708ea2b6759a101100eb12de64ec3fdb8",
+      "之後": "e48a82bad30db164e9555e8a7ed9d40dd9bcaea43d8c6be0db7cacc8c45a3153"
+    },
+    "scripts/test-v5.3.222-armed-raiders.js": {
+      "之前": "3a6d48cb52215e6629a43158b74a885b49ce4b9172435c5162c73fd6042e2955",
+      "之後": "89de53af2d2e4e1ca9325e23161de3ade6c12059781e8c78942d6d74e1348b8f"
+    },
+    "build/runtime-owners.json": {
+      "之前": "6c09605edae8c93674a83204444e643b47cd11565efb68b8d35400cdd29f9610",
+      "之後": "0cd173ed56ed35daeb48c9d636b01e1b94311438d89378aee69c55cb4c3f3202"
+    },
+    "build/external-assets.json": {
+      "之前": "7d31e4ca7a7c18dec55ff451a6c18b0102eee9fddce185c3240e707f7316ba4d",
+      "之後": "4b2ce50f167b54dad37d9d9051459b67c413ab5584694f603fc856bb40f5e7b2"
+    },
+    "build/standalone-modules.json": {
+      "之前": "3178070175902036d527ff7c252de33ffceca899addb39ce0eff39fda12f4f9a",
+      "之後": "ef811f6987026ab9ae22a0da9da08254925f69d4cdc0a55bb63cb1f552be377f"
+    },
+    "js/enemies/enemy-registry.js": {
+      "之前": "5a4f9928a9d8df07d47c7a2412df9a7233bcd805403c891a51d11a74246f7ed2",
+      "之後": "22390d70a992ee61e14da7eca880f840093f70d483133dc384238687e0bde09b"
+    },
+    "js/weapons/weapon-registry.js": {
+      "之前": "7119ae7931943ccf860ab46250d21ce77499aa7c9e65114c4174bf3617b97525",
+      "之後": "3141b0acbc4fc5372c0c8730256e28c5acb9dc4894969eb7290d845fd88b90a4"
+    },
+    "js/weapons/model70-effects.js": {
+      "之前": "5cf08d147adf45a73606e92f1742e017b9b42c9e73f2290b4a3f46c2a25bed70",
+      "之後": "9f9478cf0385bc67f8c6db94244cd5c607f868b8bea017bf7616a29311377b33"
+    },
+    "js/terrain/terrain-assets.js": {
+      "之前": "d2c8a7693a25e001efbed3e84d4e43f1275c4ff83cf729ee6df1bb64ea7e4fd8",
+      "之後": "3c36b4b250a394b489250fefe4d47bfb2cabe9a54ff67187f67af47ccb41a4dc"
+    },
+    "js/items/item-registry.js": {
+      "之前": "674ed1756bbe0e340953a7683811eb94570400401757eb5745580b94a72369d8",
+      "之後": "a574fc5ff82e582341c0b2549e18eb9d8d50ae20705b1ff31832b9552c6ecab6"
+    },
+    "js/exploration/region-system.js": {
+      "之前": "f17750bbd84c130b20cc99ce84c6e46a43e9eadeb2e7fb482fa4458aae06ccf6",
+      "之後": "938e5a1042d17bbe8da8caf6935b8216f57889127007cb9cb9f6661c7638cd6a"
+    },
+    "js/save/save-system.js": {
+      "之前": "afa64310e213d1c6bccaff94c8a465bdf7889812c257bc716d0fa48beabe0b38",
+      "之後": "e3ecd6f428195f09d2c04e5792f7265f50ed80ba529127ec1852f15b29704616"
+    },
+    "js/core/module-manifest.js": {
+      "之前": "5227847d79f4f2dcf93bfa7dc00afd4ec936ddaca273c47b6f894601a1278b5e",
+      "之後": "cb8aff7ebae7f987740a28e7e156a08189f4304512c62c23bd36b4c3e9aca55f"
+    },
+    "js/core/runtime-health.js": {
+      "之前": "2b1a274cf6d7628d8d6730c5ea4bacfe11d4d21f4607095545c322be657bc3be",
+      "之後": "78bb00453e5379ed3696a006610f8b76cf0e7d25459bf8ebee5be9576991570d"
+    }
+  },
+  "新增": [
+    "SHA256SUMS_v5.10.12.txt",
+    "SHA256SUMS_v5.10.12.txt.sha256",
+    "UPDATE_AUDIT_V5_10_12_HOTEL_GEOMETRY.md",
+    "BUILD_VERSION_V5_10_12.txt",
+    "scripts/test-v5.10.12-hotel-geometry.js",
+    "assets/terrain/hotel-ps1/rectified/cabinet.png",
+    "assets/terrain/hotel-ps1/rectified/stairs.png",
+    "assets/terrain/hotel-ps1/rectified/cabinet-wide.png",
+    "assets/terrain/hotel-ps1/rectified/shelf.png",
+    "assets/terrain/hotel-ps1/rectified/cart.png",
+    "docs/hotel-geometry-v5.10.12/validation.json",
+    "docs/hotel-geometry-v5.10.12/preflight.json",
+    "docs/hotel-geometry-v5.10.12/baseline.json",
+    "docs/hotel-geometry-v5.10.12/prechange-sha.json",
+    "docs/hotel-geometry-v5.10.12/layout.json",
+    "docs/hotel-geometry-v5.10.12/PLAN.md",
+    "docs/hotel-geometry-v5.10.12/REVIEW.md",
+    "docs/hotel-geometry-v5.10.12/whitelist.json",
+    "docs/hotel-geometry-v5.10.12/SPEC.md",
+    "docs/hotel-geometry-v5.10.12/diff-audit.json",
+    "docs/hotel-geometry-v5.10.12/asset-audit.json",
+    "docs/hotel-geometry-v5.10.12/red.json",
+    "history/audit/UPDATE_AUDIT_V5_10_11_HOTEL_PS1.md",
+    "history/build/BUILD_VERSION_V5_10_11.txt",
+    "history/sha/SHA256SUMS_v5.10.11.txt.sha256",
+    "history/sha/SHA256SUMS_v5.10.11.txt"
+  ],
+  "原bytes歸檔": [
+    "SHA256SUMS_v5.10.11.txt.sha256",
+    "SHA256SUMS_v5.10.11.txt",
+    "BUILD_VERSION_V5_10_11.txt",
+    "UPDATE_AUDIT_V5_10_11_HOTEL_PS1.md"
+  ],
+  "僅版本字串替換": [
+    "index.html",
+    "scripts/test-v5.3.324-police-weapon-shop-reloading-press.js",
+    "scripts/test-v5.3.266-crafting-safehouse-contract.js",
+    "scripts/test-v5.3.338-fal-cinematic-audio.js",
+    "scripts/test-v5.3.320-save-export-import.js",
+    "scripts/test-v5.3.322-safehouse-key-equipment.js",
+    "scripts/test-v5.3.199-runtime-health-item-registry.js",
+    "scripts/test-v5.3.331-mp5-short-projectile.js",
+    "scripts/test-v5.3.237-release-layout.js",
+    "scripts/test-v5.3.196-item-registry.js",
+    "scripts/test-v5.3.218-human-coordination.js",
+    "scripts/test-v5.3.211-devourer-armor.js",
+    "scripts/test-v5.3.325-mp5.js",
+    "scripts/test-v5.3.321-ui-cleanup-settings-save.js",
+    "scripts/test-v5.3.195-enemy-registry.js",
+    "scripts/test-v5.3.284-quick-test.js",
+    "scripts/test-v5.3.208-breacher.js",
+    "scripts/test-v5.3.209-breacher-armor.js",
+    "scripts/test-v5.3.228-encounter-lore-cleanup.js",
+    "scripts/test-v5.3.207-predator.js",
+    "scripts/test-v5.3.212-devourer-tank.js",
+    "scripts/test-v5.3.242-exploration-viewport.js",
+    "scripts/test-v5.3.210-devourer.js",
+    "scripts/test-v5.3.215-incubator-asset-text.js",
+    "scripts/test-v5.3.214-incubator.js",
+    "scripts/test-v5.3.224-encounter-confirm.js",
+    "scripts/test-v5.3.296-medical-items.js",
+    "scripts/test-v5.3.227-encounter-lore.js",
+    "scripts/test-v5.3.370-medical-resource-inventory.js",
+    "scripts/test-v5.3.341-fal-vfx-runtime-audio.js",
+    "scripts/test-v5.3.352-backup-retirement.js",
+    "scripts/test-v5.3.194-weapon-registry.js",
+    "scripts/test-v5.3.216-human-tactics.js",
+    "scripts/test-v5.3.323-ammo-crafting-tier.js",
+    "scripts/test-v5.3.340-fal-dedicated-vfx.js",
+    "scripts/test-v5.3.213-harvester.js",
+    "scripts/test-v5.3.217-human-survival.js",
+    "scripts/test-v5.3.319-save-slots.js",
+    "scripts/test-v5.3.222-armed-raiders.js",
+    "js/enemies/enemy-registry.js",
+    "js/weapons/weapon-registry.js",
+    "js/weapons/model70-effects.js",
+    "js/items/item-registry.js",
+    "js/save/save-system.js",
+    "js/core/module-manifest.js",
+    "js/core/runtime-health.js"
+  ],
+  "白名單外修改": [],
+  "白名單外新增": [],
+  "未允許刪除": [],
+  "原有素材及CSS原bytes保留": true
+}

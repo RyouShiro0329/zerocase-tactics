@@ -1,0 +1,11 @@
+const zcExternal=require('./test-utils/external-source');
+const fs=require('fs'),assert=require('assert');
+const html=zcExternal.readFile('index.html','utf8');
+assert(html.includes('v5.3.238 — Android content:// safe world map'),'v5.3.266 world map override missing');
+assert(html.includes('.app>main .navOptions{max-height:none!important;height:auto!important;overflow:visible!important}'),'legacy navOptions clipping must be overridden');
+assert(html.includes('height:calc(var(--zc-world-cell)*5)'),'viewport must expose five rows');
+assert(html.includes('width:calc(var(--zc-world-cell)*5)'),'viewport must expose five columns');
+assert(html.includes("url('assets/exploration/world-map-satellite.png')"),'HTTP 地圖必須引用正式外部背景');
+assert(fs.existsSync('assets/exploration/world-map-satellite.png'),'original world map asset must remain');
+assert(html.includes('id="investigationPanel"'),'event/investigation page must remain');
+console.log('v5.3.266 Android world map regression OK');

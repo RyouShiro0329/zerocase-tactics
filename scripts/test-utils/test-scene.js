@@ -1,0 +1,9 @@
+'use strict';
+const fs=require('fs'),path=require('path'),vm=require('vm');
+module.exports=function setup(){
+ const root=path.resolve(__dirname,'../..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
+ function el(){return {style:{setProperty(){}},dataset:{},classList:{add(){},remove(){},toggle(){}},appendChild(){},querySelector(){return null},querySelectorAll(){return[]},setAttribute(){},addEventListener(){}}}
+ const c={console,Math,Set,Map,Array,Object,Number,String,JSON,Date,Promise,Error,setTimeout:f=>{f();return 1},clearTimeout(){},requestAnimationFrame:()=>{},document:{head:el(),body:el(),getElementById:()=>null,createElement:el,querySelectorAll:()=>[],querySelector:()=>null,addEventListener(){}},S:{hp:200,maxHp:200,equipment:{},ownedItems:{},flags:{},materials:{},weaponAmmo:{pistol:{ammo:0,reserve:0,magCapacity:15}},enemies:[],combatLoot:[]},SW:{round:1,turnOwner:'player'},ZERO_CASE_REGISTER_INIT(){},enterCombatMoveMode(){},playerMoveToSlot(){},moveEnemyTowardPlayer(){},clog(){},renderCombat(){},setCombatVisible(){}};c.window=c;c.ZERO_CASE_INVENTORY_SLOTS={canAccept:()=>true};vm.createContext(c);
+ for(const p of ['js/weapons/weapon-registry.js','js/enemies/enemy-registry.js','js/crafting/material-registry.js','js/crafting/material-source-registry.js','js/items/item-registry.js','js/terrain/terrain-assets.js','js/exploration/region-system.js'])vm.runInContext(read(p).replace('window.ZERO_CASE_REGIONS=','window.__prepareNode=prepareNode;window.ZERO_CASE_REGIONS='),c);
+ c.makeEnemy=(key,slot)=>c.ZERO_CASE_ENEMY_REGISTRY.create(key,slot);c.ZERO_CASE_VISIBILITY={reset(){},snapshot(){}};c.S.combatMap=c.ZERO_CASE_TERRAIN.generateMap();c.S.playerSlot=821;c.S.regionState={activeTheme:'test',activeNode:'terrain_test',nodes:{terrain_test:{investigated:{},investigationClaims:{}}},layoutVersion:450};return c;
+};

@@ -1,0 +1,14 @@
+'use strict';
+const fs=require('fs'),assert=require('assert');
+const src=fs.readFileSync('js/core/game-runtime.js','utf8');
+assert(src.includes("function syncCombatSurvivorName()"),'缺少戰鬥 SURVIVOR 名稱同步');
+assert(src.includes("S.role?.name||S.character||'調查員'"),'SURVIVOR 未由實際角色名稱驅動');
+assert(src.includes("function showHealFeedback(amount)"),'缺少治療浮字 helper');
+assert(src.includes("value>0?'#63d67a':'#ff5252'"),'HP 浮字未以綠色治療／紅色傷害區分');
+assert(src.includes("combatUnitHeadPoint(Number(S.playerSlot||SW.playerSlot||22),'.playerUnit')"),'治療浮字未定位於玩家角色頭頂');
+assert(src.includes("showHealFeedback(heal)"),'資源型醫療未顯示實際回血浮字');
+assert(src.includes("const healed=Math.max(0,S.hp-beforeHp)"),'一次性治療未計算實際回血量');
+assert(src.includes("showHealFeedback(healed)"),'一次性治療未顯示實際回血浮字');
+assert(src.includes("'，恢復 '+healed+' 點生命。"),'一次性治療事件未記錄實際回血量');
+assert(!src.includes("你使用急救敷料包，恢復 45 點生命。"),'仍存在固定 45 HP 的急救敷料包事件文字');
+console.log('v5.6.1 heal feedback / survivor name regression OK');

@@ -1,0 +1,32 @@
+[
+  {
+    "圖片": "assets/enemies/shotgun/collector-v5.10.0-transparent.png",
+    "結果": "通過",
+    "尺寸": [
+      1122,
+      1402
+    ],
+    "透明像素比例": 0.563359956873425,
+    "SHA-256": "5b28185ec4303f5e94540eb8803a904eac743f699a3239281ff847d9c49c6cbe"
+  },
+  {
+    "圖片": "assets/enemies/boss/owlchief-v5.10.0-transparent.png",
+    "結果": "通過",
+    "尺寸": [
+      1145,
+      1374
+    ],
+    "透明像素比例": 0.5553396515449108,
+    "SHA-256": "21802e39e37060336c78cf9b2dcb87cf4eb5aa1ff0d7f36fe173ee6447345ca9"
+  },
+  {
+    "圖片": "assets/enemies/arsonist/arsonist-v5.10.0-transparent.png",
+    "結果": "通過",
+    "尺寸": [
+      1145,
+      1374
+    ],
+    "透明像素比例": 0.6416398110892877,
+    "SHA-256": "af392e536aeea924b534824ae0c1a5e902e39c3ab4217e42a6cc7b7d473c5424"
+  }
+]

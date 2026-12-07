@@ -1,0 +1,114 @@
+{
+  "母檔失敗回歸": [
+    {
+      "項目": "換槍後剩1AP可瞄準並跨回合維持",
+      "結果": "失敗",
+      "原因": "false == true"
+    },
+    {
+      "項目": "已瞄準在0AP重按不扣點亦不拒絕",
+      "結果": "失敗",
+      "原因": "false == true"
+    },
+    {
+      "項目": "零AP與手傷只有1AP都拒絕且不修改狀態",
+      "結果": "通過"
+    },
+    {
+      "項目": "手傷2AP瞄準扣2點且保留",
+      "結果": "通過"
+    },
+    {
+      "項目": "左輪解除強制瞄準、狙擊槍維持",
+      "結果": "失敗",
+      "原因": "true == false"
+    },
+    {
+      "項目": "canonical左輪未瞄準實際射擊有傷害、彈藥、噪音與正常AP",
+      "結果": "失敗",
+      "原因": "5 == 4"
+    },
+    {
+      "項目": "canonical左輪已瞄準實際射擊有傷害、彈藥、噪音與正常AP",
+      "結果": "失敗",
+      "原因": "firearm is not defined"
+    },
+    {
+      "項目": "fallback左輪未瞄準也可射擊",
+      "結果": "失敗",
+      "原因": "5 == 4"
+    },
+    {
+      "項目": "完整透明準星正式映射且三個consumer一致",
+      "結果": "失敗",
+      "原因": "The expression evaluated to a falsy value:\n\n  assert(asset.endsWith('.svg'))\n"
+    },
+    {
+      "項目": "完整左輪選目標流程未瞄準無錯誤且單次傷害／扣彈／扣AP",
+      "結果": "失敗",
+      "原因": "500 == 402"
+    },
+    {
+      "項目": "完整左輪選目標流程已瞄準無錯誤且單次傷害／扣彈／扣AP",
+      "結果": "失敗",
+      "原因": "500 == 402"
+    },
+    {
+      "項目": "左輪手傷1AP選目標拒絕且不扣彈／傷害",
+      "結果": "通過"
+    },
+    {
+      "項目": "狙擊槍未瞄準正式選目標流程拒絕且狀態不變",
+      "結果": "通過"
+    },
+    {
+      "項目": "左輪開射擊選目標入口無須瞄準、狙擊槍仍須瞄準",
+      "結果": "失敗",
+      "原因": "null == 'gun'"
+    },
+    {
+      "項目": "剩1AP瞄準接正式自然回合結算並保留",
+      "結果": "失敗",
+      "原因": "false == true"
+    },
+    {
+      "項目": "gun左輪未瞄準單次音效／特效／彈池與AP",
+      "結果": "失敗",
+      "原因": "0 == 1"
+    },
+    {
+      "項目": "skill:liao_precision左輪未瞄準單次音效／特效／彈池與AP",
+      "結果": "失敗",
+      "原因": "0 == 1"
+    },
+    {
+      "項目": "skill:liao_rapid左輪未瞄準單次音效／特效／彈池與AP",
+      "結果": "失敗",
+      "原因": "0 == 1"
+    },
+    {
+      "項目": "skill:mag_zero_range左輪未瞄準單次音效／特效／彈池與AP",
+      "結果": "失敗",
+      "原因": "0 == 1"
+    },
+    {
+      "項目": "fallback左輪真正傷害與單次SFX／FX／彈池／AP",
+      "結果": "失敗",
+      "原因": "500 == 402"
+    },
+    {
+      "項目": "實際Runtime Health接受新版左輪規則、不顯示錯誤橫幅",
+      "結果": "通過"
+    }
+  ],
+  "新版首次發布回歸捕捉健康檢查": {
+    "command": [
+      "node",
+      "scripts/test-v5.3.199-runtime-health-item-registry.js"
+    ],
+    "結果": "失敗",
+    "returncode": 1,
+    "seconds": 0.122,
+    "output": "node:assert:152\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: 完整道具 Registry 不得被健康檢查誤判\n\nfalse !== true\n\n    at Object.<anonymous> (/workspace/scratch/4a0769f6cd94/aim-fix-work/scripts/test-v5.3.199-runtime-health-item-registry.js:64:8)\n    at Module._compile (node:internal/modules/cjs/loader:1872:14)\n    at Object..js (node:internal/modules/cjs/loader:2003:10)\n    at Module.load (node:internal/modules/cjs/loader:1594:32)\n    at Module._load (node:internal/modules/cjs/loader:1396:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.19.0\n"
+  }
+}

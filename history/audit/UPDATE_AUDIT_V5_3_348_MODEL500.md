@@ -1,0 +1,131 @@
+# ZeroCase v5.3.348｜S&W Model 500 更新稽核
+
+- 正式母檔：`ZeroCase_v5.3.347.zip`；全部既有檔案保留。
+- 新增武器／彈藥資料、共用 requiresAim／aimCost、彈道目標規則、專屬聲畫、麥琪測試配裝及舊存檔遷移。
+- 所有改動及測試結果以本版交接文件及 SHA-256 清單為準。
+
+## 差異稽核（產生 SHA 清單前）
+- 基準 1043 檔／228 JS／78 模組；本版在新增 SHA 兩檔前 1055 檔／231 JS／80 模組。
+- 預期修改既有檔案 96、新增檔案 14（包含稍後生成的 SHA 清單及其校驗檔）、刪除 0。
+- 舊版既有檔案均保留；其他未列檔案內容不變。
+
+### 修改既有檔案
+- `ARCHITECTURE.md`
+- `CURRENT_HANDOFF.md`
+- `DEVELOPMENT_RULES.md`
+- `build/runtime-owners.json`
+- `build/standalone-modules.json`
+- `index.html`
+- `js/audio/door-sfx.js`
+- `js/audio/equipment-switch-sfx.js`
+- `js/audio/fal-sfx.js`
+- `js/audio/mp5-sfx.js`
+- `js/combat/cinematic-camera.js`
+- `js/core/game-runtime.js`
+- `js/core/modular-core-v4.js`
+- `js/core/module-manifest.js`
+- `js/core/runtime-health.js`
+- `js/crafting/recipe-registry.js`
+- `js/enemies/enemy-registry.js`
+- `js/exploration/region-system.js`
+- `js/inventory/inventory-grid.js`
+- `js/inventory/unified-item-visuals.js`
+- `js/items/item-registry.js`
+- `js/save/save-system.js`
+- `js/terrain/terrain-assets.js`
+- `js/weapons/weapon-registry.js`
+- `js/weapons/weapon-visual-assets.js`
+- `scripts/build-standalone.js`
+- `scripts/test-v5.3.193-save-system.js`
+- `scripts/test-v5.3.194-weapon-registry.js`
+- `scripts/test-v5.3.195-enemy-registry.js`
+- `scripts/test-v5.3.196-item-registry.js`
+- `scripts/test-v5.3.198-visibility.js`
+- `scripts/test-v5.3.199-runtime-health-item-registry.js`
+- `scripts/test-v5.3.201-inventory-weapons.js`
+- `scripts/test-v5.3.207-predator.js`
+- `scripts/test-v5.3.208-breacher.js`
+- `scripts/test-v5.3.209-breacher-armor.js`
+- `scripts/test-v5.3.210-devourer.js`
+- `scripts/test-v5.3.211-devourer-armor.js`
+- `scripts/test-v5.3.212-devourer-tank.js`
+- `scripts/test-v5.3.213-harvester.js`
+- `scripts/test-v5.3.214-incubator.js`
+- `scripts/test-v5.3.215-incubator-asset-text.js`
+- `scripts/test-v5.3.216-human-tactics.js`
+- `scripts/test-v5.3.217-human-survival.js`
+- `scripts/test-v5.3.218-human-coordination.js`
+- `scripts/test-v5.3.222-armed-raiders.js`
+- `scripts/test-v5.3.224-encounter-confirm.js`
+- `scripts/test-v5.3.227-encounter-lore.js`
+- `scripts/test-v5.3.228-encounter-lore-cleanup.js`
+- `scripts/test-v5.3.229-persistent-regions.js`
+- `scripts/test-v5.3.230-interaction-connectors.js`
+- `scripts/test-v5.3.232-world-exploration.js`
+- `scripts/test-v5.3.237-release-layout.js`
+- `scripts/test-v5.3.242-exploration-viewport.js`
+- `scripts/test-v5.3.265-world-state-runtime.js`
+- `scripts/test-v5.3.266-crafting-safehouse-contract.js`
+- `scripts/test-v5.3.267-crafting-safehouse-data.js`
+- `scripts/test-v5.3.269-safehouse-storage.js`
+- `scripts/test-v5.3.270-material-sources.js`
+- `scripts/test-v5.3.271-district-exploration.js`
+- `scripts/test-v5.3.273-safehouse-street-escape.js`
+- `scripts/test-v5.3.275-escape-memo-cues-safehouse-bag.js`
+- `scripts/test-v5.3.281-city-map-asset-sync.js`
+- `scripts/test-v5.3.284-quick-test.js`
+- `scripts/test-v5.3.296-medical-items.js`
+- `scripts/test-v5.3.316-hotel-3f-authored-map.js`
+- `scripts/test-v5.3.317-spatial-investigation-inventory.js`
+- `scripts/test-v5.3.318-hotel-furniture-label-layer.js`
+- `scripts/test-v5.3.319-save-slots.js`
+- `scripts/test-v5.3.320-save-export-import.js`
+- `scripts/test-v5.3.321-ui-cleanup-settings-save.js`
+- `scripts/test-v5.3.322-safehouse-key-equipment.js`
+- `scripts/test-v5.3.323-ammo-crafting-tier.js`
+- `scripts/test-v5.3.324-police-weapon-shop-reloading-press.js`
+- `scripts/test-v5.3.325-mp5.js`
+- `scripts/test-v5.3.326-mp5-maggie-loadout.js`
+- `scripts/test-v5.3.327-mp5-audio.js`
+- `scripts/test-v5.3.328-door-mp5-unification.js`
+- `scripts/test-v5.3.329-mp5-hit-accounting.js`
+- `scripts/test-v5.3.330-mp5-projectile-vfx.js`
+- `scripts/test-v5.3.331-mp5-short-projectile.js`
+- `scripts/test-v5.3.332-mp5-burst-followthrough.js`
+- `scripts/test-v5.3.333-mp5-five-projectile-damage.js`
+- `scripts/test-v5.3.335-mp5-dedicated-vfx-assets.js`
+- `scripts/test-v5.3.336-mp5-standalone-vfx-embed.js`
+- `scripts/test-v5.3.337-fal-complete-values.js`
+- `scripts/test-v5.3.338-fal-cinematic-audio.js`
+- `scripts/test-v5.3.339-firearm-player-descriptions.js`
+- `scripts/test-v5.3.340-fal-dedicated-vfx.js`
+- `scripts/test-v5.3.341-fal-vfx-runtime-audio.js`
+- `scripts/test-v5.3.342-fal-casing-cadence.js`
+- `scripts/test-v5.3.344-fal-350ms-762-casing.js`
+- `scripts/test-v5.3.344-fal-natural-shot-cadence.js`
+- `scripts/test-v5.3.345-firearm-projectile-speed-contract.js`
+- `scripts/test-v5.3.346-equipment-switch-sfx.js`
+- `scripts/test-v5.3.347-equipment-switch-second-segment.js`
+
+### 新增檔案
+- `BUILD_VERSION_V5_3_348.txt`
+- `UPDATE_AUDIT_V5_3_348_MODEL500.md`
+- `assets/audio/player/model500/reload.wav`
+- `assets/audio/player/model500/shot.wav`
+- `assets/weapons/model500-muzzle.png`
+- `assets/weapons/model500-penetration.png`
+- `assets/weapons/model500-single.png`
+- `assets/weapons/model500-terminal.png`
+- `assets/weapons/model500-tracer.png`
+- `js/weapons/model500-effects.js`
+- `js/weapons/model500-trajectory.js`
+- `scripts/test-v5.3.348-model500.js`
+- `SHA256SUMS_v5.3.348.txt`
+- `SHA256SUMS_v5.3.348.txt.sha256`
+
+## 驗證結果
+- 231 個 JS 與 standalone 80 段語法通過。
+- 正式版本一致性、50 個關鍵 API／5 個事件 owner、80 模組 standalone 同步通過。
+- CURRENT_HANDOFF 143 條既有測試與 v5.3.348 專項 1 條通過；SHA 清單校驗及解壓後復驗列為正式發布閘門。
+- HTML 靜態 DOM ID：基準與新版均 145 個且無重複。
+- Android content://、手機觸控、聲音及動畫實際呈現未實測。

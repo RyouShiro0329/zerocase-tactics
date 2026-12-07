@@ -1,0 +1,69 @@
+[
+  {
+    "項目": "handInjury使用附件原始位元組",
+    "結果": "失敗",
+    "原因": "ENOENT: no such file or directory, open '/workspace/scratch/4a0769f6cd94/icons-master/assets/status/hand-injury-v5.9.8.png'"
+  },
+  {
+    "項目": "handInjury真正Alpha與完整PNG解碼",
+    "結果": "失敗",
+    "原因": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/PIL/Image.py\", line 3639, in open\n    fp = builtins.open(filename, \"rb\")\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/4a0769f6cd94/icons-master/assets/status/hand-injury-v5.9.8.png'\n\n\n1 !== 0\n"
+  },
+  {
+    "項目": "handInjury正式registry與定義同步",
+    "結果": "失敗",
+    "原因": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'assets/status/hand-injury.png'\n- 'assets/status/hand-injury-v5.9.8.png'\n                            ^\n"
+  },
+  {
+    "項目": "handInjury戰鬥、清單與詳情實際呈現同一圖",
+    "結果": "失敗",
+    "原因": "The expression evaluated to a falsy value:\n\n  assert(nodes.get('combatConditionPanel').innerHTML.includes(file))\n"
+  },
+  {
+    "項目": "handInjuryHTTP媒體清單SHA與大小一致",
+    "結果": "失敗",
+    "原因": "The expression evaluated to a falsy value:\n\n  assert(a)\n"
+  },
+  {
+    "項目": "footInjury使用附件原始位元組",
+    "結果": "失敗",
+    "原因": "ENOENT: no such file or directory, open '/workspace/scratch/4a0769f6cd94/icons-master/assets/status/foot-injury-v5.9.8.png'"
+  },
+  {
+    "項目": "footInjury真正Alpha與完整PNG解碼",
+    "結果": "失敗",
+    "原因": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/PIL/Image.py\", line 3639, in open\n    fp = builtins.open(filename, \"rb\")\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/4a0769f6cd94/icons-master/assets/status/foot-injury-v5.9.8.png'\n\n\n1 !== 0\n"
+  },
+  {
+    "項目": "footInjury正式registry與定義同步",
+    "結果": "失敗",
+    "原因": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'assets/status/foot-injury.png'\n- 'assets/status/foot-injury-v5.9.8.png'\n                            ^\n"
+  },
+  {
+    "項目": "footInjury戰鬥、清單與詳情實際呈現同一圖",
+    "結果": "失敗",
+    "原因": "The expression evaluated to a falsy value:\n\n  assert(nodes.get('combatConditionPanel').innerHTML.includes(file))\n"
+  },
+  {
+    "項目": "footInjuryHTTP媒體清單SHA與大小一致",
+    "結果": "失敗",
+    "原因": "The expression evaluated to a falsy value:\n\n  assert(a)\n"
+  },
+  {
+    "項目": "夾板詳情沿既有狀態圖示來源",
+    "結果": "失敗",
+    "原因": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'assets/status/hand-injury.png'\n- 'assets/status/hand-injury-v5.9.8.png'\n                            ^\n"
+  },
+  {
+    "項目": "其他四種狀態圖示保持",
+    "結果": "通過"
+  },
+  {
+    "項目": "原手腳圖片仍完整保留",
+    "結果": "通過"
+  },
+  {
+    "項目": "手腳傷勢成本及消費owner保持",
+    "結果": "通過"
+  }
+]

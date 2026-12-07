@@ -1,0 +1,4673 @@
+[
+  {
+    "floorId": "hotel_1f",
+    "objectId": "hotel_1f-物件-001",
+    "cells": [
+      {
+        "x": 5,
+        "y": 8
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "door-closed",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "hotel_1f-物件-002",
+    "cells": [
+      {
+        "x": 11,
+        "y": 8
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "door-closed",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "hotel_1f-物件-003",
+    "cells": [
+      {
+        "x": 17,
+        "y": 8
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "door-closed",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "hotel_1f-物件-004",
+    "cells": [
+      {
+        "x": 2,
+        "y": 7
+      },
+      {
+        "x": 3,
+        "y": 7
+      }
+    ],
+    "visual": {
+      "w": 2,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "desk-back",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "hotel_1f-物件-005",
+    "cells": [
+      {
+        "x": 2,
+        "y": 6
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "chair",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "hotel_1f-物件-006",
+    "cells": [
+      {
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 7,
+        "y": 4
+      }
+    ],
+    "visual": {
+      "w": 2,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "cabinet-wide",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "hotel_1f-物件-007",
+    "cells": [
+      {
+        "x": 10,
+        "y": 2
+      },
+      {
+        "x": 11,
+        "y": 2
+      }
+    ],
+    "visual": {
+      "w": 2,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "shelf",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "hotel_1f-物件-008",
+    "cells": [
+      {
+        "x": 10,
+        "y": 4
+      },
+      {
+        "x": 11,
+        "y": 4
+      }
+    ],
+    "visual": {
+      "w": 2,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "shelf",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "hotel_1f-物件-009",
+    "cells": [
+      {
+        "x": 13,
+        "y": 3
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "cart-back",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "hotel_1f-物件-010",
+    "cells": [
+      {
+        "x": 17,
+        "y": 2
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "toilet",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "hotel_1f-物件-011",
+    "cells": [
+      {
+        "x": 19,
+        "y": 2
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "toilet",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "hotel_1f-物件-012",
+    "cells": [
+      {
+        "x": 18,
+        "y": 5
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "sink",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "hotel_1f-物件-013",
+    "cells": [
+      {
+        "x": 16,
+        "y": 5
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "sink",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "hotel_1f-物件-014",
+    "cells": [
+      {
+        "x": 15,
+        "y": 2
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "shower",
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "hotel_1f-物件-015",
+    "cells": [
+      {
+        "x": 8,
+        "y": 13
+      },
+      {
+        "x": 9,
+        "y": 13
+      },
+      {
+        "x": 10,
+        "y": 13
+      }
+    ],
+    "visual": {
+      "w": 3,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "counter",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "hotel_1f-物件-016",
+    "cells": [
+      {
+        "x": 9,
+        "y": 12
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "chair",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "hotel_1f-物件-017",
+    "cells": [
+      {
+        "x": 10,
+        "y": 13
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "document",
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "hotel_1f-物件-018",
+    "cells": [
+      {
+        "x": 4,
+        "y": 15
+      },
+      {
+        "x": 5,
+        "y": 15
+      }
+    ],
+    "visual": {
+      "w": 2,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "sofa",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "hotel_1f-物件-019",
+    "cells": [
+      {
+        "x": 4,
+        "y": 19
+      },
+      {
+        "x": 5,
+        "y": 19
+      }
+    ],
+    "visual": {
+      "w": 2,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "sofa-back",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "hotel_1f-物件-020",
+    "cells": [
+      {
+        "x": 4,
+        "y": 17
+      },
+      {
+        "x": 5,
+        "y": 17
+      }
+    ],
+    "visual": {
+      "w": 2,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "table",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "hotel_1f-物件-021",
+    "cells": [
+      {
+        "x": 4,
+        "y": 9
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "plant",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "hotel_1f-物件-022",
+    "cells": [
+      {
+        "x": 18,
+        "y": 18
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "plant",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "hotel_1f-物件-023",
+    "cells": [
+      {
+        "x": 8,
+        "y": 12
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "luggage",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "hotel_1f-物件-024",
+    "cells": [
+      {
+        "x": 6,
+        "y": 17
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "luggage-back",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "hotel_1f-物件-025",
+    "cells": [
+      {
+        "x": 12,
+        "y": 16
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "blood",
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "hotel_1f-物件-026",
+    "cells": [
+      {
+        "x": 5,
+        "y": 4
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "light",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "hotel_1f-物件-027",
+    "cells": [
+      {
+        "x": 2,
+        "y": 9
+      },
+      {
+        "x": 3,
+        "y": 9
+      },
+      {
+        "x": 2,
+        "y": 10
+      },
+      {
+        "x": 3,
+        "y": 10
+      }
+    ],
+    "visual": {
+      "w": 2,
+      "h": 2,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "stairs",
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "hotel_1f-物件-028",
+    "cells": [
+      {
+        "x": 3,
+        "y": 11
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": null,
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "hotel_1f-物件-029",
+    "cells": [
+      {
+        "x": 10,
+        "y": 20
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "exit",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "hotel_1f-物件-030",
+    "cells": [
+      {
+        "x": 7,
+        "y": 1
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "powered-door",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "hotel_1f-物件-031",
+    "cells": [
+      {
+        "x": 5,
+        "y": 13
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": null,
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "hotel_1f-物件-032",
+    "cells": [
+      {
+        "x": 13,
+        "y": 15
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": null,
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "hotel_1f-物件-033",
+    "cells": [
+      {
+        "x": 16,
+        "y": 17
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": null,
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "物件-96371089-11fe-4a1b-bddd-1dd2f95aa6e3",
+    "cells": [
+      {
+        "x": 9,
+        "y": 2
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": null,
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "物件-4f9b5f1c-3877-40dc-9cdc-551f02f49b9b",
+    "cells": [
+      {
+        "x": 11,
+        "y": 5
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": null,
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "物件-951f57a1-fe0c-431b-a8df-16c3a14868e1",
+    "cells": [
+      {
+        "x": 19,
+        "y": 4
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "door-closed",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "物件-0c1b93f9-742d-400d-a737-375e547525cd",
+    "cells": [
+      {
+        "x": 17,
+        "y": 4
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "door-closed",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "物件-4055058b-feb9-4151-9692-0f12e70ef34c",
+    "cells": [
+      {
+        "x": 15,
+        "y": 4
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "door-closed",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "物件-f2b552c9-8428-45c2-9d4a-753a29cd9ecb",
+    "cells": [
+      {
+        "x": 13,
+        "y": 5
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "cart-back",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "物件-6ee12e66-9417-4e05-9336-6157d55816a7",
+    "cells": [
+      {
+        "x": 13,
+        "y": 7
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "crate",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "物件-10c09c65-c5f1-4d99-9614-96532d703c9f",
+    "cells": [
+      {
+        "x": 9,
+        "y": 7
+      },
+      {
+        "x": 10,
+        "y": 7
+      }
+    ],
+    "visual": {
+      "w": 2,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "desk-back",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "物件-4fe4e2d2-1092-427e-9830-bbebb226ca64",
+    "cells": [
+      {
+        "x": 9,
+        "y": 6
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "chair",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "物件-e073644a-7f35-4927-a4ec-8f64f14514bd",
+    "cells": [
+      {
+        "x": 10,
+        "y": 7
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "document",
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "物件-dee7f06b-5bb1-4dee-a182-1936489a65c2",
+    "cells": [
+      {
+        "x": 4,
+        "y": 3
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "door-closed",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "物件-d0c1c0e2-0aa7-45a6-a719-bc8263702581",
+    "cells": [
+      {
+        "x": 2,
+        "y": 7
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "document",
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "物件-e9075bfe-b4f8-48da-a313-448f63a19956",
+    "cells": [
+      {
+        "x": 2,
+        "y": 17
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "fridge",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "物件-1096633c-6b97-46ff-9617-53a2b0738313",
+    "cells": [
+      {
+        "x": 4,
+        "y": 17
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "document",
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "物件-315d5a99-6994-4a36-865d-1db97e2dc442",
+    "cells": [
+      {
+        "x": 10,
+        "y": 12
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "light",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_1f",
+    "objectId": "物件-faa63209-fbe9-45ae-8077-3b0b846c7da1",
+    "cells": [
+      {
+        "x": 2,
+        "y": 2
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": null,
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-034",
+    "cells": [
+      {
+        "x": 2,
+        "y": 3
+      },
+      {
+        "x": 2,
+        "y": 4
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 2,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "bed",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-035",
+    "cells": [
+      {
+        "x": 2,
+        "y": 2
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "nightstand",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-036",
+    "cells": [
+      {
+        "x": 6,
+        "y": 2
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "wardrobe",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-037",
+    "cells": [
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      }
+    ],
+    "visual": {
+      "w": 2,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "desk",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-038",
+    "cells": [
+      {
+        "x": 6,
+        "y": 7
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "chair-back",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-039",
+    "cells": [
+      {
+        "x": 5,
+        "y": 2
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "luggage",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-040",
+    "cells": [
+      {
+        "x": 4,
+        "y": 8
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "door-closed",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-041",
+    "cells": [
+      {
+        "x": 5,
+        "y": 6
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "document",
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-042",
+    "cells": [
+      {
+        "x": 8,
+        "y": 3
+      },
+      {
+        "x": 8,
+        "y": 4
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 2,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "bed",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-043",
+    "cells": [
+      {
+        "x": 8,
+        "y": 2
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "nightstand",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-044",
+    "cells": [
+      {
+        "x": 12,
+        "y": 2
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "wardrobe",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-045",
+    "cells": [
+      {
+        "x": 11,
+        "y": 6
+      },
+      {
+        "x": 12,
+        "y": 6
+      }
+    ],
+    "visual": {
+      "w": 2,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "desk",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-046",
+    "cells": [
+      {
+        "x": 12,
+        "y": 7
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "chair-back",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-047",
+    "cells": [
+      {
+        "x": 8,
+        "y": 6
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "luggage",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-048",
+    "cells": [
+      {
+        "x": 10,
+        "y": 8
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "door-closed",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-049",
+    "cells": [
+      {
+        "x": 11,
+        "y": 6
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "document",
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-050",
+    "cells": [
+      {
+        "x": 14,
+        "y": 3
+      },
+      {
+        "x": 14,
+        "y": 4
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 2,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "bed",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-051",
+    "cells": [
+      {
+        "x": 14,
+        "y": 2
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "nightstand",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-052",
+    "cells": [
+      {
+        "x": 19,
+        "y": 2
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "wardrobe",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-053",
+    "cells": [
+      {
+        "x": 18,
+        "y": 6
+      },
+      {
+        "x": 19,
+        "y": 6
+      }
+    ],
+    "visual": {
+      "w": 2,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "desk",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-054",
+    "cells": [
+      {
+        "x": 19,
+        "y": 7
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "chair-back",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-055",
+    "cells": [
+      {
+        "x": 18,
+        "y": 2
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "luggage",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-056",
+    "cells": [
+      {
+        "x": 16,
+        "y": 8
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "door-closed",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-057",
+    "cells": [
+      {
+        "x": 18,
+        "y": 6
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "document",
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-058",
+    "cells": [
+      {
+        "x": 2,
+        "y": 18
+      },
+      {
+        "x": 2,
+        "y": 19
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 2,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "bed",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-059",
+    "cells": [
+      {
+        "x": 2,
+        "y": 17
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "nightstand",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-060",
+    "cells": [
+      {
+        "x": 6,
+        "y": 13
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "wardrobe",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-061",
+    "cells": [
+      {
+        "x": 5,
+        "y": 18
+      },
+      {
+        "x": 6,
+        "y": 18
+      }
+    ],
+    "visual": {
+      "w": 2,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "desk",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-062",
+    "cells": [
+      {
+        "x": 6,
+        "y": 19
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "chair-back",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-063",
+    "cells": [
+      {
+        "x": 6,
+        "y": 17
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "luggage",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-064",
+    "cells": [
+      {
+        "x": 4,
+        "y": 12
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "door-closed",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-065",
+    "cells": [
+      {
+        "x": 6,
+        "y": 18
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "document",
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-066",
+    "cells": [
+      {
+        "x": 8,
+        "y": 18
+      },
+      {
+        "x": 8,
+        "y": 19
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 2,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "bed",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-067",
+    "cells": [
+      {
+        "x": 8,
+        "y": 17
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "nightstand",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-068",
+    "cells": [
+      {
+        "x": 11,
+        "y": 13
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "wardrobe",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-069",
+    "cells": [
+      {
+        "x": 11,
+        "y": 18
+      },
+      {
+        "x": 12,
+        "y": 18
+      }
+    ],
+    "visual": {
+      "w": 2,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "desk",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-070",
+    "cells": [
+      {
+        "x": 12,
+        "y": 19
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "chair-back",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-071",
+    "cells": [
+      {
+        "x": 12,
+        "y": 13
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "luggage",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-072",
+    "cells": [
+      {
+        "x": 10,
+        "y": 12
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "door-closed",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-073",
+    "cells": [
+      {
+        "x": 12,
+        "y": 18
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "document",
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-074",
+    "cells": [
+      {
+        "x": 14,
+        "y": 18
+      },
+      {
+        "x": 14,
+        "y": 19
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 2,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "bed",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-075",
+    "cells": [
+      {
+        "x": 14,
+        "y": 17
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "nightstand",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-076",
+    "cells": [
+      {
+        "x": 19,
+        "y": 13
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "wardrobe",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-077",
+    "cells": [
+      {
+        "x": 18,
+        "y": 18
+      },
+      {
+        "x": 19,
+        "y": 18
+      }
+    ],
+    "visual": {
+      "w": 2,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "desk",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-078",
+    "cells": [
+      {
+        "x": 19,
+        "y": 19
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "chair-back",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-079",
+    "cells": [
+      {
+        "x": 14,
+        "y": 16
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "luggage-back",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-080",
+    "cells": [
+      {
+        "x": 16,
+        "y": 12
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "door-closed",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-081",
+    "cells": [
+      {
+        "x": 18,
+        "y": 18
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "document",
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-082",
+    "cells": [
+      {
+        "x": 2,
+        "y": 9
+      },
+      {
+        "x": 3,
+        "y": 9
+      },
+      {
+        "x": 2,
+        "y": 10
+      },
+      {
+        "x": 3,
+        "y": 10
+      }
+    ],
+    "visual": {
+      "w": 2,
+      "h": 2,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "stairs",
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-083",
+    "cells": [
+      {
+        "x": 18,
+        "y": 11
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": null,
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-084",
+    "cells": [
+      {
+        "x": 18,
+        "y": 9
+      },
+      {
+        "x": 19,
+        "y": 9
+      },
+      {
+        "x": 18,
+        "y": 10
+      },
+      {
+        "x": 19,
+        "y": 10
+      }
+    ],
+    "visual": {
+      "w": 2,
+      "h": 2,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "stairs",
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-085",
+    "cells": [
+      {
+        "x": 11,
+        "y": 10
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "cart",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-086",
+    "cells": [
+      {
+        "x": 11,
+        "y": 9
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": null,
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "hotel_2f-物件-087",
+    "cells": [
+      {
+        "x": 15,
+        "y": 11
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": null,
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "物件-face59a9-6725-44fa-a9d0-1d3eabcfd438",
+    "cells": [
+      {
+        "x": 19,
+        "y": 4
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "fridge",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "物件-6708dbfe-bdae-4563-a8ee-43343b2d74f1",
+    "cells": [
+      {
+        "x": 17,
+        "y": 13
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "fridge",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "物件-d729c569-5512-46c1-8f4d-8402114fb126",
+    "cells": [
+      {
+        "x": 11,
+        "y": 11
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "rubble",
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_2f",
+    "objectId": "物件-924664e3-552f-4a8a-8ae5-1c27025170d9",
+    "cells": [
+      {
+        "x": 14,
+        "y": 13
+      },
+      {
+        "x": 15,
+        "y": 13
+      }
+    ],
+    "visual": {
+      "w": 2,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "shelf",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-089",
+    "cells": [
+      {
+        "x": 2,
+        "y": 2
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "nightstand",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-090",
+    "cells": [
+      {
+        "x": 6,
+        "y": 2
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "wardrobe",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-091",
+    "cells": [
+      {
+        "x": 5,
+        "y": 5
+      },
+      {
+        "x": 6,
+        "y": 5
+      }
+    ],
+    "visual": {
+      "w": 2,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "desk",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-092",
+    "cells": [
+      {
+        "x": 6,
+        "y": 6
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "chair-back",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-093",
+    "cells": [
+      {
+        "x": 5,
+        "y": 2
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "luggage",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-094",
+    "cells": [
+      {
+        "x": 4,
+        "y": 8
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "door-closed",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-095",
+    "cells": [
+      {
+        "x": 5,
+        "y": 5
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "document",
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-096",
+    "cells": [
+      {
+        "x": 2,
+        "y": 3
+      },
+      {
+        "x": 2,
+        "y": 4
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 2,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "bed",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-097",
+    "cells": [
+      {
+        "x": 12,
+        "y": 4
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "nightstand",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-098",
+    "cells": [
+      {
+        "x": 11,
+        "y": 2
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "wardrobe",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-099",
+    "cells": [
+      {
+        "x": 11,
+        "y": 6
+      },
+      {
+        "x": 12,
+        "y": 6
+      }
+    ],
+    "visual": {
+      "w": 2,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "desk",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-100",
+    "cells": [
+      {
+        "x": 19,
+        "y": 5
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "chair",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-101",
+    "cells": [
+      {
+        "x": 8,
+        "y": 2
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "luggage",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-102",
+    "cells": [
+      {
+        "x": 10,
+        "y": 8
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "door-closed",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-103",
+    "cells": [
+      {
+        "x": 11,
+        "y": 6
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "document",
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-104",
+    "cells": [
+      {
+        "x": 14,
+        "y": 3
+      },
+      {
+        "x": 14,
+        "y": 4
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 2,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "bed",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-105",
+    "cells": [
+      {
+        "x": 14,
+        "y": 2
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "nightstand",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-106",
+    "cells": [
+      {
+        "x": 19,
+        "y": 2
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "wardrobe",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-107",
+    "cells": [
+      {
+        "x": 18,
+        "y": 6
+      },
+      {
+        "x": 19,
+        "y": 6
+      }
+    ],
+    "visual": {
+      "w": 2,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "desk",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-108",
+    "cells": [
+      {
+        "x": 19,
+        "y": 7
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "chair",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-109",
+    "cells": [
+      {
+        "x": 15,
+        "y": 2
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "luggage",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-110",
+    "cells": [
+      {
+        "x": 16,
+        "y": 8
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "door-closed",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-111",
+    "cells": [
+      {
+        "x": 18,
+        "y": 6
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "document",
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-112",
+    "cells": [
+      {
+        "x": 2,
+        "y": 18
+      },
+      {
+        "x": 2,
+        "y": 19
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 2,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "bed",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-113",
+    "cells": [
+      {
+        "x": 2,
+        "y": 17
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "nightstand",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-114",
+    "cells": [
+      {
+        "x": 6,
+        "y": 13
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "wardrobe",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-115",
+    "cells": [
+      {
+        "x": 5,
+        "y": 17
+      },
+      {
+        "x": 6,
+        "y": 17
+      }
+    ],
+    "visual": {
+      "w": 2,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "desk",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-116",
+    "cells": [
+      {
+        "x": 6,
+        "y": 18
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "chair-back",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-117",
+    "cells": [
+      {
+        "x": 6,
+        "y": 19
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "luggage",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-118",
+    "cells": [
+      {
+        "x": 4,
+        "y": 12
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "door-closed",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-119",
+    "cells": [
+      {
+        "x": 5,
+        "y": 17
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "document",
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-120",
+    "cells": [
+      {
+        "x": 8,
+        "y": 18
+      },
+      {
+        "x": 8,
+        "y": 19
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 2,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "bed",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-121",
+    "cells": [
+      {
+        "x": 8,
+        "y": 17
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "nightstand",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-122",
+    "cells": [
+      {
+        "x": 12,
+        "y": 13
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "wardrobe",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-123",
+    "cells": [
+      {
+        "x": 11,
+        "y": 17
+      },
+      {
+        "x": 12,
+        "y": 17
+      }
+    ],
+    "visual": {
+      "w": 2,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "desk",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-124",
+    "cells": [
+      {
+        "x": 12,
+        "y": 18
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "chair-back",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-125",
+    "cells": [
+      {
+        "x": 12,
+        "y": 19
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "luggage",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-126",
+    "cells": [
+      {
+        "x": 10,
+        "y": 12
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "door-closed",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-127",
+    "cells": [
+      {
+        "x": 11,
+        "y": 17
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "document",
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-128",
+    "cells": [
+      {
+        "x": 14,
+        "y": 18
+      },
+      {
+        "x": 14,
+        "y": 19
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 2,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "bed",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-129",
+    "cells": [
+      {
+        "x": 14,
+        "y": 17
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "nightstand",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-130",
+    "cells": [
+      {
+        "x": 18,
+        "y": 13
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "wardrobe",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-131",
+    "cells": [
+      {
+        "x": 18,
+        "y": 17
+      },
+      {
+        "x": 19,
+        "y": 17
+      }
+    ],
+    "visual": {
+      "w": 2,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "desk",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-132",
+    "cells": [
+      {
+        "x": 19,
+        "y": 18
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "chair-back",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-133",
+    "cells": [
+      {
+        "x": 16,
+        "y": 2
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "luggage",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-134",
+    "cells": [
+      {
+        "x": 16,
+        "y": 12
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "door-closed",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-135",
+    "cells": [
+      {
+        "x": 18,
+        "y": 17
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "document",
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-136",
+    "cells": [
+      {
+        "x": 18,
+        "y": 9
+      },
+      {
+        "x": 19,
+        "y": 9
+      },
+      {
+        "x": 18,
+        "y": 10
+      },
+      {
+        "x": 19,
+        "y": 10
+      }
+    ],
+    "visual": {
+      "w": 2,
+      "h": 2,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "stairs",
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-137",
+    "cells": [
+      {
+        "x": 3,
+        "y": 3
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": null,
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-138",
+    "cells": [
+      {
+        "x": 2,
+        "y": 9
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": null,
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-139",
+    "cells": [
+      {
+        "x": 17,
+        "y": 9
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": null,
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-140",
+    "cells": [
+      {
+        "x": 6,
+        "y": 11
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": null,
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-141",
+    "cells": [
+      {
+        "x": 17,
+        "y": 18
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": null,
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-142",
+    "cells": [
+      {
+        "x": 15,
+        "y": 11
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "blood",
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-143",
+    "cells": [
+      {
+        "x": 18,
+        "y": 18
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "body",
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-144",
+    "cells": [
+      {
+        "x": 4,
+        "y": 2
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "cabinet",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "hotel_3f-物件-145",
+    "cells": [
+      {
+        "x": 2,
+        "y": 13
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "cabinet",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "物件-6bbe2e04-1946-400d-bf4d-d2ae1692c7e4",
+    "cells": [
+      {
+        "x": 9,
+        "y": 2
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "luggage",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "物件-c44829a2-067f-4c9d-89c3-94bd2a514ada",
+    "cells": [
+      {
+        "x": 11,
+        "y": 7
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": null,
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "物件-61953f21-e4e7-4d36-9c08-29354d377ac3",
+    "cells": [
+      {
+        "x": 19,
+        "y": 13
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "fridge",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "物件-eb48ad3c-c452-4e34-9e7a-1ee14c4d89dd",
+    "cells": [
+      {
+        "x": 18,
+        "y": 18
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "blood",
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "物件-866e9955-15ba-42a9-9992-20f980f3c595",
+    "cells": [
+      {
+        "x": 8,
+        "y": 13
+      },
+      {
+        "x": 9,
+        "y": 13
+      }
+    ],
+    "visual": {
+      "w": 2,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "shelf",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "物件-c7b8948f-995e-4ab6-a686-b495d305eafe",
+    "cells": [
+      {
+        "x": 14,
+        "y": 13
+      },
+      {
+        "x": 15,
+        "y": 13
+      }
+    ],
+    "visual": {
+      "w": 2,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "shelf",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "物件-59827826-72f3-4965-886a-bb3324b92402",
+    "cells": [
+      {
+        "x": 8,
+        "y": 4
+      },
+      {
+        "x": 9,
+        "y": 4
+      }
+    ],
+    "visual": {
+      "w": 2,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "shelf",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "物件-3ab3c29c-a1d8-4aa0-bb5f-97e91dcd28be",
+    "cells": [
+      {
+        "x": 12,
+        "y": 2
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "crate",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "物件-66c64f5d-644b-436f-9d53-413c76b59f03",
+    "cells": [
+      {
+        "x": 12,
+        "y": 7
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "chair-back",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "物件-e1cae71e-e2e8-4095-bedc-de95f41f6328",
+    "cells": [
+      {
+        "x": 12,
+        "y": 5
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "chair",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "物件-75bb6105-57f3-4691-8bcd-3ca14c140755",
+    "cells": [
+      {
+        "x": 18,
+        "y": 2
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "fridge",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "物件-57648980-c7dc-44ef-91f1-c3e85bbdd08f",
+    "cells": [
+      {
+        "x": 8,
+        "y": 7
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "crate",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "物件-0f00bd0f-7c7f-48a5-a3ac-699560d42a20",
+    "cells": [
+      {
+        "x": 9,
+        "y": 7
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "crate",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "物件-f5444dbb-5038-49d0-bc6c-63ebd06c2686",
+    "cells": [
+      {
+        "x": 8,
+        "y": 15
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": "cart",
+      "upright": true,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  },
+  {
+    "floorId": "hotel_3f",
+    "objectId": "物件-38b8aa3a-88c4-41f3-9c56-912c35de168b",
+    "cells": [
+      {
+        "x": 18,
+        "y": 5
+      }
+    ],
+    "visual": {
+      "w": 1,
+      "h": 1,
+      "rotation": 0
+    },
+    "projection": {
+      "key": null,
+      "upright": false,
+      "imageRotation": 0,
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "d": 1,
+      "approximate": true
+    }
+  }
+]

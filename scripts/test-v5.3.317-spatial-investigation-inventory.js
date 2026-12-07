@@ -1,0 +1,21 @@
+#!/usr/bin/env node
+'use strict';
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const runtime=fs.readFileSync('js/core/game-runtime.js','utf8');
+const regions=fs.readFileSync('js/exploration/region-system.js','utf8');
+const terrain=fs.readFileSync('js/terrain/terrain-assets.js','utf8');
+const itemsSrc=fs.readFileSync('js/items/item-registry.js','utf8');
+const modular=fs.readFileSync('js/core/modular-core-v4.js','utf8');
+assert(runtime.includes("Math.max(Math.abs(a.r-b.r),Math.abs(a.c-b.c))<=1"),'調查／互動必須使用玩家中心九宮格');
+assert(runtime.includes("SW.spatialMode='investigate'")&&runtime.includes("SW.spatialMode='interact'"),'調查與互動必須先進入指定目標模式');
+assert(modular.includes("#grid .cell[data-grid-slot]")&&modular.includes("selectSpatialTarget"),'點擊地圖格必須派送空間目標選擇');
+assert(runtime.includes('data-spatial-choice')&&runtime.includes('targets.length>1'),'同格複數目標必須跳出選單');
+assert(regions.includes("slot+'#'+(index+1)"),'同格複數調查點必須使用獨立調查紀錄 key');
+assert(terrain.includes('spatialActionTarget'),'可選調查／互動格必須有目標提示');
+assert(runtime.includes("S.ownedItems=id===\"maggie\"?{championKnuckles:1}:{fieldKnife:1,beretta92f:1}"),'麥琪拾取測試配裝不得預先持有旅館三樓武器，只保留冠軍指虎');
+const ctx={window:{ZERO_CASE_WEAPON_REGISTRY:{ammoKey:()=> 'shotgun'},ZERO_CASE_AMMO_VISUAL_ASSETS:{}},console};ctx.window.window=ctx.window;vm.createContext(ctx);vm.runInContext(itemsSrc,ctx);
+const reg=ctx.window.ZERO_CASE_ITEM_REGISTRY,state={ownedItems:{},weaponAmmo:{pistol:{ammo:0,reserve:0,spareMagazines:0,magCapacity:15},shotgun:{ammo:8,reserve:30,spareMagazines:0,magCapacity:8}},materials:{cloth:0,metal_parts:0,chemicals:0},equipment:{firearm:'雷明頓 870'},reserveAmmo:30,spareMagazines:0};
+assert.strictEqual(reg.add(state,'pistol',1),1);assert.strictEqual(reg.count(state,'pistol'),1);
+assert.strictEqual(reg.add(state,'ammo9',15),15);assert.strictEqual(reg.count(state,'ammo9'),15);
+state.materials.cloth=2;assert.strictEqual(reg.count(state,'cloth'),2);assert(reg.inventoryIds().includes('cloth'),'布料必須顯示於背包 inventoryIds');
+console.log('PASS v5.3.317 九宮格調查／互動、同格選單、調查獎勵背包、家具標籤旋轉');

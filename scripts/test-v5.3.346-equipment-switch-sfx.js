@@ -1,0 +1,16 @@
+const zcExternal=require('./test-utils/external-source');
+const fs=require('fs'),path=require('path'),assert=require('assert');
+const root=path.resolve(__dirname,'..');
+const read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const rt=read('js/core/game-runtime.js'),sfx=read('js/audio/equipment-switch-sfx.js');
+assert(zcExternal.containsMedia(sfx,zcExternal.mediaBuffer('assets/audio/ui/equipment-switch.wav')),'equipment switch SFX must be self-contained WAV data URI');
+assert(sfx.includes('window.playEquipmentSwitchSfx=playEquipmentSwitchSfx'),'equipment switch SFX must expose one canonical player');
+const fn=rt.slice(rt.indexOf('function confirmEquipmentChange'),rt.indexOf('function renderStatus'));
+assert(fn.includes("if(next===cur)return"),'unchanged equipment must return before SFX');
+assert(fn.includes("if(window.playEquipmentSwitchSfx)window.playEquipmentSwitchSfx(.72)"),'successful equipment change must play switch SFX');
+assert.strictEqual((fn.match(/playEquipmentSwitchSfx/g)||[]).length,2,'confirm owner must contain exactly one guarded SFX call');
+const cfg=JSON.parse(read('build/standalone-modules.json'));
+assert(cfg.modules.includes('js/audio/equipment-switch-sfx.js'),'standalone must include equipment switch SFX owner');
+assert(fs.existsSync(path.join(root,'assets/audio/ui/equipment-switch.wav')),'trimmed source asset must exist');
+assert(read('THIRD_PARTY_AUDIO_CREDITS.md').includes('CC BY 4.0'),'attribution must be preserved');
+console.log('v5.3.359 equipment switch SFX regression OK');

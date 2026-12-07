@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "description": "依母檔原始位置載入；保留 71 份靜態樣式的 cascade 順序。",
+  "styles": [
+    {
+      "path": "css/zero-case-001.css",
+      "sha256": "6f8d3abc05be04fef9f2e67ca686d51db0f2a3caa6a3bca6039d3535f46c6342"
+    },
+    {
+      "path": "css/zero-case-002.css",
+      "sha256": "275372594093fe95bccedc343ec7739bf9fa6a5d0e691bb0a69504f2329d2118"
+    },
+    {
+      "path": "css/zero-case-003.css",
+      "sha256": "e5d305e135701fe0318a6789ef0f4c7476205420b41dbc0a7903c1fe63270b3d"
+    },
+    {
+      "path": "css/zero-case-004.css",
+      "sha256": "3278ddf33681610e46710839da635a8afac2a0f5b1456f58eb1bb12ad64f2116"
+    },
+    {
+      "path": "css/zero-case-005.css",
+      "sha256": "5a1d9cb90e21e8ce4b064c63fddea0314dc2a547fbbcb8e774c02bf263db1a01"
+    },
+    {
+      "path": "css/zero-case-006.css",
+      "sha256": "973090da7cc80e9085dc0c037860f0ec07ca3450a3753fa7caf237acf2c06bb6"
+    },
+    {
+      "path": "css/zero-case-007.css",
+      "sha256": "5ea1df6c97549a918e1b0e30e91af78a943aafcc16983b82ac0b8a846d62a033"
+    },
+    {
+      "path": "css/zero-case-008.css",
+      "sha256": "2cc1f30001209387b0c56b9f9b15e7e68e6caa744063a6be6b550043956f482d"
+    },
+    {
+      "path": "css/zero-case-009.css",
+      "sha256": "1ad03e146e237ae04d03e48bb32301b2b08306b9b4195062623b2fa33ae67b1d"
+    },
+    {
+      "path": "css/zero-case-010.css",
+      "sha256": "673e758f143cc56cd327886d88f252112edfbaf19f3966151e7ed86e48b0a544"
+    },
+    {
+      "path": "css/zero-case-011.css",
+      "sha256": "ff6b0cb12e3fbaa377e721bcdd224dc7d0df1c2e77c25b99f50ba7ea94ca6546"
+    },
+    {
+      "path": "css/zero-case-012.css",
+      "sha256": "b906505184d6648d255f896b26b8136f376dcadea977d4b5e2032640db66c2bf"
+    },
+    {
+      "path": "css/zero-case-013.css",
+      "sha256": "fb56b9a195be7340bf4d9d5d62ddec0c2aa358337d81bd06d40ea8b24c7d05b1"
+    },
+    {
+      "path": "css/zero-case-014.css",
+      "sha256": "512f41e1ff39c773b579b3d3d59e4c32419b587c97d9cacff974581c8684bf83"
+    },
+    {
+      "path": "css/zero-case-015.css",
+      "sha256": "96c4b55ed28189573affaaa77cbc1ba5b00543faf4276105947352c4ebb6db79"
+    },
+    {
+      "path": "css/zero-case-016.css",
+      "sha256": "817c039ea14f2b0585fe3bf9c64a88737604b85f2b653385aa0744c5815ee808"
+    },
+    {
+      "path": "css/zero-case-017.css",
+      "sha256": "6e2071fe07222534a11c7d7d4f7b20db85cbb20873665bc9a12aa3705ae201fc"
+    },
+    {
+      "path": "css/zero-case-018.css",
+      "sha256": "9f7b04fd5767003befc49f1b02512f877606a6b967292c8b1213e0f0c8e97f33"
+    },
+    {
+      "path": "css/zero-case-019.css",
+      "sha256": "2f5993f271a3fc9fe2bc5c8de3ff8d1b98242756478df5f2240e4cfa6272f4c4"
+    },
+    {
+      "path": "css/zero-case-020.css",
+      "sha256": "f6868d8e3865cede5c49641036e611acaeadc8ed81e0762e569cf7038a19855e"
+    },
+    {
+      "path": "css/zero-case-021.css",
+      "sha256": "6f672e1525cbde63b8877bfcfab712d15d29b9f661c90c30a714ca7e5d537c62"
+    },
+    {
+      "path": "css/zero-case-022.css",
+      "sha256": "1e9f0c644e88ce4d865c384ab80a773dd41b488c6d413ef74ed13003b8d4f0f7"
+    },
+    {
+      "path": "css/zero-case-023.css",
+      "sha256": "be3e6e5d77d9d1577cd109cd7bb787d561b5a0fd98f06543bcfd038450ce5236"
+    },
+    {
+      "path": "css/zero-case-024.css",
+      "sha256": "636e0eac42e9acc0f6b5aef0f2c6e089bd23bc0bdf6ce59f9f8b36600ec4b376"
+    },
+    {
+      "path": "css/zero-case-025.css",
+      "sha256": "86ab6c2ee4c285a79ea773d0e2d7c104f99473ab3658387ac79fe23cfdaecbed"
+    },
+    {
+      "path": "css/zero-case-026.css",
+      "sha256": "3ee5a0ea14c0c4859c2511d1ccb717361c9ff093121fa14b3a07f28f4ea0bd5a"
+    },
+    {
+      "path": "css/zero-case-027.css",
+      "sha256": "47d6ead1097155674b23b87499963d67caa561609e63a71b0e4e4e1e63b69294"
+    },
+    {
+      "path": "css/zero-case-028.css",
+      "sha256": "36b16daa581610dc08862107fc6dfca71ff892a469dccb117c8bfa82ea6472d9"
+    },
+    {
+      "path": "css/zero-case-029.css",
+      "sha256": "1e437c7f71b2c77b17e5f22498aacafd689ea3e06df78d3311498a19339bec88"
+    },
+    {
+      "path": "css/zero-case-030.css",
+      "sha256": "92c98a4adc4c462ddadd136640249884df133f12a2e725079270e4db4aa4ef3a"
+    },
+    {
+      "path": "css/zero-case-031.css",
+      "sha256": "d24f13db60a5a5dab925af8adaf37c0adcdb8a3d1e7554a3e75aaafc49c087c4"
+    },
+    {
+      "path": "css/zero-case-032.css",
+      "sha256": "017fe5f494c5d58d0a5b7b1ab93030f961a93a346870dcb421db27292f9b14fb"
+    },
+    {
+      "path": "css/zero-case-033.css",
+      "sha256": "88ef9286a1f095b12a895a493426e41ea6d0601dddf813693cc9b8445fd9a75e"
+    },
+    {
+      "path": "css/zero-case-034.css",
+      "sha256": "24a08405a91a54016f97901c15bd786d68e94c1d5d9d08d4f7cb15dfcf7d1b02"
+    },
+    {
+      "path": "css/zero-case-035.css",
+      "sha256": "2889e4a1cfd5eb2459cb66a4fc04643ae6ed8fe01f20aa6627b3c2ec48ae3025"
+    },
+    {
+      "path": "css/zero-case-036.css",
+      "sha256": "cab746b5041514db07e32de68cf9cf636a53ec618d606fd656add78354f5c1e0"
+    },
+    {
+      "path": "css/zero-case-037.css",
+      "sha256": "088b1dcbc461d3eff46c57e15aba24361bde2961ad8db7ce0e0619bdb4c7bc51"
+    },
+    {
+      "path": "css/zero-case-038.css",
+      "sha256": "dada41cc49a20dedcb67e4a27095fb5da19aa8019069b93b83ba77feda0cae3f"
+    },
+    {
+      "path": "css/zero-case-039.css",
+      "sha256": "411f409af9a17a21a6ea6cf9b9dd3e4bc0373cb0399cbfdcaa8cd86fbb895822"
+    },
+    {
+      "path": "css/zero-case-040.css",
+      "sha256": "54b92d58d48c607dbb13c2f3773205ce006e03c76ad66e3c3e8af42a0872eeae"
+    },
+    {
+      "path": "css/zero-case-041.css",
+      "sha256": "20673bc2f1b861254608143bcb392ed8227909f4e8b6590c240a39aa0c6a91b2"
+    },
+    {
+      "path": "css/zero-case-042.css",
+      "sha256": "bbeb1308ce8c18268238327d0a28338c70815be01fa5e0c827db0a0c505e21d3"
+    },
+    {
+      "path": "css/zero-case-043.css",
+      "sha256": "a7761c01ddf10c714a1ebcd421da6851005284ac208a7834efb25f91585e0189"
+    },
+    {
+      "path": "css/zero-case-044.css",
+      "sha256": "b3830052c1a00a3fb9175b642a8a50eb867f90892e6851b40cf2afd803107c9d"
+    },
+    {
+      "path": "css/zero-case-045.css",
+      "sha256": "e0d61a9e0f789abfb583703ef6bbd5f130205b8517abb4e7282f66571c7a7137"
+    },
+    {
+      "path": "css/zero-case-046.css",
+      "sha256": "37b812957fc540df38e7eb6b2585ca52bc92a89e62f5c570466c556648f12dcf"
+    },
+    {
+      "path": "css/zero-case-047.css",
+      "sha256": "7e6738082b3ff6c54a59b38522e5de57464394bfe0961b7594ffd875ba4e679f"
+    },
+    {
+      "path": "css/zero-case-048.css",
+      "sha256": "3448f5d3565f2977ed359ef0e92db7d1e4f74d77f93daca34e9cc94c6f02482f"
+    },
+    {
+      "path": "css/zero-case-049.css",
+      "sha256": "70bb5bca75918d9f46aebe6da052223dd57a24ac2752c450844257bc02df512d"
+    },
+    {
+      "path": "css/zero-case-050.css",
+      "sha256": "51f524f891a9586d3774a969d54428fa7848ba83dc175b7d6ba859005b0c04d3"
+    },
+    {
+      "path": "css/zero-case-051.css",
+      "sha256": "1da1a6e1926cc40ee2c2eebed2780cf91477646553a6d484891300e18b8ce18d"
+    },
+    {
+      "path": "css/zero-case-052.css",
+      "sha256": "f72af4607b4b522a09f2ea56927ecb0289d76bf26449194546f52de41d7e2549"
+    },
+    {
+      "path": "css/zero-case-053.css",
+      "sha256": "a95b6fe95f7f346f70978b81893782359f0542908fadf80e1a4014f80434da6c"
+    },
+    {
+      "path": "css/zero-case-054.css",
+      "sha256": "53057664f5d2be598490d39390c2fb6ef95e1c555ed71756fad2b1e11e835fba"
+    },
+    {
+      "path": "css/zero-case-055.css",
+      "sha256": "74de718adca08c1c26972b400f81caab8674b91c7e18d91955565cbb09487d61"
+    },
+    {
+      "path": "css/zero-case-056.css",
+      "sha256": "4da99fc5f8879af823bb27ab31c868fc5b46a77a1e685d485df839aea704a8be"
+    },
+    {
+      "path": "css/zero-case-057.css",
+      "sha256": "fb73fa873ad1811f5e96655d51a5337b28d7ddccff7cbea208ecec4ef0a72707"
+    },
+    {
+      "path": "css/zero-case-058.css",
+      "sha256": "01ce6c646deec9b369f967d9d9e782db7cf8d2ff8e191890d13fed6ad12e33fa"
+    },
+    {
+      "path": "css/zero-case-059.css",
+      "sha256": "9aaa9288e07159c65f04e572632dd658dabf6ede7be85f11c8d67674b9f209e3"
+    },
+    {
+      "path": "css/zero-case-060.css",
+      "sha256": "53bea30034ff3b38e46b4389f05f7e4edeb0190f16c00c5bb3935b8278331e0d"
+    },
+    {
+      "path": "css/zero-case-061.css",
+      "sha256": "88b968c93a7776fed75b4035af075ed52896761e173bd9fde08cac0d0ea16072"
+    },
+    {
+      "path": "css/zero-case-062.css",
+      "sha256": "079156c16662a13e902ddb7e625561178eba34822154ce4054abda2bb2ce906e"
+    },
+    {
+      "path": "css/zero-case-063.css",
+      "sha256": "d80da6b2336253ebd2934b17a18385b17e68e2632d70d71cf3dbeed0d76b7430"
+    },
+    {
+      "path": "css/zero-case-064.css",
+      "sha256": "24d3e55f8a52238e5196478a85deb57718f7094fd8a7e00616729865624845ea"
+    },
+    {
+      "path": "css/zero-case-065.css",
+      "sha256": "3d6085c237c7a7d153cc8532b2d49fe6973c63e49a9ad341e64090fe403dc957"
+    },
+    {
+      "path": "css/zero-case-066.css",
+      "sha256": "691a71ba1d25e8ff4310ba463f8477dbe0d1153b0ef7169311ca716377e77d76"
+    },
+    {
+      "path": "css/zero-case-067.css",
+      "sha256": "2fa93813aeb854b2673cabc3335a82fe6e89c0a5df4c9f77972375c7a460a5c4"
+    },
+    {
+      "path": "css/zero-case-068.css",
+      "sha256": "cbeab8bce794ff46f312405a4760feb52cd838448fb242052b95a4ab61f7cca7"
+    },
+    {
+      "path": "css/zero-case-069.css",
+      "sha256": "1bd6297f4dafe3c54267f1d39dbf8a5769956de3af0b57b04fd1ad6e5b8e479b"
+    },
+    {
+      "path": "css/zero-case-070.css",
+      "sha256": "a109277a100415a6b45e1dfd058106b1881a9b86d46e861c06c489cc38ef6e34"
+    },
+    {
+      "path": "css/zero-case-071.css",
+      "sha256": "68e3eb88af1e1b4307fd53ad2fc0c340ea174682b4129f4bd06cd9cd95e66706"
+    },
+    {
+      "path": "css/phaser-terrain.css",
+      "sha256": "0d407e5302c36699ebbcba9a839518da9a8448ee862802a9d30188aec99c64dc",
+      "size": 937
+    }
+  ]
+}

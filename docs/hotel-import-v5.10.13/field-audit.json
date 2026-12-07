@@ -1,0 +1,21 @@
+{
+  "完整核對": "位置、尺寸、朝向、占格、圖片、縮放與位移、地形與frame、固定落點、門開關與電力、敵人種類位置、調查與一次性領取。",
+  "保留欄位": [
+    "sourceRef",
+    "room",
+    "notes",
+    "orientationReference",
+    "orientationOffset",
+    "initialState",
+    "patrol",
+    "interaction.once",
+    "未知自訂欄位"
+  ],
+  "未啟用行為": "本配置全敵人initialState=default；一筆patrol點保留但不變更AI。未要求或啟用patrol／idle／alert模式，尚未實作這些模式。",
+  "獎勵空kind": "原樣保留，代表編輯器尚未選擇獎勵，不是可領取物資。",
+  "編輯器顯示比例": "displayPreview明確限定編輯器預覽，遊戲維持原5×5實際viewport比例。",
+  "地下室": "externalNodes保留既有hotel_lab。arrivalX／Y null代表原目的入口198；返程固定27已驗證合法。",
+  "待接入": "若後續啟用自訂巡邏或新條件行為，需新增正式接入與測試，不宣稱本版已支援。",
+  "調查補文": 11,
+  "本次新增物資": 0
+}

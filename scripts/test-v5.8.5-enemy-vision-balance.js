@@ -1,0 +1,13 @@
+const assert=require('assert'),fs=require('fs'),vm=require('vm');
+const registry=fs.readFileSync('js/enemies/enemy-registry.js','utf8');
+const ctx={window:{},console};vm.createContext(ctx);vm.runInContext(registry,ctx);
+const R=ctx.window.ZERO_CASE_ENEMY_REGISTRY;
+const expected={infected:4,feral:6,experiment:4,harvester:6,incubator:7,knife:6,pistol:8,shotgun:7,oldhunter:10};
+for(const [key,vision] of Object.entries(expected)) assert.strictEqual(R.profile(key).perception.visionRange,vision,key+' visionRange');
+assert.strictEqual(R.profile('incubator').artillery.range,5,'incubator artillery range unchanged');
+assert.strictEqual(R.profile('incubator').artillery.radius,1,'incubator artillery radius metadata unchanged');
+assert.strictEqual(R.profile('incubator').artillery.debuffChance,.35,'孵化者腐殖正傷害後軀幹重傷機率35%');
+const camera=fs.readFileSync('js/combat/cinematic-camera.js','utf8');
+assert(/function artillerySlots\(center\)[\s\S]*?const out=\[c\],dirs=\[\[1,0\],\[-1,0\],\[0,1\],\[0,-1\]\]/.test(camera),'incubator blast must remain center + up/down/left/right cross');
+assert(/const blast=artillerySlots\(target\)/.test(camera),'incubator resolve must consume cross slots');
+console.log('v5.8.6 enemy vision balance + incubator cross regression: PASS');

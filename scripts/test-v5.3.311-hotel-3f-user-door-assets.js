@@ -1,0 +1,14 @@
+const zcExternal=require('./test-utils/external-source');
+'use strict';
+const fs=require('fs'),assert=require('assert'),crypto=require('crypto');
+const terrain=fs.readFileSync('js/terrain/terrain-assets.js','utf8');
+const closed=fs.readFileSync('assets/terrain/hotel-door-closed.jpg');
+const opened=fs.readFileSync('assets/terrain/hotel-door-open-left-hinge.jpg');
+const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+assert.strictEqual(sha(closed),'6c7f8abffff2bf11c4e5276236ea2ed44d4bd32e416e3e0370ffca3cbd89ebbf','關門資產必須保持使用者提供原始 bytes');
+assert.strictEqual(sha(opened),'ca209d8d090e5d3e295a7e836a9bb2aefed1f1fc5e535f9be49a789504897fd3','開門資產必須保持使用者提供原始 bytes');
+assert(zcExternal.containsMedia(terrain,closed),'關門 runtime 圖示必須同步正式資產 bytes');
+assert(zcExternal.containsMedia(terrain,opened),'開門 runtime 圖示必須同步正式資產 bytes');
+assert(terrain.includes("const open=!m.walls.has(s)"),'不得變更既有開關門狀態 owner');
+assert(terrain.includes("open?HOTEL_DOOR_ICONS.openLeftHinge:HOTEL_DOOR_ICONS.closed"),'開關狀態必須對應兩張正式資產');
+console.log('PASS v5.3.314 hotel 3F user door assets');

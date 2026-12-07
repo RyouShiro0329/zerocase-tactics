@@ -1,0 +1,10 @@
+'use strict';
+const fs=require('fs'),path=require('path'),assert=require('assert');
+const root=path.resolve(__dirname,'..');
+const terrain=fs.readFileSync(path.join(root,'js/terrain/terrain-assets.js'),'utf8');
+assert(terrain.includes('openLeftHinge'),'開門狀態必須使用單一左鉸鏈開門圖示');
+assert(!terrain.includes('.hotel-door-open i:before'),'開門狀態不得再額外繪製第二片 CSS 門扇');
+assert(!terrain.includes('border-left:3px solid #5b4a34;border-right:3px solid #5b4a34;border-top:2px solid #5b4a34'),'開門狀態不得保留 ㄇ 字門框');
+assert(!terrain.includes('.hotel-door-open i:after{content:\'\';position:absolute;left:12%;right:12%;bottom:2px'),'開門狀態不得保留門檻線');
+assert(terrain.includes("open=!m.walls.has(s)"),'房門開關仍由既有 walls 狀態決定');
+console.log('PASS v5.3.314 hotel 3F door leaf-only visual');

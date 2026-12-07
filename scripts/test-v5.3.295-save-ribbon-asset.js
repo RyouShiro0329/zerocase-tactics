@@ -1,0 +1,15 @@
+const zcExternal=require('./test-utils/external-source');
+'use strict';
+const fs=require('fs'),assert=require('assert');
+const crypto=require('crypto');
+const asset=zcExternal.readFile('assets/items/save-ribbon.jpg');
+assert(asset[0]===0xff&&asset[1]===0xd8&&asset[asset.length-2]===0xff&&asset[asset.length-1]===0xd9,'墨帶正式資產必須為 JPEG');
+const items=zcExternal.readFile('js/inventory/item-assets-v2.js','utf8');
+assert(items.includes("ribbon:'assets/items/save-ribbon.jpg'"),'ribbon 未指向正式 PNG');
+assert(items.includes('window.ZERO_CASE_ITEM_ASSETS.save=window.ZERO_CASE_ITEM_ASSETS.ribbon'),'save alias 改變');
+assert(!/ribbon:'data:image\/webp;base64,/.test(items),'正式來源仍殘留舊 WebP 墨帶');
+const html=zcExternal.readFile('index.html','utf8');
+const b64=asset.toString('base64');
+assert(zcExternal.containsMedia(html,asset),'standalone 墨帶 bytes 未同步');
+assert(!/ribbon:'data:image\/webp;base64,/.test(html),'standalone 仍殘留舊 WebP 墨帶');
+console.log('PASS v5.3.298 save ribbon asset '+crypto.createHash('sha256').update(asset).digest('hex'));

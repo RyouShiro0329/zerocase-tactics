@@ -1,0 +1,19 @@
+{
+  "母檔": "ZeroCase_v5.8.2.zip",
+  "version": "5.8.2",
+  "build": 409,
+  "zip_sha256": "b593b78b82c65028cae3198ac97c5016f8381bd6d5061cdabbab3580ced18251",
+  "zip_size_bytes": 101988463,
+  "檔案數": 1646,
+  "JS檔案數": 296,
+  "external_http_modules": 82,
+  "CSS數": 71,
+  "Save schema": 16,
+  "必要baseline": {
+    "總數": 205,
+    "通過": 205,
+    "失敗": 0
+  },
+  "HTTP資產驗證": "782 份檔案／203 張圖片完整解碼／34 份音訊 metadata 解碼通過",
+  "環境註記": "首次 HTTP 測試因 CODEX_PRIMARY_RUNTIME_NODE_MODULES 未設定而無法載入既有 sharp；未修改專案，設定為 npm root -g 後由第 1 條重新執行 205/205 全部通過。"
+}

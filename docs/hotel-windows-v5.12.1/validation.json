@@ -1,0 +1,71 @@
+{
+  "identity": {
+    "schema_version": 1,
+    "project": "ZeroCase",
+    "version": "5.12.1",
+    "build": 453,
+    "released_at": "2026-10-29T02:19:44+08:00",
+    "timezone": "Asia/Taipei",
+    "parent": {
+      "version": "5.12.0",
+      "build": 452,
+      "zip": "ZeroCase_v5.12.0.zip",
+      "sha256": "5dfb89bf8bd35cf45f0d08ac205afc05c91f6db691704814314384c97417e362",
+      "size_bytes": 177866158
+    },
+    "release": {
+      "zip": "ZeroCase_v5.12.1.zip",
+      "sha256_location": "final_delivery_report"
+    }
+  },
+  "before": {
+    "zip": "ZeroCase_v5.12.0.zip",
+    "size": 177866158,
+    "sha256": "5dfb89bf8bd35cf45f0d08ac205afc05c91f6db691704814314384c97417e362",
+    "version": "5.12.0",
+    "build": 452,
+    "parent": "5.11.1 Build451",
+    "baseline": {
+      "node": 233,
+      "passed": 233,
+      "environment": "CODEX_PRIMARY_RUNTIME_NODE_MODULES=/usr/local/slides_js/node_modules",
+      "sha": 2257,
+      "sha_self": true
+    }
+  },
+  "tests_after": {
+    "new_regression": "通過：方向比對、原射線判定、第一發破裂、跨樓層、缺欄位及非法資料、schema17 五槽與 zcsave 匯出匯入",
+    "required_nodes": "第二輪：234／234 條必要 Node 命令通過（含新破窗／存檔回歸），使用 CODEX_PRIMARY_RUNTIME_NODE_MODULES=/usr/local/slides_js/node_modules；保留首輪因尚未建立新 SHA 清單的 2 條失敗紀錄。",
+    "source_owners": "通過：5 event scopes / 58 APIs",
+    "standalone": "通過：85 JS、72 CSS、261 原媒體",
+    "version_identity": "通過：v5.12.1 Build453 Parent v5.12.0",
+    "js_syntax": "通過：347 份非歷史 JavaScript（JS 範圍），正式封裝另外會複查完整非歷史 JS",
+    "fresh_zip": "待正式 ZIP 新解壓與全清單雙次必要回歸；正式結果於 ZIP 外最終交付報告回報"
+  },
+  "android": "未測試，無 Android 實機",
+  "source_full_zip_sha": "5dfb89bf8bd35cf45f0d08ac205afc05c91f6db691704814314384c97417e362",
+  "browser_visual": "通過：Chromium 實際渲染，見 visual-validation.json；Android 實機未測試",
+  "known_limits": [
+    "寬螢幕格位原有非正方形縮放，本輪保持原尺規與相機",
+    "Android 實機未測試",
+    "本輪無實體 Android 導入與完整手動劇情遊玩"
+  ],
+  "validation_rounds": [
+    {
+      "stage": "修改前母檔",
+      "tests": "233／233 通過，修正 sharp 模組環境變數後重測"
+    },
+    {
+      "stage": "編修後未建立 SHA",
+      "tests": "232／234 通過，2 條因 SHA 文件尚未存在而失敗，保存問題記錄"
+    },
+    {
+      "stage": "編修後已建立 SHA",
+      "tests": "234／234 通過，未隱藏先前失敗"
+    },
+    {
+      "stage": "交付 ZIP 新解壓",
+      "tests": "由 scripts/package-release.py 正式門檻實際執行後在最終交付報告回報"
+    }
+  ]
+}

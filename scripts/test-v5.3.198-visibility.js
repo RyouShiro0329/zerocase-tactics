@@ -1,0 +1,27 @@
+#!/usr/bin/env node
+'use strict';
+const assert=require('assert'),fs=require('fs'),path=require('path'),vm=require('vm');
+const root=path.resolve(__dirname,'..'),read=file=>fs.readFileSync(path.join(root,file),'utf8');
+const context={window:{},Set,WeakMap,Map,Math,Number,Object};context.window.window=context.window;
+context.window.ZERO_CASE_WEAPON_REGISTRY={resolve:value=>value==='future-rifle'?{id:'future-rifle',combat:{range:10}}:(value==='pistol'?{id:'pistol',combat:{range:5}}:null)};
+context.window.ZERO_CASE_BASE={isHighGround:(map,slot)=>map.highGround.has(Number(slot))};
+vm.createContext(context);vm.runInContext(read('js/combat/visibility-system.js'),context,{filename:'visibility-system.js'});
+const api=context.window.ZERO_CASE_VISIBILITY;assert(api);assert.strictEqual(api.owner,'js/combat/visibility-system.js');assert.strictEqual(api.BASE_RANGE,5);
+assert.strictEqual(api.viewRange({equipment:{firearm:'none'}}),5);assert.strictEqual(api.viewRange({equipment:{firearm:'pistol'}}),5);assert.strictEqual(api.viewRange({equipment:{firearm:'future-rifle'}}),5);assert.strictEqual(api.viewRange({equipment:{firearm:'future-rifle'},aimedWeapon:'future-rifle'}),10);
+const map={walls:new Set([114]),highGround:new Set()};
+assert.strictEqual(api.lineVisible(map,113,114),true,'阻擋格本身必須可見');
+assert.strictEqual(api.lineVisible(map,113,115),false,'地面視野不得穿牆');
+map.highGround.add(113);assert.strictEqual(api.lineVisible(map,113,115),true,'高處觀察者必須可看穿障礙');map.highGround.delete(113);
+const state={playerSlot:113,equipment:{firearm:'none'}};api.reset(map);let snap=api.snapshot(state,map);assert(snap.visible.has(113));assert(snap.explored.has(113));assert.strictEqual(api.stateFor(map,115),'unseen');
+state.playerSlot=225;api.snapshot(state,map);assert.strictEqual(api.stateFor(map,113),'explored','離開目前視野後必須保留探索記錄');
+const enemy={slot:115};map.highGround.add(115);assert.strictEqual(api.revealHighGroundAttacker(map,enemy),true);assert.strictEqual(api.stateFor(map,115),'revealed');assert.strictEqual(api.isCurrentlyVisible(map,115),true);assert.strictEqual(api.counts(map).revealed,1);
+api.clearAttackReveals(map);assert.strictEqual(api.counts(map).revealed,0);assert.notStrictEqual(api.stateFor(map,115),'revealed');
+const terrain=read('js/terrain/terrain-assets.js'),cinematic=read('js/combat/cinematic-camera.js'),runtime=read('js/core/game-runtime.js');
+assert(terrain.includes("visionState==='visible'||visionState==='revealed'"),'敵人渲染未受目前視野約束');
+assert(terrain.includes('ZERO_CASE_VISIBILITY.isCurrentlyVisible'),'槍械目標未受戰爭迷霧約束');
+assert(cinematic.includes('revealHighGroundAttacker'),'高處敵人攻擊未揭露位置');
+assert(runtime.includes('clearAttackReveals'),'玩家回合結束未清除上一輪揭露');
+const manifest=JSON.parse(read('build/standalone-modules.json')),owners=JSON.parse(read('build/runtime-owners.json'));
+assert.strictEqual(manifest.modules.length,85);assert(manifest.modules.indexOf('js/terrain/sterilization-base.js')<manifest.modules.indexOf('js/combat/visibility-system.js'));assert(manifest.modules.indexOf('js/combat/visibility-system.js')<manifest.modules.indexOf('js/terrain/terrain-assets.js'));
+assert.strictEqual(owners.criticalApis.ZERO_CASE_VISIBILITY,'js/combat/visibility-system.js');
+console.log('v5.3.198 visibility OK: three layers, aimed range extension, terrain LOS, high ground, reveal lifecycle, render/target integration and owner');

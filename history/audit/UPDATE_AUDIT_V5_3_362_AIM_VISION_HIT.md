@@ -1,0 +1,84 @@
+# ZeroCase v5.3.362 更新稽核｜瞄準視野與命中率
+
+- 唯一母檔：`ZeroCase_v5.3.361.zip`，136,648,358 位元組，SHA-256 `090510c53864dd6b4711c9d25685061f11527791fa4b3eb9d8edd81bf8c839ca`；持久保存識別 `libfile_a85a47d64e1081918df1127808bdd04a`。
+- 使用者規則：未瞄準視野固定 5 格；瞄準後延伸至目前槍械射程，玩家命中率加 15 個百分點、最高 95%；射擊不清除瞄準。一般槍械可瞄準且可直接射擊，強制瞄準槍仍需先瞄準。瞄準沿用 1 行動值及既有其他清除時機。
+- 功能修改：`js/combat/visibility-system.js`、`js/weapons/weapon-registry.js`、`js/core/game-runtime.js`、`js/combat/cinematic-camera.js`；原有正式 owner 不變。
+- 既有測試 `scripts/test-v5.3.198-visibility.js` 的「持長槍直接延伸視野」預期，改為「瞄準後才延伸」；新增 `scripts/test-v5.3.362-aim-vision-hit.js`。新測試在未修改 v5.3.361 邏輯上以「未瞄準長槍仍有 8 格視野」確實失敗，實作後通過。
+- 其餘既有檔案變更僅限正式版本 metadata、目前版本斷言、建置產物 `index.html`、交接與架構文件；未刪檔、未新增素材或存檔欄位。逐檔 SHA 差異與必要命令結果如下。
+- 實機 Android `content://`、手機觸控、長按與拖曳、聲畫與完整遊戲流程：未測試。
+
+## 逐檔差異與測試
+
+- SHA 清單建立前：母檔 1,121 檔／244 JS；新版 1,124 檔／245 JS；預期修改既有 67、新增 3、刪除 0。SHA 清單與校驗檔建立後將為 1,126 檔。standalone 81 模組。
+- 修改既有檔案（67）：
+  - `ARCHITECTURE.md`
+  - `CURRENT_HANDOFF.md`
+  - `DEVELOPMENT_RULES.md`
+  - `build/runtime-owners.json`
+  - `build/standalone-modules.json`
+  - `index.html`
+  - `js/audio/door-sfx.js`
+  - `js/audio/equipment-switch-sfx.js`
+  - `js/audio/fal-sfx.js`
+  - `js/audio/mp5-sfx.js`
+  - `js/combat/cinematic-camera.js`
+  - `js/combat/visibility-system.js`
+  - `js/core/game-runtime.js`
+  - `js/core/module-manifest.js`
+  - `js/core/runtime-health.js`
+  - `js/crafting/recipe-registry.js`
+  - `js/dev/quick-test.js`
+  - `js/enemies/enemy-registry.js`
+  - `js/exploration/region-system.js`
+  - `js/items/item-registry.js`
+  - `js/save/save-system.js`
+  - `js/weapons/model500-effects.js`
+  - `js/weapons/model70-effects.js`
+  - `js/weapons/weapon-registry.js`
+  - `scripts/test-v5.3.194-weapon-registry.js`
+  - `scripts/test-v5.3.195-enemy-registry.js`
+  - `scripts/test-v5.3.196-item-registry.js`
+  - `scripts/test-v5.3.198-visibility.js`
+  - `scripts/test-v5.3.199-runtime-health-item-registry.js`
+  - `scripts/test-v5.3.207-predator.js`
+  - `scripts/test-v5.3.208-breacher.js`
+  - `scripts/test-v5.3.209-breacher-armor.js`
+  - `scripts/test-v5.3.210-devourer.js`
+  - `scripts/test-v5.3.211-devourer-armor.js`
+  - `scripts/test-v5.3.212-devourer-tank.js`
+  - `scripts/test-v5.3.213-harvester.js`
+  - `scripts/test-v5.3.214-incubator.js`
+  - `scripts/test-v5.3.215-incubator-asset-text.js`
+  - `scripts/test-v5.3.216-human-tactics.js`
+  - `scripts/test-v5.3.217-human-survival.js`
+  - `scripts/test-v5.3.218-human-coordination.js`
+  - `scripts/test-v5.3.222-armed-raiders.js`
+  - `scripts/test-v5.3.224-encounter-confirm.js`
+  - `scripts/test-v5.3.227-encounter-lore.js`
+  - `scripts/test-v5.3.228-encounter-lore-cleanup.js`
+  - `scripts/test-v5.3.229-persistent-regions.js`
+  - `scripts/test-v5.3.230-interaction-connectors.js`
+  - `scripts/test-v5.3.232-world-exploration.js`
+  - `scripts/test-v5.3.237-release-layout.js`
+  - `scripts/test-v5.3.242-exploration-viewport.js`
+  - `scripts/test-v5.3.266-crafting-safehouse-contract.js`
+  - `scripts/test-v5.3.284-quick-test.js`
+  - `scripts/test-v5.3.296-medical-items.js`
+  - `scripts/test-v5.3.319-save-slots.js`
+  - `scripts/test-v5.3.320-save-export-import.js`
+  - `scripts/test-v5.3.321-ui-cleanup-settings-save.js`
+  - `scripts/test-v5.3.322-safehouse-key-equipment.js`
+  - `scripts/test-v5.3.323-ammo-crafting-tier.js`
+  - `scripts/test-v5.3.324-police-weapon-shop-reloading-press.js`
+  - `scripts/test-v5.3.325-mp5.js`
+  - `scripts/test-v5.3.331-mp5-short-projectile.js`
+  - `scripts/test-v5.3.338-fal-cinematic-audio.js`
+  - `scripts/test-v5.3.340-fal-dedicated-vfx.js`
+  - `scripts/test-v5.3.341-fal-vfx-runtime-audio.js`
+  - `scripts/test-v5.3.347-equipment-switch-second-segment.js`
+  - `scripts/test-v5.3.350-model500-maggie-portrait.js`
+  - `scripts/test-v5.3.352-backup-retirement.js`
+- 新增：`BUILD_VERSION_V5_3_362.txt`、`UPDATE_AUDIT_V5_3_362_AIM_VISION_HIT.md`、`scripts/test-v5.3.362-aim-vision-hit.js`、`SHA256SUMS_v5.3.362.txt` 與其獨立 `.sha256` 校驗檔。
+- 非版本同步的 JS 差異僅在四個功能 owner 與兩個既有測試；其餘 `js/` 與 `scripts/` 的修改為當前正式版本字串同步。無非預期修改或刪除。
+- 本次 155 條必要功能／回歸測試逐條執行：通過 155、失敗 0、SKIP 0；runtime owner 5 事件範圍／53 API、standalone `--check` 81 模組、發布模式版本一致性、完整 SHA 均通過。全新解壓與保存後重新取得的 ZIP 各自重跑上述必要測試，失敗 0、SKIP 0；ZIP 根目錄有完整 `index.html`，共 1,126 檔／245 JS。
+- 存檔 schema 13 未改，瞄準仍為暫時戰鬥狀態，不寫入舊檔；存讀檔、舊檔、背包、醫療、負面狀態、移動、AI、射線、地圖與可達性測試包含於必要命令，具體測項以交接清單為準。

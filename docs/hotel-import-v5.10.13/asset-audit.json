@@ -1,0 +1,410 @@
+{
+  "編輯器ZIP": "ZeroCase_MapEditor_v1_15.zip",
+  "來源SHA256": "7c21402153f2845cdf8fa95d50e25fb32ab94ef79c66a6f1d1c15e8c31ad6bac",
+  "說明": "相同SHA沿用既有正式素材，不建立重複runtime來源；新增29張編輯器原圖。",
+  "paths": {
+    "assets/source-game/bed.png": "assets/terrain/hotel-ps1/bed.png",
+    "assets/source-game/blood.png": "assets/terrain/hotel-ps1/blood.png",
+    "assets/source-game/body.png": "assets/terrain/hotel-ps1/body.png",
+    "assets/source-game/cabinet-wide.png": "assets/terrain/hotel-ps1/rectified/cabinet-wide.png",
+    "assets/source-game/cabinet.png": "assets/terrain/hotel-ps1/rectified/cabinet.png",
+    "assets/source-game/cart.png": "assets/terrain/hotel-ps1/rectified/cart.png",
+    "assets/source-game/chair.png": "assets/terrain/hotel-ps1/chair.png",
+    "assets/source-game/counter.png": "assets/terrain/hotel-ps1/counter.png",
+    "assets/source-game/desk.png": "assets/terrain/hotel-ps1/desk.png",
+    "assets/source-game/document.png": "assets/terrain/hotel-ps1/document.png",
+    "assets/source-game/door-closed.png": "assets/terrain/hotel-ps1/door-closed.png",
+    "assets/source-game/door-open.png": "assets/terrain/hotel-ps1/door-open.png",
+    "assets/source-game/exit.png": "assets/terrain/hotel-ps1/exit.png",
+    "assets/source-game/light.png": "assets/terrain/hotel-ps1/light.png",
+    "assets/furniture/luggage.png": "assets/maps/shared/furniture/luggage.png",
+    "assets/furniture/nightstand.png": "assets/maps/shared/furniture/nightstand.png",
+    "assets/source-game/plant.png": "assets/terrain/hotel-ps1/plant.png",
+    "assets/source-game/powered-door.png": "assets/terrain/hotel-ps1/powered-door.png",
+    "assets/source-game/shelf.png": "assets/terrain/hotel-ps1/rectified/shelf.png",
+    "assets/source-game/shower.png": "assets/terrain/hotel-ps1/shower.png",
+    "assets/source-game/sink.png": "assets/terrain/hotel-ps1/sink.png",
+    "assets/source-game/sofa.png": "assets/terrain/hotel-ps1/sofa.png",
+    "assets/structure/stairs.png": "assets/maps/shared/structure/stairs.png",
+    "assets/source-game/table.png": "assets/terrain/hotel-ps1/table.png",
+    "assets/source-game/tile-concrete.png": "assets/terrain/hotel-ps1/tile-concrete.png",
+    "assets/source-game/tile-tile.png": "assets/terrain/hotel-ps1/tile-tile.png",
+    "assets/source-game/tile-void.png": "assets/terrain/hotel-ps1/tile-void.png",
+    "assets/structure/wall-window.png": "assets/maps/shared/structure/wall-window.png",
+    "assets/source-game/tile-wood.png": "assets/terrain/hotel-ps1/tile-wood.png",
+    "assets/source-game/toilet.png": "assets/terrain/hotel-ps1/toilet.png",
+    "assets/source-game/wardrobe.png": "assets/terrain/hotel-ps1/wardrobe.png",
+    "assets/props/fridge.png": "assets/maps/shared/props/fridge.png",
+    "assets/props/crate.png": "assets/maps/shared/props/crate.png",
+    "assets/props/rubble.png": "assets/maps/shared/props/rubble.png",
+    "assets/props/ammo.png": "assets/maps/shared/props/ammo.png",
+    "assets/props/medical.png": "assets/maps/shared/props/medical.png",
+    "assets/directions/chair-back.png": "assets/maps/shared/directions/chair-back.png",
+    "assets/directions/sofa-back.png": "assets/maps/shared/directions/sofa-back.png",
+    "assets/directions/nightstand-back.png": "assets/maps/shared/directions/nightstand-back.png",
+    "assets/directions/wardrobe-back.png": "assets/maps/shared/directions/wardrobe-back.png",
+    "assets/directions/desk-back.png": "assets/maps/shared/directions/desk-back.png",
+    "assets/directions/table-back.png": "assets/maps/shared/directions/table-back.png",
+    "assets/directions/cabinet-back.png": "assets/maps/shared/directions/cabinet-back.png",
+    "assets/directions/cabinet-wide-back.png": "assets/maps/shared/directions/cabinet-wide-back.png",
+    "assets/directions/counter-back.png": "assets/maps/shared/directions/counter-back.png",
+    "assets/directions/cart-back.png": "assets/maps/shared/directions/cart-back.png",
+    "assets/directions/toilet-back.png": "assets/maps/shared/directions/toilet-back.png",
+    "assets/directions/sink-back.png": "assets/maps/shared/directions/sink-back.png",
+    "assets/directions/shelf-back.png": "assets/maps/shared/directions/shelf-back.png",
+    "assets/directions/luggage-back.png": "assets/maps/shared/directions/luggage-back.png",
+    "assets/directions/fridge-back.png": "assets/maps/shared/directions/fridge-back.png",
+    "assets/directions/bed-back.png": "assets/maps/shared/directions/bed-back.png",
+    "assets/directions/door-closed-back.png": "assets/maps/shared/directions/door-closed-back.png",
+    "assets/directions/door-open-back.png": "assets/maps/shared/directions/door-open-back.png",
+    "assets/directions/powered-door-back.png": "assets/maps/shared/directions/powered-door-back.png",
+    "assets/directions/exit-back.png": "assets/maps/shared/directions/exit-back.png"
+  },
+  "新增PNG實測": [
+    {
+      "檔案": "assets/maps/shared/directions/bed-back.png",
+      "尺寸": [
+        887,
+        1774
+      ],
+      "完整解碼": "通過",
+      "Alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "檔案": "assets/maps/shared/directions/cabinet-back.png",
+      "尺寸": [
+        1254,
+        1254
+      ],
+      "完整解碼": "通過",
+      "Alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "檔案": "assets/maps/shared/directions/cabinet-wide-back.png",
+      "尺寸": [
+        1774,
+        887
+      ],
+      "完整解碼": "通過",
+      "Alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "檔案": "assets/maps/shared/directions/cart-back.png",
+      "尺寸": [
+        1254,
+        1254
+      ],
+      "完整解碼": "通過",
+      "Alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "檔案": "assets/maps/shared/directions/chair-back.png",
+      "尺寸": [
+        887,
+        1774
+      ],
+      "完整解碼": "通過",
+      "Alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "檔案": "assets/maps/shared/directions/counter-back.png",
+      "尺寸": [
+        2172,
+        724
+      ],
+      "完整解碼": "通過",
+      "Alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "檔案": "assets/maps/shared/directions/desk-back.png",
+      "尺寸": [
+        1774,
+        887
+      ],
+      "完整解碼": "通過",
+      "Alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "檔案": "assets/maps/shared/directions/door-closed-back.png",
+      "尺寸": [
+        971,
+        1620
+      ],
+      "完整解碼": "通過",
+      "Alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "檔案": "assets/maps/shared/directions/door-open-back.png",
+      "尺寸": [
+        1230,
+        1278
+      ],
+      "完整解碼": "通過",
+      "Alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "檔案": "assets/maps/shared/directions/exit-back.png",
+      "尺寸": [
+        1086,
+        1448
+      ],
+      "完整解碼": "通過",
+      "Alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "檔案": "assets/maps/shared/directions/fridge-back.png",
+      "尺寸": [
+        1024,
+        1536
+      ],
+      "完整解碼": "通過",
+      "Alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "檔案": "assets/maps/shared/directions/luggage-back.png",
+      "尺寸": [
+        1254,
+        1254
+      ],
+      "完整解碼": "通過",
+      "Alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "檔案": "assets/maps/shared/directions/nightstand-back.png",
+      "尺寸": [
+        1510,
+        1042
+      ],
+      "完整解碼": "通過",
+      "Alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "檔案": "assets/maps/shared/directions/powered-door-back.png",
+      "尺寸": [
+        1086,
+        1448
+      ],
+      "完整解碼": "通過",
+      "Alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "檔案": "assets/maps/shared/directions/shelf-back.png",
+      "尺寸": [
+        1748,
+        900
+      ],
+      "完整解碼": "通過",
+      "Alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "檔案": "assets/maps/shared/directions/sink-back.png",
+      "尺寸": [
+        1254,
+        1254
+      ],
+      "完整解碼": "通過",
+      "Alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "檔案": "assets/maps/shared/directions/sofa-back.png",
+      "尺寸": [
+        1774,
+        887
+      ],
+      "完整解碼": "通過",
+      "Alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "檔案": "assets/maps/shared/directions/table-back.png",
+      "尺寸": [
+        1774,
+        887
+      ],
+      "完整解碼": "通過",
+      "Alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "檔案": "assets/maps/shared/directions/toilet-back.png",
+      "尺寸": [
+        887,
+        1774
+      ],
+      "完整解碼": "通過",
+      "Alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "檔案": "assets/maps/shared/directions/wardrobe-back.png",
+      "尺寸": [
+        1086,
+        1448
+      ],
+      "完整解碼": "通過",
+      "Alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "檔案": "assets/maps/shared/furniture/luggage.png",
+      "尺寸": [
+        1254,
+        1254
+      ],
+      "完整解碼": "通過",
+      "Alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "檔案": "assets/maps/shared/furniture/nightstand.png",
+      "尺寸": [
+        1510,
+        1042
+      ],
+      "完整解碼": "通過",
+      "Alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "檔案": "assets/maps/shared/props/ammo.png",
+      "尺寸": [
+        1245,
+        1263
+      ],
+      "完整解碼": "通過",
+      "Alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "檔案": "assets/maps/shared/props/crate.png",
+      "尺寸": [
+        1341,
+        1173
+      ],
+      "完整解碼": "通過",
+      "Alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "檔案": "assets/maps/shared/props/fridge.png",
+      "尺寸": [
+        1024,
+        1536
+      ],
+      "完整解碼": "通過",
+      "Alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "檔案": "assets/maps/shared/props/medical.png",
+      "尺寸": [
+        1536,
+        1024
+      ],
+      "完整解碼": "通過",
+      "Alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "檔案": "assets/maps/shared/props/rubble.png",
+      "尺寸": [
+        1536,
+        1024
+      ],
+      "完整解碼": "通過",
+      "Alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "檔案": "assets/maps/shared/structure/stairs.png",
+      "尺寸": [
+        1254,
+        1254
+      ],
+      "完整解碼": "通過",
+      "Alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "檔案": "assets/maps/shared/structure/wall-window.png",
+      "尺寸": [
+        1254,
+        1254
+      ],
+      "完整解碼": "通過",
+      "Alpha": null
+    }
+  ]
+}

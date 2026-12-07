@@ -1,0 +1,14 @@
+'use strict';
+const assert=require('assert'),fs=require('fs'),vm=require('vm');
+const root=process.cwd(),window={S:{character:'leobai',regionState:{},worldState:{flags:{city_power_restored:false}}}};window.window=window;
+const ctx=vm.createContext({window,console});
+for(const file of ['js/world/world-state.js','js/crafting/material-registry.js','js/crafting/recipe-registry.js','js/safehouse/safehouse-state.js'])vm.runInContext(fs.readFileSync(file,'utf8'),ctx,{filename:file});
+const M=window.ZERO_CASE_MATERIAL_REGISTRY,R=window.ZERO_CASE_RECIPE_REGISTRY,H=window.ZERO_CASE_SAFEHOUSE_STATE;
+assert.deepStrictEqual(Array.from(M.ids),['gunpowder','metal_parts','chemicals','cloth','electronics','fuel']);
+assert.strictEqual(M.add('cloth',3),3);assert.strictEqual(M.count('cloth'),3);assert.strictEqual(M.remove('cloth',2),2);assert.strictEqual(M.count('cloth'),1);
+assert.strictEqual(H.ensure().discovered,false);assert.strictEqual(H.discover(),true);assert.strictEqual(H.ensure().workbenchLevel,1);assert.strictEqual(R.isUnlocked('bandage_basic'),true);
+assert.strictEqual(R.get('ammo_9mm_basic').batch,5);assert.deepStrictEqual(Array.from(R.get('ammo_9mm_basic').inputs),['gunpowder','metal_parts']);assert.deepStrictEqual(JSON.parse(JSON.stringify(R.get('ammo_9mm_basic').cost)),{gunpowder:1,metal_parts:1});
+assert.strictEqual(H.isAvailable('power'),false);window.S.worldState.flags.city_power_restored=true;assert.strictEqual(H.isAvailable('power'),true);
+const save=fs.readFileSync('js/save/save-system.js','utf8');assert(save.includes('const CURRENT_SCHEMA=17;'));assert(save.includes('data.materials={gunpowder:0,metal_parts:0,chemicals:0,cloth:0,electronics:0,fuel:0}'));
+const standalone=JSON.parse(fs.readFileSync('build/standalone-modules.json','utf8'));for(const f of ['js/crafting/material-registry.js','js/crafting/recipe-registry.js','js/safehouse/safehouse-state.js'])assert(standalone.modules.includes(f));
+console.log('PASS v5.3.282 crafting/safehouse data layer');

@@ -1,0 +1,83 @@
+# ZeroCase v5.3.363 更新稽核｜Model 70 拉栓後彈殼聲
+
+- 唯一母檔：`ZeroCase_v5.3.362.zip`，SHA-256 `156e5c67bc809d2e1c90297114719bde2e7d0e1208c7b794c0f360f29e98a86e`，136,802,890 位元組；正式交付識別 `libfile_7e00712d59388191a27effafcf90f2bd`。
+- 使用者原始素材：`BLLTShel_Bullet case 7 62mm on concrete 2 (ID 1368)_BigSoundBank.com.wav`，SHA-256 `a03d377323bfd1ad2f3d453ebcf78e016aa5b2588655e793a6687a38d559f4ab`；正式原檔為 `assets/audio/player/model70-casing.wav`，內容逐位元組相同。
+- 功能修改：`js/audio/local-sfx-registry.js` 註冊內嵌 WAV 並讓指定音效的播放完成回呼使用獨立實例；`js/combat/cinematic-camera.js` 與 `js/core/game-runtime.js` 僅在玩家 Model 70 射擊後的拉栓播畢接續彈殼聲。其餘來源檔修改限正式版本 metadata。
+- 直接測試 `scripts/test-v5.3.363-model70-casing.js` 在修正前 v5.3.362 確認缺少正式彈殼 WAV，修正後驗證原檔與內嵌位元組、播放順序、非射擊路徑及雙射擊入口。
+- 不變更槍械數值、敵方音效、彈藥、射線、AI、醫療、負面狀態、存檔格式或素材風格；未刪除既有檔案。
+- Android `content://`、真實手機音效播放、觸控、動畫與完整遊戲流程：未測試。
+
+## 逐檔差異與驗證
+
+- SHA 文件建立前：母檔 1,126 檔／245 JS；新版 1,130 檔／246 JS；既有檔案預期修改 67、新增 4、刪除 0；建立 SHA 文件後共 1,132 檔，standalone 81 模組。
+- 修改既有檔案（67）：
+  - `ARCHITECTURE.md`
+  - `CURRENT_HANDOFF.md`
+  - `DEVELOPMENT_RULES.md`
+  - `build/runtime-owners.json`
+  - `build/standalone-modules.json`
+  - `index.html`
+  - `js/audio/door-sfx.js`
+  - `js/audio/equipment-switch-sfx.js`
+  - `js/audio/fal-sfx.js`
+  - `js/audio/local-sfx-registry.js`
+  - `js/audio/mp5-sfx.js`
+  - `js/combat/cinematic-camera.js`
+  - `js/core/game-runtime.js`
+  - `js/core/module-manifest.js`
+  - `js/core/runtime-health.js`
+  - `js/crafting/recipe-registry.js`
+  - `js/dev/quick-test.js`
+  - `js/enemies/enemy-registry.js`
+  - `js/exploration/region-system.js`
+  - `js/items/item-registry.js`
+  - `js/save/save-system.js`
+  - `js/weapons/model500-effects.js`
+  - `js/weapons/model70-effects.js`
+  - `js/weapons/weapon-registry.js`
+  - `scripts/test-v5.3.194-weapon-registry.js`
+  - `scripts/test-v5.3.195-enemy-registry.js`
+  - `scripts/test-v5.3.196-item-registry.js`
+  - `scripts/test-v5.3.199-runtime-health-item-registry.js`
+  - `scripts/test-v5.3.207-predator.js`
+  - `scripts/test-v5.3.208-breacher.js`
+  - `scripts/test-v5.3.209-breacher-armor.js`
+  - `scripts/test-v5.3.210-devourer.js`
+  - `scripts/test-v5.3.211-devourer-armor.js`
+  - `scripts/test-v5.3.212-devourer-tank.js`
+  - `scripts/test-v5.3.213-harvester.js`
+  - `scripts/test-v5.3.214-incubator.js`
+  - `scripts/test-v5.3.215-incubator-asset-text.js`
+  - `scripts/test-v5.3.216-human-tactics.js`
+  - `scripts/test-v5.3.217-human-survival.js`
+  - `scripts/test-v5.3.218-human-coordination.js`
+  - `scripts/test-v5.3.222-armed-raiders.js`
+  - `scripts/test-v5.3.224-encounter-confirm.js`
+  - `scripts/test-v5.3.227-encounter-lore.js`
+  - `scripts/test-v5.3.228-encounter-lore-cleanup.js`
+  - `scripts/test-v5.3.229-persistent-regions.js`
+  - `scripts/test-v5.3.230-interaction-connectors.js`
+  - `scripts/test-v5.3.232-world-exploration.js`
+  - `scripts/test-v5.3.237-release-layout.js`
+  - `scripts/test-v5.3.242-exploration-viewport.js`
+  - `scripts/test-v5.3.266-crafting-safehouse-contract.js`
+  - `scripts/test-v5.3.284-quick-test.js`
+  - `scripts/test-v5.3.296-medical-items.js`
+  - `scripts/test-v5.3.319-save-slots.js`
+  - `scripts/test-v5.3.320-save-export-import.js`
+  - `scripts/test-v5.3.321-ui-cleanup-settings-save.js`
+  - `scripts/test-v5.3.322-safehouse-key-equipment.js`
+  - `scripts/test-v5.3.323-ammo-crafting-tier.js`
+  - `scripts/test-v5.3.324-police-weapon-shop-reloading-press.js`
+  - `scripts/test-v5.3.325-mp5.js`
+  - `scripts/test-v5.3.331-mp5-short-projectile.js`
+  - `scripts/test-v5.3.338-fal-cinematic-audio.js`
+  - `scripts/test-v5.3.340-fal-dedicated-vfx.js`
+  - `scripts/test-v5.3.341-fal-vfx-runtime-audio.js`
+  - `scripts/test-v5.3.347-equipment-switch-second-segment.js`
+  - `scripts/test-v5.3.350-model500-maggie-portrait.js`
+  - `scripts/test-v5.3.352-backup-retirement.js`
+  - `scripts/test-v5.3.356-model70-player.js`
+- 新增：`BUILD_VERSION_V5_3_363.txt`、本更新稽核、`assets/audio/player/model70-casing.wav`、`scripts/test-v5.3.363-model70-casing.js`、本版完整 SHA 清單及獨立校驗檔。
+- 除三個功能 owner 與 `scripts/test-v5.3.356-model70-player.js` 因正式拉栓呼叫新順序而調整斷言，其餘變更是正式版本同步、standalone 建置或本版交接文件；既有 1,126 檔全數保留，沒有非預期差異。
+- 156 條必要功能／回歸測試：通過 156、失敗 0、SKIP 0；246 個 JS 與 81 段內嵌 script 語法、owner 5 事件範圍／53 API、81 模組 standalone 同步、完整 SHA、發布版版本一致性、ZIP 解壓及保存後重測均通過。

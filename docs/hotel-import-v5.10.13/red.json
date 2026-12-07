@@ -1,0 +1,8 @@
+{
+  "root": "本次唯讀遊戲母檔",
+  "output": "失敗：配置逐物件一致，只補十一處留白及轉換素材路徑：35 == 49\n失敗：正式direction幾何與匯出實際格完全一致：'undefined' == 'function'\n失敗：固定敵人種類與位置依JSON，不套用三格保護：Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  [\n    [\n      'infected',\n+     244\n-     245\n    ],\n    [\n      'infected',\n      293\n    ],\n...\n      'infected',\n+     72\n-     29\n    ],\n    [\n      'infected',\n+     109\n-     91\n    ],\n-   [\n-     'infected',\n-     22\n-   ]\n  ]\n\n失敗：門以穩定ID移轉開關，障礙內舊玩家落點改為合法位置：門需要穩定ID\n失敗：改調查ID的屍體承接完整與部分貝瑞塔領取：The expression evaluated to a falsy value:\n\n  assert(rec.investigationClaims[gun.id]?.beretta92f)\n\n失敗：尚有獎勵維持金色，全部領取且調查完成才灰色：The expression evaluated to a falsy value:\n\n  assert(c.renderDynamicCell(con.slot,[],'visible').html.includes('investigationFresh'))\n\n失敗：素材原bytes與共用manifest一致，牆窗frame正確裁切：ENOENT: no such file or directory, open '/workspace/scratch/f495e0e42ec2/baseline/assets/maps/shared/source-game/bed.png'\n失敗：八向牆窗與普通門正背图依門狀態切換：The expression evaluated to a falsy value:\n\n  assert(c.hotelPaintedTerrain(s,m).includes('door-closed-back.png'))\n\n失敗：四組樓梯固定抵達，地下室往返與電力條件保持：216 == 184\n{\"通過\":0,\"失敗\":9,\"範圍\":\"Node正式程式與配置回歸，不代表實機\"}\n",
+  "passed": 0,
+  "failed": 9,
+  "獨立審查新增失敗": "曾領取替代彈藥後丟棄手槍，搬動調查點產生未領取滿彈槍；修正前專項9通過1失敗。",
+  "新增門遷移失敗": "舊版無此門時，原空格不能當作開門進度；修正前10通過1失敗。"
+}

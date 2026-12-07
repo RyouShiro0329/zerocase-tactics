@@ -1,0 +1,17 @@
+const fs=require('fs'),path=require('path'),assert=require('assert');
+const root=path.resolve(__dirname,'..'),src=fs.readFileSync(path.join(root,'js/inventory/inventory-grid.js'),'utf8');
+assert(src.includes('function normalizeDropAnchor(key,touchedIndex)'),'drop anchor normalizer must exist');
+assert(src.includes('targetStart=normalizeDropAnchor(sourceKey,b)'),'swap transaction must normalize the touched cell for the dragged footprint');
+const m=src.match(/function normalizeDropAnchor\(key,touchedIndex\)\{([\s\S]*?)\n  \}/);assert(m,'normalizer source must be extractable');
+const footprintWidth=key=>key==='wide'?2:1,SLOT_COUNT=20,COLUMN_COUNT=2;
+const normalizeDropAnchor=new Function('footprintWidth','SLOT_COUNT','COLUMN_COUNT','return function normalizeDropAnchor(key,touchedIndex){'+m[1]+'}')(footprintWidth,SLOT_COUNT,COLUMN_COUNT);
+assert.strictEqual(normalizeDropAnchor('wide',0),0,'wide item left cell must anchor left');
+assert.strictEqual(normalizeDropAnchor('wide',1),0,'wide item right cell must normalize to left anchor');
+assert.strictEqual(normalizeDropAnchor('wide',2),2,'next row left cell must anchor that row');
+assert.strictEqual(normalizeDropAnchor('wide',3),2,'next row right cell must normalize to that row left anchor');
+assert.strictEqual(normalizeDropAnchor('single',1),1,'single-slot items must keep exact target cell');
+assert.strictEqual(normalizeDropAnchor('wide',-1),-1,'invalid target must remain invalid');
+const handoff=fs.readFileSync(path.join(root,'CURRENT_HANDOFF.md'),'utf8');
+assert(!handoff.includes('scripts/test-v5.3.261-player-centered-viewport.js'),'stale nonexistent v5.3.261 regression reference must be removed');
+assert(handoff.includes('scripts/test-v5.3.261-player-centered-zero-based-camera.js'),'handoff must point to existing zero-based camera regression');
+console.log('PASS v5.3.282 two-slot right-cell drop anchor + handoff reference correction');

@@ -1,0 +1,41 @@
+
+/* v5.3.65: canonical 10x15 / 5x5 unit presentation. Image fills its own cell; name and HP bar stay readable. */
+#combat .grid .combatUnit{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;
+  display:block!important;overflow:hidden!important;border:0!important;background:transparent!important;
+  box-sizing:border-box!important;z-index:6!important;
+}
+#combat .grid .combatUnit img{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  max-width:none!important;max-height:none!important;
+  object-fit:contain!important;object-position:center center!important;
+  display:block!important;margin:0!important;padding:0!important;
+  z-index:1!important;filter:drop-shadow(0 2px 5px #000)!important;
+}
+#combat .grid .combatUnit .unitName{
+  position:absolute!important;left:3px!important;right:3px!important;bottom:7px!important;
+  width:auto!important;height:14px!important;min-height:14px!important;margin:0!important;padding:0!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  z-index:8!important;color:#fff!important;font-size:11px!important;line-height:14px!important;
+  font-weight:900!important;text-align:center!important;white-space:nowrap!important;
+  overflow:hidden!important;text-overflow:ellipsis!important;
+  text-shadow:0 1px 3px #000,0 2px 6px #000!important;pointer-events:none!important;
+}
+#combat .grid .combatUnit .mini{
+  position:absolute!important;left:0!important;right:0!important;bottom:0!important;
+  width:100%!important;height:4px!important;min-height:4px!important;
+  margin:0!important;padding:0!important;display:block!important;
+  z-index:9!important;border:0!important;border-radius:0!important;
+  background:#25251f!important;overflow:hidden!important;box-sizing:border-box!important;
+}
+#combat .grid .combatUnit .mini i{position:relative!important;z-index:1!important;display:block!important;height:100%!important;margin:0!important;padding:0!important;transition:none!important;}
+#combat .grid .combatUnit .mini.hpAnimating i{transition:width .55s ease-out!important;}
+#combat .grid .combatUnit.hpFactionFriendly .mini i{background:#628ac0!important;}
+#combat .grid .combatUnit.hpFactionZombie .mini i{background:#d65454!important;}
+#combat .grid .combatUnit.hpFactionHuman .mini i{background:#cfcfc8!important;}
+#combat .grid .combatUnit .mini .hpTick{position:absolute!important;top:0!important;bottom:0!important;width:1px!important;margin-left:-.5px!important;z-index:2!important;background:rgba(16,18,18,.82)!important;box-shadow:0 0 1px rgba(235,235,225,.5)!important;pointer-events:none!important;}
+@media(max-width:430px){
+  #combat .grid .combatUnit .unitName{font-size:11px!important;line-height:14px!important;height:14px!important;min-height:14px!important;bottom:7px!important;}
+  #combat .grid .combatUnit .mini{height:4px!important;min-height:4px!important;}
+}

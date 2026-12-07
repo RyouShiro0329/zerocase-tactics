@@ -1,0 +1,14 @@
+
+/* v2.3 — protagonist portraits */
+.characterCard .charPhoto{
+  background-repeat:no-repeat!important;
+  background-size:cover!important;
+  background-position:center 1!important;
+  filter:brightness(.78) contrast(1.12) saturate(.78)!important;
+  min-height:210px!important;
+}
+.characterCard .charLiao{background-position:center 16%!important}
+.characterCard .charMaggie{background-position:center 13%!important}
+@media(max-width:420px){
+  .characterCard .charPhoto{height:190px!important;min-height:190px!important}
+}

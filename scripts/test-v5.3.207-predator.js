@@ -1,0 +1,13 @@
+const zcExternal=require('./test-utils/external-source');
+const assert=require('assert'),fs=require('fs'),vm=require('vm'),path=require('path');
+const root=path.resolve(__dirname,'..'),context={window:{}};context.window.window=context.window;vm.createContext(context);
+for(const file of ['js/weapons/weapon-registry.js','js/enemies/enemy-registry.js'])vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),context,{filename:file});
+const api=context.window.ZERO_CASE_ENEMY_REGISTRY,feral=api.get('feral'),profile=api.profile('feral');
+assert.strictEqual(api.version,'5.12.1');assert.strictEqual(feral.name,'獵食者');assert.strictEqual(feral.hp,80);assert.strictEqual(feral.maxHp,80);assert.strictEqual(feral.damageMin,40);assert.strictEqual(feral.damageMax,50);assert(zcExternal.isImage(feral.image));
+assert.strictEqual(profile.actionsPerTurn,2);assert.strictEqual(profile.vaultObstacles,true);assert.strictEqual(profile.gridClass,'predatorUnit');assert.strictEqual(profile.rage,undefined);assert.strictEqual(profile.surge,undefined);
+const created=api.create('feral',12);assert.strictEqual(created.name,'獵食者');assert.strictEqual(created.hp,80);assert.strictEqual(created.maxHp,80);assert.strictEqual(api.rollDamage(created,0),40);assert.strictEqual(api.rollDamage(created,.999999),50);
+const ai=fs.readFileSync(path.join(root,'js/combat/cinematic-camera.js'),'utf8');
+assert(ai.includes('actionsPerTurn||1'),'敵方回合必須依 Registry actionsPerTurn 執行');assert(ai.includes('profile.vaultObstacles'),'尋路必須依 Registry vaultObstacles 判定');assert(ai.includes('while((n=aiSlot(r,c))&&aiBlocked(n))'),'翻越必須跨過連續障礙並找第一個落腳格');
+const terrain=fs.readFileSync(path.join(root,'js/terrain/terrain-assets.js'),'utf8');assert(terrain.includes("gridClass||''"),'戰鬥格 class 必須由 Registry profile 提供');assert(terrain.includes('enemyUnit.predatorUnit img')&&terrain.includes('max-width:100%'),'獵食者圖示必須以 100% 格尺寸顯示');
+assert(fs.existsSync(path.join(root,'assets/enemies/feral/predator.png')),'獵食者原始 PNG 必須保留');
+console.log('v5.3.207 predator OK: stats, double actions, obstacle vaulting, full-cell icon, source asset');

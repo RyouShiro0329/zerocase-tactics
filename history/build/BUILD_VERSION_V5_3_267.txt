@@ -1,0 +1,3 @@
+ZeroCase_v5.3.267
+基準：ZeroCase_v5.3.266
+內容：製作／安全屋底層資料層；save schema 6。

@@ -1,0 +1,11 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const ctx={window:{},console};ctx.window.window=ctx.window;vm.createContext(ctx);
+vm.runInContext(fs.readFileSync('js/characters/skill-registry.js','utf8'),ctx);assert.equal(ctx.window.ZERO_CASE_SKILL_REGISTRY.maxLevel,20);assert.equal(ctx.window.ZERO_CASE_SKILL_REGISTRY.totalPoints,19);assert.equal(ctx.window.ZERO_CASE_SKILL_REGISTRY.trees.maggie.branches.length,3);assert.equal(ctx.window.ZERO_CASE_SKILL_REGISTRY.trees.liao.branches.length,3);assert.equal(ctx.window.ZERO_CASE_SKILL_REGISTRY.nodes('maggie').filter(x=>x.branch!=='共通').length,12);assert.equal(ctx.window.ZERO_CASE_SKILL_REGISTRY.nodes('liao').filter(x=>x.branch!=='共通').length,12);
+ctx.window.S={character:'maggie',level:20,skillPoints:19,spentSkills:{},skillCooldowns:{},skillState:{},maxActionPoints:2,actionPoints:2,maxStamina:100,stamina:100};vm.runInContext(fs.readFileSync('js/characters/skill-system.js','utf8'),ctx);const K=ctx.window.ZERO_CASE_SKILLS;assert(K.learn('mag_close_shot'));assert(K.learn('mag_gun_melee'));assert.equal(K.available(),16);K.reset();assert(K.learn('common_stamina'));assert(K.learn('common_ap'));assert.equal(ctx.window.S.maxActionPoints,3);assert.equal(ctx.window.S.maxStamina,120);console.log('v5.3.203 skill tree regression: PASS');
+const runtime=fs.readFileSync('js/core/game-runtime.js','utf8'),cinematic=fs.readFileSync('js/combat/cinematic-camera.js','utf8'),router=fs.readFileSync('js/core/modular-core-v4.js','utf8');
+assert(runtime.includes("S.character=id;S.level=20;S.skillPoints=19"),'新角色未直接套用 Lv.20／19 點測試設定');
+assert(runtime.includes("['mag_pursuit','mag_zero_range','mag_counter','mag_breakthrough']"),'麥琪戰鬥技能選單未接入');
+assert(runtime.includes("['liao_precision','liao_rapid','liao_brace']"),'了白戰鬥技能選單未接入');
+assert(cinematic.includes("skillMode==='mag_zero_range'"),'交錯攻勢未接入正式目標攻擊流程');
+assert(cinematic.includes('beforeEnemyMelee'),'本能反制未接入敵方近戰流程');
+assert(router.includes("action.startsWith('skill:')"),'戰鬥事件 owner 未路由技能 action');

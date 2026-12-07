@@ -1,0 +1,3 @@
+ZeroCase_v5.3.209
+Base: ZeroCase_v5.3.208
+Change: Breacher hardening armor now has 3 charges; each positive incoming damage event is reduced by 25% and consumes one charge. Shield-shaped charge UI added. Previous firearm flat reduction 10 removed.

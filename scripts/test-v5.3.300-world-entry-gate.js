@@ -1,0 +1,18 @@
+'use strict';
+const assert=require('assert'),fs=require('fs'),vm=require('vm');
+const state={regionState:{unlockedThemes:{hotel:true,district:true,fire_station:true}},worldState:{flags:{},knownThemes:{hotel:true,district:true,fire_station:true},unlockedThemes:{hotel:true,district:true,fire_station:true},discoveredSecrets:{},changedNodes:{}},room:'lobby'};
+const nodes={placeTxt:{textContent:''},locationDescription:{textContent:''},navOptions:{innerHTML:''}};
+const ctx={window:{S:state},S:state,ROOMS:{lobby:{name:'大廳'}},$:id=>nodes[id],console};vm.createContext(ctx);
+for(const path of ['js/world/world-state.js','js/exploration/region-system.js'])vm.runInContext(fs.readFileSync(path,'utf8'),ctx,{filename:path});
+const regions=ctx.window.ZERO_CASE_REGIONS;
+assert.strictEqual(regions.enter('fire_station'),false,'no authored map can be entered');
+assert.strictEqual(regions.isUnlocked('fire_station'),true,'old save unlock state is preserved');
+const runtime=fs.readFileSync('js/core/game-runtime.js','utf8');const section=runtime.slice(runtime.indexOf('function renderLocation(){'),runtime.indexOf('const ROOM_FLOOR=',runtime.indexOf('function renderLocation(){')));
+vm.runInContext(section+'\nrenderLocation();',ctx);
+assert(!nodes.navOptions.innerHTML.includes('data-zc-value="hotel"'),'舊旅館入口已退役');
+assert(!nodes.navOptions.innerHTML.includes('data-zc-value="district"'),'舊街區入口已退役');
+assert(!nodes.navOptions.innerHTML.includes('data-zc-value="fire_station"'),'unimplemented location cannot produce button');
+assert(nodes.navOptions.innerHTML.includes('消防局'),'known location remains visible');
+assert(!nodes.navOptions.innerHTML.includes('醫院'),'unknown location stays hidden');
+assert(nodes.navOptions.innerHTML.includes('data-zc-value="test"'),'保留角色與舊進度後仍須有唯一測試場入口');
+console.log('PASS v5.3.300 world entry gate');

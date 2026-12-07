@@ -1,0 +1,4 @@
+ZeroCase_v5.3.279
+Mother: ZeroCase_v5.3.278.zip
+Scope: two-slot inventory right-cell drop anchor + stale v5.3.261 handoff regression reference correction
+Save schema: 9

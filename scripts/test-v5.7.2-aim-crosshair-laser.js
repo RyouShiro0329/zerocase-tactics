@@ -1,0 +1,14 @@
+'use strict';
+const fs=require('fs'),assert=require('assert');
+const terrain=fs.readFileSync('js/terrain/terrain-assets.js','utf8');
+assert(terrain.includes("background:#fff"),'player targeting center dot must be white');
+assert(terrain.includes("center 8%/1px 19.6% no-repeat")&&terrain.includes("8% center/19.6% 1px no-repeat"),'player crosshair must use four separated white arms');
+assert(terrain.includes("width:2px;height:2px;border-radius:50%"),'player crosshair must have a distinct center dot');
+assert(!terrain.includes("gunTargetableEnemy::before{width:76%;aspect-ratio:1;border:2px solid rgba(0,0,0,.92)"),'legacy black circular player reticle must be removed');
+assert(terrain.includes('function renderHunterAimLines(grid,enemies)'),'hunter aiming must render directional laser lines');
+assert(terrain.includes("line.className='hunterAimLaser'"),'hunter laser line must be a dedicated visual layer');
+assert(terrain.includes("d>7||!los")&&terrain.includes("grid.querySelectorAll('.hunterAimLaser').forEach(x=>x.remove())"),'hunter laser must disappear when range/LOS is invalid');
+assert(terrain.includes("background:rgba(238,40,40,.78)"),'hunter laser must be thin red');
+assert(terrain.includes("height:1px"),'hunter laser must remain visually thin');
+assert(terrain.includes("hunterAimedPlayer"),'existing red aimed-at-player reticle must remain');
+console.log('PASS v5.7.5 white gap crosshair / hunter red LOS laser');

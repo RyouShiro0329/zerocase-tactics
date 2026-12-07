@@ -1,0 +1,24 @@
+'use strict';
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),crypto=require('crypto');
+const ctx={window:{S:{flags:{}},makeEnemy:(key,slot)=>({type:key,slot,hp:10,faction:'zombie'})},console};vm.createContext(ctx);vm.runInContext(fs.readFileSync('js/exploration/region-system.js','utf8').replace('window.ZERO_CASE_REGIONS=','window.__prepareNode=prepareNode;window.ZERO_CASE_REGIONS='),ctx);
+const api=ctx.window.ZERO_CASE_REGIONS;api.ensure().activeTheme='hotel';
+for(const id of ['hotel_1f','hotel_2f','hotel_3f']){
+ const d=api.nodeDef(id),p=ctx.window.__prepareNode(id);assert.equal(p.map.rows,20,id+' rows');assert.equal(p.map.cols,20,id+' cols');assert(p.map.hotelPainted);assert(d.connectors.filter(c=>c.to&&c.to!=='hotel_lab').length>=4,'四格樓梯');
+ const entry=p.map.player;for(const e of p.enemies){assert(!p.map.walls.has(e.slot)&&!p.map.cover.has(e.slot));assert.notEqual(e.slot,entry,'固定地圖不可與玩家重疊');}
+ const doors=new Set(d.doors.map(x=>x.slot)),seen=new Set([entry]),queue=[entry];while(queue.length){const s=queue.shift();for(const n of [s-20,s+20,...(s%20!==1?[s-1]:[]),...(s%20!==0?[s+1]:[])])if(n>0&&n<=400&&!seen.has(n)&&(!p.map.walls.has(n)||doors.has(n))&&!p.map.cover.has(n)){seen.add(n);queue.push(n);}}
+ for(const c of d.connectors){if(c.hidden)continue;const x=(c.slot-1)%20,y=Math.floor((c.slot-1)/20),near=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(x+dx>=0&&x+dx<20&&y+dy>=0&&y+dy<20)near.push((y+dy)*20+x+dx+1);assert(near.some(s=>seen.has(s)),id+' 互動可達 '+c.label);}
+ for(const c of d.connectors.filter(c=>c.kind==='investigation'))assert(c.text.trim()&&!c.text.includes('草稿'));
+}
+const d=api.nodeDef('hotel_3f'),gun=d.connectors.filter(c=>c.reward?.kind==='beretta92f_loaded');assert.equal(new Set(gun.map(c=>c.id)).size,1);assert(gun.every(c=>c.visual==='body'));assert(!d.connectors.some(c=>c.visual==='luggage'&&c.reward));
+const st=api.ensure();st.nodes.hotel_3f={map:{mapRevision:316,player:48,walls:[],cover:[],connectors:[]},enemies:[],investigated:{'202':true},investigationClaims:{'202':{'beretta92f':true,'beretta-reserve':true}}};ctx.window.__prepareNode('hotel_3f');assert(st.nodes.hotel_3f.investigated[gun[0].id]);assert(st.nodes.hotel_3f.investigationClaims[gun[0].id]['beretta-reserve']);
+const a=JSON.parse(fs.readFileSync('build/external-assets.json'));for(const x of a.assets)assert.equal(crypto.createHash('sha256').update(fs.readFileSync(x.path)).digest('hex'),x.sha256);
+
+
+const terrain=fs.readFileSync('js/terrain/terrain-assets.js','utf8');const dynamic=terrain.slice(terrain.indexOf('function renderDynamicCell('),terrain.indexOf('function renderHunterAimLines('));
+const stairs=api.nodeDef('hotel_3f').connectors.find(c=>c.to==='hotel_2f');const dc={window:{ZERO_CASE_REGIONS:{ensure:()=>({activeNode:'hotel_3f',nodes:{hotel_3f:{}}})},ZERO_CASE_TERRAIN_ASSETS:{escape:'old-stairs.jpg'}},S:{playerSlot:1,combatMap:{hotelPainted:{},connectors:[stairs]},combatLoot:[]},SW:{},isBlocked:()=>true};vm.createContext(dc);vm.runInContext(dynamic,dc);assert(!dc.renderDynamicCell(stairs.slot,[],'visible').html.includes('old-stairs.jpg'),'新版樓梯不得被舊逃離圖覆蓋');
+for(const id of ['hotel_1f','hotel_2f','hotel_3f']){api.ensure().activeTheme='hotel';const def=api.nodeDef(id);for(const c of def.connectors.filter(c=>c.to&&c.to!=='hotel_lab')){const target=ctx.window.__prepareNode(c.to,c.entry);assert(!target.map.walls.has(target.map.player)&&!target.map.cover.has(target.map.player));for(let n=0;n<100;n++){const p=ctx.window.__prepareNode(c.to,c.entry);assert.equal(new Set(p.enemies.map(e=>e.slot)).size,p.enemies.length,'敵人不得重疊');}}}
+
+st.nodes.hotel_3f={map:{mapRevision:316,player:48,walls:[79,83,87,139,143,147],cover:[],connectors:[]},enemies:[],investigated:{'202':true}};ctx.window.__prepareNode('hotel_3f');const legacyClaims=st.nodes.hotel_3f.investigationClaims?.[gun[0].id];assert(legacyClaims&&legacyClaims['beretta-reserve']&&legacyClaims['beretta92f'],'舊版完成領取不得重複取得槍彈');
+const paintedCode=terrain.slice(terrain.indexOf('function hotelPaintedTerrain('),terrain.indexOf('function renderTerrain('));const pc={hotelLabel:()=>'',S:{regionState:{nodes:{}}}};vm.createContext(pc);vm.runInContext(paintedCode,pc);const floor=JSON.parse(fs.readFileSync('docs/hotel-map/layout.json'))[0],cell=pc.hotelPaintedTerrain(201,{hotelPainted:floor,cols:20,walls:new Set(),connectors:[]});const style=cell.match(/style="([^"]*)"/)[1];const cascade=fs.readFileSync('css/zero-case-053.css','utf8');assert(!/background:[^;]*!important/.test(cascade)||/background-image:[^;]*!important/.test(style),'既有important背景不能遮蔽新地板紋理');
+for(const t of Object.values(floor.tileAssets)){if(t.period<=1||!t.path.endsWith('.svg'))continue;const src=fs.readFileSync(t.path,'utf8'),width=Number(src.match(/<svg[^>]*width="(\d+)"/)[1]);assert(width>=40*t.period,'地面圖片須涵蓋完整世界紋理週期，不能放大單格裁切片');}
+console.log("通過：旅館三樓層、四格樓梯、新版素材、調查與領取遷移、跨樓層入口及敵人不重疊。");

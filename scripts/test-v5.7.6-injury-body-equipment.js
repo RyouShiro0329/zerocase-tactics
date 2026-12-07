@@ -1,0 +1,12 @@
+const zcExternal=require('./test-utils/external-source');
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const root=process.cwd();
+const fakeDoc={getElementById:()=>null,querySelector:()=>null,createElement:()=>({style:{},appendChild(){},setAttribute(){}}),head:{appendChild(){}},addEventListener(){}};
+const ctx={window:{},document:fakeDoc,console,Math:Object.create(Math)};ctx.window.window=ctx.window;ctx.window.document=fakeDoc;ctx.window.S={hp:200,maxHp:200,conditions:{bleeding:0,handInjury:true,footInjury:true},painkillerTurns:0};vm.createContext(ctx);
+vm.runInContext(zcExternal.readFile(root+'/js/status/status-system-v1.js','utf8'),ctx);
+const st=ctx.window.ZERO_CASE_STATUS;assert(st,'status API');st.normalize();assert.strictEqual(ctx.window.S.conditions.torsoInjury,false);assert.strictEqual(ctx.window.S.conditions.headInjury,false);assert.strictEqual(st.actionCost('weapon',1),2);assert.strictEqual(st.actionCost('move',1),2);ctx.window.S.painkillerTurns=2;assert.strictEqual(st.actionCost('weapon',1),1);assert.strictEqual(st.actionCost('move',1),1);ctx.window.S.painkillerTurns=0;ctx.window.S.conditions.headInjury=true;assert.strictEqual(st.visionPenalty(),2);assert.strictEqual(st.rangedAccuracyPenalty(),.15);
+const runtime=zcExternal.readFile(root+'/js/core/game-runtime.js','utf8'),html=zcExternal.readFile(root+'/index.html','utf8'),save=zcExternal.readFile(root+'/js/save/save-system.js','utf8');
+for(const x of ['eqHead','eqTorso','eqHands','eqFeet'])assert(html.includes('id="'+x+'"'),x);for(const x of ['eqChest','eqLegs'])assert(!html.includes('id="'+x+'"'),x+' removed from body UI');
+assert(runtime.includes("['eqTorso','torso']")&&runtime.includes("['eqHands','hands']"));assert(runtime.includes("actionCost?.('move',1)"));assert(runtime.includes("actionCost?.('weapon',1)"));assert(save.includes('const CURRENT_SCHEMA=17'));assert(save.includes("data.equipment.torso=data.equipment.chest||'無'"));assert(save.includes("data.equipment.hands='無'"));
+const visibility=zcExternal.readFile(root+'/js/combat/visibility-system.js','utf8'),weapons=zcExternal.readFile(root+'/js/weapons/weapon-registry.js','utf8');assert(visibility.includes('visionPenalty'));assert(weapons.includes('rangedAccuracyPenalty'));
+console.log('v5.8.0 injury/body equipment regression PASS');

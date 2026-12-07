@@ -1,0 +1,16 @@
+'use strict';
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const ctx={console,window:{}};ctx.window.window=ctx.window;ctx.window.S={weaponAmmo:{pistol:{reserve:12},shotgun:{reserve:4}},equipment:{firearm:'貝瑞塔 92F'},med:2,saveRibbons:1,bandages:3,splints:1,antibiotics:2,ownedItems:{}};vm.createContext(ctx);
+vm.runInContext(fs.readFileSync('js/items/item-registry.js','utf8'),ctx,{filename:'item-registry.js'});
+ctx.window.ZERO_CASE_INVENTORY_SLOTS={canAccept:()=>true};
+vm.runInContext(fs.readFileSync('js/safehouse/storage-state.js','utf8'),ctx,{filename:'storage-state.js'});
+const api=ctx.window.ZERO_CASE_STORAGE,S=ctx.window.S;
+assert.strictEqual(api.version,'5.3.324');assert.strictEqual(api.owner,'js/safehouse/storage-state.js');assert(api.ids.length>=18);
+assert.strictEqual(api.deposit('ammo9',5,S),5);assert.strictEqual(S.weaponAmmo.pistol.reserve,7);assert.strictEqual(api.count('ammo9',S),5);
+assert.strictEqual(api.withdraw('ammo9',2,S),2);assert.strictEqual(S.weaponAmmo.pistol.reserve,9);assert.strictEqual(api.count('ammo9',S),3);
+assert.strictEqual(api.deposit('bandage',99,S),3);assert.strictEqual(S.bandages,0);assert.strictEqual(api.withdraw('bandage',1,S),1);assert.strictEqual(S.bandages,1);
+assert.strictEqual(api.canStore('pistol'),true);assert.strictEqual(api.deposit('pistol',1,S),0);
+const save=fs.readFileSync('js/save/save-system.js','utf8');assert(save.includes('const CURRENT_SCHEMA=17;'));assert(save.includes('data.storageState={items:{ammo9:0,shell:0,med:0,save:0,bandage:0,splint:0,antibiotic:0}}'));
+const router=fs.readFileSync('js/core/modular-core-v4.js','utf8');assert(router.includes("case 'safehouseStorage'"));
+const standalone=JSON.parse(fs.readFileSync('build/standalone-modules.json','utf8'));assert(standalone.modules.includes('js/safehouse/storage-state.js'));
+console.log('PASS v5.3.282 safehouse storage');

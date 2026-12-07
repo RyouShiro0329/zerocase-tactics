@@ -1,0 +1,14 @@
+const fs=require('fs'),assert=require('assert'),vm=require('vm');
+const reg=fs.readFileSync('js/items/item-registry.js','utf8');
+const runtime=fs.readFileSync('js/core/game-runtime.js','utf8');
+const assets=fs.readFileSync('js/inventory/item-assets-v2.js','utf8');
+const builder=fs.readFileSync('scripts/build-standalone.js','utf8');
+const png=fs.readFileSync('assets/items/first-aid-dressing.png');
+assert(png.subarray(1,4).toString()==='PNG');
+const ctx={window:{}};vm.createContext(ctx);vm.runInContext(reg,ctx);const med=ctx.window.ZERO_CASE_ITEM_REGISTRY.get('med');
+assert.strictEqual(med.name,'急救敷料包');assert.strictEqual(med.effect.heal,45);assert.strictEqual(med.maxStack,5);assert.deepStrictEqual(JSON.parse(JSON.stringify(med.footprint)),{width:1,height:1});
+assert(runtime.includes("'，恢復 '+healed+' 點生命。"));assert(!runtime.includes('你使用急救敷料包，恢復 45 點生命。'));
+assert(assets.includes("firstaid:'assets/items/first-aid-dressing.png'"));assert(!assets.includes('first-aid-spray.jpg'));
+assert(JSON.parse(fs.readFileSync('build/external-assets.json','utf8')).assets.some(a=>a.path==='assets/items/first-aid-dressing.png'));assert(!builder.includes("assets/items/first-aid-spray.jpg"));
+assert.strictEqual(png[25],6,'PNG IHDR color type must be RGBA (6)');
+console.log('v5.4.7 first-aid dressing asset/text regression PASS');

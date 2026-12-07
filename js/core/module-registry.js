@@ -1,0 +1,1 @@
+(function(){'use strict';window.ZERO_CASE_MODULES=Object.assign(window.ZERO_CASE_MODULES||{}, {core:'module-registry',camera:'camera-controller',combat:'stable-runtime',battlefield:'stable-runtime',units:'stable-runtime',ai:'stable-runtime',ui:'stable-runtime'});window.ZERO_CASE_MODULES_READY=true;})();

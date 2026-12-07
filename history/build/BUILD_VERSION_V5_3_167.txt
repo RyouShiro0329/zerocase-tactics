@@ -1,0 +1,5 @@
+ZERO CASE v5.3.167
+Inventory detail popup brightness + discard action only.
+Base: v5.3.166
+Change: Remove the extra dimming layer when opening item details; add a Discard button to the centered item detail popup. Discard removes one unit from the selected stack and frees the slot when the stack reaches zero.
+No combat/exploration/status/camera/movement UI changes.

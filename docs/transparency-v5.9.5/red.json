@@ -1,0 +1,6 @@
+{
+  "command": "node scripts/test-v5.9.5-enemy-transparency.js --root=../baseline-v5.9.4",
+  "status": "失敗",
+  "exit": 1,
+  "output": "Traceback (most recent call last):\n  File \"/workspace/scratch/0bc280a642b5/work-v5.9.5/scripts/test-v5.9.5-enemy-transparency.py\", line 16, in <module>\n    assert name.endswith('-transparent.png'), '正式圖片仍引用不透明舊圖：' + name\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 正式圖片仍引用不透明舊圖：assets/extracted/images/infected_male-b67a3bb2.jpg\n"
+}

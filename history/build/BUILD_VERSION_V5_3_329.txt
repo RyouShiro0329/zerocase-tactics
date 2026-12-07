@@ -1,0 +1,3 @@
+ZeroCase_v5.3.329
+Base: ZeroCase_v5.3.328.zip
+Scope: MP5 post-death hit accounting consistency; no gameplay-stat changes.

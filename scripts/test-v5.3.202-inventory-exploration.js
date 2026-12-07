@@ -1,0 +1,22 @@
+'use strict';
+const assert=require('assert'),fs=require('fs'),path=require('path'),vm=require('vm');
+const root=path.resolve(__dirname,'..'),read=file=>fs.readFileSync(path.join(root,file),'utf8');
+const context={window:null,Object,Math,Number,String,Array,Set,Map,JSON,console};context.window=context;
+context.ZERO_CASE_WEAPON_REGISTRY={ammoKey:name=>/870/.test(String(name))?'shotgun':'pistol',get:id=>id==='remington870'?{ammo:{capacity:8,label:'12號霰彈',description:'shell'}}:{ammo:{capacity:15,label:'9mm',description:'pistol'}}};
+context.ZERO_CASE_REGISTER_INIT=()=>{};
+vm.createContext(context);vm.runInContext(read('js/items/item-registry.js'),context);vm.runInContext(read('js/inventory/inventory-grid.js'),context);
+const items=context.ZERO_CASE_ITEM_REGISTRY,slots=context.ZERO_CASE_INVENTORY_SLOTS;
+for(const id of ['fieldKnife','championKnuckles','pistol','remington870']){const def=items.get(id);assert.strictEqual(def.stackable,false,id+' 必須不可堆疊');assert.strictEqual(def.showCount,false,id+' 不得顯示把／副等數量');assert.strictEqual(def.maxCount,1,id+' 所有權上限必須為一');}
+const state={ownedItems:{beretta92f:1,remington870:1,championKnuckles:1},equipment:{firearm:'雷明頓 870'},weaponAmmo:{pistol:{reserve:30},shotgun:{reserve:30}}};
+assert.strictEqual(slots.canAccept(state,'pistol'),false,'已擁有的不可堆疊手槍不得再次疊加');
+assert.strictEqual(slots.canAccept(state,'remington870'),false,'已擁有的不可堆疊 870 不得再次疊加');
+assert.strictEqual(items.detail(state,'championKnuckles').count,'','近戰武器詳情不得顯示一副');
+const gridSource=read('js/inventory/inventory-grid.js');
+assert(gridSource.includes('DEFAULT_WEAPON_ORDER')&&gridSource.includes("'remington870'")&&gridSource.includes("'pistol'")&&gridSource.includes("'championKnuckles'"),'首次背包排列必須維持武器排序 owner');
+assert(gridSource.includes("count.style.display=def.showCount===false?'none':''"),'武器列必須隱藏數量欄');
+const runtime=read('js/core/game-runtime.js'),renderStart=runtime.indexOf('function render(){'),renderEnd=runtime.indexOf('\nfunction spend()',renderStart),renderBody=runtime.slice(renderStart,renderEnd);
+assert(renderBody.indexOf('renderLocation();')<renderBody.indexOf('const ammoInv=$("ammoInv")'),'探索地點與選項必須先於可選背包計數節點渲染');
+assert(renderBody.includes('if(ammoInv)')&&renderBody.includes('if(medInv)')&&renderBody.includes('if(saveRibbonInv)'),'背包節點暫時不在 DOM 時不得中斷探索渲染');
+assert(runtime.includes('for(let n=1;n<=100;n++)'),'探索頁必須由 100 格世界地圖產生');
+assert(runtime.includes('worldMapViewport'),'探索頁必須使用世界地圖視窗');
+console.log('v5.3.202 inventory/exploration OK: non-stack weapons, hidden units, default weapon order, resilient world exploration grid');

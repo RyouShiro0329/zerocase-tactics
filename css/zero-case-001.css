@@ -1,0 +1,67 @@
+
+*{box-sizing:border-box}
+body{margin:0;background:#090b10;color:#eee;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif}
+button{font:inherit;color:#fff;cursor:pointer}
+.app{max-width:760px;margin:auto;min-height:100vh;background:#10141d}
+header{padding:18px 16px 12px;border-bottom:1px solid #343b4a;background:#121722;position:sticky;top:0;z-index:5}
+h1{font-size:22px;margin:0}.sub{color:#9299a8;font-size:12px;margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:12px}
+.stat{background:#1a2130;border:1px solid #384258;border-radius:12px;padding:9px}
+.bar{height:6px;background:#303746;border-radius:8px;overflow:hidden;margin-top:5px}.fill{height:100%;width:100%}
+.hp{background:#d95757}.stamina{background:#4fa66d}.action{background:#d3aa42}.ammo{background:#6b9bd8}
+main{padding:0 12px 105px}.card{background:#121821;border:1px solid #30394b;border-radius:14px;padding:13px;margin:8px 0}
+.title{font-weight:800;font-size:18px}.muted{color:#9da5b4}.danger{color:#e56b6b}.warn{color:#d8ad56}.ok{color:#7fc58d}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:10px}
+.actions button,.combat button{background:#273148;border:1px solid #46546f;border-radius:12px;padding:14px 8px;font-weight:700}
+.actions button:active,.combat button:active{transform:scale(.98)}
+.log{height:185px;overflow:auto;background:#0b0f15;border:1px solid #313949;border-radius:12px;padding:10px;font-size:14px;line-height:1.55;scroll-behavior:smooth}
+.log p{margin:0 0 6px}
+
+.inventory-card{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.inventory-card button{background:#273148;border:1px solid #596985;border-radius:12px;padding:12px 18px;font-weight:800;min-width:115px}
+.inv-summary{color:#9da5b4;font-size:13px;margin-top:4px}
+
+/* 背包視窗：預設完全不佔版面 */
+#inventoryModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:50;padding:18px 12px;overflow:auto}
+.inventory-panel{max-width:720px;margin:0 auto;background:#10151e;border:1px solid #4a5365;border-radius:16px;box-shadow:0 18px 60px #000;padding:14px}
+.inv-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #333b4b;padding:4px 2px 12px;margin-bottom:10px}
+.inv-head b{font-size:20px}
+.closeBtn{background:#202735;border:1px solid #49546a;border-radius:10px;padding:8px 12px}
+.item-list{display:grid;gap:9px}
+.item-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#171e2a;border:1px solid #394459;border-radius:13px;padding:10px}
+.item-row:active{transform:scale(.99)}
+.item-icon{width:66px;height:66px;flex:0 0 66px;border-radius:10px;background:#0b0f15;border:1px solid #414b60;display:grid;place-items:center;font-size:34px}
+.item-info{min-width:0;flex:1}.item-name{font-weight:800;font-size:16px}.item-desc{font-size:12px;color:#9da5b4;margin-top:4px;line-height:1.4}.item-count{color:#d8ad56;font-weight:800;margin-top:5px;font-size:13px}
+.chev{font-size:22px;color:#778197}
+.detail{display:none;margin-top:10px;background:#0c1118;border:1px solid #394459;border-radius:13px;padding:13px}
+.detail-top{display:flex;gap:12px;align-items:center}.detail-icon{width:78px;height:78px;border-radius:12px;background:#171e2a;border:1px solid #46516a;display:grid;place-items:center;font-size:42px}
+.detail h3{margin:0;font-size:19px}.detail p{color:#aab2c0;line-height:1.55;font-size:14px}
+.detail-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.detail-actions button{background:#273148;border:1px solid #4b5a75;border-radius:10px;padding:12px;font-weight:800}
+.detail-actions .secondary{background:#1a202b}
+
+#combat{display:none;position:relative;width:100%;min-height:100vh;background:#090c12;z-index:1;overflow:visible;padding:0 10px 22px}
+.combatHead{position:sticky;top:0;background:#111620;border-bottom:1px solid #3b4252;padding:14px 8px;z-index:2}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:700px;margin:12px auto}
+.cell{height:102px;background:#151a25;border:1px solid #4a3e4b;border-radius:12px;display:grid;place-items:center;position:relative}
+.cell.target{border-color:#b55b5b;box-shadow:inset 0 0 20px rgba(180,70,70,.12)}
+.num{position:absolute;top:5px;left:7px;color:#697386;font-size:11px}.mname{font-weight:800}.mini{width:75%;height:6px;background:#2d3340;border-radius:6px;overflow:hidden}.mini i{display:block;height:100%;background:#c95656}
+.intent{font-size:11px;color:#d8ad56}.gridRealIcon{width:55px;height:55px;object-fit:contain;border-radius:8px}
+.player{background:#151a25;border:1px solid #3c465a;border-radius:12px;padding:12px;margin:8px 0}.combatBtns{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.combatBtns button{min-height:58px}
+.actionIcon{width:30px;height:30px;object-fit:contain;vertical-align:middle;margin-right:6px}
+@media(max-width:430px){.stats{grid-template-columns:1fr 1fr}.detail-actions{grid-template-columns:1fr}.item-icon{width:58px;height:58px;flex-basis:58px}}
+
+
+.lootIcon{overflow:hidden}.lootRealIcon{width:100%;height:100%;object-fit:cover;display:block;border-radius:7px}
+.encounterOverlay{position:fixed;inset:0;z-index:100000;display:none;align-items:flex-start;justify-content:center;padding:20px;box-sizing:border-box;background:radial-gradient(circle at 50% 45%,rgba(35,35,30,.22),rgba(0,0,0,.97) 62%);backdrop-filter:blur(6px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.encounterCard{width:min(520px,100%);margin:auto 0;padding:28px 20px;background:linear-gradient(145deg,#171816,#070807);border:1px solid #57564e;box-shadow:0 24px 90px #000;text-align:center;color:#ddd8ce;animation:encounterIn .35s ease-out both}
+.encounterKicker{font-size:10px;letter-spacing:4px;color:#77786f;margin-bottom:8px}.encounterTitle{font-family:Georgia,"Noto Serif TC",serif;font-size:44px;letter-spacing:8px;margin:0 0 8px;color:#ded5c4}.encounterSub{font-size:13px;color:#9a9991;margin-bottom:18px}.encounterEnemies{display:grid;gap:8px}.encounterEnemy{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;text-align:left;padding:9px;background:#10120f;border:1px solid #35372f;border-radius:9px}.encounterEnemy img{width:64px;height:64px;object-fit:contain}.encounterEnemyName{font-weight:800;font-size:17px}.encounterEnemyMeta{color:#8e9087;font-size:11px;margin-top:4px}.encounterHp{height:5px;background:#2b2d28;border-radius:4px;overflow:hidden;margin-top:8px}.encounterHp i{display:block;height:100%;width:100%;background:#b95757}.encounterActions{position:sticky;bottom:0;padding-top:16px;background:linear-gradient(180deg,rgba(7,8,7,0),#070807 28%)}.encounterEnterBtn{min-height:48px;width:100%;border:1px solid #777469;border-radius:8px;background:#24251f;color:#eee7d8;font-weight:800;font-size:16px;letter-spacing:2px;cursor:pointer}.encounterEnterBtn:active{transform:translateY(1px)}.encounterEnterBtn:focus-visible{outline:2px solid #d5c9ae;outline-offset:3px}
+@keyframes encounterIn{from{opacity:0;transform:scale(1.04) translateY(8px)}to{opacity:1;transform:none}}
+
+.deathOverlay{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;background:radial-gradient(circle at 50% 40%,rgba(70,0,0,.22),rgba(0,0,0,.96) 62%);backdrop-filter:blur(4px)}
+.deathCard{width:min(430px,100%);padding:28px 22px;background:linear-gradient(145deg,#171311,#070706);border:1px solid #5d4840;box-shadow:0 20px 70px #000;text-align:center;color:#ddd8ce;animation:deathIn .55s ease-out both}
+.deathCard h1{margin:8px 0 5px;font-family:Georgia,serif;font-size:38px;letter-spacing:5px;color:#d8c8bd}.deathQuote{color:#99938b;line-height:1.7;margin:0 0 20px}.deathStats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#38332e;border:1px solid #38332e;margin:16px 0 22px}.deathStats div{display:flex;justify-content:space-between;gap:10px;padding:10px;background:#11110f;font-size:12px}.deathStats span{color:#817d74}.deathStats b{color:#d0c4a5}.deathCard button{width:100%;padding:13px;background:#1b1b17;border:1px solid #756a55;color:#ddd2b9;font-weight:700;letter-spacing:2px}.deathCard button:active{transform:scale(.98)}
+.combatResultOverlay{position:fixed;inset:0;z-index:99998;display:none;align-items:center;justify-content:center;padding:18px;box-sizing:border-box;background:rgba(3,4,4,.94);backdrop-filter:blur(5px)}
+.combatResultCard{width:min(470px,100%);max-height:88vh;overflow:auto;padding:24px 18px;background:linear-gradient(145deg,#171817,#080908);border:1px solid #514f47;box-shadow:0 22px 80px #000;color:#ddd8ce}
+.combatResultTitle{text-align:center;font-family:Georgia,serif;font-size:34px;letter-spacing:5px;margin:4px 0 2px;color:#d7c9ad}.combatResultSub{text-align:center;color:#8d8b83;font-size:12px;margin-bottom:20px}.lootList{display:grid;gap:9px;margin:12px 0 18px}.lootRow{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;background:#11130f;border:1px solid #34362f;border-radius:10px;padding:9px}.lootIcon{width:42px;height:42px;display:grid;place-items:center;border:1px solid #4b4d43;border-radius:8px;background:#0a0c0a;font-size:20px}.lootName{font-weight:700}.lootCount{font-size:11px;color:#8f9189;margin-top:2px}.lootRow button{min-width:78px;padding:9px 8px;background:#1d211b;border:1px solid #666452;color:#ddd5c0;border-radius:8px;font-weight:700}.lootRow button:disabled{opacity:.45}.lootDone{text-align:center;color:#8e9188;font-size:12px;margin:8px 0 14px}.combatResultCard .danger{color:#d96b67}.combatResultContinue{width:100%;padding:13px;background:#191b17;border:1px solid #706a57;color:#ddd2b9;font-weight:700;letter-spacing:2px;border-radius:8px}
+.combatResultContinue{position:relative;z-index:2;pointer-events:auto!important;touch-action:manipulation!important;}
+@keyframes deathIn{from{opacity:0;transform:scale(.96) translateY(12px)}to{opacity:1;transform:none}}

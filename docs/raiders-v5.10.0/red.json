@@ -1,0 +1,137 @@
+[
+  {
+    "項目": "梟首正式數值與既有貝瑞塔彈匣",
+    "結果": "失敗",
+    "原因": "Expected values to be loosely deep-equal:\n\n[\n  '感染者',\n  100,\n  undefined,\n  20,\n  30,\n  Infinity\n]\n\nshould loosely deep-equal\n\n[\n  '梟首',\n  250,\n  'beretta92f',\n  20,\n  25,\n  15\n]"
+  },
+  {
+    "項目": "縱火客正式單格跨障礙資料",
+    "結果": "失敗",
+    "原因": "100 == 70"
+  },
+  {
+    "項目": "人類生成池包含兩型且每場最多一名首領",
+    "結果": "失敗",
+    "原因": "The expression evaluated to a falsy value:\n\n  assert(r.spawnPools.human.includes('owlchief'))\n"
+  },
+  {
+    "項目": "增援逐圈擴張避開障礙及單位，只有三名且排除首領",
+    "結果": "失敗",
+    "原因": "r.reinforce is not a function"
+  },
+  {
+    "項目": "全圖空間不足有限收尾，角落與矩形棋盤不越界",
+    "結果": "失敗",
+    "原因": "r.reinforce is not a function"
+  },
+  {
+    "項目": "首領全圖通報，原劫匪仍有距離限制且不通知感染者",
+    "結果": "失敗",
+    "原因": "undefined == 43"
+  },
+  {
+    "項目": "失去視線後不更新全圖位置，首領視野6與LOS保持",
+    "結果": "失敗",
+    "原因": "undefined == 43"
+  },
+  {
+    "項目": "首領雙發各自耗彈與傷害，正常15發換彈",
+    "結果": "失敗",
+    "原因": "playZombieMeleeFeedback is not defined"
+  },
+  {
+    "項目": "只剩一發不補第二發，雙發可分別落空",
+    "結果": "失敗",
+    "原因": "playZombieMeleeFeedback is not defined"
+  },
+  {
+    "項目": "縱火客越障礙鎖最後通報格，預告不傷害且不跟隨玩家",
+    "結果": "失敗",
+    "原因": "缺少正式Runtime能力：groundFireEntries"
+  },
+  {
+    "項目": "燃燒瓶單格直接傷害及友軍傷害只提交一次",
+    "結果": "失敗",
+    "原因": "缺少正式Runtime能力：groundFireEntries"
+  },
+  {
+    "項目": "火焰落地當輪不追加，後兩完整輪各10並熄滅",
+    "結果": "失敗",
+    "原因": "缺少正式Runtime能力：groundFireEntries"
+  },
+  {
+    "項目": "同輪重入不重扣，火焰刷新不疊加並從後輪算起",
+    "結果": "失敗",
+    "原因": "缺少正式Runtime能力：groundFireEntries"
+  },
+  {
+    "項目": "離開火焰不扣HP，清場仍按完整輪結算且不解除瞄準",
+    "結果": "失敗",
+    "原因": "缺少正式Runtime能力：groundFireEntries"
+  },
+  {
+    "項目": "火焰擊殺沿唯一死亡計數與掉落入口，死亡不重複",
+    "結果": "失敗",
+    "原因": "缺少正式Runtime能力：groundFireEntries"
+  },
+  {
+    "項目": "火焰與預告只呈現指定格且迷霧格不揭露",
+    "結果": "失敗",
+    "原因": "缺少正式Runtime能力：groundFireEntries"
+  },
+  {
+    "項目": "新增狀態保存與舊缺欄位預設不重觸發增援",
+    "結果": "失敗",
+    "原因": "r.reinforce is not a function"
+  },
+  {
+    "項目": "異常新火焰存檔拒絕，合法新敵人與零格目標不遺失",
+    "結果": "失敗",
+    "原因": "Missing expected exception."
+  },
+  {
+    "項目": "燃燒瓶動畫有有限投擲與落地幀，無DOM仍一次落地",
+    "結果": "失敗",
+    "原因": "缺少正式Runtime能力：groundFireEntries"
+  },
+  {
+    "項目": "燃燒瓶飛行途中換圖不提交，圖層清理",
+    "結果": "失敗",
+    "原因": "缺少正式Runtime能力：groundFireEntries"
+  },
+  {
+    "項目": "原九型能力與索命客新圖完整保留",
+    "結果": "失敗",
+    "原因": "The expression evaluated to a falsy value:\n\n  assert(r.get('shotgun').image.includes('collector-v5.10.0-transparent'))\n"
+  },
+  {
+    "項目": "區域快照保存增援旗標、剩彈與待投目標，重建不復活首領",
+    "結果": "失敗",
+    "原因": "r.snapshotRaider is not a function"
+  },
+  {
+    "項目": "真實投瓶圖層走拋物線、旋轉與碎裂，落地一次且全部清理",
+    "結果": "失敗",
+    "原因": "缺少正式Runtime能力：groundFireEntries"
+  },
+  {
+    "項目": "新圖真透明、附件bytes與manifest實際驗證",
+    "結果": "失敗",
+    "原因": "Traceback (most recent call last):\n  File \"/workspace/scratch/531241b31cc3/work-v5.10.0/scripts/test-v5.10.0-raider-transparency.py\", line 14, in <module>\n    raw = (root/name).read_bytes()\n          ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1019, in read_bytes\n    with self.open(mode='rb') as f:\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/531241b31cc3/baseline-bandits-implementation-20261010/assets/enemies/shotgun/collector-v5.10.0-transparent.png'\n"
+  },
+  {
+    "項目": "縱火客抬手投擲使用專用動作且首領測試開場只有一名",
+    "結果": "失敗",
+    "原因": "The expression evaluated to a falsy value:\n\n  assert(runtime.includes(\"enemy?.type==='arsonist'&&phase==='throw'\"))\n"
+  },
+  {
+    "項目": "實際五槽save/load保留區域新敵人旗標與火焰，缺欄位舊區域相容",
+    "結果": "失敗",
+    "原因": "r.snapshotRaider is not a function"
+  },
+  {
+    "項目": "新劫匪異常格位、投瓶越界與無效彈量存檔拒絕",
+    "結果": "失敗",
+    "原因": "Missing expected exception."
+  }
+]

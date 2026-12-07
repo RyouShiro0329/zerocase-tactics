@@ -1,0 +1,3 @@
+ZeroCase_v5.3.210
+Base: ZeroCase_v5.3.209
+Change: Breacher renamed 巨噬者; 3 hardening charges now reduce each positive damage event by 30%; shield indicators moved to a right-side vertical column. HP/range/damage/AP shock unchanged.

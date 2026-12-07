@@ -1,0 +1,12 @@
+[
+  {
+    "name": "污染1／7／99只顯示目前數字，零值隱藏、狀態值與詳情保持",
+    "status": "失敗",
+    "message": "The expression evaluated to a falsy value:\n\n  assert(pollution.includes('>'+n+'</span>'))\n"
+  },
+  {
+    "name": "CSS圖示及數字同一中心軸，污染與其餘狀態等寬且不增加高度",
+    "status": "失敗",
+    "message": "圖示不能靠左偏離數字"
+  }
+]

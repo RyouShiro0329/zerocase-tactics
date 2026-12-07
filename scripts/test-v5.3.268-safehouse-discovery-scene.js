@@ -1,0 +1,12 @@
+'use strict';
+const assert=require('assert'),fs=require('fs'),vm=require('vm');
+const elements={};function node(){return {classList:{add(){},remove(){}},setAttribute(){},querySelector(){return {innerHTML:''}},appendChild(){},style:{}}}
+const window={S:{character:'leobai',regionState:{activeTheme:'hotel',activeNode:'hotel_1f',nodes:{},unlockedThemes:{hotel:true}},worldState:{flags:{city_power_restored:false}}},clog(){},render(){},setCombatVisible(){},showZeroCaseNarrative(){window.narrative=(window.narrative||0)+1;}};window.window=window;
+const document={getElementById:id=>elements[id]||null,createElement:()=>node(),body:{appendChild(){}},head:{appendChild(){}}};
+const ctx=vm.createContext({window,document,console,setTimeout:f=>f(),requestAnimationFrame:f=>f()});
+for(const f of ['js/world/world-state.js','js/crafting/recipe-registry.js','js/safehouse/safehouse-state.js','js/safehouse/safehouse-controller.js'])vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f});
+assert.strictEqual(window.ZERO_CASE_SAFEHOUSE_STATE.ensure().discovered,false);assert.strictEqual(window.ZERO_CASE_SAFEHOUSE.discoverAfterHotelExit(),false);assert.strictEqual(window.ZERO_CASE_SAFEHOUSE_STATE.ensure().discovered,false);assert.strictEqual(window.ZERO_CASE_SAFEHOUSE.discoverFromStreetEscape(),true);assert.strictEqual(window.ZERO_CASE_SAFEHOUSE_STATE.ensure().discovered,true);assert.strictEqual(window.ZERO_CASE_SAFEHOUSE_STATE.ensure().workbenchLevel,1);assert.strictEqual(window.narrative,1);assert.strictEqual(window.ZERO_CASE_SAFEHOUSE.discoverFromStreetEscape(),false);assert.strictEqual(window.narrative,1);
+const region=fs.readFileSync('js/exploration/region-system.js','utf8'),runtime=fs.readFileSync('js/core/game-runtime.js','utf8'),router=fs.readFileSync('js/core/modular-core-v4.js','utf8');
+assert(region.includes("kind==='safehouseEscape'"));assert(region.includes("ZERO_CASE_SAFEHOUSE?.discoverFromStreetEscape?.()"));assert(region.includes("safehouse:Object.freeze({id:'safehouse',name:'安全屋',worldSlot:55,action:'openSafehouse'})"));assert(runtime.includes('data-zc-action="${landmark.action}"'));assert(runtime.includes("landmark?.id==='safehouse'"));assert(router.includes("case 'openSafehouse'"));assert(router.includes("case 'closeSafehouse'"));
+const standalone=JSON.parse(fs.readFileSync('build/standalone-modules.json','utf8'));assert(standalone.modules.includes('js/safehouse/safehouse-controller.js'));
+console.log('PASS v5.3.282 safehouse discovery/scene');

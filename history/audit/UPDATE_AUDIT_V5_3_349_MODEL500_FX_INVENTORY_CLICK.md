@@ -1,0 +1,93 @@
+# ZeroCase v5.3.349｜Model 500 特效與背包點擊音稽核
+
+- 唯一基準：`ZeroCase_v5.3.348.zip`；ZIP SHA-256 `b04ccb52a8dc9027c286ce63fe7d3165b2ff2039b56c33143d45bc4aced52692`。
+- 基準：1,057 個檔案、231 個 JS、80 個 standalone 模組；所有既有檔案保留，刪除 0。
+- 本次實質修正：Model 500 槍口、彈道及三類命中圖片的顯示尺度；背包選取格位略過全域一般按鈕點擊音。武器玩法、數值與原素材不變。
+- 修改既有檔案 78 個（含既有版本斷言測試與正式模組版本同步）：
+  - `ARCHITECTURE.md`
+  - `CURRENT_HANDOFF.md`
+  - `DEVELOPMENT_RULES.md`
+  - `build/runtime-owners.json`
+  - `build/standalone-modules.json`
+  - `index.html`
+  - `js/audio/door-sfx.js`
+  - `js/audio/equipment-switch-sfx.js`
+  - `js/audio/fal-sfx.js`
+  - `js/audio/mp5-sfx.js`
+  - `js/audio/ui-click-sfx.js`
+  - `js/core/module-manifest.js`
+  - `js/core/runtime-health.js`
+  - `js/crafting/recipe-registry.js`
+  - `js/enemies/enemy-registry.js`
+  - `js/exploration/region-system.js`
+  - `js/items/item-registry.js`
+  - `js/save/save-system.js`
+  - `js/weapons/model500-effects.js`
+  - `js/weapons/weapon-registry.js`
+  - `scripts/test-v5.3.194-weapon-registry.js`
+  - `scripts/test-v5.3.195-enemy-registry.js`
+  - `scripts/test-v5.3.196-item-registry.js`
+  - `scripts/test-v5.3.199-runtime-health-item-registry.js`
+  - `scripts/test-v5.3.207-predator.js`
+  - `scripts/test-v5.3.208-breacher.js`
+  - `scripts/test-v5.3.209-breacher-armor.js`
+  - `scripts/test-v5.3.210-devourer.js`
+  - `scripts/test-v5.3.211-devourer-armor.js`
+  - `scripts/test-v5.3.212-devourer-tank.js`
+  - `scripts/test-v5.3.213-harvester.js`
+  - `scripts/test-v5.3.214-incubator.js`
+  - `scripts/test-v5.3.215-incubator-asset-text.js`
+  - `scripts/test-v5.3.216-human-tactics.js`
+  - `scripts/test-v5.3.217-human-survival.js`
+  - `scripts/test-v5.3.218-human-coordination.js`
+  - `scripts/test-v5.3.222-armed-raiders.js`
+  - `scripts/test-v5.3.224-encounter-confirm.js`
+  - `scripts/test-v5.3.227-encounter-lore.js`
+  - `scripts/test-v5.3.228-encounter-lore-cleanup.js`
+  - `scripts/test-v5.3.229-persistent-regions.js`
+  - `scripts/test-v5.3.230-interaction-connectors.js`
+  - `scripts/test-v5.3.232-world-exploration.js`
+  - `scripts/test-v5.3.237-release-layout.js`
+  - `scripts/test-v5.3.242-exploration-viewport.js`
+  - `scripts/test-v5.3.266-crafting-safehouse-contract.js`
+  - `scripts/test-v5.3.284-quick-test.js`
+  - `scripts/test-v5.3.296-medical-items.js`
+  - `scripts/test-v5.3.316-hotel-3f-authored-map.js`
+  - `scripts/test-v5.3.318-hotel-furniture-label-layer.js`
+  - `scripts/test-v5.3.319-save-slots.js`
+  - `scripts/test-v5.3.320-save-export-import.js`
+  - `scripts/test-v5.3.321-ui-cleanup-settings-save.js`
+  - `scripts/test-v5.3.322-safehouse-key-equipment.js`
+  - `scripts/test-v5.3.323-ammo-crafting-tier.js`
+  - `scripts/test-v5.3.324-police-weapon-shop-reloading-press.js`
+  - `scripts/test-v5.3.325-mp5.js`
+  - `scripts/test-v5.3.326-mp5-maggie-loadout.js`
+  - `scripts/test-v5.3.327-mp5-audio.js`
+  - `scripts/test-v5.3.328-door-mp5-unification.js`
+  - `scripts/test-v5.3.329-mp5-hit-accounting.js`
+  - `scripts/test-v5.3.330-mp5-projectile-vfx.js`
+  - `scripts/test-v5.3.331-mp5-short-projectile.js`
+  - `scripts/test-v5.3.332-mp5-burst-followthrough.js`
+  - `scripts/test-v5.3.333-mp5-five-projectile-damage.js`
+  - `scripts/test-v5.3.335-mp5-dedicated-vfx-assets.js`
+  - `scripts/test-v5.3.336-mp5-standalone-vfx-embed.js`
+  - `scripts/test-v5.3.337-fal-complete-values.js`
+  - `scripts/test-v5.3.338-fal-cinematic-audio.js`
+  - `scripts/test-v5.3.339-firearm-player-descriptions.js`
+  - `scripts/test-v5.3.340-fal-dedicated-vfx.js`
+  - `scripts/test-v5.3.341-fal-vfx-runtime-audio.js`
+  - `scripts/test-v5.3.342-fal-casing-cadence.js`
+  - `scripts/test-v5.3.344-fal-350ms-762-casing.js`
+  - `scripts/test-v5.3.344-fal-natural-shot-cadence.js`
+  - `scripts/test-v5.3.345-firearm-projectile-speed-contract.js`
+  - `scripts/test-v5.3.346-equipment-switch-sfx.js`
+  - `scripts/test-v5.3.347-equipment-switch-second-segment.js`
+- 新增檔案 5 個：
+  - `BUILD_VERSION_V5_3_349.txt`
+  - `SHA256SUMS_v5.3.349.txt`
+  - `SHA256SUMS_v5.3.349.txt.sha256`
+  - `UPDATE_AUDIT_V5_3_349_MODEL500_FX_INVENTORY_CLICK.md`
+  - `scripts/test-v5.3.349-model500-fx-inventory-click.js`
+- 非預期變更 0；刪除 0。
+- 專項測試先重現故障並失敗，修正後通過；完整基準回歸、正式 ZIP 及保存後驗證以交付紀錄為準。
+- Android `content://`、手機觸控、聲音聽感與動畫仍待實機驗收。

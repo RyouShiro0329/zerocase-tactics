@@ -1,0 +1,5 @@
+
+#combat .enemyMoveTargetCell{position:absolute!important;inset:7px!important;width:calc(100% - 14px)!important;height:calc(100% - 14px)!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;border:1px dashed rgba(224,216,194,.75)!important;border-radius:6px!important;background:rgba(40,42,34,.62)!important;box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 14px rgba(210,205,183,.12)!important;pointer-events:none!important;z-index:5!important;animation:none!important;}
+#combat .enemyMoveArrow{display:none!important;}
+#combat .enemyMoveLabel{font-size:10px!important;letter-spacing:1px!important;opacity:.82!important;}
+@keyframes enemyMoveHintPulse{from{opacity:.55}to{opacity:1}}

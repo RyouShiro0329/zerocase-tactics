@@ -1,0 +1,8 @@
+
+/* v26: explicitly move the character file upward on mobile. Do not solve the bottom overlap by shrinking the whole card. */
+@media (max-width:650px){
+  .zcCharacterConfirm .zcCharacterPanel{top:-4dvh!important;}
+}
+@media (max-width:380px){
+  .zcCharacterConfirm .zcCharacterPanel{top:-3dvh!important;}
+}

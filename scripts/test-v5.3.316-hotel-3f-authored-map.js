@@ -1,0 +1,10 @@
+const fs=require('fs'),assert=require('assert');
+const region=fs.readFileSync('js/exploration/region-system.js','utf8'),terrain=fs.readFileSync('js/terrain/terrain-assets.js','utf8');
+assert(region.includes("player:48,floor:3,mapRevision:316,fixedEnemySlots:true,enemySlots:[104,132,122,97]"));
+assert(region.includes("slot:134,to:'hotel_2f'")||region.includes('"slot":134,"to":"hotel_2f"'));
+for(const s of [104,132,122,97])assert(region.includes(String(s)));
+for(const s of [3,4,8,12,13,31,46,106,166,181,213,214,218,222,223])assert(terrain.includes(String(s)));
+assert(terrain.includes('HOTEL_3F_ROTATIONS')&&terrain.includes('62:90')&&terrain.includes('187:90')&&terrain.includes('197:90'));
+assert(region.includes('beretta92f_loaded')&&region.includes('reserveAmmo')&&region.includes('9×19mm 手槍彈'));
+assert(region.includes('行李箱底部壓著一條厚毛巾'));
+console.log('PASS v5.3.359 hotel 3F authored map');

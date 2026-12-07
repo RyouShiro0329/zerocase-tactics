@@ -1,0 +1,16 @@
+[
+  {
+    "path": "assets/audio/enemies/boss/boss-entrance-v5.10.6.wav",
+    "duration": 6.0,
+    "size": 1058444,
+    "sha256": "b1de63396a8a2a07bb0cfa92af3dd5564cd19cd07a495d152243e02df3e9c1df",
+    "核准": "使用者於本工作階段核准的試聽版，逐byte複製；未採用舊對講機版本"
+  },
+  {
+    "path": "assets/audio/enemies/boss/owlchief-radio-v5.10.6.wav",
+    "duration": 1.5,
+    "size": 264678,
+    "sha256": "bfaa82b7e084a2c73a0a1353dc1b8ab6958f5116eec6274a9758639af2f273a2",
+    "核准": "使用者於本工作階段核准的試聽版，逐byte複製；未採用舊對講機版本"
+  }
+]

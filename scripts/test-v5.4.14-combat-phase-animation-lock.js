@@ -1,0 +1,15 @@
+const fs=require('fs'),assert=require('assert');
+const runtime=fs.readFileSync('js/core/game-runtime.js','utf8');
+const cinematic=fs.readFileSync('js/combat/cinematic-camera.js','utf8');
+assert(runtime.includes('let combatFloatSettleUntil=0;'),'missing combat float settle tracker');
+assert(runtime.includes('markCombatFloatPending(duration);'),'every combat float must extend settle deadline');
+assert(runtime.includes('window.zeroCaseWaitForCombatFloatSettled=waitForCombatFloatSettled;'),'missing shared visual settle API');
+const playerSettle=cinematic.indexOf('if(window.zeroCaseWaitForCombatFloatSettled)await window.zeroCaseWaitForCombatFloatSettled();');
+const deathCommit=cinematic.indexOf('window.zeroCaseCommitEnemyDeathVisuals?.()',playerSettle);
+const playerPhase=cinematic.indexOf("if(mode==='melee'||skillMode==='mag_zero_range')",playerSettle);
+assert(playerSettle>=0&&deathCommit>playerSettle&&playerPhase>deathCommit,'player phase may advance before float animation/death visual settle');
+assert(cinematic.includes("await aiAttack(e);if(window.zeroCaseWaitForCombatFloatSettled)await window.zeroCaseWaitForCombatFloatSettled();return;"),'enemy attack may advance before player damage float settles');
+assert(cinematic.includes("await resolveArtillery(e,profile);if(window.zeroCaseWaitForCombatFloatSettled)await window.zeroCaseWaitForCombatFloatSettled();return;"),'artillery damage may advance before feedback settles');
+assert(runtime.includes("spawnCombatFloat((value>0?'+':'-')+Math.abs(value),p.x,p.y-4,value>0?'#63d67a':'#ff5252',700,'1.55em')"),'player float visual contract changed unexpectedly');
+assert(runtime.includes("spawnCombatFloat('-'+n,p.x,p.y-4,'#ff5252',700,'1.35em')"),'enemy float visual contract changed unexpectedly');
+console.log('v5.6.1 combat phase animation lock regression OK');

@@ -1,0 +1,82 @@
+# ZeroCase v5.3.364 更新稽核｜重傷行動入口
+
+- 母檔：`ZeroCase_v5.3.363.zip`，SHA-256 `a08c4f41d6625b3622fe6e62d8f898634f82e4656dc0f5b931de410e6cba75c3`，已保存版重新取得並完成基準檢查。
+- 根因：方向移動檢查腳部重傷，但點格移動入口漏判；部分槍械選單及 cinematic／fallback 目標攻擊入口漏判手部重傷，造成未使用止痛藥仍偶發可行動。
+- 修復：格子移動與方向移動共用狀態 owner 判定；手部重傷在槍械選單與正式／fallback 目標攻擊（含三種攻擊技能）執行前攔截。有效止痛藥仍依既有 `painkillerTurns` 豁免，未更動持續時間、醫療或存檔 schema。
+- 測試：新 `scripts/test-v5.3.364-injury-action-guards.js` 修正前重現手傷開槍失敗，修正後涵蓋點格移動、槍械、近戰、攻擊技能、fallback、無傷與止痛藥情境。
+- 變更檔案（建立本稽核與 SHA 前）：母檔 1132 檔，新版 1134 檔；既有修改 66，新增 2，刪除 0。
+- 既有修改：
+  - `ARCHITECTURE.md`
+  - `CURRENT_HANDOFF.md`
+  - `DEVELOPMENT_RULES.md`
+  - `build/runtime-owners.json`
+  - `build/standalone-modules.json`
+  - `index.html`
+  - `js/audio/door-sfx.js`
+  - `js/audio/equipment-switch-sfx.js`
+  - `js/audio/fal-sfx.js`
+  - `js/audio/mp5-sfx.js`
+  - `js/combat/cinematic-camera.js`
+  - `js/core/game-runtime.js`
+  - `js/core/module-manifest.js`
+  - `js/core/runtime-health.js`
+  - `js/crafting/recipe-registry.js`
+  - `js/dev/quick-test.js`
+  - `js/enemies/enemy-registry.js`
+  - `js/exploration/region-system.js`
+  - `js/items/item-registry.js`
+  - `js/save/save-system.js`
+  - `js/weapons/model500-effects.js`
+  - `js/weapons/model70-effects.js`
+  - `js/weapons/weapon-registry.js`
+  - `scripts/test-v5.3.194-weapon-registry.js`
+  - `scripts/test-v5.3.195-enemy-registry.js`
+  - `scripts/test-v5.3.196-item-registry.js`
+  - `scripts/test-v5.3.199-runtime-health-item-registry.js`
+  - `scripts/test-v5.3.207-predator.js`
+  - `scripts/test-v5.3.208-breacher.js`
+  - `scripts/test-v5.3.209-breacher-armor.js`
+  - `scripts/test-v5.3.210-devourer.js`
+  - `scripts/test-v5.3.211-devourer-armor.js`
+  - `scripts/test-v5.3.212-devourer-tank.js`
+  - `scripts/test-v5.3.213-harvester.js`
+  - `scripts/test-v5.3.214-incubator.js`
+  - `scripts/test-v5.3.215-incubator-asset-text.js`
+  - `scripts/test-v5.3.216-human-tactics.js`
+  - `scripts/test-v5.3.217-human-survival.js`
+  - `scripts/test-v5.3.218-human-coordination.js`
+  - `scripts/test-v5.3.222-armed-raiders.js`
+  - `scripts/test-v5.3.224-encounter-confirm.js`
+  - `scripts/test-v5.3.227-encounter-lore.js`
+  - `scripts/test-v5.3.228-encounter-lore-cleanup.js`
+  - `scripts/test-v5.3.229-persistent-regions.js`
+  - `scripts/test-v5.3.230-interaction-connectors.js`
+  - `scripts/test-v5.3.232-world-exploration.js`
+  - `scripts/test-v5.3.237-release-layout.js`
+  - `scripts/test-v5.3.242-exploration-viewport.js`
+  - `scripts/test-v5.3.266-crafting-safehouse-contract.js`
+  - `scripts/test-v5.3.284-quick-test.js`
+  - `scripts/test-v5.3.296-medical-items.js`
+  - `scripts/test-v5.3.319-save-slots.js`
+  - `scripts/test-v5.3.320-save-export-import.js`
+  - `scripts/test-v5.3.321-ui-cleanup-settings-save.js`
+  - `scripts/test-v5.3.322-safehouse-key-equipment.js`
+  - `scripts/test-v5.3.323-ammo-crafting-tier.js`
+  - `scripts/test-v5.3.324-police-weapon-shop-reloading-press.js`
+  - `scripts/test-v5.3.325-mp5.js`
+  - `scripts/test-v5.3.331-mp5-short-projectile.js`
+  - `scripts/test-v5.3.338-fal-cinematic-audio.js`
+  - `scripts/test-v5.3.340-fal-dedicated-vfx.js`
+  - `scripts/test-v5.3.341-fal-vfx-runtime-audio.js`
+  - `scripts/test-v5.3.347-equipment-switch-second-segment.js`
+  - `scripts/test-v5.3.350-model500-maggie-portrait.js`
+  - `scripts/test-v5.3.352-backup-retirement.js`
+  - `scripts/test-v5.3.363-model70-casing.js`
+- 新增：
+  - `BUILD_VERSION_V5_3_364.txt`
+  - `scripts/test-v5.3.364-injury-action-guards.js`
+  - `UPDATE_AUDIT_V5_3_364_INJURY_ACTION_GUARDS.md`
+  - `SHA256SUMS_v5.3.364.txt`
+  - `SHA256SUMS_v5.3.364.txt.sha256`
+- 手機實機觸控、完整遊戲流程未測試。
+- 驗證結果：157 條接手必要回歸通過、失敗 0、SKIP 0；247 個 JS 語法、81 個 standalone 內嵌 script 語法、owner 5 事件範圍／53 API、81 模組同步通過。正式 ZIP 解壓與 SHA 結果見交付紀錄。

@@ -1,0 +1,20 @@
+
+/* v2.8 combat polish: fixed player at slot 8, full-width HP bars, action FX */
+#combat .cell .mini{left:0!important;right:0!important;bottom:0!important;border-radius:0!important;height:5px!important}
+#combat .cell .mini i{transition:width .18s ease-out!important}
+#combat .combatFx{position:fixed;inset:0;z-index:120;pointer-events:none;overflow:hidden}
+.combatFx .fxLine{position:absolute;height:4px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,236,170,.98) 20%,rgba(255,255,255,.98) 55%,rgba(255,255,255,0));transform-origin:left center;filter:drop-shadow(0 0 7px rgba(255,210,120,.95));animation:bulletTrail .42s cubic-bezier(.2,.8,.25,1) forwards;transform:rotate(var(--fx-angle)) scaleX(.03)}
+.combatFx .fxBullet{position:absolute;width:10px;height:10px;border-radius:50%;animation:none!important;background:#fff8cf;box-shadow:0 0 8px 3px rgba(255,220,120,.95),0 0 16px rgba(255,170,60,.55);animation:bulletTravel .42s cubic-bezier(.18,.75,.25,1) forwards}
+.combatFx .fxMuzzle{position:absolute;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle,rgba(255,250,205,1) 0,rgba(255,205,90,.9) 1,rgba(255,120,30,.45) 3,rgba(255,80,20,0) 72%);animation:muzzleFlash .12s ease-out forwards}
+
+.combatFx .fxTargetPulse{position:absolute;width:76px;height:76px;border:2px solid rgba(255,70,70,.9);border-radius:12px;box-shadow:0 0 22px rgba(255,40,40,.55),inset 0 0 16px rgba(255,40,40,.2);animation:targetPulse .45s ease-out forwards}
+@keyframes targetPulse{0%{opacity:0;transform:scale(.72)}1{opacity:1;transform:scale(.92)}100%{opacity:0;transform:scale(1.2)}}
+.combatFx .fxHit{position:absolute;width:54px;height:54px;border-radius:50%;border:3px solid rgba(220,55,55,.95);box-shadow:0 0 18px rgba(255,50,50,.7),inset 0 0 12px rgba(255,80,80,.4);animation:hitBurst .28s ease-out forwards}
+.combatFx .fxSlash{position:absolute;width:95px;height:10px;border-top:4px solid rgba(235,235,220,.95);border-radius:50%;transform-origin:left center;filter:drop-shadow(0 0 5px rgba(255,255,255,.7));animation:slashArc .2s ease-out forwards}
+.combatFx .fxShell{position:absolute;width:5px;height:10px;background:#c8a35d;border-radius:2px;box-shadow:0 0 5px #e2c178;animation:shellDrop .45s ease-out forwards}
+@keyframes bulletTrail{0%{opacity:0;transform:rotate(var(--fx-angle)) scaleX(.03)}22%{opacity:1}100%{opacity:0;transform:rotate(var(--fx-angle)) scaleX(1)}}
+@keyframes bulletTravel{0%{opacity:0;transform:translate(0,0) scale(.55)}12%{opacity:1}100%{opacity:0;transform:translate(var(--fx-dx),var(--fx-dy)) scale(1)}}
+@keyframes muzzleFlash{0%{opacity:1;transform:scale(.45)}100%{opacity:0;transform:scale(1.5)}}
+@keyframes hitBurst{0%{opacity:1;transform:scale(.35)}100%{opacity:0;transform:scale(1.8)}}
+@keyframes slashArc{0%{opacity:0;transform:rotate(-28deg) scaleX(.2)}35%{opacity:1}100%{opacity:0;transform:rotate(18deg) scaleX(1)}}
+@keyframes shellDrop{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(22px,48px) rotate(150deg)}}

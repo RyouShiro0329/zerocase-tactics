@@ -1,0 +1,4783 @@
+{
+  "正式版本": "5.9.13",
+  "必要Node命令數": 230,
+  "JS語法份數": 321,
+  "全部通過": true,
+  "實際結果": [
+    {
+      "命令": [
+        "sha256sum",
+        "-c",
+        "SHA256SUMS_v5.9.13.txt.sha256"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "sha256sum",
+        "-c",
+        "SHA256SUMS_v5.9.13.txt"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.9.13-model70-animation.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.9.12-combat-reload.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.9.10-aim-revolver.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.9.9-persistent-aim-bandage.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.9.8-injury-icons.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.9.7-inventory-splint.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.9.6-injury-ap-hp-bars.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.9.5-enemy-transparency.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.9.4-status-alignment.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.9.3-small-status-five-fall.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.9.2-compact-status.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.9.1-status-impact.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.9.0-pollution-turns.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.8.13-combat-camera-framing.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.8.12-incubator-direction-fall.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.8.11-enemy-motion-direction-spread.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.8.10-zombie-audio-motion.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.8.7-zip-encoding.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.8.0-http-assets.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.8.0-external-assets.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.7.11-near-future-world-timeline.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.7.10-handoff-baseline-guard.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.7.9-world-canon.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.7.8-injury-status-assets.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.7.7-bleeding-concussion-stack-ui.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.7.6-injury-body-equipment.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.7.5-oldhunter-magazine-privacy-true-damage.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.7.4-aim-laser-board-clip.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.7.3-aim-ui-fog-privacy.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.7.2-aim-crosshair-laser.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.7.1-combat-target-feedback.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.7.0-enemy-perception.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.6.2-variable-board-explicit-tracks.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.6.1-variable-board-render-size.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.6.0-variable-board-random-test.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.5.0-noise-alarm-camera.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.4.18-combat-float-700ms.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.4.17-enemy-death-sequence-commit.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.4.16-enemy-death-visual-commit.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.4.15-combat-float-rhythm.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.4.14-combat-phase-animation-lock.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.4.13-player-float-head-anchor.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.4.12-combat-float-overlay.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.4.11-combat-float-anchors.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.4.10-release-chain-guard.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.4.10-hp-feedback.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.4.9-heal-feedback-runtime-fix.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.4.8-heal-feedback-survivor-name.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.4.7-first-aid-dressing.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.4.6-tangle-overlay-lock.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.4.5-tangle-board-move.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.4.4-maggie-combo.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.4.3-root-archive.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.4.2-medical-use-sfx.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.371-runtime-health-save-schema.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.370-medical-resource-inventory.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.369-investigation-pickup-no-flash.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.368-material-visuals.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.367-quick-test-all-firearms.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.366-mp5-animation.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.365-equipment-maggie-visuals.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.364-injury-action-guards.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.363-model70-casing.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.362-aim-vision-hit.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.361-media-asset-integrity.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.360-vfx-visual-sanity.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.357-model70-quick-test.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.356-model70-player.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.355-investigation-ui-maggie-test-loadout.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.354-investigation-loot-pickup.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.352-backup-retirement.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.351-model500-revolver-text.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.350-model500-maggie-portrait.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.349-model500-fx-inventory-click.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.348-model500.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.346-equipment-switch-sfx.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.347-equipment-switch-second-segment.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.345-firearm-projectile-speed-contract.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.344-fal-350ms-762-casing.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.344-fal-natural-shot-cadence.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/check-version-consistency.js",
+        "--release"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/check-runtime-owners.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/build-standalone.js",
+        "--check"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.190-regressions.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.191-state-contract.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.192-combat-owner.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.193-save-system.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.194-weapon-registry.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.195-enemy-registry.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.196-item-registry.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.197-action-stamina.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.198-visibility.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.199-runtime-health-item-registry.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.200-combat-loot-inventory.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.201-inventory-weapons.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.202-inventory-exploration.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.203-skill-tree.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.204-talent-modal.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.205-combat-ranges.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.206-infected-replacement.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.207-predator.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.208-breacher.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.209-breacher-armor.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.210-devourer.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.211-devourer-armor.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.212-devourer-tank.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.213-harvester.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.214-incubator.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.215-incubator-asset-text.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.216-human-tactics.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.217-human-survival.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.218-human-coordination.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.219-human-crossfire.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.220-human-squad-plan.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.221-version-consistency.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.222-armed-raiders.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.223-oldhunter-audio-names.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.224-encounter-confirm.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.225-status-treatment-escape.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.226-model10-audio-target-text.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.227-encounter-lore.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.228-encounter-lore-cleanup.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.229-persistent-regions.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.230-interaction-connectors.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.231-hotel-exploration.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.232-world-exploration.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.233-world-map-asset.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.234-world-map-android.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.237-release-layout.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.238-world-map-3x3.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.240-exploration-lifecycle-recovery.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.242-exploration-viewport.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.252-zerocase-branding.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.253-interaction-split-connectors.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.254-investigate-dispatch-overlay.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.255-investigation-audio.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.256-investigation-connector-audio.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.257-region-floor-stairs-audio.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.258-camera-connector-label.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.259-player-centered-viewport.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.260-player-centered-zero-based-camera.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.261-region-opening-escape-camera.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.262-floor-opening-camera-speed.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.263-fog-hidden-discovery.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.264-world-design-docs.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.265-world-state-runtime.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.266-crafting-safehouse-contract.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.267-crafting-safehouse-data.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.268-safehouse-discovery-scene.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.269-safehouse-storage.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.270-material-sources.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.271-district-exploration.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.272-hotel-exit-move-ui.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.273-safehouse-street-escape.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.274-street-storage-drag.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.275-escape-memo-cues-safehouse-bag.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.276-interaction-memo-drag-safehouse-icons.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.277-safehouse-layout-mapdesk.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.278-inventory-grid-drag.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.279-inventory-right-cell-drop.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.280-version-handoff-scopes.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.281-city-map-registry.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.281-city-map-asset-sync.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.282-safehouse-storage-ui.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.283-safehouse-storage-visuals.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.284-quick-test.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.285-safehouse-item-modal.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.286-safehouse-icon-grid-health.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.287-safehouse-quick-transfer-bars.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.288-champion-knuckles-asset.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.289-champion-knuckles-standalone.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.290-remington-870-asset.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.291-firearm-visual-assets.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.292-beretta-visual-owner.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.293-ammo-visual-assets.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.294-ammo-visual-owner.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.295-save-ribbon-asset.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.296-medical-items.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.297-champion-knuckles-counter.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.298-champion-knuckles-damage-cadence.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.300-world-entry-gate.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.301-world-links.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.302-world-events.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.303-world-event-guard.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.304-hotel-3f-procedural-terrain.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.305-hotel-3f-rooms-labels.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.306-hotel-3f-doors-investigation.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.307-hotel-3f-door-clearance.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.309-hotel-3f-door-leaf-only.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.310-hotel-3f-door-assets-investigation-label.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.311-hotel-3f-user-door-assets.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.313-hotel-3f-door-contain.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.314-hotel-3f-door-contain-priority.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.315-hotel-visual-fit.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.316-hotel-3f-authored-map.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.317-spatial-investigation-inventory.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.318-hotel-furniture-label-layer.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.319-save-slots.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.320-save-export-import.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.321-ui-cleanup-settings-save.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.322-safehouse-key-equipment.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.323-ammo-crafting-tier.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.324-police-weapon-shop-reloading-press.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.325-mp5.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.326-mp5-maggie-loadout.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.327-mp5-audio.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.328-door-mp5-unification.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.329-mp5-hit-accounting.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.330-mp5-projectile-vfx.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.331-mp5-short-projectile.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.332-mp5-burst-followthrough.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.333-mp5-five-projectile-damage.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.334-mp5-mobile-projectile-clarity.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.335-mp5-dedicated-vfx-assets.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.336-mp5-standalone-vfx-embed.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.337-fal-complete-values.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.338-fal-cinematic-audio.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.339-firearm-player-descriptions.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.340-fal-dedicated-vfx.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.341-fal-vfx-runtime-audio.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.3.342-fal-casing-cadence.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.8.1-hotel-painted.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.8.2-hotel-labels-pickup-facing.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.8.3-combat-hp-bars.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.8.4-release-cache-busting.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.8.5-enemy-vision-balance.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.8.6-ai-memory-alarm-search.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.8.8-zombie-vfx.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.8.9-zombie-vfx-sizing.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/test-v5.9.11-aim-torso.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/ai/enemy-ai.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/audio/beretta-reload-sfx.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/audio/beretta-shot-sfx.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/audio/bgm-registry.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/audio/combat-audio-controls.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/audio/combat-audio-init.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/audio/death-and-stairs-sfx.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/audio/door-sfx.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/audio/equipment-switch-sfx.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/audio/fal-sfx.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/audio/local-sfx-registry.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/audio/melee-sfx.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/audio/model10-sfx.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/audio/mp5-sfx.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/audio/shotgun-sfx.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/audio/ui-click-sfx.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/battlefield/terrain-system.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/camera/camera-controller.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/characters/character-detail.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/characters/character-intro.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/characters/character-selection-input.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/characters/maggie-intro-text.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/characters/maggie-skill-prototype.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/characters/skill-registry.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/characters/skill-system.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/combat/cinematic-camera.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/combat/combat-controller.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/combat/combat-map-pan.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/combat/combat-scroll-init.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/combat/combat-ui-cleanup.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/combat/noise-system.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/combat/player-action-system.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/combat/visibility-system.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/core/game-runtime.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/core/init-registry.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/core/modular-core-v4.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/core/module-manifest.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/core/module-registry.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/core/runtime-health.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/crafting/crafting-system.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/crafting/material-registry.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/crafting/material-source-registry.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/crafting/recipe-registry.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/dev/quick-test.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/enemies/enemy-registry.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/equipment/shotgun-equipment-patch.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/exploration/exploration-controller.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/exploration/exploration-input.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/exploration/region-system.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/inventory/inventory-grid.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/inventory/item-assets-v1-legacy.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/inventory/item-assets-v2.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/inventory/unified-item-visuals.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/inventory/v3_41_inventory_real_icons.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/items/item-registry.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/safehouse/memo-state.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/safehouse/safehouse-controller.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/safehouse/safehouse-state.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/safehouse/safehouse-upgrade-registry.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/safehouse/storage-state.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/save/save-slots-ui.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/save/save-system.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/status/status-system-v1.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/terrain/sterilization-assets.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/terrain/sterilization-base.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/terrain/terrain-assets.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/ui/combat-ui.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/ui/exploration-viewport-controller.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/ui/modal-portal.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/ui/scoped-ui-controller.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/units/enemy-data.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/weapons/ammo-visual-assets.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/weapons/model500-effects.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/weapons/model500-trajectory.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/weapons/model70-effects.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/weapons/remington-870-assets.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/weapons/remington-870-data.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/weapons/remington-870-renderer.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/weapons/remington-870-sfx-bridge.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/weapons/weapon-registry.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/weapons/weapon-visual-assets.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/world/world-links.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/js/world/world-state.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/build-standalone.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/check-runtime-owners.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/check-version-consistency.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-utils/external-source.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.190-regressions.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.191-state-contract.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.192-combat-owner.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.193-save-system.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.194-weapon-registry.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.195-enemy-registry.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.196-item-registry.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.197-action-stamina.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.198-visibility.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.199-runtime-health-item-registry.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.200-combat-loot-inventory.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.201-inventory-weapons.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.202-inventory-exploration.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.203-skill-tree.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.204-talent-modal.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.205-combat-ranges.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.206-infected-replacement.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.207-predator.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.208-breacher.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.209-breacher-armor.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.210-devourer.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.211-devourer-armor.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.212-devourer-tank.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.213-harvester.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.214-incubator.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.215-incubator-asset-text.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.216-human-tactics.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.217-human-survival.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.218-human-coordination.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.219-human-crossfire.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.220-human-squad-plan.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.221-version-consistency.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.222-armed-raiders.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.223-oldhunter-audio-names.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.224-encounter-confirm.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.225-status-treatment-escape.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.226-model10-audio-target-text.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.227-encounter-lore.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.228-encounter-lore-cleanup.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.229-persistent-regions.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.230-interaction-connectors.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.231-hotel-exploration.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.232-world-exploration.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.233-world-map-asset.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.234-world-map-android.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.237-release-layout.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.238-world-map-3x3.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.240-exploration-lifecycle-recovery.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.242-exploration-viewport.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.252-zerocase-branding.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.253-interaction-split-connectors.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.254-investigate-dispatch-overlay.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.255-investigation-audio.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.256-investigation-connector-audio.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.257-region-floor-stairs-audio.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.258-camera-connector-label.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.259-player-centered-viewport.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.260-player-centered-zero-based-camera.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.261-region-opening-escape-camera.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.262-floor-opening-camera-speed.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.263-fog-hidden-discovery.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.264-world-design-docs.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.265-world-state-runtime.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.266-crafting-safehouse-contract.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.267-crafting-safehouse-data.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.268-safehouse-discovery-scene.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.269-safehouse-storage.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.270-material-sources.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.271-district-exploration.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.272-hotel-exit-move-ui.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.273-safehouse-street-escape.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.274-street-storage-drag.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.275-escape-memo-cues-safehouse-bag.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.276-interaction-memo-drag-safehouse-icons.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.277-safehouse-layout-mapdesk.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.278-inventory-grid-drag.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.279-inventory-right-cell-drop.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.280-version-handoff-scopes.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.281-city-map-asset-sync.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.281-city-map-registry.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.282-safehouse-storage-ui.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.283-safehouse-storage-visuals.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.284-quick-test.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.285-safehouse-item-modal.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.286-safehouse-icon-grid-health.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.287-safehouse-quick-transfer-bars.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.288-champion-knuckles-asset.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.289-champion-knuckles-standalone.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.290-remington-870-asset.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.291-firearm-visual-assets.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.292-beretta-visual-owner.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.293-ammo-visual-assets.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.294-ammo-visual-owner.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.295-save-ribbon-asset.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.296-medical-items.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.297-champion-knuckles-counter.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.298-champion-knuckles-damage-cadence.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.300-world-entry-gate.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.301-world-links.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.302-world-events.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.303-world-event-guard.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.304-hotel-3f-procedural-terrain.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.305-hotel-3f-rooms-labels.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.306-hotel-3f-doors-investigation.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.307-hotel-3f-door-clearance.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.308-hotel-3f-open-door-visual.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.309-hotel-3f-door-leaf-only.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.310-hotel-3f-door-assets-investigation-label.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.311-hotel-3f-user-door-assets.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.312-hotel-3f-door-fit.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.313-hotel-3f-door-contain.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.314-hotel-3f-door-contain-priority.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.315-hotel-visual-fit.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.316-hotel-3f-authored-map.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.317-spatial-investigation-inventory.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.318-hotel-furniture-label-layer.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.319-save-slots.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.320-save-export-import.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.321-ui-cleanup-settings-save.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.322-safehouse-key-equipment.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.323-ammo-crafting-tier.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.324-police-weapon-shop-reloading-press.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.325-mp5.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.326-mp5-maggie-loadout.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.327-mp5-audio.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.328-door-mp5-unification.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.329-mp5-hit-accounting.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.330-mp5-projectile-vfx.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.331-mp5-short-projectile.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.332-mp5-burst-followthrough.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.333-mp5-five-projectile-damage.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.334-mp5-mobile-projectile-clarity.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.335-mp5-dedicated-vfx-assets.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.336-mp5-standalone-vfx-embed.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.337-fal-complete-values.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.338-fal-cinematic-audio.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.339-firearm-player-descriptions.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.340-fal-dedicated-vfx.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.341-fal-vfx-runtime-audio.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.342-fal-casing-cadence.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.344-fal-350ms-762-casing.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.344-fal-natural-shot-cadence.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.345-firearm-projectile-speed-contract.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.346-equipment-switch-sfx.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.347-equipment-switch-second-segment.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.348-model500.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.349-model500-fx-inventory-click.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.350-model500-maggie-portrait.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.351-model500-revolver-text.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.352-backup-retirement.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.353-inventory-pickup-sfx-guard.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.354-investigation-loot-pickup.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.355-investigation-ui-maggie-test-loadout.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.356-model70-player.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.357-model70-quick-test.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.358-model70-ui-damage.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.359-melee-vfx-png-integrity.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.360-vfx-visual-sanity.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.361-media-asset-integrity.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.362-aim-vision-hit.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.363-model70-casing.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.364-injury-action-guards.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.365-equipment-maggie-visuals.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.366-mp5-animation.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.367-quick-test-all-firearms.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.368-material-visuals.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.369-investigation-pickup-no-flash.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.370-medical-resource-inventory.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.3.371-runtime-health-save-schema.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.4.0-release-identity.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.4.1-release-identity.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.4.10-hp-feedback.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.4.10-release-chain-guard.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.4.11-combat-float-anchors.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.4.12-combat-float-overlay.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.4.13-player-float-head-anchor.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.4.14-combat-phase-animation-lock.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.4.15-combat-float-rhythm.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.4.16-enemy-death-visual-commit.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.4.17-enemy-death-sequence-commit.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.4.18-combat-float-700ms.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.4.2-medical-use-sfx.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.4.3-root-archive.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.4.4-maggie-combo.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.4.5-tangle-board-move.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.4.6-tangle-overlay-lock.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.4.7-first-aid-dressing.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.4.8-heal-feedback-survivor-name.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.4.9-heal-feedback-runtime-fix.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.5.0-noise-alarm-camera.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.6.0-variable-board-random-test.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.6.1-variable-board-render-size.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.6.2-variable-board-explicit-tracks.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.7.0-enemy-perception.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.7.1-combat-target-feedback.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.7.10-handoff-baseline-guard.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.7.11-near-future-world-timeline.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.7.2-aim-crosshair-laser.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.7.3-aim-ui-fog-privacy.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.7.4-aim-laser-board-clip.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.7.5-oldhunter-magazine-privacy-true-damage.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.7.6-injury-body-equipment.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.7.7-bleeding-concussion-stack-ui.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.7.8-injury-status-assets.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.7.9-world-canon.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.8.0-external-assets.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.8.0-http-assets.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.8.1-hotel-painted.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.8.10-zombie-audio-motion.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.8.11-enemy-motion-direction-spread.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.8.12-incubator-direction-fall.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.8.13-combat-camera-framing.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.8.2-hotel-labels-pickup-facing.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.8.3-combat-hp-bars.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.8.4-release-cache-busting.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.8.5-enemy-vision-balance.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.8.6-ai-memory-alarm-search.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.8.7-zip-encoding.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.8.8-zombie-vfx.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.8.9-zombie-vfx-sizing.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.9.0-pollution-turns.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.9.1-status-impact.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.9.10-aim-revolver.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.9.11-aim-torso.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.9.12-combat-reload.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.9.13-model70-animation.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.9.2-compact-status.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.9.3-small-status-five-fall.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.9.4-status-alignment.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.9.5-enemy-transparency.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.9.6-injury-ap-hp-bars.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.9.7-inventory-splint.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.9.8-injury-icons.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "--check",
+        "/workspace/scratch/531241b31cc3/baseline-v5.9.14/scripts/test-v5.9.9-persistent-aim-bandage.js"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "python3",
+        "-B",
+        "scripts/check-release-zip.py",
+        "/workspace/scratch/531241b31cc3/delivery-v5.9.13/ZeroCase_v5.9.13.zip"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    },
+    {
+      "命令": [
+        "node",
+        "scripts/check-version-consistency.js",
+        "--release",
+        "--archive=/workspace/scratch/531241b31cc3/delivery-v5.9.13/ZeroCase_v5.9.13.zip"
+      ],
+      "結果": "通過",
+      "結束碼": 0
+    }
+  ],
+  "未測試": [
+    {
+      "項目": "Android實機／手機觸控／人工聲畫／完整人工遊玩",
+      "原因": "無實體裝置；Playwright缺少Chromium可執行檔"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+
+/* v2.5 — combat grid: both sides live inside the 5x5 viewport */
+#combat .grid{grid-template-columns:repeat(3,1fr)!important;gap:5px!important}
+#combat .cell{height:112px!important;padding:0!important;overflow:hidden!important;place-items:stretch!important;position:relative!important}
+#combat .combatUnit{
+ position:absolute;inset:10px 5px 7px;width:calc(100% - 10px);
+ display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+ border:0;background:transparent;color:#fff;padding:0;min-width:0;
+}
+#combat .combatUnit img{
+ width:100%;height:69px;object-fit:contain;object-position:center bottom;
+ filter:brightness(.78) contrast(1.16) saturate(.72);mix-blend-mode:screen;
+}
+#combat .playerUnit img{height:71px;filter:brightness(.84) contrast(1.08) saturate(.8)}
+#combat .unitName{color:#fff!important;font-size:12px!important;font-weight:900!important;text-shadow:0 2px 5px #000;margin-top:1px;z-index:3}
+#combat .mini{width:calc(100% + 10px)!important;margin-left:-5px!important;height:7px!important;margin-top:auto!important;border-radius:0!important;background:#151515!important}
+#combat .mini i{display:block;height:100%;background:#c95656}
+#combat .playerMini i{background:#628ac0}
+#combat .selectedEnemy{outline:1px solid #d26b63!important;box-shadow:inset 0 0 18px rgba(200,70,60,.22)!important}
+#combat .playerCell{border-color:#536276!important}
+#combat .emptyCell{align-self:center;justify-self:center;opacity:.14;font-size:28px}

@@ -1,0 +1,15 @@
+
+/* v21: character file is allowed to occupy the screen, but the supplied portrait must never crop the character.
+   Portraits are 2:3; contain keeps the complete figure visible on phones and desktop. */
+.zcCharacterPanel{width:min(820px,96vw)!important;max-height:94vh!important;}
+.zcCharPortrait{width:100%!important;height:min(66vh,620px)!important;min-height:0!important;max-height:none!important;background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;background-color:#070807!important;}
+@media(max-width:650px){
+  .zcCharacterConfirm{padding:8px!important;}
+  .zcCharacterPanel{width:min(760px,96vw)!important;max-height:94vh!important;padding:16px!important;}
+  .zcCharConfirmLayout{grid-template-columns:1fr!important;gap:14px!important;}
+  .zcCharPortrait{height:min(58vh,560px)!important;background-size:contain!important;}
+}
+@media(max-width:380px){
+  .zcCharacterPanel{padding:12px!important;}
+  .zcCharPortrait{height:min(52vh,460px)!important;background-size:contain!important;}
+}

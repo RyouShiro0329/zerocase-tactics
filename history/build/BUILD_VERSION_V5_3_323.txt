@@ -1,0 +1,5 @@
+ZeroCase_v5.3.323
+Base: ZeroCase_v5.3.322.zip
+Scope: Tier 1 ammunition crafting execution, transactional material spending, ammo-tier progression metadata.
+Save schema: 10
+Standalone modules: 74

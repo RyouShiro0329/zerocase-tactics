@@ -1,0 +1,9 @@
+AssertionError [ERR_ASSERTION]: 重新取景後格尺寸不能改變
+    at /workspace/scratch/d2e4e0d40af6/work/scripts/test-v5.11.0-browser.js:21:89 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

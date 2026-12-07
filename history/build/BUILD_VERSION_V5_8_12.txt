@@ -1,0 +1,4 @@
+ZeroCase_v5.8.12
+Build: 419
+Released: 2026-10-08T16:48:11+08:00
+Parent: ZeroCase_v5.8.11 / Build 418

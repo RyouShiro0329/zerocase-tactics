@@ -1,0 +1,13 @@
+const zcExternal=require('./test-utils/external-source');
+'use strict';
+const assert=require('assert'),fs=require('fs');
+const html=zcExternal.readFile('index.html','utf8');
+const handoff=zcExternal.readFile('CURRENT_HANDOFF.md','utf8');
+assert(!html.includes('zeroCaseMobileAdaptiveExplorationV239'),'不得殘留 v5.3.239 全頁 viewport 污染 CSS');
+assert(!html.includes('body.normalMode .app{position:fixed!important;inset:0!important'),'世界探索不得固定整個 app viewport');
+assert(html.includes('.worldMapGrid{width:200%!important;height:200%!important}'),'手機世界探索必須維持 5×5 視野');
+assert(html.includes('repeat(10,1fr)'),'完整世界探索棋盤必須維持 10×10');
+assert(html.includes('<div class=\"characterSelect\" id=\"characterSelect\">'),'角色選擇 DOM 必須保留');
+assert(html.includes('<div id=\"combat\">'),'戰鬥 DOM 必須保留');
+assert(handoff.includes('手機世界探索視窗：5×5'),'handoff 必須記錄 5×5 世界探索');
+console.log('v5.3.266 exploration lifecycle recovery regression OK');

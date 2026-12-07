@@ -1,0 +1,6 @@
+ZeroCase_v5.3.202
+Base checkpoint: ZeroCase_v5.3.201.zip
+Original uploaded base: ZeroCase_v5.3.201.zip
+Feature: non-stack weapon display, weapon-first inventory order and resilient exploration option rendering
+Save schema: 3
+Standalone modules: 54

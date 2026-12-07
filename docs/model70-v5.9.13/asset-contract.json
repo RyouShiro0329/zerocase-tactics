@@ -1,0 +1,41 @@
+{
+  "來源": "前輪使用者認可的狙擊槍圖集設計；本輪以圖片生成工具修正透明底與影格間距，未以程式重畫",
+  "資產": [
+    {
+      "path": "assets/vfx/model70/source-preview-v5.9.13.png",
+      "mime": "image/png",
+      "size": 2056934,
+      "sha256": "d2f05ea9590c0d18c0d4462307c0e1f7fe8d5376a75bd708ed834194ae57951c",
+      "sources": [
+        "docs/model70-v5.9.13/asset-contract.json"
+      ]
+    },
+    {
+      "path": "assets/vfx/model70/shot-atlas-v5.9.13.png",
+      "mime": "image/png",
+      "size": 736285,
+      "sha256": "f55b8d3fa97ad42b0ef7001cc8fbb3782e4853415e9ff261d87e3bc73124f4dd",
+      "sources": [
+        "js/weapons/model70-effects.js"
+      ]
+    }
+  ],
+  "尺寸": [
+    1254,
+    1254
+  ],
+  "排序": [
+    "槍口焰",
+    "單發彈道",
+    "命中血霧",
+    "未命中碎屑",
+    "彈殼",
+    "殘煙"
+  ],
+  "列數": 6,
+  "欄數": 6,
+  "每段影格數": 6,
+  "全透明像素": 1242568,
+  "處理": "兩張PNG原bytes保存；遊戲canvas按六乘六逐幀繪製，不保存另改色版本",
+  "最終生成指令": "保留36影格排序、方向、寫實畫風；每個特效縮小一半置中，四邊留至少50像素透明空白，移除不自然彩色雜邊；真Alpha、無文字框線或背景，不增刪影格。"
+}

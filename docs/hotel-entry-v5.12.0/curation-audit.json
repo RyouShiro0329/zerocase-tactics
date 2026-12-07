@@ -1,0 +1,808 @@
+{
+  "sourceSHA256": "fc4fdb6f83e39f92c5c22b11c79d293a1a317338cd1af6c90e13dca9a047dab1",
+  "changes": [
+    {
+      "floor": "hotel_1f",
+      "object": "hotel_1f-物件-004",
+      "before": {
+        "id": "hotel_1f_office_draft",
+        "text": "桌上的值班表停在停電那晚。最下方註記：「大門可由內側推開，離開前確認走廊。」",
+        "rewards": [],
+        "enabled": true
+      },
+      "after": {
+        "id": "hotel_1f_office_draft",
+        "text": "值班表上寫著停電後的一條撤離指示：從一樓大廳南側推門離館。最後一欄的值班人員沒有簽退。",
+        "rewards": [],
+        "enabled": true
+      }
+    },
+    {
+      "floor": "hotel_1f",
+      "object": "hotel_1f-物件-006",
+      "before": {
+        "id": "調查-1d7c4cad-bfdd-432d-b003-29a993c38e7a",
+        "text": "文件櫃裡留著地下設備的維修單：「控制面板無供電，請勿強行開啟。」收件欄只有一枚模糊的研究單位印章。",
+        "rewards": [],
+        "enabled": true
+      },
+      "after": {
+        "id": "調查-1d7c4cad-bfdd-432d-b003-29a993c38e7a",
+        "text": "維修單記錄地下讀卡門失去供電，註明「沒有授權切勿強制啟動」。簽收欄蓋著無法辨識的研究單位章。",
+        "rewards": [],
+        "enabled": true
+      }
+    },
+    {
+      "floor": "hotel_1f",
+      "object": "hotel_1f-物件-007",
+      "before": {
+        "id": "調查-b34201d8-ea52-4d2a-876a-4453cb96e67c",
+        "text": "架上大多是受潮的布巾，只有密封袋內的一條仍保持乾燥，可以拆作布料。",
+        "rewards": [
+          {
+            "kind": "cloth",
+            "quantity": 1
+          }
+        ],
+        "enabled": true
+      },
+      "after": {
+        "id": "調查-b34201d8-ea52-4d2a-876a-4453cb96e67c",
+        "text": "布巾架大多發霉。防潮袋裡還有乾燥的擦拭布，可以拆成製作用布料。",
+        "rewards": [
+          {
+            "kind": "cloth",
+            "quantity": 1
+          }
+        ],
+        "enabled": true
+      }
+    },
+    {
+      "floor": "hotel_1f",
+      "object": "hotel_1f-物件-008",
+      "before": {
+        "id": "調查-a4a283d4-bb5d-4321-a229-9e120a931207",
+        "text": "備品架後方的員工急救袋仍未拆封，裡面有一包急救敷料。",
+        "rewards": [
+          {
+            "kind": "med",
+            "quantity": 1
+          }
+        ],
+        "enabled": true
+      },
+      "after": {
+        "id": "調查-a4a283d4-bb5d-4321-a229-9e120a931207",
+        "text": "未拆封的員工急救袋壓在備品架後，裡面有一個能恢復 45 點生命值的急救敷料包。",
+        "rewards": [
+          {
+            "kind": "med",
+            "quantity": 1
+          }
+        ],
+        "enabled": true
+      }
+    },
+    {
+      "floor": "hotel_1f",
+      "object": "hotel_1f-物件-011",
+      "before": {
+        "id": "調查-1557c05d-f7d0-4fb3-8481-ab0d1bdf568a",
+        "text": "",
+        "rewards": [],
+        "enabled": true
+      },
+      "after": {
+        "id": "調查-1557c05d-f7d0-4fb3-8481-ab0d1bdf568a",
+        "text": "",
+        "rewards": [],
+        "enabled": false
+      }
+    },
+    {
+      "floor": "hotel_1f",
+      "object": "hotel_1f-物件-012",
+      "before": {
+        "id": "調查-be97130d-2ddc-42e8-b5d8-b4a512af3ecb",
+        "text": "",
+        "rewards": [],
+        "enabled": true
+      },
+      "after": {
+        "id": "調查-be97130d-2ddc-42e8-b5d8-b4a512af3ecb",
+        "text": "洗手台下的維修櫃裡有一瓶密封的清潔原料；瓶身標籤完好，能回收為化學材料。",
+        "rewards": [
+          {
+            "kind": "chemicals",
+            "quantity": 1
+          }
+        ],
+        "enabled": true
+      }
+    },
+    {
+      "floor": "hotel_1f",
+      "object": "hotel_1f-物件-017",
+      "before": {
+        "id": "調查-e088ec21-f4aa-4e30-8edc-c67b9d320e54",
+        "text": "入住簿最後一頁記著三間房的住客，退房欄全被改成「等候接送」。預定時間是23:41，司機簽收處始終空白。",
+        "rewards": [],
+        "enabled": true
+      },
+      "after": {
+        "id": "調查-e088ec21-f4aa-4e30-8edc-c67b9d320e54",
+        "text": "入住簿有三間房被改成「等候接送」。同一個時間 23:41 出現四次，但司機簽收欄完全空白。",
+        "rewards": [],
+        "enabled": true
+      }
+    },
+    {
+      "floor": "hotel_1f",
+      "object": "hotel_1f-物件-023",
+      "before": {
+        "id": "調查-998b81ea-57a6-4f7f-9b48-e8a99e2f6a47",
+        "text": "行李的外袋破了，裡面露出一卷仍包著防潮紙的繃帶。",
+        "rewards": [
+          {
+            "kind": "bandage",
+            "quantity": 1
+          }
+        ],
+        "enabled": true
+      },
+      "after": {
+        "id": "調查-998b81ea-57a6-4f7f-9b48-e8a99e2f6a47",
+        "text": "行李箱夾層藏著防潮封裝的繃帶。箱主似乎來不及把它拿去救人。",
+        "rewards": [
+          {
+            "kind": "bandage",
+            "quantity": 1
+          }
+        ],
+        "enabled": true
+      }
+    },
+    {
+      "floor": "hotel_1f",
+      "object": "hotel_1f-物件-024",
+      "before": {
+        "id": "調查-25224879-9302-4853-9962-27c511f21b83",
+        "text": "",
+        "rewards": [],
+        "enabled": true
+      },
+      "after": {
+        "id": "調查-25224879-9302-4853-9962-27c511f21b83",
+        "text": "行李箱裡的衣物已濕透，只有野營用燃料小瓶封口完整，可以帶走。",
+        "rewards": [
+          {
+            "kind": "fuel",
+            "quantity": 1
+          }
+        ],
+        "enabled": true
+      }
+    },
+    {
+      "floor": "hotel_1f",
+      "object": "hotel_1f-物件-030",
+      "before": {
+        "id": "hotel_1f_locked_door",
+        "text": "鏽蝕的鐵門比客房門厚得多。門邊藏著一個沒有亮燈的讀卡面板，門縫後沒有聲音。現在還無法判斷它通往哪裡。",
+        "rewards": [],
+        "enabled": true
+      },
+      "after": {
+        "id": "hotel_1f_locked_door",
+        "text": "這扇鐵門比旅館客房門厚得多。讀卡器沒有電，門框旁有研究機構的舊標記；現在還不知道門後通往哪裡。",
+        "rewards": [],
+        "enabled": true
+      }
+    },
+    {
+      "floor": "hotel_1f",
+      "object": "物件-23b86982-e167-410e-8caf-b5ebe36d4dbe",
+      "before": {
+        "id": "調查-afa9d28b-f283-447e-b127-c752d14d4e21",
+        "text": "",
+        "rewards": [],
+        "enabled": true
+      },
+      "after": {
+        "id": "調查-afa9d28b-f283-447e-b127-c752d14d4e21",
+        "text": "",
+        "rewards": [],
+        "enabled": false
+      }
+    },
+    {
+      "floor": "hotel_1f",
+      "object": "物件-3247eede-5ced-4fa2-a0ec-c7dd7d68c4af",
+      "before": {
+        "id": "調查-582f0d73-4098-4a4c-bf12-5ebfec1dc04e",
+        "text": "",
+        "rewards": [],
+        "enabled": true
+      },
+      "after": {
+        "id": "調查-582f0d73-4098-4a4c-bf12-5ebfec1dc04e",
+        "text": "倒臥的人手裡攥著一張撕爛的房務單。上面圈起三樓東側樓梯，外套口袋裡還有一包止痛藥。",
+        "rewards": [
+          {
+            "kind": "painkiller",
+            "quantity": 1
+          }
+        ],
+        "enabled": true
+      }
+    },
+    {
+      "floor": "hotel_1f",
+      "object": "物件-024ae308-d64b-40a9-bf9b-5f366cd64606",
+      "before": {
+        "id": "調查-6a5f46d1-bb38-4d7e-adb1-3766b149ca13",
+        "text": "木箱內是房務維修備品，底層有一組未用過的固定夾板。",
+        "rewards": [
+          {
+            "kind": "splint",
+            "quantity": 1
+          }
+        ],
+        "enabled": true
+      },
+      "after": {
+        "id": "調查-6a5f46d1-bb38-4d7e-adb1-3766b149ca13",
+        "text": "房務維修箱裡是一組未用過的固定夾板，雖有灰塵但封條完好。",
+        "rewards": [
+          {
+            "kind": "splint",
+            "quantity": 1
+          }
+        ],
+        "enabled": true
+      }
+    },
+    {
+      "floor": "hotel_1f",
+      "object": "物件-eea28d3a-6dec-4fba-a89f-1ae0b28cf6fa",
+      "before": {
+        "id": "調查-0cb98004-b344-401b-98cd-b03e2cd73a11",
+        "text": "",
+        "rewards": [],
+        "enabled": true
+      },
+      "after": {
+        "id": "調查-0cb98004-b344-401b-98cd-b03e2cd73a11",
+        "text": "第二個木箱底層有一片封裝好的門禁控制板，拆下來仍能作為電子零件。",
+        "rewards": [
+          {
+            "kind": "electronics",
+            "quantity": 1
+          }
+        ],
+        "enabled": true
+      }
+    },
+    {
+      "floor": "hotel_1f",
+      "object": "物件-92ee17cc-9621-44f3-9007-e974c708fd7b",
+      "before": {
+        "id": "調查-a0a83495-7cc1-40fc-af66-35754be0b16f",
+        "text": "箱蓋標著「門鎖備品」，剩下的螺絲、彈簧與固定片還能使用。",
+        "rewards": [
+          {
+            "kind": "metal_parts",
+            "quantity": 1
+          }
+        ],
+        "enabled": true
+      },
+      "after": {
+        "id": "調查-a0a83495-7cc1-40fc-af66-35754be0b16f",
+        "text": "門鎖備品箱剩下幾顆螺絲、彈簧和固定片，可拆作金屬零件。",
+        "rewards": [
+          {
+            "kind": "metal_parts",
+            "quantity": 1
+          }
+        ],
+        "enabled": true
+      }
+    },
+    {
+      "floor": "hotel_1f",
+      "object": "物件-cf08e16d-2d57-448a-a344-85bbfbc9db0c",
+      "before": {
+        "id": "調查-73e3f634-7f01-4726-a187-5328929ed076",
+        "text": "",
+        "rewards": [],
+        "enabled": true
+      },
+      "after": {
+        "id": "調查-73e3f634-7f01-4726-a187-5328929ed076",
+        "text": "倒臥者的隨身袋印著射擊用品店標誌，裡頭有一罐未受潮的裝填火藥。",
+        "rewards": [
+          {
+            "kind": "gunpowder",
+            "quantity": 1
+          }
+        ],
+        "enabled": true
+      }
+    },
+    {
+      "floor": "hotel_2f",
+      "object": "hotel_2f-物件-035",
+      "before": {
+        "id": "調查-6ff32574-8f7e-45d5-9fdb-89ee5f4c2ec9",
+        "text": "抽屜裡有一組旅行用固定夾板，包裝角落印著戶外急救用品標誌。",
+        "rewards": [
+          {
+            "kind": "splint",
+            "quantity": 1
+          }
+        ],
+        "enabled": true
+      },
+      "after": {
+        "id": "調查-6ff32574-8f7e-45d5-9fdb-89ee5f4c2ec9",
+        "text": "201 房的床頭櫃裡有一組未拆封的旅行固定夾板。",
+        "rewards": [
+          {
+            "kind": "splint",
+            "quantity": 1
+          }
+        ],
+        "enabled": true
+      }
+    },
+    {
+      "floor": "hotel_2f",
+      "object": "hotel_2f-物件-049",
+      "before": {
+        "id": "調查-6c8044ff-ada3-480a-a755-bfd8d4288499",
+        "text": "便條提醒房客：「一樓出口在接待大廳南側。若走廊有聲音，先關上房門再觀察。」",
+        "rewards": [],
+        "enabled": true
+      },
+      "after": {
+        "id": "調查-6c8044ff-ada3-480a-a755-bfd8d4288499",
+        "text": "202 房留下撤離便條：「下到一樓後往接待大廳南側走。走廊若有聲響，先關門觀察。」",
+        "rewards": [],
+        "enabled": true
+      }
+    },
+    {
+      "floor": "hotel_2f",
+      "object": "hotel_2f-物件-059",
+      "before": {
+        "id": "調查-2ceaa38e-bd62-454f-b1eb-b4f7310c1a17",
+        "text": "",
+        "rewards": [],
+        "enabled": true
+      },
+      "after": {
+        "id": "調查-2ceaa38e-bd62-454f-b1eb-b4f7310c1a17",
+        "text": "204 房床頭櫃裡的繃帶還在醫療袋中。袋面寫著「包紮完才移動傷者」。",
+        "rewards": [
+          {
+            "kind": "bandage",
+            "quantity": 1
+          }
+        ],
+        "enabled": true
+      }
+    },
+    {
+      "floor": "hotel_2f",
+      "object": "hotel_2f-物件-060",
+      "before": {
+        "id": "調查-05009228-b14d-42ef-89a5-2d8df905c0a4",
+        "text": "",
+        "rewards": [],
+        "enabled": true
+      },
+      "after": {
+        "id": "調查-05009228-b14d-42ef-89a5-2d8df905c0a4",
+        "text": "204 房衣櫃門被床單綁住，像是有人試圖阻止東西從外面進來。床單乾燥的部分仍可拆用。",
+        "rewards": [
+          {
+            "kind": "cloth",
+            "quantity": 1
+          }
+        ],
+        "enabled": true
+      }
+    },
+    {
+      "floor": "hotel_2f",
+      "object": "hotel_2f-物件-069",
+      "before": {
+        "id": "調查-439a01de-25c4-4c3e-9726-f512b052bb94",
+        "text": "",
+        "rewards": [],
+        "enabled": true
+      },
+      "after": {
+        "id": "調查-439a01de-25c4-4c3e-9726-f512b052bb94",
+        "text": "205 房書桌上的小工具包留下幾枚金屬零件，旁邊的草圖描著門栓的加固方式。",
+        "rewards": [
+          {
+            "kind": "metal_parts",
+            "quantity": 1
+          }
+        ],
+        "enabled": true
+      }
+    },
+    {
+      "floor": "hotel_2f",
+      "object": "hotel_2f-物件-075",
+      "before": {
+        "id": "調查-b576d7fc-f6d2-4f53-bf9a-06e49d4c5881",
+        "text": "床頭櫃上留著停電前的手電筒，電池已被取走。旁邊的收據顯示住客原本只打算住一晚，後來又連續延住三次。",
+        "rewards": [],
+        "enabled": true
+      },
+      "after": {
+        "id": "調查-b576d7fc-f6d2-4f53-bf9a-06e49d4c5881",
+        "text": "206 房的電筒被取走電池。收據顯示住客連續延住三次，每次都被告知「請等候接送」。",
+        "rewards": [],
+        "enabled": true
+      }
+    },
+    {
+      "floor": "hotel_2f",
+      "object": "hotel_2f-物件-076",
+      "before": {
+        "id": "調查-e7373d80-6980-4f4a-8faa-ff47293321fc",
+        "text": "",
+        "rewards": [],
+        "enabled": true
+      },
+      "after": {
+        "id": "調查-e7373d80-6980-4f4a-8faa-ff47293321fc",
+        "text": "206 房衣櫃裡的旅行醫藥盒尚有一板密封抗生素，外盒保存完整。",
+        "rewards": [
+          {
+            "kind": "antibiotic",
+            "quantity": 1
+          }
+        ],
+        "enabled": true
+      }
+    },
+    {
+      "floor": "hotel_2f",
+      "object": "hotel_2f-物件-079",
+      "before": {
+        "id": "調查-e478a9d8-b9a2-48af-b736-bbf4bded966f",
+        "text": "",
+        "rewards": [],
+        "enabled": true
+      },
+      "after": {
+        "id": "調查-e478a9d8-b9a2-48af-b736-bbf4bded966f",
+        "text": "206 房行李裡有幾發用防潮盒收好的 9×19mm 子彈，旁邊留下「別在走廊開槍」的提醒。",
+        "rewards": [
+          {
+            "kind": "ammo9",
+            "quantity": 8
+          }
+        ],
+        "enabled": true
+      }
+    },
+    {
+      "floor": "hotel_2f",
+      "object": "hotel_2f-物件-085",
+      "before": {
+        "id": "hotel_2f_legacy_113",
+        "text": "推車上的房務清單停在三樓，幾個房號被紅筆圈起來。最下面寫著：不要再敲門。",
+        "rewards": [],
+        "enabled": true
+      },
+      "after": {
+        "id": "hotel_2f_legacy_113",
+        "text": "房務推車的工作表停在三樓，有幾個房號被紅筆圈住。最後一行寫著：「別再敲門；裡面會回應，但不是住客。」",
+        "rewards": [],
+        "enabled": true
+      }
+    },
+    {
+      "floor": "hotel_2f",
+      "object": "物件-39b0a0b3-902b-4e1f-8f01-2383f1698359",
+      "before": {
+        "id": "調查-72f9dc25-c5f6-478b-874c-113f44301f6f",
+        "text": "倒臥的人已沒有呼吸。腰側彈藥工具袋裡有一小罐密封的裝填火藥，標籤和外側彈袋一樣印著射擊用品店的商標。",
+        "rewards": [
+          {
+            "kind": "gunpowder",
+            "quantity": 1
+          }
+        ],
+        "enabled": true
+      },
+      "after": {
+        "id": "調查-72f9dc25-c5f6-478b-874c-113f44301f6f",
+        "text": "屍體腰側的彈藥工具袋還有一小罐密封裝填火藥。袋口沾著乾掉的血。",
+        "rewards": [
+          {
+            "kind": "gunpowder",
+            "quantity": 1
+          }
+        ],
+        "enabled": true
+      }
+    },
+    {
+      "floor": "hotel_3f",
+      "object": "hotel_3f-物件-089",
+      "before": {
+        "id": "hotel_3f_legacy_200",
+        "text": "抽屜裡有一只停在23:41的電子錶。旁邊的旅館便箋被撕去一半，只剩「等候接送」四個字。",
+        "rewards": [],
+        "enabled": true
+      },
+      "after": {
+        "id": "hotel_3f_legacy_200",
+        "text": "301 房床頭櫃的電子錶停在 23:41，旁邊便箋只剩「等候接送」四個字。這不像正常的退房安排。",
+        "rewards": [],
+        "enabled": true
+      }
+    },
+    {
+      "floor": "hotel_3f",
+      "object": "hotel_3f-物件-090",
+      "before": {
+        "id": "hotel_3f_legacy_20",
+        "text": "衣櫃裡有一件舊制服，袖子雖然磨破，內層仍有一塊乾淨布料可以拆用。",
+        "rewards": [],
+        "enabled": true
+      },
+      "after": {
+        "id": "hotel_3f_legacy_20",
+        "text": "301 房衣櫃裡有件磨破的制服，內襯仍有可裁用的乾淨布料。",
+        "rewards": [
+          {
+            "kind": "cloth",
+            "quantity": 1
+          }
+        ],
+        "enabled": true
+      }
+    },
+    {
+      "floor": "hotel_3f",
+      "object": "hotel_3f-物件-091",
+      "before": {
+        "id": "hotel_3f_legacy_62",
+        "text": "桌上的樓層簡圖標著走廊東側的樓梯；箭頭一路往下，終點畫在一樓大門。",
+        "rewards": [],
+        "enabled": true
+      },
+      "after": {
+        "id": "hotel_3f_legacy_62",
+        "text": "樓層草圖清楚畫出三樓東側樓梯、二樓走廊及一樓接待大廳南門。有人在下方寫了「別搭電梯」。",
+        "rewards": [],
+        "enabled": true
+      }
+    },
+    {
+      "floor": "hotel_3f",
+      "object": "hotel_3f-物件-098",
+      "before": {
+        "id": "hotel_3f_legacy_164",
+        "text": "櫃底有一條尚未受潮的床單，邊緣已被剪開，可以拆出一些布料。",
+        "rewards": [],
+        "enabled": true
+      },
+      "after": {
+        "id": "hotel_3f_legacy_164",
+        "text": "302 房衣櫃裡壓著沒受潮的床單，可以拆成乾淨布料。",
+        "rewards": [
+          {
+            "kind": "cloth",
+            "quantity": 1
+          }
+        ],
+        "enabled": true
+      }
+    },
+    {
+      "floor": "hotel_3f",
+      "object": "hotel_3f-物件-105",
+      "before": {
+        "id": "調查-726a11ab-64fa-4d66-b8ca-8cb3e8131f42",
+        "text": "",
+        "rewards": [],
+        "enabled": true
+      },
+      "after": {
+        "id": "調查-726a11ab-64fa-4d66-b8ca-8cb3e8131f42",
+        "text": "303 房床頭櫃有一卷尚未拆封的繃帶，旁邊是寫著受傷時間的便條。",
+        "rewards": [
+          {
+            "kind": "bandage",
+            "quantity": 1
+          }
+        ],
+        "enabled": true
+      }
+    },
+    {
+      "floor": "hotel_3f",
+      "object": "hotel_3f-物件-117",
+      "before": {
+        "id": "調查-03490095-da6d-4698-8173-92424fd82f94",
+        "text": "行李夾層裡有一只小型急救袋，還剩一包未拆封的急救敷料。",
+        "rewards": [
+          {
+            "kind": "med",
+            "quantity": 1
+          }
+        ],
+        "enabled": true
+      },
+      "after": {
+        "id": "調查-03490095-da6d-4698-8173-92424fd82f94",
+        "text": "304 房行李夾層有一包未拆封的急救敷料包，使用能恢復 45 點生命值。",
+        "rewards": [
+          {
+            "kind": "med",
+            "quantity": 1
+          }
+        ],
+        "enabled": true
+      }
+    },
+    {
+      "floor": "hotel_3f",
+      "object": "hotel_3f-物件-121",
+      "before": {
+        "id": "調查-ea6afcf9-a4dc-4437-b88e-f1ba44293df7",
+        "text": "",
+        "rewards": [],
+        "enabled": true
+      },
+      "after": {
+        "id": "調查-ea6afcf9-a4dc-4437-b88e-f1ba44293df7",
+        "text": "305 房床頭櫃後藏著維修時遺落的螺絲與彈簧，可回收為金屬零件。",
+        "rewards": [
+          {
+            "kind": "metal_parts",
+            "quantity": 1
+          }
+        ],
+        "enabled": true
+      }
+    },
+    {
+      "floor": "hotel_3f",
+      "object": "hotel_3f-物件-130",
+      "before": {
+        "id": "調查-2a2df15b-94c5-4a99-878e-29ff9d4c8e2b",
+        "text": "",
+        "rewards": [],
+        "enabled": true
+      },
+      "after": {
+        "id": "調查-2a2df15b-94c5-4a99-878e-29ff9d4c8e2b",
+        "text": "306 房衣櫃底下有一組備用電筒電路板；燈早就壞了，但零件還能回收。",
+        "rewards": [
+          {
+            "kind": "electronics",
+            "quantity": 1
+          }
+        ],
+        "enabled": true
+      }
+    },
+    {
+      "floor": "hotel_3f",
+      "object": "hotel_3f-物件-143",
+      "before": {
+        "id": "調查-e99bd557-bfba-48ad-be08-2d43d7cb6d1e",
+        "text": "倒臥的人已沒有呼吸。外套下壓著一把貝瑞塔92F，彈匣裝滿15發；口袋裡另有15發9×19mm手槍彈。空白的接送識別證別在胸前。",
+        "rewards": [
+          {
+            "kind": "beretta92f_loaded",
+            "reserveAmmo": 15
+          }
+        ],
+        "enabled": true
+      },
+      "after": {
+        "id": "調查-e99bd557-bfba-48ad-be08-2d43d7cb6d1e",
+        "text": "倒臥的接送人員已經沒有呼吸。外套下壓著裝滿 15 發的貝瑞塔 92F，口袋裡另有 15 發 9×19mm 子彈。胸前識別證沒有名字，只有 23:41 的班次號碼。",
+        "rewards": [
+          {
+            "kind": "beretta92f_loaded",
+            "reserveAmmo": 15
+          }
+        ],
+        "enabled": true
+      }
+    },
+    {
+      "floor": "hotel_3f",
+      "object": "hotel_3f-物件-144",
+      "before": {
+        "id": "hotel_3f_legacy_24",
+        "text": "矮櫃後藏著一小袋維修門鎖剩下的螺絲與彈簧，可以拆作金屬零件。",
+        "rewards": [],
+        "enabled": true
+      },
+      "after": {
+        "id": "hotel_3f_legacy_24",
+        "text": "矮櫃後夾著一袋門鎖維修零件，螺絲與固定片還能回收。",
+        "rewards": [
+          {
+            "kind": "metal_parts",
+            "quantity": 1
+          }
+        ],
+        "enabled": true
+      }
+    },
+    {
+      "floor": "hotel_3f",
+      "object": "hotel_3f-物件-145",
+      "before": {
+        "id": "hotel_3f_legacy_206",
+        "text": "櫃內放著房務用清潔材料，其中一瓶仍密封完整，標籤上有清楚的成分表。",
+        "rewards": [],
+        "enabled": true
+      },
+      "after": {
+        "id": "hotel_3f_legacy_206",
+        "text": "清潔備品櫃裡有一瓶尚未開封的工業清潔原料，標示完整，可以回收。",
+        "rewards": [
+          {
+            "kind": "chemicals",
+            "quantity": 1
+          }
+        ],
+        "enabled": true
+      }
+    },
+    {
+      "floor": "hotel_3f",
+      "object": "物件-50d18fb4-fee9-4261-8f3d-e2b910abf1a5",
+      "before": {
+        "id": "調查-9e09885f-7fbb-4eb2-be75-e301bd7b2b22",
+        "text": "",
+        "rewards": [],
+        "enabled": true
+      },
+      "after": {
+        "id": "調查-9e09885f-7fbb-4eb2-be75-e301bd7b2b22",
+        "text": "冰箱裡的急救盒保冷層已失效，但一板密封抗生素仍在有效包裝內。",
+        "rewards": [
+          {
+            "kind": "antibiotic",
+            "quantity": 1
+          }
+        ],
+        "enabled": true
+      }
+    }
+  ],
+  "totals": {
+    "cloth": 4,
+    "med": 2,
+    "chemicals": 2,
+    "bandage": 3,
+    "fuel": 1,
+    "painkiller": 1,
+    "splint": 2,
+    "electronics": 2,
+    "metal_parts": 4,
+    "gunpowder": 2,
+    "antibiotic": 2,
+    "ammo9": 8,
+    "beretta92f_loaded": 1
+  }
+}

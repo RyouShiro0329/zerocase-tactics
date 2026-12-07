@@ -1,0 +1,228 @@
+[
+  {
+    "file": "scripts/test-v5.3.231-hotel-exploration.js",
+    "reason": "使用者刪除舊地圖；只替換依賴舊格局／圖像／入口的斷言或fixture，保留其餘通用保護",
+    "removed_or_replaced_lines": [
+      "assert(region.includes(\"entry:'hotel_3f'\"),'旅館必須從三樓開始');",
+      "assert(region.includes(\"hotel_3f:{name:'旅館三樓',type:'building',player:48\"),'三樓必須使用目前 authored 玩家起點');",
+      "assert(region.includes(\"label:'下樓'\")&&region.includes(\"label:'上樓'\"),'樓梯必須使用短標籤');"
+    ],
+    "added_lines": []
+  },
+  {
+    "file": "scripts/test-v5.3.253-interaction-split-connectors.js",
+    "reason": "使用者刪除舊地圖；只替換依賴舊格局／圖像／入口的斷言或fixture，保留其餘通用保護",
+    "removed_or_replaced_lines": [
+      "ok(regions.includes(\"label:'離開旅館'\")&&regions.includes(\"label:'上樓'\")&&regions.includes(\"label:'下樓'\"),'連接點標籤必須維持資料驅動而非寫死 EXIT 方向');"
+    ],
+    "added_lines": []
+  },
+  {
+    "file": "scripts/test-v5.3.257-region-floor-stairs-audio.js",
+    "reason": "使用者刪除舊地圖；只替換依賴舊格局／圖像／入口的斷言或fixture，保留其餘通用保護",
+    "removed_or_replaced_lines": [
+      "ok(/hotel_1f:\\{[^\\n]*floor:1/.test(src),'旅館一樓需有 floor:1');",
+      "ok(/hotel_2f:\\{[^\\n]*floor:2/.test(src),'旅館二樓需有 floor:2');",
+      "ok(/hotel_3f:\\{[^\\n]*floor:3/.test(src),'旅館三樓需有 floor:3');"
+    ],
+    "added_lines": []
+  },
+  {
+    "file": "scripts/test-v5.3.271-district-exploration.js",
+    "reason": "使用者刪除舊地圖；只替換依賴舊格局／圖像／入口的斷言或fixture，保留其餘通用保護",
+    "removed_or_replaced_lines": [
+      "assert(region.includes(\"district:{id:'district',name:'街區',worldSlot:36,implemented:true}\"));",
+      "assert(region.includes(\"const THEMES=Object.freeze({hotel:HOTEL,district:DISTRICT,police_station:POLICE_STATION,weapon_shop:WEAPON_SHOP})\"));",
+      "assert(region.includes(\"materialSource:'district_toolbox'\"));assert(region.includes(\"materialSource:'district_textiles'\"));",
+      "assert(region.includes(\"if(def.type==='street')\"));"
+    ],
+    "added_lines": []
+  },
+  {
+    "file": "scripts/test-v5.3.273-safehouse-street-escape.js",
+    "reason": "使用者刪除舊地圖；只替換依賴舊格局／圖像／入口的斷言或fixture，保留其餘通用保護",
+    "removed_or_replaced_lines": [
+      "assert(region.includes(\"enemySlots:[214,215,216,217,218,219,220,48,49,50]\"));",
+      "assert(region.includes(\"kind:'safehouseEscape'\"));assert(region.includes(\"st.activeTheme='district'\"));assert(!region.includes(\"ZERO_CASE_SAFEHOUSE?.discoverAfterHotelExit?.()\"));"
+    ],
+    "added_lines": []
+  },
+  {
+    "file": "scripts/test-v5.3.274-street-storage-drag.js",
+    "reason": "使用者刪除舊地圖；只替換依賴舊格局／圖像／入口的斷言或fixture，保留其餘通用保護",
+    "removed_or_replaced_lines": [
+      "assert(region.includes(\"label:'逃離',destinationLabel:'舊倉庫'\"));",
+      "assert(region.includes(\"buttonLabel:'逃離'\"));",
+      "assert(region.includes(\".then(beginStreet)\"));assert(runtime.includes(\"'進入'+(c.destinationLabel||'舊倉庫')\"));"
+    ],
+    "added_lines": []
+  },
+  {
+    "file": "scripts/test-v5.3.275-escape-memo-cues-safehouse-bag.js",
+    "reason": "使用者刪除舊地圖；只替換依賴舊格局／圖像／入口的斷言或fixture，保留其餘通用保護",
+    "removed_or_replaced_lines": [
+      "assert(region.includes(\"hidden:true,memoId:'hotel_1f_locked_door'\"));"
+    ],
+    "added_lines": []
+  },
+  {
+    "file": "scripts/test-v5.3.276-interaction-memo-drag-safehouse-icons.js",
+    "reason": "使用者刪除舊地圖；只替換依賴舊格局／圖像／入口的斷言或fixture，保留其餘通用保護",
+    "removed_or_replaced_lines": [
+      "assert(regions.includes('控制面板沒有電力反應'));"
+    ],
+    "added_lines": []
+  },
+  {
+    "file": "scripts/test-v5.3.317-spatial-investigation-inventory.js",
+    "reason": "使用者刪除舊地圖；只替換依賴舊格局／圖像／入口的斷言或fixture，保留其餘通用保護",
+    "removed_or_replaced_lines": [
+      "assert(terrain.includes(\"rotate('+-rot+'deg)\")||terrain.includes('class=\\\"hotelFurnitureVisual\\\"'),'旋轉家具標籤必須保持水平');"
+    ],
+    "added_lines": []
+  },
+  {
+    "file": "scripts/test-v5.3.270-material-sources.js",
+    "reason": "使用者刪除舊地圖；只替換依賴舊格局／圖像／入口的斷言或fixture，保留其餘通用保護",
+    "removed_or_replaced_lines": [
+      "const region=fs.readFileSync('js/exploration/region-system.js','utf8');assert(region.includes(\"materialSource:'hotel_linen'\")||region.includes('\"materialSource\":\"hotel_linen\"'));assert(region.includes(\"materialSource:'laboratory_supplies'\"));assert(region.includes(\"if(c?.materialSource)\"));assert(region.includes(\"kind:'material'\"));assert(!region.includes(\"first&&c.materialSource\"));"
+    ],
+    "added_lines": [
+      "const region=fs.readFileSync('js/exploration/region-system.js','utf8');assert(region.includes(\"if(c?.materialSource)\"));assert(region.includes(\"kind:'material'\"));assert(!region.includes(\"first&&c.materialSource\"));"
+    ]
+  },
+  {
+    "file": "scripts/test-v5.3.272-hotel-exit-move-ui.js",
+    "reason": "使用者刪除舊地圖；只替換依賴舊格局／圖像／入口的斷言或fixture，保留其餘通用保護",
+    "removed_or_replaced_lines": [
+      "assert(region.includes(\"{slot:211,to:null,label:'離開旅館'}\"),'旅館一樓出口必須維持 slot 211');",
+      "assert(region.includes(\"if(slot>=211&&slot<=225){walls.delete(slot-15);cover.delete(slot-15);if(slot===211){walls.delete(200);cover.delete(200);}}\"),'底邊 connector 必須清除向內通道格');",
+      "// 靜態重建旅館 building 阻擋，驗證 103 -> 211 有四方向可走路徑，且出口位置未移動。",
+      "const walls=new Set(),cover=new Set();",
+      "for(let r=1;r<=15;r++){walls.add((r-1)*15+1);walls.add((r-1)*15+15);}for(let c=1;c<=15;c++){walls.add(c);walls.add(210+c);}",
+      "for(const r of [4,7,9,12])for(let c=2;c<=14;c++)walls.add((r-1)*15+c);",
+      "for(const c of [5,9,12]){for(let r=2;r<=7;r++)walls.add((r-1)*15+c);for(let r=9;r<=14;r++)walls.add((r-1)*15+c);}",
+      "for(const slot of [52,56,59,97,101,104,127,131,134,172,176,179])walls.delete(slot);",
+      "for(const slot of [17,32,47,62,77,92,107,108,109,110,111,112,113,114,115,116,117,118,119])walls.delete(slot);",
+      "for(const slot of [34,49,64,79,139,154,169,184])cover.add(slot);",
+      "for(const slot of [104,211,14,112]){walls.delete(slot);cover.delete(slot);if(slot>=211&&slot<=225){walls.delete(slot-15);cover.delete(slot-15);if(slot===211){walls.delete(200);cover.delete(200);}}}",
+      "walls.delete(103);cover.delete(103);",
+      "const q=[103],seen=new Set(q);for(let i=0;i<q.length;i++){const s=q[i],r=Math.ceil(s/15),c=(s-1)%15+1;for(const [rr,cc] of [[r-1,c],[r+1,c],[r,c-1],[r,c+1]]){if(rr<1||rr>15||cc<1||cc>15)continue;const n=(rr-1)*15+cc;if(seen.has(n)||walls.has(n)||cover.has(n))continue;seen.add(n);q.push(n);}}",
+      "assert(seen.has(211),'旅館一樓玩家起點 103 必須可走到出口 211');",
+      "console.log('v5.3.282 hotel exit path + move UI regression OK');"
+    ],
+    "added_lines": [
+      "console.log('通過：移動提示保留文字、沒有多餘加號；40×40可達性另由新專項驗證');"
+    ]
+  },
+  {
+    "file": "scripts/test-v5.3.232-world-exploration.js",
+    "reason": "使用者刪除舊地圖；只替換依賴舊格局／圖像／入口的斷言或fixture，保留其餘通用保護",
+    "removed_or_replaced_lines": [
+      "assert(region.includes(\"const VERSION='5.7.5'\"),'region version');",
+      "let themes=sandbox.window.ZERO_CASE_REGIONS.themes();assert(themes.length===1&&themes[0].id==='hotel','initial only hotel');",
+      "sandbox.window.ZERO_CASE_REGIONS.unlock('district');themes=sandbox.window.ZERO_CASE_REGIONS.themes();assert(themes.some(t=>t.id==='district'),'district unlock');"
+    ],
+    "added_lines": [
+      "assert(region.includes(\"const VERSION='5.11.0'\"),'region version');",
+      "let themes=sandbox.window.ZERO_CASE_REGIONS.themes();assert(themes.length===1&&themes[0].id==='test','initial only hotel');",
+      "sandbox.window.ZERO_CASE_REGIONS.unlock('district');themes=sandbox.window.ZERO_CASE_REGIONS.themes();assert(!themes.some(t=>t.id==='district'),'已退役街區不可恢復成可玩入口');"
+    ]
+  },
+  {
+    "file": "scripts/test-v5.3.300-world-entry-gate.js",
+    "reason": "使用者刪除舊地圖；只替換依賴舊格局／圖像／入口的斷言或fixture，保留其餘通用保護",
+    "removed_or_replaced_lines": [
+      "assert(nodes.navOptions.innerHTML.includes('data-zc-value=\"hotel\"'),'hotel remains enterable');",
+      "assert(nodes.navOptions.innerHTML.includes('data-zc-value=\"district\"'),'district remains enterable');"
+    ],
+    "added_lines": [
+      "assert(!nodes.navOptions.innerHTML.includes('data-zc-value=\"hotel\"'),'舊旅館入口已退役');",
+      "assert(!nodes.navOptions.innerHTML.includes('data-zc-value=\"district\"'),'舊街區入口已退役');"
+    ]
+  },
+  {
+    "file": "scripts/test-v5.8.0-external-assets.js",
+    "reason": "使用者刪除舊地圖；只替換依賴舊格局／圖像／入口的斷言或fixture，保留其餘通用保護",
+    "removed_or_replaced_lines": [
+      "assert(assets.assets.length>=182,'原有不同媒體內容不得漏失');const original=JSON.parse(read('docs/hotel-map/original-assets.json'));for(const a of original)assert(assets.assets.some(x=>x.path===a.path&&x.sha256===a.sha256),'原有素材必須原樣保留：'+a.path);",
+      "for(const p of modules.modules)assert(!/data:(?:image|audio)\\//.test(read(p)),p+' 不得保留內嵌媒體');"
+    ],
+    "added_lines": [
+      "assert(assets.assets.length>=182,'非地圖原始媒體不得漏失');const original=JSON.parse(read('docs/hotel-map/original-assets.json'));const removed=new Set(JSON.parse(read('docs/terrain-stage1-development/whitelist.json')).delete);for(const a of original.filter(a=>!removed.has(a.path)))assert(assets.assets.some(x=>x.path===a.path&&x.sha256===a.sha256),'原有素材必須原樣保留：'+a.path);",
+      "for(const p of modules.modules.filter(p=>!modules.thirdParty.some(v=>v.path===p)))assert(!/data:(?:image|audio)\\//.test(read(p)),p+' 不得保留內嵌媒體');"
+    ]
+  },
+  {
+    "file": "scripts/test-v5.6.0-variable-board-random-test.js",
+    "reason": "使用者刪除舊地圖；只替換依賴舊格局／圖像／入口的斷言或fixture，保留其餘通用保護",
+    "removed_or_replaced_lines": [
+      "for(let i=0;i<100;i++){const map=ctx.ZERO_CASE_TERRAIN.generateMap('mixed',{rows:20,cols:20});assert.equal(map.rows,20);assert.equal(map.cols,20);assert.equal(ctx.ZERO_CASE_TERRAIN.total(map),400);ctx.S.combatMap=map;assert.deepEqual({...ctx.gridRC(400)},{r:19,c:19});assert.equal(ctx.gridSlot(19,19),400);assert(map.player>=1&&map.player<=400);assert(map.escape>=1&&map.escape<=400);assert(ctx.ZERO_CASE_TERRAIN.enemySlots(map,10).length,10);ctx.S.combatMap=null;}",
+      "assert(terrain.includes(\"RANDOM_ROWS=20,RANDOM_COLS=20\"));assert(terrain.includes(\"setProperty('grid-template-columns','repeat('+d.cols\"));assert(cameraSrc.includes(\"ZERO_CASE_TERRAIN?.dimensions\"));assert(visibilitySrc.includes(\"ZERO_CASE_TERRAIN?.dimensions\"));assert(noiseSrc.includes(\"ZERO_CASE_TERRAIN?.dimensions\"));assert(quick.includes(\"startCombat({rows:20,cols:20,type:'mixed'})\"));assert(quick.includes('快速測試：20×20 新版隨機地圖'));"
+    ],
+    "added_lines": [
+      "for(let i=0;i<100;i++){const map=ctx.ZERO_CASE_TERRAIN.generateMap('mixed',{rows:20,cols:20});assert.equal(map.rows,40);assert.equal(map.cols,40);assert.equal(ctx.ZERO_CASE_TERRAIN.total(map),1600);ctx.S.combatMap=map;assert.deepEqual({...ctx.gridRC(1600)},{r:39,c:39});assert.equal(ctx.gridSlot(39,39),1600);assert(map.player>=1&&map.player<=1600);assert(map.escape>=1&&map.escape<=1600);assert(ctx.ZERO_CASE_TERRAIN.enemySlots(map,10).length,10);ctx.S.combatMap=null;}",
+      "assert(terrain.includes(\"RANDOM_ROWS=40,RANDOM_COLS=40\"));assert(terrain.includes(\"setProperty('grid-template-columns','repeat('+d.cols\"));assert(cameraSrc.includes(\"ZERO_CASE_TERRAIN?.dimensions\"));assert(visibilitySrc.includes(\"ZERO_CASE_TERRAIN?.dimensions\"));assert(noiseSrc.includes(\"ZERO_CASE_TERRAIN?.dimensions\"));assert(quick.includes(\"startCombat({rows:40,cols:40,type:'test'})\"));assert(quick.includes('快速測試：40×40 空白測試場'));"
+    ]
+  },
+  {
+    "file": "scripts/test-v5.10.8-continuous-actions.js",
+    "reason": "使用者刪除舊地圖；只替換依賴舊格局／圖像／入口的斷言或fixture，保留其餘通用保護",
+    "removed_or_replaced_lines": [
+      " const R=c.ZERO_CASE_REGIONS;R.ensure().activeTheme='hotel';const p=c.__prepareNode('hotel_3f');c.S.combatMap=p.map;const con=p.map.connectors.find(x=>x.reward?.kind==='beretta92f_loaded');assert(con);c.S.playerSlot=con.slot;",
+      " c.ZERO_CASE_INVENTORY_SLOTS.canAccept=()=>false;click(0);assert(!overlay.__zcClaims.beretta92f);c.ZERO_CASE_INVENTORY_SLOTS.canAccept=()=>true;click(0);click(1);assert(R.ensure().nodes.hotel_3f.investigated[con.id]);const before=c.ZERO_CASE_ITEM_REGISTRY.count(c.S,'pistol'),ammo=c.S.weaponAmmo.pistol.reserve;click(0);click(1);assert.equal(c.ZERO_CASE_ITEM_REGISTRY.count(c.S,'pistol'),before);assert.equal(c.S.weaponAmmo.pistol.reserve,ammo);",
+      " const close={dataset:{},hasAttribute:a=>a==='data-investigation-close'};overlay.handlers.click({target:{closest:()=>close},preventDefault(){},stopPropagation(){}});assert.equal(c.SW.spatialMode,'investigate');assert(c.selectSpatialTarget(con.slot));const j=c.SW.spatialChoices.findIndex(t=>t.connector===other);assert(c.selectSpatialTargetChoice(j));assert(R.ensure().nodes.hotel_3f.investigated[other.id]);assert.equal(c.S.actionPoints,2);"
+    ],
+    "added_lines": [
+      " const R=c.ZERO_CASE_REGIONS;R.ensure().activeNode='terrain_test';R.ensure().nodes.terrain_test={};const p={map:c.S.combatMap};const con={id:'test-pistol',slot:21,kind:'investigation',reward:{kind:'beretta92f_loaded',reserveAmmo:15}};p.map.connectors=[con];c.S.playerSlot=con.slot;",
+      " c.ZERO_CASE_INVENTORY_SLOTS.canAccept=()=>false;click(0);assert(!overlay.__zcClaims.beretta92f);c.ZERO_CASE_INVENTORY_SLOTS.canAccept=()=>true;click(0);click(1);assert(R.ensure().nodes.terrain_test.investigated[con.id]);const before=c.ZERO_CASE_ITEM_REGISTRY.count(c.S,'pistol'),ammo=c.S.weaponAmmo.pistol.reserve;click(0);click(1);assert.equal(c.ZERO_CASE_ITEM_REGISTRY.count(c.S,'pistol'),before);assert.equal(c.S.weaponAmmo.pistol.reserve,ammo);",
+      " const close={dataset:{},hasAttribute:a=>a==='data-investigation-close'};overlay.handlers.click({target:{closest:()=>close},preventDefault(){},stopPropagation(){}});assert.equal(c.SW.spatialMode,'investigate');assert(c.selectSpatialTarget(con.slot));const j=c.SW.spatialChoices.findIndex(t=>t.connector===other);assert(c.selectSpatialTargetChoice(j));assert(R.ensure().nodes.terrain_test.investigated[other.id]);assert.equal(c.S.actionPoints,2);"
+    ]
+  },
+  {
+    "file": "scripts/test-v5.10.1-molotov.js",
+    "reason": "使用者刪除舊地圖；只替換依賴舊格局／圖像／入口的斷言或fixture，保留其餘通用保護",
+    "removed_or_replaced_lines": [
+      " await test('Region離開重返將剩餘火焰對齊新回合，不延長壽命',()=>{for(const turns of [1,2]){const c=runtime(env());c.S.combat=false;c.S.combatMap=null;c.S.flags={};c.S.regionState={activeTheme:'district',activeNode:'',layoutVersion:231,nodes:{},unlockedThemes:{hotel:true,district:true}};c.ZERO_CASE_VISIBILITY.reset=()=>{};c.makeEnemy=(k,s)=>c.ZERO_CASE_ENEMY_REGISTRY.create(k,s);vm.runInContext(read('js/exploration/region-system.js'),c);const r=c.ZERO_CASE_REGIONS;r.enter('district');c.SW.round=10;c.S.combatMap.groundFires=[{slot:100,turns,stage:turns===1?'cross':'single',bornRound:8,lastTickRound:9}];r.useConnector({kind:'safehouseEscape'});r.enter('district');assert.equal(c.SW.round,1);assert.equal(c.S.combatMap.groundFires[0].lastTickRound,0);c.processGroundFireRound();assert.equal(c.S.combatMap.groundFires.length,turns===1?0:1);if(turns===2){assert.equal(c.S.combatMap.groundFires[0].stage,'cross');c.SW.round=2;c.processGroundFireRound();assert.equal(c.S.combatMap.groundFires.length,0);}}});"
+    ],
+    "added_lines": [
+      " await test('Region離開重返將剩餘火焰對齊新回合，不延長壽命',()=>{for(const turns of [1,2]){const c=runtime(env());c.S.combat=false;c.S.combatMap=null;c.S.flags={};c.S.regionState={activeTheme:'district',activeNode:'',layoutVersion:231,nodes:{},unlockedThemes:{hotel:true,district:true}};c.ZERO_CASE_VISIBILITY.reset=()=>{};c.makeEnemy=(k,s)=>c.ZERO_CASE_ENEMY_REGISTRY.create(k,s);c.ZERO_CASE_TERRAIN={...c.ZERO_CASE_TERRAIN,generateMap:()=>({type:'test',rows:40,cols:40,player:821,escape:1600,walls:new Set(),cover:new Set(),connectors:[]})};vm.runInContext(read('js/exploration/region-system.js'),c);const r=c.ZERO_CASE_REGIONS;r.enter('test');c.SW.round=10;c.S.combatMap.groundFires=[{slot:100,turns,stage:turns===1?'cross':'single',bornRound:8,lastTickRound:9}];r.useConnector({kind:'safehouseEscape'});r.enter('test');assert.equal(c.SW.round,1);assert.equal(c.S.combatMap.groundFires[0].lastTickRound,0);c.processGroundFireRound();assert.equal(c.S.combatMap.groundFires.length,turns===1?0:1);if(turns===2){assert.equal(c.S.combatMap.groundFires[0].stage,'cross');c.SW.round=2;c.processGroundFireRound();assert.equal(c.S.combatMap.groundFires.length,0);}}});"
+    ]
+  },
+  {
+    "file": "scripts/test-v5.9.0-pollution-turns.js",
+    "reason": "使用者刪除舊地圖；只替換依賴舊格局／圖像／入口的斷言或fixture，保留其餘通用保護",
+    "removed_or_replaced_lines": [
+      " await test('旅館出口接續街道保留AP、回合与污染，真正新出發重置AP',async()=>{const {c}=env();timeRuntime(c);c.makeEnemy=(id,slot)=>c.ZERO_CASE_ENEMY_REGISTRY.create(id,slot);c.ZERO_CASE_VISIBILITY={reset(){}};c.setCombatVisible=()=>{};c.S.regionState={activeTheme:'hotel',activeNode:'hotel_1f',nodes:{},layoutVersion:231,unlockedThemes:{hotel:true}};vm.runInContext(read('js/exploration/region-system.js'),c);c.S.actionPoints=1;c.SW.round=7;c.S.conditions.infection=43;assert(c.ZERO_CASE_REGIONS.useConnector({to:null}));await new Promise(r=>setImmediate(r));assert.equal(c.S.regionState.activeNode,'district_street');assert.equal(c.S.actionPoints,1);assert.equal(c.SW.round,7);assert.equal(c.S.conditions.infection,43);c.S.combat=false;c.S.combatMap=null;assert(c.ZERO_CASE_REGIONS.openNode('district_block'));await new Promise(r=>setImmediate(r));assert.equal(c.S.actionPoints,2);assert.equal(c.SW.round,1);assert.equal(c.S.conditions.infection,43);});",
+      " await test('Region污染標記可保存重載，舊地圖與正式地圖預設正常',async()=>{const {c}=env();timeRuntime(c);c.makeEnemy=(id,slot)=>c.ZERO_CASE_ENEMY_REGISTRY.create(id,slot);c.ZERO_CASE_VISIBILITY={reset(){}};c.setCombatVisible=()=>{};vm.runInContext(read('js/exploration/region-system.js'),c);const regions=c.ZERO_CASE_REGIONS;c.S.regionState=regions.ensure();c.S.regionState.activeTheme='district';assert(regions.openNode('district_street'));await new Promise(r=>setImmediate(r));assert.equal(c.S.combatMap.environment,'normal');c.S.combatMap.environment='polluted';regions.snapshotCurrent();assert.equal(c.S.regionState.nodes.district_street.map.environment,'polluted');c.S.actionPoints=1;c.S.conditions.infection=43;assert(regions.openNode('district_block'));await new Promise(r=>setImmediate(r));assert.equal(c.S.combatMap.environment,'normal');assert.equal(c.S.actionPoints,1);assert(regions.openNode('district_street'));await new Promise(r=>setImmediate(r));assert.equal(c.S.combatMap.environment,'polluted');assert.equal(c.S.conditions.infection,43);assert.equal(c.S.actionPoints,1);});"
+    ],
+    "added_lines": [
+      " await test('旅館出口接續街道保留AP、回合与污染，真正新出發重置AP',async()=>{const {c}=env();timeRuntime(c);c.makeEnemy=(id,slot)=>c.ZERO_CASE_ENEMY_REGISTRY.create(id,slot);c.ZERO_CASE_VISIBILITY={reset(){}};c.setCombatVisible=()=>{};c.S.regionState={activeTheme:'hotel',activeNode:'hotel_1f',nodes:{},layoutVersion:231,unlockedThemes:{hotel:true}};c.ZERO_CASE_TERRAIN={...c.ZERO_CASE_TERRAIN,generateMap:()=>({type:'test',rows:40,cols:40,player:821,escape:1600,walls:new Set(),cover:new Set(),connectors:[]})};vm.runInContext(read('js/exploration/region-system.js'),c);c.S.actionPoints=1;c.SW.round=7;c.S.conditions.infection=43;assert(c.ZERO_CASE_REGIONS.openNode('terrain_test',821,{continueTurn:true}));await new Promise(r=>setImmediate(r));assert.equal(c.S.regionState.activeNode,'terrain_test');assert.equal(c.S.actionPoints,1);assert.equal(c.SW.round,7);assert.equal(c.S.conditions.infection,43);c.S.combat=false;c.S.combatMap=null;assert(c.ZERO_CASE_REGIONS.openNode('terrain_test'));await new Promise(r=>setImmediate(r));assert.equal(c.S.actionPoints,2);assert.equal(c.SW.round,1);assert.equal(c.S.conditions.infection,43);});",
+      " await test('Region污染標記可保存重載，舊地圖與正式地圖預設正常',async()=>{const {c}=env();timeRuntime(c);c.makeEnemy=(id,slot)=>c.ZERO_CASE_ENEMY_REGISTRY.create(id,slot);c.ZERO_CASE_VISIBILITY={reset(){}};c.setCombatVisible=()=>{};c.ZERO_CASE_TERRAIN={...c.ZERO_CASE_TERRAIN,generateMap:()=>({type:'test',rows:40,cols:40,player:821,escape:1600,walls:new Set(),cover:new Set(),connectors:[]})};vm.runInContext(read('js/exploration/region-system.js'),c);const regions=c.ZERO_CASE_REGIONS;c.S.regionState=regions.ensure();c.S.regionState.activeTheme='district';assert(regions.openNode('terrain_test'));await new Promise(r=>setImmediate(r));assert.equal(c.S.combatMap.environment,'normal');c.S.combatMap.environment='polluted';regions.snapshotCurrent();assert.equal(c.S.regionState.nodes.terrain_test.map.environment,'polluted');c.S.actionPoints=1;c.S.conditions.infection=43;assert(regions.openNode('terrain_test'));await new Promise(r=>setImmediate(r));assert.equal(c.S.combatMap.environment,'polluted');assert.equal(c.S.actionPoints,1);assert(regions.openNode('terrain_test'));await new Promise(r=>setImmediate(r));assert.equal(c.S.combatMap.environment,'polluted');assert.equal(c.S.conditions.infection,43);assert.equal(c.S.actionPoints,1);});"
+    ]
+  },
+  {
+    "file": "scripts/test-v5.3.324-police-weapon-shop-reloading-press.js",
+    "reason": "使用者刪除舊地圖；只替換依賴舊格局／圖像／入口的斷言或fixture，保留其餘通用保護",
+    "removed_or_replaced_lines": [
+      "assert.strictEqual(R.version,'5.7.5');assert.strictEqual(U.version,'5.3.324');assert.strictEqual(SH.version,'5.3.324');assert.strictEqual(L.version,'5.3.324');",
+      "const byId=Object.fromEntries(R.worldThemes().map(x=>[x.id,x]));",
+      "assert.strictEqual(byId.police_station.implemented,true);assert.strictEqual(byId.weapon_shop.implemented,true);",
+      "assert.strictEqual(L.getLink('street_police').implemented,true);assert.strictEqual(L.getLink('police_weapon_intel').implemented,true);",
+      "function layout(def){const walls=new Set(),cover=new Set();for(let r=1;r<=15;r++){walls.add((r-1)*15+1);walls.add((r-1)*15+15);}for(let c=1;c<=15;c++){walls.add(c);walls.add(210+c);}for(const x of def.authoredWalls||[])walls.add(Number(x));for(const x of def.authoredCover||[])cover.add(Number(x));for(const c of def.connectors||[]){const slot=Number(c.slot);walls.delete(slot);cover.delete(slot);if(slot>=211&&slot<=225){walls.delete(slot-15);cover.delete(slot-15);}}walls.delete(Number(def.player));cover.delete(Number(def.player));return {walls,cover};}",
+      "function reachable(def,target){const {walls,cover}=layout(def),start=Number(def.player),goal=Number(target),q=[start],seen=new Set([start]);while(q.length){const s=q.shift();if(s===goal)return true;const r=Math.ceil(s/15),c=(s-1)%15+1;for(const [dr,dc] of [[1,0],[-1,0],[0,1],[0,-1]]){const rr=r+dr,cc=c+dc;if(rr<1||rr>15||cc<1||cc>15)continue;const n=(rr-1)*15+cc;if(seen.has(n)||walls.has(n)||cover.has(n))continue;seen.add(n);q.push(n);}}return false;}",
+      "for(const [theme,node,targets] of [['police_station','police_lobby',[83,109,213]],['police_station','police_records',[112,213]],['weapon_shop','weapon_shop_front',[83,109,213]],['weapon_shop','weapon_shop_back',[112,213]]]){S.regionState.activeTheme=theme;const def=R.nodeDef(node);assert(def,theme+'/'+node);for(const target of targets)assert(reachable(def,target),theme+'/'+node+' target '+target+' must be reachable');for(const slot of def.enemySlots||[]){const l=layout(def);assert(!l.walls.has(slot)&&!l.cover.has(slot),theme+'/'+node+' enemy slot blocked: '+slot);}}",
+      "S.regionState.activeTheme='district';const district=R.nodeDef('district_block');const patrol=district.connectors.find(x=>x.id==='district_police_route');assert(patrol&&patrol.reward?.theme==='police_station');",
+      "S.combatMap.connectors=district.connectors;assert.strictEqual(R.useConnector(patrol),true);assert.strictEqual(W.isUnlocked('police_station'),true,'street clue must unlock police station');",
+      "S.regionState.activeTheme='police_station';S.regionState.activeNode='police_records';S.regionState.nodes.police_records={investigated:{}};const police=R.nodeDef('police_records');const intel=police.connectors.find(x=>x.id==='police_weapon_shop_intel');assert(intel);S.combatMap.connectors=police.connectors;assert.strictEqual(R.useConnector(intel),true);assert.strictEqual(W.isUnlocked('weapon_shop'),true,'police records must unlock weapon shop');",
+      "S.regionState.activeTheme='weapon_shop';S.regionState.activeNode='weapon_shop_back';S.regionState.nodes.weapon_shop_back={investigated:{}};const back=R.nodeDef('weapon_shop_back');const press=back.connectors.find(x=>x.id==='weapon_shop_press');assert(press);S.combatMap.connectors=back.connectors;assert.strictEqual(R.useConnector(press),true);const pressEntry=R.investigationRewardEntries(press,S)[0];assert(pressEntry);assert.strictEqual(R.claimInvestigationRewardEntry(pressEntry,S).ok,true);",
+      "const regionText=fs.readFileSync('js/exploration/region-system.js','utf8');assert(regionText.includes(\"const THEMES=Object.freeze({hotel:HOTEL,district:DISTRICT,police_station:POLICE_STATION,weapon_shop:WEAPON_SHOP})\"));assert(regionText.includes('Array.isArray(def.authoredWalls)||Array.isArray(def.authoredCover)'));"
+    ],
+    "added_lines": [
+      "assert.strictEqual(R.version,'5.11.0');assert.strictEqual(U.version,'5.3.324');assert.strictEqual(SH.version,'5.3.324');assert.strictEqual(L.version,'5.3.324');",
+      "assert.strictEqual(R.nodeDef('police_records'),null);assert.strictEqual(R.nodeDef('weapon_shop_back'),null);",
+      "const press={id:'test-press',slot:1,kind:'investigation',reward:{kind:'key_equipment_carry',id:'ammo_reloading_press'}};",
+      "const pressEntry=R.investigationRewardEntries(press,S)[0];assert(pressEntry);assert.strictEqual(R.claimInvestigationRewardEntry(pressEntry,S).ok,true);"
+    ]
+  }
+]

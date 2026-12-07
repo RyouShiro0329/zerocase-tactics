@@ -1,0 +1,11 @@
+const assert=require('assert'),fs=require('fs'),vm=require('vm');
+const registry=fs.readFileSync('js/enemies/enemy-registry.js','utf8'),ai=fs.readFileSync('js/combat/cinematic-camera.js','utf8');const ctx={window:{},console};vm.createContext(ctx);vm.runInContext(registry,ctx);const api=ctx.window.ZERO_CASE_ENEMY_REGISTRY;
+assert.strictEqual(api.version,'5.12.1');
+const knife=api.profile('knife').tactics,pistol=api.profile('pistol').tactics,shotgun=api.profile('shotgun').tactics;
+assert.strictEqual(knife.role,'ambusher');assert(knife.ambushCornerWeight>0&&knife.ambushHiddenWeight>0&&knife.searchDepth>=4);
+assert.strictEqual(pistol.role,'ranged');assert.strictEqual(pistol.preferredMin,4);assert.strictEqual(pistol.preferredMax,5);assert(pistol.crossfireWeight>0);
+assert.strictEqual(shotgun.role,'ranged');assert.strictEqual(shotgun.preferredMin,2);assert.strictEqual(shotgun.preferredMax,4);assert(shotgun.crossfireWeight>0);
+for(const id of ['infected','feral','experiment','harvester','incubator'])assert.strictEqual(api.profile(id).tactics,undefined);
+for(const token of ['function aiHumanCornerValue','function aiHumanRangedAllies','function aiHumanCrossfireValue','function aiHumanReachable',"if(hasShot||reloading)return null;",'if(!currentLos&&currentCorner>0&&d>=ambMin&&d<=ambMax)return -1','if(humanTactical===-1)return'])assert(ai.includes(token),token);
+assert(!ai.includes('woundedRetreatHpRatio'));assert(!ai.includes('woundedDistanceWeight'));
+console.log('v5.3.222 human coordination/ambush regression: PASS');

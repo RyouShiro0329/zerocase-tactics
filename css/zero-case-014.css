@@ -1,0 +1,96 @@
+
+/* v1.8 — normal gameplay is a fixed single-screen dashboard */
+html,body{height:100%;overflow:hidden!important}
+body{overscroll-behavior:none}
+.app{
+  width:100%;max-width:760px;height:100dvh;min-height:0;margin:0 auto;
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.app>header{
+  flex:0 0 66px;height:66px;padding:10px 14px!important;
+  position:relative!important;top:auto!important;
+}
+.app>.stats{
+  flex:0 0 88px;height:88px;padding:7px 12px!important;gap:6px!important;
+}
+.app>.stats .stat{padding:7px 9px!important;border-radius:7px!important;font-size:14px}
+.app>.stats .bar{height:5px!important;margin-top:4px!important}
+
+.app>main{
+  flex:1;min-height:0;padding:0 10px 8px!important;
+  display:flex;flex-direction:column;gap:6px;overflow:hidden!important;
+}
+.app>main .card{margin:0!important;border-radius:7px!important;padding:8px 10px!important}
+
+/* location strip */
+.app>main .locationCard{flex:0 0 64px;min-height:64px}
+.locationCard .title{font-size:17px!important}
+.locationCard .muted{font-size:11px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+
+/* event log gets the flexible middle area */
+  flex:1;min-height:105px;display:flex;flex-direction:column;
+}
+  flex:1;height:auto!important;min-height:0!important;overflow-y:auto!important;
+  padding:7px 9px!important;font-size:13px!important;line-height:1.45!important;
+}
+
+/* location/action area */
+.app>main .locationMenu{flex:0 0 auto}
+.locationMenu .title{font-size:15px!important}
+.locationDescription{
+  font-size:12px!important;line-height:1.35!important;margin:3px 0 6px!important;
+  max-height:34px;overflow:hidden;
+}
+.navOptions{grid-template-columns:repeat(2,1fr)!important;gap:5px!important}
+.navBtn{min-height:38px!important;padding:6px 8px!important;font-size:12px!important}
+.navArrow{font-size:20px!important}
+.investigateToggle{min-height:36px!important;margin-top:5px!important;padding:6px 9px!important;font-size:12px!important}
+
+/* inventory + save become a compact utility row */
+.app>main .inventory-card,.app>main .save-card{
+  flex:0 0 45px;min-height:45px;padding:6px 8px!important;
+}
+.inventory-card>div,.save-card>div{min-width:0}
+.inventory-card .title,.save-card .title{font-size:13px!important}
+.inventory-card .inv-summary,.save-card .inv-summary{
+  display:none!important;
+}
+.inventory-card button,.save-card button{
+  min-width:92px!important;padding:7px 10px!important;font-size:12px!important;
+}
+.app>main .inventory-card,.app>main .save-card{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+}
+
+/* Investigation opens as a centered panel instead of extending the page. */
+#investigationPanel{
+  position:fixed!important;left:50%!important;top:50%!important;
+  transform:translate(-50%,-50%)!important;
+  width:min(430px,90vw)!important;max-height:min(70dvh,520px)!important;
+  overflow:auto!important;z-index:80!important;
+  margin:0!important;padding:14px!important;
+  background:linear-gradient(180deg,#171914,#080907)!important;
+  border:1px solid #686254!important;border-radius:4px!important;
+  box-shadow:0 20px 70px #000!important;
+}
+#investigationPanel::before{
+  content:"";position:fixed;inset:-100vh;z-index:-1;background:rgba(0,0,0,.72);
+}
+#investigationPanel .subhead{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-bottom:10px;border-bottom:1px solid #45433c;margin-bottom:10px;
+}
+#investigationPanel .investigationOptions{grid-template-columns:repeat(2,1fr)!important}
+.investigationClose{
+  background:#151610!important;border:1px solid #555248!important;
+  color:#ddd8cb!important;padding:6px 10px!important;font-size:12px!important;
+}
+@media(max-width:620px){
+  .app>header{flex-basis:60px;height:60px}
+  .app>.stats{flex-basis:82px;height:82px}
+  .app>main{gap:5px}
+  .app>main .locationCard{flex-basis:58px;min-height:58px}
+  .app>main .card:has(#log){min-height:92px}
+  .navBtn{min-height:35px!important}
+  .app>main .inventory-card,.app>main .save-card{flex-basis:42px;min-height:42px}
+}

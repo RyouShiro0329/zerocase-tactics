@@ -1,0 +1,47 @@
+[
+  {
+    "name": "流血五層浮字使用實際扣血，致死不顯示超額傷害",
+    "status": "失敗",
+    "message": "Expected values to be loosely deep-equal:\n\n[]\n\nshould loosely deep-equal\n\n[\n  40\n]"
+  },
+  {
+    "name": "污染環境／命中不洗事件紀錄，死亡仍提示",
+    "status": "失敗",
+    "message": "2 == 0"
+  },
+  {
+    "name": "六種固定傷勢／污染格位，完整名稱數值與inactive位置",
+    "status": "失敗",
+    "message": "The expression evaluated to a falsy value:\n\n  assert(html.includes('data-status-key=\"'+key+'\"'))\n"
+  },
+  {
+    "name": "瞄準讀取正式API、藥效倒數與未來效果無存檔欄位",
+    "status": "失敗",
+    "message": "c.ZERO_CASE_STATUS.registerCombatEffect is not a function"
+  },
+  {
+    "name": "狀態文本對應自己回合、零傷害命中與藥品真實AP成本",
+    "status": "失敗",
+    "message": "The expression evaluated to a falsy value:\n\n  assert(c.ZERO_CASE_STATUS.STATUS.bleeding.effect.includes('自己回合結束'))\n"
+  },
+  {
+    "name": "腐植觸地事件在實際第3幀之後120ms一次，音效與完整演出保持",
+    "status": "失敗",
+    "message": "0 == 1"
+  },
+  {
+    "name": "canonical落地前HP與污染保持、落地後一起且只一次",
+    "status": "失敗",
+    "message": "81 == 100"
+  },
+  {
+    "name": "觸地結算前取消／換圖不扣舊場景HP；缺圖仍正常結算一次",
+    "status": "失敗",
+    "message": "1 == 0"
+  },
+  {
+    "name": "HTML同一資訊卡左右分隔、CSS兩欄狀態不裁切；舊負載狀態欄移除",
+    "status": "失敗",
+    "message": "The expression evaluated to a falsy value:\n\n  assert(read('index.html').includes('combatSurvivorOverview'))\n"
+  }
+]

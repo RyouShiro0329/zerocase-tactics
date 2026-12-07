@@ -1,0 +1,14 @@
+const fs=require('fs'),assert=require('assert');
+const rt=fs.readFileSync('js/core/game-runtime.js','utf8');
+const terrain=fs.readFileSync('js/terrain/terrain-assets.js','utf8');
+const cam=fs.readFileSync('js/combat/cinematic-camera.js','utf8');
+assert(rt.includes('function combatVisualEnemies(){return Array.isArray(S.enemies)?S.enemies.filter(e=>e&&(Number(e.hp)>0||pendingEnemyDeathVisuals.has(e))):[];}'),'visual enemy projection must retain pending-death enemies at HP 0');
+assert(rt.includes('window.zeroCaseCombatVisualEnemies=combatVisualEnemies'),'terrain must have a public transient visual projection');
+assert(terrain.includes("enemies=(window.zeroCaseCombatVisualEnemies?.()||aliveEnemies())"),'canonical 15x15 terrain renderer must use pending-death visual projection');
+assert(rt.includes('markEnemyDefeated(e);pendingEnemyDeathVisuals.delete(e);'),'formal death side effects must happen at visual commit');
+const wait=cam.indexOf('await window.zeroCaseWaitForCombatFloatSettled()');
+const commit=cam.indexOf('window.zeroCaseCommitEnemyDeathVisuals?.()',wait);
+assert(wait>=0&&commit>wait,'formal death commit must remain after final float settle');
+assert(!/playEnemyDeathSound\(\);S\.enemiesDefeated=.*倒下了。/.test(cam),'player cinematic paths must not directly commit death before sequence settle');
+assert(cam.includes('window.zeroCaseQueueEnemyDeath?.(e)'),'lethal cinematic paths may only queue pending death');
+console.log('PASS v5.6.1 enemy death waits for full attack sequence commit');

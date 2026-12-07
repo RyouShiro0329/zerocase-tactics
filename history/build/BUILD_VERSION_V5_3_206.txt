@@ -1,0 +1,3 @@
+ZeroCase_v5.3.206
+Base: ZeroCase_v5.3.205
+Change: replace ordinary infected enemy with 感染者 (HP 100, melee damage 20-30, no special on-hit effect) and two user-provided random appearance variants.

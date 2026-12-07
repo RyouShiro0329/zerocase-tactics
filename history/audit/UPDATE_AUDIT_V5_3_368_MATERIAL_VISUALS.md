@@ -1,0 +1,97 @@
+# ZeroCase v5.3.368 更新稽核｜六種材料真透明圖示
+
+- 唯一母檔：`ZeroCase_v5.3.367.zip`，SHA-256 `cda842f9415cbbba75cf30428964a225e9b880a385a8fcfbaff28c09f5a5a180`，142,043,588 位元組；基準 1,158 檔／250 JS／81 standalone 模組。
+- 六張圖依使用者圖 1～6 對應火藥、金屬零件、化學材料、可回收布料、電子零件與燃料。原圖皆是無 Alpha 的黑底 RGB。正式 PNG 含透明通道，四角 Alpha 為 0；素材本體可見。
+- Item Assets V2 登錄六張實體 PNG；Item Registry 既有四項材料補 `assetKey`，既有 Material Registry 已有的電子零件與燃料補顯示投影。背包與安全屋沿用 `iconSource`，不改 Material Registry 數量 owner、成本、掉落、製作交易、存檔格式或事件。
+- standalone builder 將六張 PNG 相同位元組內嵌於 index.html，以供 Android `content://` 路徑；原始實體素材完整保留。
+- 新增 `scripts/test-v5.3.368-material-visuals.js`，修正前母檔因六張 PNG 缺失而失敗；修正後驗證 PNG 解碼、真透明、六種物品投影、計數與 standalone 位元組同步。
+- 既有檔案逐檔差異、白名單、SHA、全部基準與 fresh ZIP 驗證結果以本次交付檢查為準；沒有刪除任何母檔檔案。
+- Android 實機 `content://`、手機觸控、背包拖曳、音效、動畫與完整遊戲流程：未測試。
+
+## 逐檔差異與測試
+
+- SHA 建立前：1,167 檔／251 JS／81 standalone 模組；新增 SHA 清單與校驗檔後為 1,169 檔／251 JS／81 standalone 模組。既有修改 70 檔、新增 11 檔、刪除 0，無白名單外變動。
+- 修改既有檔案：
+  - `ARCHITECTURE.md`
+  - `CURRENT_HANDOFF.md`
+  - `DEVELOPMENT_RULES.md`
+  - `build/runtime-owners.json`
+  - `build/standalone-modules.json`
+  - `index.html`
+  - `js/audio/door-sfx.js`
+  - `js/audio/equipment-switch-sfx.js`
+  - `js/audio/fal-sfx.js`
+  - `js/audio/mp5-sfx.js`
+  - `js/core/module-manifest.js`
+  - `js/core/runtime-health.js`
+  - `js/crafting/recipe-registry.js`
+  - `js/dev/quick-test.js`
+  - `js/enemies/enemy-registry.js`
+  - `js/exploration/region-system.js`
+  - `js/inventory/item-assets-v2.js`
+  - `js/items/item-registry.js`
+  - `js/save/save-system.js`
+  - `js/weapons/model500-effects.js`
+  - `js/weapons/model70-effects.js`
+  - `js/weapons/weapon-registry.js`
+  - `scripts/build-standalone.js`
+  - `scripts/test-v5.3.194-weapon-registry.js`
+  - `scripts/test-v5.3.195-enemy-registry.js`
+  - `scripts/test-v5.3.196-item-registry.js`
+  - `scripts/test-v5.3.199-runtime-health-item-registry.js`
+  - `scripts/test-v5.3.207-predator.js`
+  - `scripts/test-v5.3.208-breacher.js`
+  - `scripts/test-v5.3.209-breacher-armor.js`
+  - `scripts/test-v5.3.210-devourer.js`
+  - `scripts/test-v5.3.211-devourer-armor.js`
+  - `scripts/test-v5.3.212-devourer-tank.js`
+  - `scripts/test-v5.3.213-harvester.js`
+  - `scripts/test-v5.3.214-incubator.js`
+  - `scripts/test-v5.3.215-incubator-asset-text.js`
+  - `scripts/test-v5.3.216-human-tactics.js`
+  - `scripts/test-v5.3.217-human-survival.js`
+  - `scripts/test-v5.3.218-human-coordination.js`
+  - `scripts/test-v5.3.222-armed-raiders.js`
+  - `scripts/test-v5.3.224-encounter-confirm.js`
+  - `scripts/test-v5.3.227-encounter-lore.js`
+  - `scripts/test-v5.3.228-encounter-lore-cleanup.js`
+  - `scripts/test-v5.3.229-persistent-regions.js`
+  - `scripts/test-v5.3.230-interaction-connectors.js`
+  - `scripts/test-v5.3.232-world-exploration.js`
+  - `scripts/test-v5.3.237-release-layout.js`
+  - `scripts/test-v5.3.242-exploration-viewport.js`
+  - `scripts/test-v5.3.266-crafting-safehouse-contract.js`
+  - `scripts/test-v5.3.284-quick-test.js`
+  - `scripts/test-v5.3.296-medical-items.js`
+  - `scripts/test-v5.3.319-save-slots.js`
+  - `scripts/test-v5.3.320-save-export-import.js`
+  - `scripts/test-v5.3.321-ui-cleanup-settings-save.js`
+  - `scripts/test-v5.3.322-safehouse-key-equipment.js`
+  - `scripts/test-v5.3.323-ammo-crafting-tier.js`
+  - `scripts/test-v5.3.324-police-weapon-shop-reloading-press.js`
+  - `scripts/test-v5.3.325-mp5.js`
+  - `scripts/test-v5.3.331-mp5-short-projectile.js`
+  - `scripts/test-v5.3.338-fal-cinematic-audio.js`
+  - `scripts/test-v5.3.340-fal-dedicated-vfx.js`
+  - `scripts/test-v5.3.341-fal-vfx-runtime-audio.js`
+  - `scripts/test-v5.3.347-equipment-switch-second-segment.js`
+  - `scripts/test-v5.3.350-model500-maggie-portrait.js`
+  - `scripts/test-v5.3.352-backup-retirement.js`
+  - `scripts/test-v5.3.363-model70-casing.js`
+  - `scripts/test-v5.3.364-injury-action-guards.js`
+  - `scripts/test-v5.3.365-equipment-maggie-visuals.js`
+  - `scripts/test-v5.3.366-mp5-animation.js`
+  - `scripts/test-v5.3.367-quick-test-all-firearms.js`
+- 新增檔案：
+  - `BUILD_VERSION_V5_3_368.txt`
+  - `SHA256SUMS_v5.3.368.txt`
+  - `SHA256SUMS_v5.3.368.txt.sha256`
+  - `UPDATE_AUDIT_V5_3_368_MATERIAL_VISUALS.md`
+  - `assets/materials/chemicals.png`
+  - `assets/materials/cloth.png`
+  - `assets/materials/electronics.png`
+  - `assets/materials/fuel.png`
+  - `assets/materials/gunpowder.png`
+  - `assets/materials/metal_parts.png`
+  - `scripts/test-v5.3.368-material-visuals.js`
+- 基準 v5.3.367：163 條必要命令通過、失敗 0、SKIP 0；新版直接測試在修正前因素材不存在而失敗，修正後通過。新版 164 條必要命令含 SHA 發布閘門於建立 SHA 後重新執行，164 通過、失敗 0、SKIP 0。251 個 JS 與 81 段 standalone 模組語法通過；owner 5 事件範圍／53 API、81 模組同步通過。

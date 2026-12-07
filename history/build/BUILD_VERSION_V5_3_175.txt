@@ -1,0 +1,4 @@
+《零號病例》 v5.3.175
+Inventory empty-slot discard stability fix
+Base: v5.3.174
+Change scope: emptying the last item in an inventory slot no longer calls the global renderInventory chain; the slot is preserved and only the inventory medical-supply display is refreshed.

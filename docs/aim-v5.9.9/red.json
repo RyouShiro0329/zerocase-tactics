@@ -1,0 +1,312 @@
+{
+  "唯讀母檔修正前全部直接回歸": [
+    {
+      "項目": "探索bandage成功止血只播放一次heal",
+      "結果": "失敗",
+      "原因": "Expected values to be loosely deep-equal:\n\n[]\n\nshould loosely deep-equal\n\n[\n  'heal'\n]"
+    },
+    {
+      "項目": "探索bandage#1成功止血只播放一次heal",
+      "結果": "失敗",
+      "原因": "Expected values to be loosely deep-equal:\n\n[]\n\nshould loosely deep-equal\n\n[\n  'heal'\n]"
+    },
+    {
+      "項目": "戰鬥bandage成功止血只播放一次heal",
+      "結果": "失敗",
+      "原因": "Expected values to be loosely deep-equal:\n\n[]\n\nshould loosely deep-equal\n\n[\n  'heal'\n]"
+    },
+    {
+      "項目": "戰鬥bandage#1成功止血只播放一次heal",
+      "結果": "失敗",
+      "原因": "Expected values to be loosely deep-equal:\n\n[]\n\nshould loosely deep-equal\n\n[\n  'heal'\n]"
+    },
+    {
+      "項目": "無流血拒絕使用且無聲",
+      "結果": "通過"
+    },
+    {
+      "項目": "無繃帶拒絕使用且無聲",
+      "結果": "通過"
+    },
+    {
+      "項目": "fal命中只加5個百分點、不疊加",
+      "結果": "失敗",
+      "原因": "The expression evaluated to a falsy value:\n\n  assert(Math.abs(r.hitChance(id,d,'player',c.S)-(base+.05))<1e-10)\n"
+    },
+    {
+      "項目": "mp5命中只加5個百分點、不疊加",
+      "結果": "失敗",
+      "原因": "The expression evaluated to a falsy value:\n\n  assert(Math.abs(r.hitChance(id,d,'player',c.S)-(base+.05))<1e-10)\n"
+    },
+    {
+      "項目": "remington870命中只加5個百分點、不疊加",
+      "結果": "失敗",
+      "原因": "The expression evaluated to a falsy value:\n\n  assert(Math.abs(r.hitChance(id,d,'player',c.S)-(base+.05))<1e-10)\n"
+    },
+    {
+      "項目": "sw_model500命中只加5個百分點、不疊加",
+      "結果": "失敗",
+      "原因": "The expression evaluated to a falsy value:\n\n  assert(Math.abs(r.hitChance(id,d,'player',c.S)-(base+.05))<1e-10)\n"
+    },
+    {
+      "項目": "win_model70命中只加5個百分點、不疊加",
+      "結果": "失敗",
+      "原因": "The expression evaluated to a falsy value:\n\n  assert(Math.abs(r.hitChance(id,d,'player',c.S)-(base+.05))<1e-10)\n"
+    },
+    {
+      "項目": "95%上限、敵人、未瞄準及頭傷減成保持",
+      "結果": "失敗",
+      "原因": "The expression evaluated to a falsy value:\n\n  assert(Math.abs(r.hitChance('fal',6,'player',c.S)-.54)<1e-10)\n"
+    },
+    {
+      "項目": "自然AP用盡與主動結束回合都保留瞄準",
+      "結果": "失敗",
+      "原因": "null == 'fal'"
+    },
+    {
+      "項目": "敵人未命中整輪後仍保留瞄準、回合正常刷新",
+      "結果": "失敗",
+      "原因": "null == 'fal'"
+    },
+    {
+      "項目": "清場續回合保留瞄準、流血非敵人命中不解除",
+      "結果": "失敗",
+      "原因": "null == 'fal'"
+    },
+    {
+      "項目": "playerMove移動保留瞄準及原AP成本",
+      "結果": "失敗",
+      "原因": "null == 'fal'"
+    },
+    {
+      "項目": "playerMoveToSlot移動保留瞄準及原AP成本",
+      "結果": "失敗",
+      "原因": "null == 'fal'"
+    },
+    {
+      "項目": "terrainPlayerMove移動保留瞄準及原AP成本",
+      "結果": "失敗",
+      "原因": "null == 'fal'"
+    },
+    {
+      "項目": "canonical受擊於狀態刷新前解除瞄準",
+      "結果": "失敗",
+      "原因": "'fal' == null"
+    },
+    {
+      "項目": "fallback近戰命中解除、未進射程不解除",
+      "結果": "失敗",
+      "原因": "'fal' == null"
+    },
+    {
+      "項目": "canonical槍擊打偏不解除、命中解除",
+      "結果": "失敗",
+      "原因": "'fal' == null"
+    },
+    {
+      "項目": "成功換武器解除、同武器與防具更換不解除",
+      "結果": "通過"
+    },
+    {
+      "項目": "Model500換彈保留瞄準、彈藥與AP正常扣除",
+      "結果": "失敗",
+      "原因": "null == 'sw_model500'"
+    },
+    {
+      "項目": "隱藏戰鬥復原至探索清除瞄準、不能跨新戰鬥繼承",
+      "結果": "失敗",
+      "原因": "'fal' == null"
+    },
+    {
+      "項目": "探索或無槍械的殘留瞄準不得顯示生效",
+      "結果": "失敗",
+      "原因": "true == false"
+    },
+    {
+      "項目": "戰鬥頁離開清除瞄準",
+      "結果": "失敗",
+      "原因": "'fal' == null"
+    },
+    {
+      "項目": "瞄準圖示只在生效期間投影、不是負面傷勢",
+      "結果": "失敗",
+      "原因": "The expression evaluated to a falsy value:\n\n  assert(nodes.get(n).innerHTML.includes('assets/status/aim-v5.9.9.png'))\n"
+    },
+    {
+      "項目": "準星PNG原byte、完整解碼與真正Alpha",
+      "結果": "失敗",
+      "原因": "ENOENT: no such file or directory, open '/workspace/scratch/4a0769f6cd94/aim-master/assets/status/aim-v5.9.9.png'"
+    },
+    {
+      "項目": "白色準心四臂縮短30%、其他幾何及敵方紅線保持",
+      "結果": "失敗",
+      "原因": "center top/1px 19.6%"
+    },
+    {
+      "項目": "讀檔／新存檔／缺欄位舊檔與schema17保持",
+      "結果": "通過"
+    },
+    {
+      "項目": "零傷害的實際命中仍解除瞄準",
+      "結果": "失敗",
+      "原因": "'fal' == null"
+    },
+    {
+      "項目": "hr_topper88實際槍擊打偏保留、命中解除",
+      "結果": "失敗",
+      "原因": "'fal' == null"
+    },
+    {
+      "項目": "win_model70實際槍擊打偏保留、命中解除",
+      "結果": "失敗",
+      "原因": "'fal' == null"
+    },
+    {
+      "項目": "腐殖實際命中解除，避開範圍則保留",
+      "結果": "失敗",
+      "原因": "'fal' == null"
+    },
+    {
+      "項目": "環境污染回合開始保留瞄準",
+      "結果": "通過"
+    },
+    {
+      "項目": "背包Model500裝填保留瞄準與原彈池",
+      "結果": "失敗",
+      "原因": "null == 'sw_model500'"
+    },
+    {
+      "項目": "canonical實際射擊及AP用盡仍維持瞄準",
+      "結果": "失敗",
+      "原因": "null == 'beretta92f'"
+    },
+    {
+      "項目": "實際loadGame清除瞄準並同步武器／傷勢／彈藥",
+      "結果": "通過"
+    }
+  ],
+  "審查新增退出邊界修改前回歸": [
+    {
+      "項目": "探索bandage成功止血只播放一次heal",
+      "結果": "通過"
+    },
+    {
+      "項目": "探索bandage#1成功止血只播放一次heal",
+      "結果": "通過"
+    },
+    {
+      "項目": "戰鬥bandage成功止血只播放一次heal",
+      "結果": "通過"
+    },
+    {
+      "項目": "戰鬥bandage#1成功止血只播放一次heal",
+      "結果": "通過"
+    },
+    {
+      "項目": "無流血拒絕使用且無聲",
+      "結果": "通過"
+    },
+    {
+      "項目": "無繃帶拒絕使用且無聲",
+      "結果": "通過"
+    },
+    {
+      "項目": "fal命中只加5個百分點、不疊加",
+      "結果": "通過"
+    },
+    {
+      "項目": "mp5命中只加5個百分點、不疊加",
+      "結果": "通過"
+    },
+    {
+      "項目": "remington870命中只加5個百分點、不疊加",
+      "結果": "通過"
+    },
+    {
+      "項目": "sw_model500命中只加5個百分點、不疊加",
+      "結果": "通過"
+    },
+    {
+      "項目": "win_model70命中只加5個百分點、不疊加",
+      "結果": "通過"
+    },
+    {
+      "項目": "95%上限、敵人、未瞄準及頭傷減成保持",
+      "結果": "通過"
+    },
+    {
+      "項目": "自然AP用盡與主動結束回合都保留瞄準",
+      "結果": "通過"
+    },
+    {
+      "項目": "敵人未命中整輪後仍保留瞄準、回合正常刷新",
+      "結果": "通過"
+    },
+    {
+      "項目": "清場續回合保留瞄準、流血非敵人命中不解除",
+      "結果": "通過"
+    },
+    {
+      "項目": "playerMove移動保留瞄準及原AP成本",
+      "結果": "通過"
+    },
+    {
+      "項目": "playerMoveToSlot移動保留瞄準及原AP成本",
+      "結果": "通過"
+    },
+    {
+      "項目": "terrainPlayerMove移動保留瞄準及原AP成本",
+      "結果": "通過"
+    },
+    {
+      "項目": "canonical受擊於狀態刷新前解除瞄準",
+      "結果": "通過"
+    },
+    {
+      "項目": "fallback近戰命中解除、未進射程不解除",
+      "結果": "通過"
+    },
+    {
+      "項目": "canonical槍擊打偏不解除、命中解除",
+      "結果": "通過"
+    },
+    {
+      "項目": "成功換武器解除、同武器與防具更換不解除",
+      "結果": "通過"
+    },
+    {
+      "項目": "Model500換彈保留瞄準、彈藥與AP正常扣除",
+      "結果": "通過"
+    },
+    {
+      "項目": "隱藏戰鬥復原至探索清除瞄準、不能跨新戰鬥繼承",
+      "結果": "失敗",
+      "原因": "'fal' == null"
+    },
+    {
+      "項目": "探索或無槍械的殘留瞄準不得顯示生效",
+      "結果": "失敗",
+      "原因": "true == false"
+    },
+    {
+      "項目": "戰鬥頁離開清除瞄準",
+      "結果": "通過"
+    },
+    {
+      "項目": "瞄準圖示只在生效期間投影、不是負面傷勢",
+      "結果": "通過"
+    },
+    {
+      "項目": "準星PNG原byte、完整解碼與真正Alpha",
+      "結果": "通過"
+    },
+    {
+      "項目": "白色準心四臂縮短30%、其他幾何及敵方紅線保持",
+      "結果": "通過"
+    },
+    {
+      "項目": "讀檔／新存檔／缺欄位舊檔與schema17保持",
+      "結果": "通過"
+    }
+  ]
+}

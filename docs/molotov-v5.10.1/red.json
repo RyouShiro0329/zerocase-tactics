@@ -1,0 +1,149 @@
+{
+  "原母檔實際逐項紅燈": [
+    {
+      "項目": "真實十一型Registry通過；缺公共API仍拒絕",
+      "結果": "失敗",
+      "原因": "完整道具 Registry 不得被健康檢查誤判\n\nfalse !== true\n"
+    },
+    {
+      "項目": "兩種預警不播投擲，下一輪投擲才落地；殺死預警者取消",
+      "結果": "失敗",
+      "原因": "Expected values to be loosely deep-equal:\n\n[\n  'throw'\n]\n\nshould loosely deep-equal\n\n[]"
+    },
+    {
+      "項目": "已投出後施放者死亡仍落地，換圖取消",
+      "結果": "失敗",
+      "原因": "The expression evaluated to a falsy value:\n\n  assert(c.S.hp<200)\n"
+    },
+    {
+      "項目": "單格落地／下輪十字／再下輪一起熄滅，只扣一次15",
+      "結果": "失敗",
+      "原因": "c.groundFireSlots is not a function"
+    },
+    {
+      "項目": "多瓶落地可重複，重疊地火踏入／結算各15且無倒數標示",
+      "結果": "失敗",
+      "原因": "145 == 140"
+    },
+    {
+      "項目": "重複踏入、敵方友傷與死亡入口一次，邊界無橫向繞列",
+      "結果": "失敗",
+      "原因": "c.groundFireSlots is not a function"
+    },
+    {
+      "項目": "同中心刷新已擴散十字不縮回；施放者死亡清場仍結算",
+      "結果": "失敗",
+      "原因": "c.groundFireSlots is not a function"
+    },
+    {
+      "項目": "舊火焰缺階段遷移，新十字五槽保存，損毀階段拒絕",
+      "結果": "失敗",
+      "原因": "undefined == 'cross'"
+    },
+    {
+      "項目": "實際Runtime玩家點格及Terrain方向移動踏入一次，阻擋不扣",
+      "結果": "失敗",
+      "原因": "200 == 185"
+    },
+    {
+      "項目": "正式投瓶無DOM仍一次落地；換圖或玩家死亡取消",
+      "結果": "通過"
+    },
+    {
+      "項目": "正式三PNG真透明、八幀與manifest完整驗證",
+      "結果": "失敗",
+      "原因": "Traceback (most recent call last):\n  File \"/workspace/scratch/531241b31cc3/work-molotov-v5.10.1/scripts/test-v5.10.1-molotov-assets.py\", line 9, in <module>\n    path=f'assets/vfx/molotov/{name}-v5.10.1.png';raw=(root/path).read_bytes()\n                                                      ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1019, in read_bytes\n    with self.open(mode='rb') as f:\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/531241b31cc3/baseline-molotov-resume-20261010/assets/vfx/molotov/flight-v5.10.1.png'\n"
+    },
+    {
+      "項目": "八方向實際DOM投擲來自原點且固定落地；PNG幀／回呼／鏡頭清理",
+      "結果": "失敗",
+      "原因": "Cannot read properties of undefined (reading 'includes')"
+    },
+    {
+      "項目": "敵人實際AI移動進火只15",
+      "結果": "失敗",
+      "原因": "100 == 85"
+    },
+    {
+      "項目": "落地前換圖不扣血；孵化者投擲後換圖不在新圖結算",
+      "結果": "失敗",
+      "原因": "190 == 200"
+    }
+  ],
+  "原母檔其餘三組": {
+    "結果": "未測試",
+    "原因": "母版在預警即播投擲，延遲完成測試在首個action等待，Node無存活事件即退出；未把退出碼0視為測試通過。兩項審查案例另以修改來源實際紅燈重現。"
+  },
+  "審查新增回歸修正前": [
+    {
+      "項目": "真實十一型Registry通過；缺公共API仍拒絕",
+      "結果": "通過"
+    },
+    {
+      "項目": "兩種預警不播投擲，下一輪投擲才落地；殺死預警者取消",
+      "結果": "通過"
+    },
+    {
+      "項目": "已投出後施放者死亡仍落地，換圖取消",
+      "結果": "通過"
+    },
+    {
+      "項目": "單格落地／下輪十字／再下輪一起熄滅，只扣一次15",
+      "結果": "通過"
+    },
+    {
+      "項目": "多瓶落地可重複，重疊地火踏入／結算各15且無倒數標示",
+      "結果": "通過"
+    },
+    {
+      "項目": "重複踏入、敵方友傷與死亡入口一次，邊界無橫向繞列",
+      "結果": "通過"
+    },
+    {
+      "項目": "同中心刷新已擴散十字不縮回；施放者死亡清場仍結算",
+      "結果": "通過"
+    },
+    {
+      "項目": "舊火焰缺階段遷移，新十字五槽保存，損毀階段拒絕",
+      "結果": "通過"
+    },
+    {
+      "項目": "實際Runtime玩家點格及Terrain方向移動踏入一次，阻擋不扣",
+      "結果": "通過"
+    },
+    {
+      "項目": "正式投瓶無DOM仍一次落地；換圖或玩家死亡取消",
+      "結果": "通過"
+    },
+    {
+      "項目": "正式三PNG真透明、八幀與manifest完整驗證",
+      "結果": "通過"
+    },
+    {
+      "項目": "八方向實際DOM投擲來自原點且固定落地；PNG幀／回呼／鏡頭清理",
+      "結果": "通過"
+    },
+    {
+      "項目": "敵人實際AI移動進火只15",
+      "結果": "通過"
+    },
+    {
+      "項目": "落地前換圖不扣血；孵化者投擲後換圖不在新圖結算",
+      "結果": "通過"
+    },
+    {
+      "項目": "孵化者下一輪完整等待投擲再落地，投出後死亡不取消",
+      "結果": "通過"
+    },
+    {
+      "項目": "Region離開重返將剩餘火焰對齊新回合，不延長壽命",
+      "結果": "失敗",
+      "原因": "9 == 0"
+    },
+    {
+      "項目": "投瓶逐幀遵守所在格迷霧，隱藏來源不因目標可見而暴露",
+      "結果": "失敗",
+      "原因": "'visible' == 'hidden'"
+    }
+  ]
+}

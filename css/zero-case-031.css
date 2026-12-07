@@ -1,0 +1,38 @@
+
+.zcCharacterConfirm{position:fixed;inset:0;z-index:99990;display:none;align-items:center;justify-content:center;padding:12px;box-sizing:border-box;background:rgba(0,0,0,.84);opacity:0;transition:opacity .28s ease;touch-action:none;}
+.zcCharacterConfirm.is-open{display:flex;}
+.zcCharacterConfirm.is-visible{opacity:1;}
+.zcCharacterBackdrop{position:absolute;inset:0;}
+.zcCharacterPanel{position:relative;z-index:1;width:min(820px,96vw);max-height:94vh;overflow:auto;box-sizing:border-box;padding:22px;border:1px solid rgba(255,255,255,.14);background:rgba(12,12,13,.98);box-shadow:0 25px 90px rgba(0,0,0,.72);transform:translateY(18px) scale(.97);transition:transform .3s ease;}
+.zcCharacterConfirm.is-visible .zcCharacterPanel{transform:translateY(0) scale(1);}
+.zcCharConfirmLayout{display:grid;grid-template-columns:minmax(250px,360px) 1fr;gap:24px;align-items:center;}
+.zcCharPortrait{width:100%;height:min(66vh,620px);min-height:0;max-height:none;background-position:center;background-size:contain;background-repeat:no-repeat;background-color:#070807;border:1px solid rgba(255,255,255,.12);filter:saturate(.85) contrast(1.05);}
+.zcCharInfo h2{font-size:clamp(30px,5.5vw,48px);margin:4px 0 8px;}
+.zcCharInfo p{font-size:16px;line-height:1.7;color:rgba(255,255,255,.8);margin:0 0 15px;}
+.zcCharMeta{font-size:14px;line-height:1.9;color:rgba(255,255,255,.68);border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);padding:10px 0;margin-bottom:16px;}
+.zcConfirmActions{display:flex;gap:10px;flex-wrap:wrap;}
+.zcConfirmActions button{min-height:44px;padding:9px 20px;cursor:pointer;touch-action:manipulation;border:1px solid rgba(255,255,255,.18);border-radius:2px;background:rgba(255,255,255,.055);color:rgba(255,255,255,.88);font:inherit;box-shadow:none;-webkit-appearance:none;appearance:none;}
+.zcConfirmActions button:active{transform:translateY(1px);background:rgba(255,255,255,.10);}
+#zcCharConfirmBtn{font-weight:700;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.32);color:#fff;}
+#zcCharCancelBtn{opacity:.72;background:rgba(0,0,0,.18);}
+.zcTransition{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;background:#000;opacity:0;pointer-events:none;transition:opacity .55s ease;touch-action:none;}
+.zcTransition.is-active{display:flex;pointer-events:auto;opacity:1;}
+.zcTransition.is-fading-in{opacity:0;}
+.zcTransitionText{font-size:11px;letter-spacing:.38em;color:rgba(255,255,255,.16);opacity:0;transition:opacity .35s ease;}
+.zcTransition.is-active .zcTransitionText{opacity:1;}
+@media(max-width:650px){
+  .zcCharacterConfirm{padding:8px;}
+  .zcCharacterPanel{width:min(760px,96vw);max-height:94vh;padding:16px;}
+  .zcCharConfirmLayout{grid-template-columns:1fr;gap:14px;}
+  .zcCharPortrait{height:min(58vh,560px);min-height:0;max-height:none;background-size:contain;}
+  .zcCharInfo h2{font-size:clamp(30px,9vw,42px);margin:2px 0 6px;}
+  .zcCharInfo p{font-size:15px;line-height:1.6;margin-bottom:12px;}
+  .zcCharMeta{font-size:13px;line-height:1.75;padding:8px 0;margin-bottom:12px;}
+  .zcConfirmActions{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .zcConfirmActions button{width:100%;min-height:42px;padding:8px 10px;}
+}
+@media(max-width:380px){
+  .zcCharacterPanel{padding:14px;}
+  .zcCharPortrait{height:min(52vh,460px);background-size:contain;}
+  .zcConfirmActions{grid-template-columns:1fr;}
+}

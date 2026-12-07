@@ -1,0 +1,87 @@
+[
+  {
+    "項目": "拖曳中尚未收到scroll事件，敵人render保持精確像素位置",
+    "結果": "失敗",
+    "原因": "AssertionError [ERR_ASSERTION]: Expected values to be loosely deep-equal:\n\n[\n  640,\n  400\n]\n\nshould loosely deep-equal\n\n[\n  667,\n  419\n]\n    at /workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:8:230\n    at test (/workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:5:38)\n    at /workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:8:7\n    at Object.<anonymous> (/workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:22:3)\n    at Module._compile (node:internal/modules/cjs/loader:1872:14)\n    at Object..js (node:internal/modules/cjs/loader:2003:10)\n    at Module.load (node:internal/modules/cjs/loader:1594:32)\n    at Module._load (node:internal/modules/cjs/loader:1396:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)"
+  },
+  {
+    "項目": "拖曳結束後與整個非攻擊敵輪render不量化鏡頭",
+    "結果": "失敗",
+    "原因": "AssertionError [ERR_ASSERTION]: Expected values to be loosely deep-equal:\n\n[\n  640,\n  400\n]\n\nshould loosely deep-equal\n\n[\n  667,\n  419\n]\n    at /workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:9:291\n    at async test (/workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:5:32)\n    at async /workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:9:1"
+  },
+  {
+    "項目": "攻擊鎖立即取消持續拖曳、阻止wheel並停用按鈕，解除後必須新手勢",
+    "結果": "失敗",
+    "原因": "TypeError: x.c.ZERO_CASE_COMBAT.beginPresentation is not a function\n    at /workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:10:152\n    at test (/workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:5:38)\n    at /workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:10:7"
+  },
+  {
+    "項目": "鎖中render新按鈕仍停用；重疊攻擊只釋放自己的token",
+    "結果": "失敗",
+    "原因": "TypeError: api.beginPresentation is not a function\n    at /workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:11:95\n    at test (/workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:5:38)\n    at /workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:11:7"
+  },
+  {
+    "項目": "換圖與離場不留下攻擊鎖，舊token不解除新場景鎖",
+    "結果": "失敗",
+    "原因": "TypeError: api.beginPresentation is not a function\n    at /workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:12:90\n    at test (/workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:5:38)\n    at /workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:12:7"
+  },
+  {
+    "項目": "infected真正攻擊從取景前到浮字完成均鎖輸入",
+    "結果": "失敗",
+    "原因": "TypeError: api.inputLocked is not a function\n    at x.c.ZERO_CASE_CAMERA.focusSlot (/workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:13:276)\n    at prepareEnemyAttack (evalmachine.<anonymous>:345:47)\n    at aiAttack (evalmachine.<anonymous>:356:42)\n    at async Object.aiAction (evalmachine.<anonymous>:526:64)\n    at async /workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:13:786\n    at async test (/workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:5:32)\n    at async /workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:13:74"
+  },
+  {
+    "項目": "pistol真正攻擊從取景前到浮字完成均鎖輸入",
+    "結果": "失敗",
+    "原因": "TypeError: api.inputLocked is not a function\n    at x.c.ZERO_CASE_CAMERA.focusSlot (/workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:13:276)\n    at prepareEnemyAttack (evalmachine.<anonymous>:345:47)\n    at aiAttack (evalmachine.<anonymous>:356:42)\n    at async Object.aiAction (evalmachine.<anonymous>:526:64)\n    at async /workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:13:786\n    at async test (/workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:5:32)\n    at async /workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:13:74"
+  },
+  {
+    "項目": "shotgun真正攻擊從取景前到浮字完成均鎖輸入",
+    "結果": "失敗",
+    "原因": "TypeError: api.inputLocked is not a function\n    at x.c.ZERO_CASE_CAMERA.focusSlot (/workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:13:276)\n    at prepareEnemyAttack (evalmachine.<anonymous>:345:47)\n    at aiAttack (evalmachine.<anonymous>:356:42)\n    at async Object.aiAction (evalmachine.<anonymous>:526:64)\n    at async /workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:13:786\n    at async test (/workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:5:32)\n    at async /workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:13:74"
+  },
+  {
+    "項目": "arsonist真正攻擊從取景前到浮字完成均鎖輸入",
+    "結果": "失敗",
+    "原因": "TypeError: api.inputLocked is not a function\n    at x.c.ZERO_CASE_CAMERA.focusSlot (/workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:13:276)\n    at prepareEnemyAttack (evalmachine.<anonymous>:345:47)\n    at Object.aiAction (evalmachine.<anonymous>:475:17)\n    at /workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:13:796\n    at test (/workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:5:38)\n    at /workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:13:80"
+  },
+  {
+    "項目": "incubator真正攻擊從取景前到浮字完成均鎖輸入",
+    "結果": "失敗",
+    "原因": "TypeError: api.inputLocked is not a function\n    at x.c.ZERO_CASE_CAMERA.focusSlot (/workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:13:276)\n    at prepareEnemyAttack (evalmachine.<anonymous>:345:47)\n    at resolveArtillery (evalmachine.<anonymous>:450:15)\n    at Object.aiAction (evalmachine.<anonymous>:479:57)\n    at /workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:13:796\n    at test (/workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:5:38)\n    at /workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:13:80"
+  },
+  {
+    "項目": "一般移動／裝填／瞄準與預警不鎖輸入",
+    "結果": "失敗",
+    "原因": "TypeError: x.c.ZERO_CASE_COMBAT.inputLocked is not a function\n    at x.c.renderCombat (/workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:14:288)\n    at Object.aiAction (evalmachine.<anonymous>:528:59)\n    at async /workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:14:315\n    at async test (/workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:5:32)\n    at async /workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:14:1"
+  },
+  {
+    "項目": "攻擊取消、死亡、換圖與例外 finally解除",
+    "結果": "失敗",
+    "原因": "TypeError: x.c.ZERO_CASE_COMBAT.inputLocked is not a function\n    at /workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:15:455\n    at async test (/workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:5:32)\n    at async /workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:15:1"
+  },
+  {
+    "項目": "紅色箭頭在玩家格外、保留精準角度，非正方形格八方向皆不遮擋",
+    "結果": "失敗",
+    "原因": "AssertionError [ERR_ASSERTION]: <ref *2> {\n  appendChild: [Function: appendChild],\n  children: [\n    <ref *1> {\n      'aria-hidden': 'true',\n      appendChild: [Function: appendChild],\n      children: [\n        {\n          appendChild: [Function: appendChild],\n          children: [],\n          className: 'zcEnemyDirection',\n          dataset: {\n            angle: '-147.99461679191648',\n            slot: '190'\n          },\n          parentNode: [Circular *1],\n          querySelectorAll: [Function: querySelectorAll],\n          remove: [F... == <ref *3> {\n  appendChild: [Function: appendChild],\n  children: [\n    <ref *2> {\n      appendChild: [Function: appendChild],\n      children: [\n        <ref *1> {\n          'aria-hidden': 'true',\n          appendChild: [Function: appendChild],\n          children: [\n            {\n              appendChild: [Function: appendChild],\n              children: [],\n              className: 'zcEnemyDirection',\n              dataset: {\n                angle: '-147.99461679191648',\n                slot: '190'\n       ...\n    at /workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:16:475\n    at test (/workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:5:38)\n    at /workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:16:7"
+  },
+  {
+    "項目": "既有combat click owner在鎖中禁止菜單／返回／空白遮罩，且不另綁事件owner",
+    "結果": "失敗",
+    "原因": "TypeError: x.c.ZERO_CASE_COMBAT.beginPresentation is not a function\n    at /workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:17:474\n    at test (/workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:5:38)\n    at /workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:17:7"
+  },
+  {
+    "項目": "玩家真正射擊鎖住動畫與浮字，例外也解除且不把鎖寫入存檔",
+    "結果": "失敗",
+    "原因": "AssertionError [ERR_ASSERTION]: 玩家動畫未鎖\n    at /workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:18:777\n    at async test (/workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:5:32)\n    at async /workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:18:1"
+  },
+  {
+    "項目": "正式敵輪非攻擊可以plan，真正攻擊期間canPlan與planAction均拒絕，結束恢復",
+    "結果": "失敗",
+    "原因": "TypeError: c.ZERO_CASE_COMBAT.inputLocked is not a function\n    at c.renderCombat (/workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:19:229)\n    at enemyTurn (evalmachine.<anonymous>:537:118)\n    at invoke (evalmachine.<anonymous>:59:105)\n    at Object.enemyTurn (evalmachine.<anonymous>:70:20)\n    at /workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:19:483\n    at test (/workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:5:38)\n    at /workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:19:7"
+  },
+  {
+    "項目": "同actor巢狀scope個別解除，不改actor或map存檔資料",
+    "結果": "失敗",
+    "原因": "TypeError: api.presentationScope is not a function\n    at /workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:20:125\n    at test (/workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:5:38)\n    at /workspace/scratch/44acf3e6e5d5/verification_5110/test-v5.10.10-camera-input.js:20:7"
+  }
+]

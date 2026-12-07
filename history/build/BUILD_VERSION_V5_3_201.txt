@@ -1,0 +1,6 @@
+ZeroCase_v5.3.201
+Base checkpoint: ZeroCase_v5.3.200.zip
+Original uploaded base: ZeroCase_v5.3.200.zip
+Feature: inventory weapons, two-slot Remington 870, context reload and loot-inventory touch isolation
+Save schema: 3
+Standalone modules: 54

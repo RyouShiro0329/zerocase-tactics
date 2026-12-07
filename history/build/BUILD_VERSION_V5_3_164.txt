@@ -1,0 +1,4 @@
+ZERO CASE v5.3.164
+Inventory grid UI only; preserve v5.3.163 combat/action-banner behavior and all unrelated content.
+Base: v5.3.163
+Change: Resident Evil-style inventory grid, initial capacity 10 vertical slots.

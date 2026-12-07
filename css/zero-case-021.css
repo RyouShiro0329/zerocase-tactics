@@ -1,0 +1,3 @@
+
+#combatMenuOverlay .combatMenuCard{animation:menuIn .12s ease-out}
+@keyframes menuIn{from{transform:scale(.97);opacity:.5}to{transform:scale(1);opacity:1}}

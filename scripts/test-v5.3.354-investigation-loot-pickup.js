@@ -1,0 +1,21 @@
+#!/usr/bin/env node
+'use strict';
+const fs=require('fs'),assert=require('assert'),vm=require('vm');
+const src=fs.readFileSync('js/exploration/region-system.js','utf8');
+assert(src.includes('function investigationRewardEntries(c,S,claims={})'));
+assert(src.includes('function claimInvestigationRewardEntry(entry,S)'));
+assert(src.includes('function showInvestigationLoot('));
+assert(src.includes('data-investigation-loot='));
+assert(src.includes("window.playLocalSfx('itemPickup',1)"));
+assert(!src.includes('collectInvestigationReward(c,S)'),'legacy auto-grant investigation reward path must be retired');
+assert(src.includes("{key:'beretta92f',itemId:'pistol'"));
+assert(src.includes("{key:'beretta-reserve',itemId:'ammo9'"));
+assert(src.includes("kind:'key-equipment'"));
+assert(src.includes("kind:'material'"));
+assert(src.includes("rec.investigationClaims=rec.investigationClaims||{}"),'partial pickup state must persist inside region node state');
+const S={ownedItems:{},weaponAmmo:{pistol:{ammo:0,reserve:0,spareMagazines:0,magCapacity:15}},materials:{},equipment:{}};
+const ctx={window:null,S,console,Object,Array,String,Number,Math,JSON,Date,Error,Set,Map,document:{getElementById:()=>null},requestAnimationFrame:fn=>fn()};ctx.window=ctx;
+vm.createContext(ctx);vm.runInContext(fs.readFileSync('js/weapons/weapon-registry.js','utf8'),ctx);vm.runInContext(fs.readFileSync('js/crafting/material-registry.js','utf8'),ctx);vm.runInContext(fs.readFileSync('js/items/item-registry.js','utf8'),ctx);ctx.ZERO_CASE_INVENTORY_SLOTS={canAccept:()=>true};vm.runInContext(src,ctx);
+const R=ctx.ZERO_CASE_REGIONS,c={reward:{kind:'beretta92f_loaded',reserveAmmo:15}};let entries=R.investigationRewardEntries(c,S,{});assert.strictEqual(entries.length,2);assert.strictEqual(entries[0].itemId,'pistol');assert.strictEqual(entries[1].itemId,'ammo9');let r=R.claimInvestigationRewardEntry(entries[0],S);assert.strictEqual(r.ok,true);assert.strictEqual(S.ownedItems.beretta92f,1);assert.strictEqual(S.weaponAmmo.pistol.ammo,15);r=R.claimInvestigationRewardEntry(entries[1],S);assert.strictEqual(r.ok,true);assert.strictEqual(S.weaponAmmo.pistol.reserve,15);
+entries=R.investigationRewardEntries(c,S,{beretta92f:true,'beretta-reserve':true});assert.strictEqual(entries[0].key,'beretta92f','reopening after pistol pickup must not create duplicate loaded-ammo reward');
+console.log('PASS v5.3.359 investigation physical rewards require explicit visual pickup and preserve partial claims');

@@ -1,0 +1,12 @@
+const zcExternal=require('./test-utils/external-source');
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const root=process.cwd(),code=fs.readFileSync(root+'/js/enemies/enemy-registry.js','utf8');
+const context={window:{ZERO_CASE_WEAPON_REGISTRY:{resolve:()=>null}},Math,JSON,Object,Number,String,Array};vm.createContext(context);vm.runInContext(code,context);
+const api=context.window.ZERO_CASE_ENEMY_REGISTRY,e=api.get('experiment'),p=api.profile('experiment');
+assert.strictEqual(api.version,'5.12.1');assert.strictEqual(e.name,'巨噬者');assert.strictEqual(e.hp,500);assert.strictEqual(e.maxHp,500);assert.strictEqual(e.damageMin,50);assert.strictEqual(e.damageMax,60);assert(zcExternal.isImage(e.image));
+assert.strictEqual(p.meleeRange,2);assert.strictEqual(p.onMeleeHitApPenalty,1);assert.strictEqual(p.actionsPerTurn,undefined);assert.strictEqual(p.gridClass,'breacherUnit');assert.strictEqual(p.armor.charges,3);assert.strictEqual(p.armor.damageMultiplier,.70);assert.strictEqual(p.regeneration,undefined);
+assert(fs.existsSync(root+'/assets/enemies/experiment/breacher.png'));
+const runtime=fs.readFileSync(root+'/js/core/game-runtime.js','utf8'),cine=fs.readFileSync(root+'/js/combat/cinematic-camera.js','utf8'),terrain=fs.readFileSync(root+'/js/terrain/terrain-assets.js','utf8');
+assert(runtime.includes('armor&&d>0'));assert(runtime.includes('S.nextTurnApPenalty=0'));
+assert(cine.includes('meleeRange>1&&d<=meleeRange'));assert(cine.includes('onMeleeHitApPenalty'));assert(cine.includes('S.nextTurnApPenalty=Math.max'));const actions=fs.readFileSync(root+'/js/combat/player-action-system.js','utf8');assert(cine.includes('window.ZERO_CASE_PLAYER_ACTIONS.beginPlayerTurn(S)'));assert(actions.includes('state.actionPoints=Math.max(0,state.maxActionPoints-penalty)'));assert(actions.includes('state.nextTurnApPenalty=0'));const actionContext={window:{},Number,Math};vm.createContext(actionContext);vm.runInContext(actions,actionContext);const state={actionPoints:0,maxActionPoints:2,nextTurnApPenalty:1};assert.strictEqual(actionContext.window.ZERO_CASE_PLAYER_ACTIONS.beginPlayerTurn(state),1);assert.strictEqual(state.nextTurnApPenalty,0);assert.strictEqual(actionContext.window.ZERO_CASE_PLAYER_ACTIONS.beginPlayerTurn(state),2);
+assert(terrain.includes('enemyUnit.breacherUnit img'));console.log('v5.3.208 breacher OK: HP/damage, range 2, armor compatible, nonstack AP shock, full-cell icon, source asset');

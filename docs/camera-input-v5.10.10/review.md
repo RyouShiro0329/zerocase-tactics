@@ -1,0 +1,1 @@
+唯讀獨立審查（camera_input_review）完成，未發現Critical／Important阻斷回歸。先讀唯一ZIP四份正式文件後比較baseline/work。原攻擊函式簽名與呼叫、AI body保持；私有WeakMap scope與token不改actor JSON／own keys、map或save；同actor巢狀scope、非LIFO cleanup、重複begin、換圖、同map重啟、舊cleanup不解新鎖、無document owner通過。最新新回歸17組、v5.10.6 20組、v5.9.14 24組實際通過；先前v5.10.9 15組及stable-root inert檢查通過。限制：Node／VM，沒有真實browser／Android測試。

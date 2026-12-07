@@ -1,0 +1,3 @@
+ZeroCase_v5.3.208
+Base: ZeroCase_v5.3.207
+Change: replace experiment with Breacher (破城者): HP 200, damage 50-60, melee range 2, firearm flat reduction 10, non-stacking next-turn AP -1 on damaging melee hit, full-cell icon.

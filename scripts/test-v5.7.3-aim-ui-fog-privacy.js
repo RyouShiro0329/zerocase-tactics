@@ -1,0 +1,10 @@
+const fs=require('fs');const assert=(v,m)=>{if(!v)throw new Error(m)};
+const terrain=fs.readFileSync('js/terrain/terrain-assets.js','utf8');
+const camera=fs.readFileSync('js/combat/cinematic-camera.js','utf8');
+assert(terrain.includes('renderHunterAimLines(grid,aliveEnemies());'),'aim laser must use authoritative alive enemies, not player-visible enemies');
+assert(terrain.includes("width:2px;height:2px;border-radius:50%"),'player aim center dot must be small');
+assert(terrain.includes("::after{width:76%;height:76%"),'player white crosshair must be large');
+assert(terrain.includes('center 8%/1px 19.6% no-repeat')&&terrain.includes('8% center/19.6% 1px no-repeat'),'crosshair arms must remain separated from center dot');
+assert(!camera.includes('老獵人的射線已被切斷，狙擊鎖定解除'),'backend hunter lock-loss message must not leak to combat log');
+assert(!camera.includes('正在瞄準你'),'hunter identity must not be announced as aiming at player');
+console.log('PASS v5.7.5 aim UI size / fog laser / lock privacy');

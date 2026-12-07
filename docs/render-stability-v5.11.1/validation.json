@@ -1,0 +1,63 @@
+{
+  "母檔": {
+    "zip": "ZeroCase_v5.11.0.zip",
+    "size_bytes": 164826491,
+    "sha256": "21806d7f34eb59da6e771079fdd03c053cb397faec872cb9551adaa187123f90",
+    "build": 450,
+    "SHA清單": 2186,
+    "ZIP_CRC": "通過",
+    "SHA自身校驗": "通過"
+  },
+  "預定版本": {
+    "version": "5.11.1",
+    "build": 451,
+    "parent": "5.11.0 Build450"
+  },
+  "修改範圍": [
+    "css/phaser-terrain.css",
+    "js/terrain/phaser-terrain.js",
+    "js/core/game-runtime.js"
+  ],
+  "直接回歸": {
+    "原版": "3失敗",
+    "修正版": "3通過",
+    "command": "node scripts/test-v5.11.1-render-stability.js",
+    "備註": "Node DOM fixture 能驗證尺寸、幀數及一次回呼；不是 Android 實機動畫畫質驗收"
+  },
+  "Chromium捲動": {
+    "結果": "通過",
+    "viewport_DPR_matrix": "browser-results.json",
+    "同幀校正": "從 viewport 偏移約 420／530 CSS px 降至穩定約 1 CSS px（容器邊框）",
+    "限制": "獨立實際 Phaser fixture，比對 scroll task 的同一幀；非完整遊戲實機錄影"
+  },
+  "Chromium正式引擎載入": {
+    "結果": "有限通過",
+    "方法": "將正式 index.html 的 JS、CSS 內容內嵌至本機 Chromium 144 頁面，進入40×40空白測試場",
+    "畫質確認": "可見 5×5 正常格線及文字；頁面長度與選單顯示完整",
+    "限制": "不是 HTTP 冷啟動，也不等於 Android 裝置操作"
+  },
+  "攻擊鏡頭": {
+    "結果": "部分通過",
+    "範圍": "既有攻擊相機單一owner / 本版地形黏附 / Node 攻擊範圍回歸",
+    "未測試": "Android 手機真實射擊操作及動態抽動主觀驗收未測試"
+  },
+  "燃燒瓶": {
+    "結果": "部分通過",
+    "實測": "VM 25+8 幀、31px/44px（50px 格）、38px/66.88px（76px 格）、一次命中回呼",
+    "未測試": "Android 實機／真正 Chromium 燃燒瓶連續畫面逐幀觀察未測試"
+  },
+  "Android實機": {
+    "結果": "未測試",
+    "原因": "本環境沒有可操作 Android 裝置"
+  },
+  "下載與外部備份": {
+    "結果": "未測試",
+    "原因": "未接觸使用者 Android 儲存空間或 Termux 服務"
+  },
+  "瀏覽器HTTP冷啟動": {
+    "結果": "未測試",
+    "原因": "本機瀏覽器導覽受 URL 管制封鎖；利用真實 Chromium 本機注入程式與獨立渲染 fixture 替代部分視覺驗證"
+  },
+  "完整回歸": "尚未記錄；以正式packager最終實際結果為準",
+  "正式ZIP": "尚未記錄；須由封裝後本地新解壓全驗確認"
+}

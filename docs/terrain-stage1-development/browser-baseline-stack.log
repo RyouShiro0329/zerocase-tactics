@@ -1,0 +1,6 @@
+ERROR TypeError: window.ZERO_CASE_REGISTER_INIT is not a function
+    at http://zerocase.local/verified-source/js/inventory/v3_41_inventory_real_icons.js?v=5.10.13:11:10
+    at http://zerocase.local/verified-source/js/inventory/v3_41_inventory_real_icons.js?v=5.10.13:13:3
+ERROR ReferenceError: getAudioCtx is not defined
+    at HTMLDocument.arm (http://zerocase.local/verified-source/js/audio/combat-audio-init.js?v=5.10.13:6:45)
+{"vp":[394,258],"grid":[1576,1030],"cell":[78,51],"background":"rgba(0, 0, 0, 0) linear-gradient(rgb(27, 28, 24), rgb(8, 9, 8)) repeat scroll 0% 0% / auto padding-box border-box","shadow":"rgb(0, 0, 0) 0px 0px 18px 0px inset","radius":"4px","rows":20,"devicePixelRatio":3}

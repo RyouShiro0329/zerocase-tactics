@@ -1,0 +1,5 @@
+失敗：正式同步載入順序先建立初始化註冊器，再載入所有消費端：The expression evaluated to a falsy value:
+
+  assert(m.modules.indexOf('js/core/init-registry.js')<m.modules.indexOf('js/inventory/v3_41_inventory_real_icons.js'))
+
+失敗：首次觸控及靜音切換走既有音訊owner，只預載、不額外播放：getAudioCtx is not defined

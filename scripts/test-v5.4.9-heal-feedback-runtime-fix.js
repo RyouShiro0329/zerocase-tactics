@@ -1,0 +1,11 @@
+const zcExternal=require('./test-utils/external-source');
+'use strict';
+const fs=require('fs'),assert=require('assert');
+const src=zcExternal.readFile('js/core/game-runtime.js','utf8'),html=zcExternal.readFile('index.html','utf8');
+assert(html.includes('id="cHpAnchor"'),'HP 浮字缺少愛心定位 anchor');
+assert(html.includes('data-zc-survivor-name'),'SURVIVOR 名稱缺少動態節點');
+assert(src.includes("combatUnitHeadPoint(Number(S.playerSlot||SW.playerSlot||22),'.playerUnit')"),'浮字未定位至玩家角色頭頂 anchor');
+assert(src.includes('syncCombatSurvivorName();'),'render 未同步 SURVIVOR 實際姓名');
+assert(src.includes("(S.combat?clog:log)('<span class=\"ok\">你使用'+def.name+'，恢復 '+heal+' 點生命。</span>')"),'資源醫療未寫入戰鬥事件窗');
+assert(src.includes("(S.combat?clog:log)('<span class=\"ok\">你使用'+def.name+'，恢復 '+healed+' 點生命。</span>')"),'一次性醫療未寫入戰鬥事件窗');
+console.log('PASS v5.6.1 heal feedback runtime fix');

@@ -1,0 +1,45 @@
+
+.zero-case-weapon-visual{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-height:150px;
+  max-height:220px;
+  overflow:hidden;
+  background:rgba(0,0,0,.42);
+  border:1px solid rgba(210,190,140,.32);
+  border-radius:10px;
+  box-sizing:border-box;
+  padding:10px;
+}
+.zero-case-weapon-visual img{
+  display:block;
+  width:100%;
+  height:100%;
+  max-height:190px;
+  object-fit:contain;
+  object-position:center;
+}
+.zero-case-ammo-visual{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-height:110px;
+  max-height:180px;
+  overflow:hidden;
+  background:rgba(0,0,0,.42);
+  border:1px solid rgba(210,190,140,.32);
+  border-radius:10px;
+  box-sizing:border-box;
+  padding:8px;
+}
+.zero-case-ammo-visual img{
+  display:block;
+  width:100%;
+  height:100%;
+  max-height:155px;
+  object-fit:contain;
+  object-position:center;
+}

@@ -1,0 +1,6 @@
+{
+  "基準來源": "本次唯讀母檔重新驗證",
+  "實際輸出": "失敗：hotel_1f全部新場景來源：辦公室門\n通過：hotel_1f床與屍體比例\n失敗：hotel_1f正面櫃子辨識：辦公室門\n通過：hotel_1f408舊門與完整進度保留\n失敗：hotel_2f全部新場景來源：201 床鋪\n失敗：hotel_2f床與屍體比例：201 床鋪\n+ actual - expected\n\n  [\n-   1,\n    2,\n+   3,\n    0\n  ]\n\n失敗：hotel_2f正面櫃子辨識：床頭櫃\n通過：hotel_2f408舊門與完整進度保留\n失敗：hotel_3f全部新場景來源：床頭櫃\n失敗：hotel_3f床與屍體比例：302 床鋪\n+ actual - expected\n\n  [\n-   1,\n    2,\n+   3,\n    0\n  ]\n\n失敗：hotel_3f正面櫃子辨識：床頭櫃\n通過：hotel_3f408舊門與完整進度保留\n通過：三樓床占格不重疊\n失敗：屍體一格且槍彈領取ID不變：2 == 1\n失敗：正面家具不倒轉且等比例：The expression evaluated to a falsy value:\n\n  assert(!html.includes('rotate(180)'))\n\n通過：普通門開關圖與電子門隱藏條件\n失敗：槍彈部分領取與自訂玩家位置保留：2 == 1\n失敗：床跨格顯示同一張完整圖片：The expression evaluated to a falsy value:\n\n  assert(html.includes('href=\"bed.png\" width=\"40\" height=\"80\" preserveAspectRatio=\"xMidYMid meet\"'))\n\n失敗：PNG解碼、真透明與地形滿版：Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\nAssertionError: 0\n\n{\"通過\":6,\"失敗\":13}\n",
+  "通過": 6,
+  "失敗": 13
+}

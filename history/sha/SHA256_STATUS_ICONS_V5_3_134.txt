@@ -1,0 +1,4 @@
+4cccf62ef3f8930d4dadc95bc2af7415e096665b8460afd5cedb96f3beb8be9c  assets/status/bleeding.png
+1868f1cbc1a78bba82084ef6c583f007493f82cb86aab7a4dd286ac40c55304a  assets/status/foot-injury.png
+129d5c15f955a977103c9ed32b0554f7389c36e44204dc09431aed9162b8c3a0  assets/status/hand-injury.png
+4104dada28604c9a35a1ce91cbe64580fdeee095c28617e2b4619d888181250d  assets/status/infection.png

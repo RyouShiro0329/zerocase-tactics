@@ -1,0 +1,10 @@
+{
+  "sourceZIP": "ZeroCase_v5.11.1.zip",
+  "bytes": 164942063,
+  "sha256": "25e7372fe55905d6faf9b5c733cdf4f7b17952f7ac8c516c922665c9cb1165d1",
+  "files": 2197,
+  "baselineNodePass": 232,
+  "sourceJSONSHA256": "fc4fdb6f83e39f92c5c22b11c79d293a1a317338cd1af6c90e13dca9a047dab1",
+  "visualPackSHAverified": 316,
+  "preModificationSHAverification": "2197/2197"
+}

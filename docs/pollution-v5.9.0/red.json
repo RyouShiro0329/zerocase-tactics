@@ -1,0 +1,144 @@
+{
+  "master_red": [
+    {
+      "name": "環境只在自己回合開始增加，正常地圖保持",
+      "status": "失敗",
+      "message": "0 == 1"
+    },
+    {
+      "name": "九種敵人、零 HP 傷害、未命中與腐植單事件",
+      "status": "失敗",
+      "message": "st.applyAttackPollution is not a function"
+    },
+    {
+      "name": "污染不倒數、不因戰鬥結束歸零，100即死亡",
+      "status": "失敗",
+      "message": "98 == 99"
+    },
+    {
+      "name": "抗生素實際減30、低於30清0、0拒絕消耗",
+      "status": "失敗",
+      "message": "0 == 35"
+    },
+    {
+      "name": "舊schema感染倒數清除、新schema保留、缺欄位與異常拒絕",
+      "status": "失敗",
+      "message": "16 == 17"
+    },
+    {
+      "name": "五槽／匯出匯入污染值持久化",
+      "status": "失敗",
+      "message": "存檔版本比目前遊戲更新。"
+    },
+    {
+      "name": "清場移動按AP自動回合，流血／藥效／冷卻只結算一次",
+      "status": "失敗",
+      "message": "2 == 1"
+    },
+    {
+      "name": "清場當下不提前结算；狀態致死不再補回合",
+      "status": "失敗",
+      "message": "1 == 0"
+    },
+    {
+      "name": "渲染技能衍生值不可把0 AP補滿",
+      "status": "失敗",
+      "message": "2 == 0"
+    },
+    {
+      "name": "污染值UI使用數值／100，不顯示死亡倒數",
+      "status": "失敗",
+      "message": "The expression evaluated to a falsy value:\n\n  assert(html.includes('35／100'))\n"
+    },
+    {
+      "name": "快速測試可選污染地圖與全部正式敵人；非法類型不開場",
+      "status": "失敗",
+      "message": "The expression evaluated to a falsy value:\n\n  assert(await c.ZERO_CASE_QUICK_TEST.launch('configured-combat'))\n"
+    }
+  ],
+  "review_red": [
+    {
+      "name": "環境只在自己回合開始增加，正常地圖保持",
+      "status": "通過"
+    },
+    {
+      "name": "九種敵人、零 HP 傷害、未命中與腐植單事件",
+      "status": "通過"
+    },
+    {
+      "name": "污染不倒數、不因戰鬥結束歸零，100即死亡",
+      "status": "通過"
+    },
+    {
+      "name": "抗生素實際減30、低於30清0、0拒絕消耗",
+      "status": "通過"
+    },
+    {
+      "name": "舊schema感染倒數清除、新schema保留、缺欄位與異常拒絕",
+      "status": "失敗",
+      "message": "The expression evaluated to a falsy value:\n\n  assert(save.validate({...fresh,conditions:{infection:bad}}).length>0)\n"
+    },
+    {
+      "name": "五槽／匯出匯入污染值持久化",
+      "status": "通過"
+    },
+    {
+      "name": "清場移動按AP自動回合，流血／藥效／冷卻只結算一次",
+      "status": "通過"
+    },
+    {
+      "name": "清場當下不提前结算；狀態致死不再補回合",
+      "status": "通過"
+    },
+    {
+      "name": "渲染技能衍生值不可把0 AP補滿",
+      "status": "通過"
+    },
+    {
+      "name": "污染值UI使用數值／100，不顯示死亡倒數",
+      "status": "通過"
+    },
+    {
+      "name": "快速測試可選污染地圖與全部正式敵人；非法類型不開場",
+      "status": "通過"
+    },
+    {
+      "name": "測試入口選單使用Registry正式ID與名稱",
+      "status": "通過"
+    },
+    {
+      "name": "canonical實際近戰／收割者／腐植命中僅一次，閃避不加",
+      "status": "通過"
+    },
+    {
+      "name": "runtime新存檔未帶schema仍保存污染，讀回醫療／傷勢同步",
+      "status": "通過"
+    },
+    {
+      "name": "最後AP用於技能時清場仍結算",
+      "status": "通過"
+    },
+    {
+      "name": "異常null污染拒絕prepare，缺欄位仍補0",
+      "status": "失敗",
+      "message": "Missing expected exception."
+    },
+    {
+      "name": "旅館出口接續街道保留AP、回合与污染，真正新出發重置AP",
+      "status": "失敗",
+      "message": "2 == 1"
+    },
+    {
+      "name": "安全屋實際入口只清污染，未發現不能清洗",
+      "status": "通過"
+    },
+    {
+      "name": "Region污染標記可保存重載，舊地圖與正式地圖預設正常",
+      "status": "通過"
+    },
+    {
+      "name": "震盪AP懲罰由正式行動owner一次扣除並清除",
+      "status": "通過"
+    }
+  ]
+}

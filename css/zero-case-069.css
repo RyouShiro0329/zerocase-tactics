@@ -1,0 +1,8 @@
+
+#combatFx .fxZombieClawBurst{overflow:visible!important;}
+#combatFx .fxZombieClawBurst .clawMark{left:50%!important;top:50%!important;width:72%!important;height:15px!important;border-radius:2px!important;background:linear-gradient(90deg,rgba(105,0,8,0) 0%,rgba(184,8,18,.72) 12%,rgba(255,39,49,1) 50%,rgba(165,4,14,.86) 8,rgba(90,0,6,0) 100%)!important;box-shadow:0 0 5px rgba(255,20,30,.82),0 0 12px rgba(170,0,10,.35)!important;clip-path:polygon(0 5, 35%,91% 0,100% 1,15% 100%,0 82%)!important;transform:translate(-50%,-50%) rotate(-34deg) scaleX(.08)!important;animation:zeroZombieClawSlash81 .34s cubic-bezier(.18,.72,.28,1) forwards!important;}
+#combatFx .fxZombieClawBurst .clawMark:nth-child(1){margin-top:-30%!important;animation-delay:0ms!important}
+#combatFx .fxZombieClawBurst .clawMark:nth-child(2){margin-top:0!important;animation-delay:42ms!important}
+#combatFx .fxZombieClawBurst .clawMark:nth-child(3){margin-top:30%!important;animation-delay:84ms!important}
+@keyframes zeroZombieClawSlash81{0%{opacity:0;transform:translate(-50%,-50%) rotate(-34deg) scaleX(.08)}16%{opacity:1;transform:translate(-50%,-50%) rotate(-34deg) scaleX(.78)}100%{opacity:0;transform:translate(-50%,-50%) rotate(-34deg) scaleX(1)}}
+#combatFx .fxZombieClawBurst .clawBlood{width:25%!important;height:25%!important;border:2px solid rgba(190,10,20,.55)!important;box-shadow:0 0 10px rgba(255,0,15,.3)!important}

@@ -1,0 +1,10 @@
+const document={_o:null,getElementById(id){return id==='zeroCaseMapTransition'?this._o:null;},createElement(){const title={textContent:''};return this._o={id:'',innerHTML:'',classList:{add(){},remove(){}},querySelector(){return title;}};},body:{appendChild(){}}};const setTimeout=(fn)=>{fn();return 1;};
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const region=fs.readFileSync('js/exploration/region-system.js','utf8');
+const runtime=fs.readFileSync('js/core/game-runtime.js','utf8');
+const terrain=fs.readFileSync('js/terrain/terrain-assets.js','utf8');
+assert(runtime.includes('["playerInvestigate","調查"]')&&runtime.includes('["playerInteract","互動"]'),'行動選單必須拆分調查與互動');
+assert(runtime.includes('function playerInteract()'),'必須存在通用互動入口');
+assert(!runtime.includes('if(regionConnector){window.ZERO_CASE_PLAYER_ACTIONS.consume(S,1)'),'點格移動不得踩連接點自動切圖');
+assert(!terrain.includes('if(connector){window.ZERO_CASE_PLAYER_ACTIONS.consume(S,1)'),'地形方向移動不得踩連接點自動切圖');
+const c=require('./test-utils/test-scene')();assert(c.ZERO_CASE_REGIONS.enter('test'));assert.equal(c.S.combatMap.connectors.length,0);console.log('通過：調查互動分流與空白測試場無跨區連接');

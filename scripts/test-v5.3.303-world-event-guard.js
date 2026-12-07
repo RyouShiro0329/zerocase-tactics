@@ -1,0 +1,18 @@
+'use strict';
+const assert=require('assert'),fs=require('fs'),vm=require('vm');
+const S={worldState:{flags:{},knownThemes:{},unlockedThemes:{},discoveredSecrets:{},changedNodes:{}}};
+const events={city_power_restored:{source:'power_plant',requires:[],active:false},water_drainage_restored:{source:'water_treatment',requires:['city_power_restored'],active:true},water_supply_restored:{source:'water_treatment',requires:['water_drainage_restored'],active:true}};
+const gates={foreign:{region:'hospital',implemented:true,requires:[]},malformed:{region:'hotel',implemented:true,requires:[{any:['city_power_restored']}]},local:{region:'hotel',implemented:true,requires:[]}};
+const regions={hotel:{implemented:true},hospital:{implemented:false}};
+const ctx={window:{S,ZERO_CASE_WORLD_LINKS:{events,getGate:id=>gates[id],getRegion:id=>regions[id]}},console};vm.createContext(ctx);vm.runInContext(fs.readFileSync('js/world/world-state.js','utf8'),ctx);
+const W=ctx.window.ZERO_CASE_WORLD_STATE;
+assert.equal(W.completeWorldEvent('city_power_restored','power_plant').reason,'inactive');
+for(const key of Object.keys(events))assert.strictEqual(W.setFlag(key,true),false,'reserved event cannot bypass canonical completion: '+key);
+assert.strictEqual(W.getFlag('city_power_restored'),false);
+assert.strictEqual(W.canUseGate('foreign',{discovered:true,localReady:true}).allowed,false,'planned region cannot be entered');
+assert.strictEqual(W.canUseGate('malformed',{discovered:true,localReady:true}).allowed,false,'unrecognized conditions fail closed');
+assert.strictEqual(W.canUseGate('local',{discovered:true,localReady:true}).allowed,true,'implemented local gate preserves behavior');
+S.worldState.flags.city_power_restored=true;
+assert.strictEqual(W.setFlag('city_power_restored',false),false,'completed event cannot be reverted');
+assert.strictEqual(W.getFlag('city_power_restored'),true);
+console.log('PASS v5.3.303 event owner and gate guard');

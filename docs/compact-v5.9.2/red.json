@@ -1,0 +1,47 @@
+{
+  "master_red": [
+    {
+      "name": "零狀態不建立佔位圖示；新增及解除同步可見圖示",
+      "status": "失敗",
+      "message": "6 == 0"
+    },
+    {
+      "name": "所有傷勢與戰鬥效果共用精簡圖示，保留詳情入口及無存檔寫入",
+      "status": "失敗",
+      "message": "效果另起大區塊"
+    },
+    {
+      "name": "防護裝備只顯示名稱並預留護甲值，不顯示假數值或冗長標籤",
+      "status": "失敗",
+      "message": "The expression evaluated to a falsy value:\n\n  assert(h.includes('combatArmorValue'))\n"
+    },
+    {
+      "name": "污染與傷勢詳情保持效果／處置但不展開完整判定規則",
+      "status": "失敗",
+      "message": "infection效果過長"
+    }
+  ],
+  "review_red": [
+    {
+      "name": "零狀態不建立佔位圖示；新增及解除同步可見圖示",
+      "status": "通過"
+    },
+    {
+      "name": "所有傷勢與戰鬥效果共用精簡圖示，保留詳情入口及無存檔寫入",
+      "status": "通過"
+    },
+    {
+      "name": "防護裝備只顯示名稱並預留護甲值，不顯示假數值或冗長標籤",
+      "status": "通過"
+    },
+    {
+      "name": "污染與傷勢詳情保持效果／處置但不展開完整判定規則",
+      "status": "通過"
+    },
+    {
+      "name": "回合與藥效數字不套用Terrain既有9px角落徽記",
+      "status": "失敗",
+      "message": "回合數誤套Terrain的9px絕對定位徽記"
+    }
+  ]
+}

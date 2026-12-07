@@ -1,0 +1,14 @@
+const fs=require('fs'),assert=require('assert'),read=f=>fs.readFileSync(f,'utf8');
+const rt=read('js/core/game-runtime.js'),cam=read('js/combat/cinematic-camera.js');
+const a=rt.indexOf('async function playMp5BurstFx'),b=rt.indexOf('async function playGunFx',a),fx=rt.slice(a,b);
+assert(a>=0&&b>a,'dedicated MP5 burst VFX owner missing');
+assert(fx.includes('length:count'),'MP5 burst VFX must create exactly shots-count projectiles');
+assert(fx.includes('zeroCaseMp5Bullet'),'MP5 must use one explicit visible bullet element per shot');
+const ea=rt.indexOf('function executeMp5BurstAttack'),eb=rt.indexOf('function executeGunAttack',ea),fallback=rt.slice(ea,eb);
+assert(fallback.includes('playMp5BurstFx(from,to,shots'),'fallback must call dedicated MP5 burst VFX once');
+assert(!fallback.includes('playGunFx(from,to,weapon.combat.projectileMs)'),'fallback must not stack full pistol gun FX per MP5 shot');
+const ca=cam.indexOf('async function cinematicMp5Burst'),cb=cam.indexOf('async function cinematicFalBurst',ca),cin=cam.slice(ca,cb);
+assert(cin.includes("window.playMp5BurstFx(from,to,shots"),'cinematic MP5 must call dedicated burst VFX once');
+assert(!cin.includes('playGunFx(from,to,projectileMs)'),'cinematic MP5 must not stack full gun FX per shot');
+assert(cin.includes('burstIntervalMs')&&fallback.includes('burstIntervalMs'),'95ms registry cadence must remain the timing owner');
+console.log('v5.3.359 MP5 projectile VFX regression: OK');

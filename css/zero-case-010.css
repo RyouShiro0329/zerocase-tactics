@@ -1,0 +1,26 @@
+
+/* v1.4 polish */
+#combat .cell{overflow:hidden!important}
+#combat .cell .mini{
+  position:absolute!important;
+  left:-1px!important;
+  right:-1px!important;
+  bottom:-1px!important;
+  width:auto!important;
+  height:5px!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:0!important;
+  z-index:5!important;
+  background:#211!important;
+}
+#combat .cell .mini i{
+  display:block!important;
+  height:100%!important;
+  margin:0!important;
+  border-radius:0!important;
+}
+#combat #combatLog{
+  scroll-behavior:smooth;
+  overflow-y:auto!important;
+}

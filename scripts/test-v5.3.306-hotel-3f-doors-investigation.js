@@ -1,0 +1,17 @@
+const fs=require('fs'),assert=require('assert');
+const region=fs.readFileSync('js/exploration/region-system.js','utf8');
+const terrain=fs.readFileSync('js/terrain/terrain-assets.js','utf8');
+const runtime=fs.readFileSync('js/core/game-runtime.js','utf8');
+assert(/hotel_3f:\{name:'旅館三樓',type:'building',player:(?:17|48),floor:3,mapRevision:(?:306|307|316)/.test(region),'三樓 mapRevision 必須不低於門互動版');
+for(const slot of [79,83,87,139,143,147])assert(region.includes('\"slot\":'+slot)||region.includes('slot:'+slot),'缺少房門 '+slot);
+assert(region.includes('"visual":"luggage"')&&region.includes('散落行李'),'散落行李調查點必須綁定行李視覺');
+assert(region.includes('for(const door of def.doors||[])walls.add(Number(door.slot))'),'客房門必須預設關閉並阻擋');
+for(const fn of ['adjacentDoor','doorIsOpen','toggleDoor'])assert(region.includes('function '+fn+'('),'缺少房門 API '+fn);
+assert(region.includes("Math.abs(a.r-b.r)+Math.abs(a.c-b.c)===1"),'房門互動必須限定上下左右相鄰一格');
+assert(region.includes('S.combatMap.walls.delete(slot)'),'開門必須解除阻擋');
+assert(region.includes('S.combatMap.walls.add(slot)'),'關門必須恢復阻擋');
+assert(runtime.includes('ZERO_CASE_REGIONS?.doorAt?.(slot)')&&runtime.includes("SW.spatialMode='interact'"),'互動 owner 必須以九宮格指定房門目標');
+for(const label of ['301房','302房','303房','304房','305房','306房'])assert(terrain.includes(label),'房號格式錯誤 '+label);
+assert(terrain.includes('hotel-investigation-object'),'調查點必須有底層對應物件');
+assert(terrain.includes('hotel-door-open')&&terrain.includes('hotel-door-closed'),'房門必須有開／關視覺狀態');
+console.log('PASS v5.3.314 hotel 3F doors and investigation object');

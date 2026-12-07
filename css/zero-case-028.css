@@ -1,0 +1,6 @@
+/* v3.55 screen isolation */
+#characterSelect[aria-hidden="true"],#app[aria-hidden="true"],#combat[aria-hidden="true"]{pointer-events:none!important;}
+body.combatMode #app{pointer-events:none;}
+body.combatMode #combat{pointer-events:auto;}
+#characterSelect{position:relative;}
+#combat{position:relative;}

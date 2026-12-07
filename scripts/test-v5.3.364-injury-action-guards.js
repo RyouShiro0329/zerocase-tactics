@@ -1,0 +1,13 @@
+'use strict';
+const fs=require('fs'),assert=require('assert');
+const runtime=fs.readFileSync('js/core/game-runtime.js','utf8'),terrain=fs.readFileSync('js/terrain/terrain-assets.js','utf8'),status=fs.readFileSync('js/status/status-system-v1.js','utf8'),cinematic=fs.readFileSync('js/combat/cinematic-camera.js','utf8');
+assert(!runtime.includes('手部重傷：無法使用武器攻擊。'),'hand injury hard weapon block must be removed');
+assert(!runtime.includes('腳部重傷：無法移動。'),'foot injury hard movement block must be removed');
+assert(!cinematic.includes('手部重傷：無法攻擊。'),'cinematic hard injury block must be removed');
+assert(status.includes("if(kind==='weapon'&&normalize().handInjury)return n+1"),'hand injury must add weapon AP');
+assert(status.includes("if(kind==='move'&&normalize().footInjury)return n+1"),'foot injury must add move AP');
+assert(status.includes('if(painkillerActive())return n'),'painkiller must suppress functional AP penalty');
+assert(runtime.includes("actionCost?.('weapon',1)"),'runtime weapon commits must consume injury-adjusted AP');
+assert(runtime.includes("actionCost?.('move',1)"),'runtime movement commits must consume injury-adjusted AP');
+assert(terrain.includes("actionCost?.('move',1)"),'terrain movement must consume injury-adjusted AP');
+console.log('v5.8.0 重傷 AP 成本回歸：通過');

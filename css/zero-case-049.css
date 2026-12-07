@@ -1,0 +1,38 @@
+
+/* v5.3.47 — exploration page uses one clean bottom navigation owner. */
+.app>main .legacyUtilityCard{display:none!important;}
+.exploreBottomNav{
+  position:sticky!important;bottom:10px!important;z-index:40!important;
+  display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:6px!important;
+  margin:12px 0 0!important;padding:7px!important;
+  background:rgba(5,6,5,.94)!important;border:1px solid #4d4a42!important;
+  box-shadow:0 -8px 24px rgba(0,0,0,.58),inset 0 0 18px #000!important;
+  backdrop-filter:blur(6px);
+}
+.exploreBottomNav button{
+  min-height:54px!important;padding:7px 4px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  background:linear-gradient(180deg,#272822,#0e0f0d)!important;
+  border:1px solid #555248!important;border-radius:3px!important;
+  color:#d8d3c7!important;box-shadow:inset 0 0 12px #000!important;
+}
+.exploreBottomNav button:active{transform:translateY(1px)!important;border-color:#91866b!important}
+.bottomNavEn{font:9px/1 Arial,sans-serif!important;letter-spacing:1.5px!important;color:#777469!important;margin-bottom:4px!important}
+.exploreBottomNav b{font:15px/1 Georgia,"Noto Serif TC",serif!important;font-weight:600!important}
+#investigationPanel{
+  position:fixed!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;
+  display:none;flex-direction:column!important;width:min(620px,92vw)!important;max-height:min(78dvh,620px)!important;
+  overflow:auto!important;z-index:10050!important;margin:0!important;padding:15px!important;
+  background:linear-gradient(145deg,rgba(19,20,17,.985),rgba(5,6,5,.99))!important;
+  border:1px solid #696458!important;border-radius:3px!important;box-shadow:0 25px 90px #000!important;
+}
+#investigationPanel::before{content:"";position:fixed;inset:-100vh;z-index:-1;background:rgba(0,0,0,.76)!important}
+#investigationPanel .investigationOptions{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+#investigationPanel .investigationRoomName{margin-left:6px;color:#bca56e;font-size:13px;font-weight:600}
+#investigationPanel .investigationHint{margin:10px 0 12px;padding:9px 10px;border-left:2px solid #5e5748;background:rgba(255,255,255,.025);color:#aaa79d;font-size:12px;line-height:1.55}
+#investigationPanel .investBtn{min-height:50px!important;padding:11px!important;font-size:14px!important}
+.exploreModal{display:none;position:fixed;inset:0;z-index:10040;background:rgba(0,0,0,.76);align-items:center;justify-content:center;padding:14px;box-sizing:border-box}
+.exploreModalPanel{width:min(650px,94vw);max-height:82dvh;overflow:auto;background:linear-gradient(145deg,rgba(20,20,17,.98),rgba(5,6,5,.99));border:1px solid #696458;border-radius:3px;padding:15px;box-shadow:0 25px 90px #000}
+.talentSummary{padding:12px;border:1px solid #4c4a43;background:rgba(255,255,255,.025);line-height:1.7;color:#bdb8aa;margin-bottom:10px}
+.talentList{display:grid;gap:7px}.talentRow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:10px 11px;border:1px solid #3e3c36;background:linear-gradient(#171814,#0b0c0a)}.talentRow b{font-family:Georgia,"Noto Serif TC",serif;font-size:15px}.talentRow small{display:block;color:#85827a;font-size:11px;margin-top:3px;line-height:1.45}.talentTag{font-size:11px;color:#bca56e;white-space:nowrap}
+@media(max-width:430px){.exploreBottomNav{gap:5px;padding:6px}.exploreBottomNav button{min-height:50px}.exploreBottomNav b{font-size:14px}#investigationPanel .investigationOptions{grid-template-columns:1fr!important}}

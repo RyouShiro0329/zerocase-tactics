@@ -1,0 +1,112 @@
+{
+  "測試結果": [
+    {
+      "項目": "手重傷首次及第二次開槍皆扣2點",
+      "結果": "失敗",
+      "原因": "首次應由4扣到2"
+    },
+    {
+      "項目": "手重傷僅剩1點時拒絕開槍",
+      "結果": "失敗",
+      "原因": "不得先攻擊再扣點失敗"
+    },
+    {
+      "項目": "普通gun成本保持1點／{}",
+      "結果": "通過"
+    },
+    {
+      "項目": "普通gun成本保持1點／{\"hand\":true,\"pain\":2}",
+      "結果": "通過"
+    },
+    {
+      "項目": "普通gun成本保持1點／{\"foot\":true}",
+      "結果": "通過"
+    },
+    {
+      "項目": "手重傷gun擊殺最後敵人仍扣2點",
+      "結果": "失敗",
+      "原因": "3 == 2"
+    },
+    {
+      "項目": "手重傷首次及第二次近戰皆扣2點",
+      "結果": "失敗",
+      "原因": "首次應由4扣到2"
+    },
+    {
+      "項目": "手重傷僅剩1點時拒絕近戰",
+      "結果": "失敗",
+      "原因": "不得先攻擊再扣點失敗"
+    },
+    {
+      "項目": "普通melee成本保持1點／{}",
+      "結果": "通過"
+    },
+    {
+      "項目": "普通melee成本保持1點／{\"hand\":true,\"pain\":2}",
+      "結果": "通過"
+    },
+    {
+      "項目": "普通melee成本保持1點／{\"foot\":true}",
+      "結果": "通過"
+    },
+    {
+      "項目": "手重傷melee擊殺最後敵人仍扣2點",
+      "結果": "失敗",
+      "原因": "3 == 2"
+    },
+    {
+      "項目": "手重傷近戰纏鬥略過位移後只扣一次2點",
+      "結果": "失敗",
+      "原因": "1 == 2"
+    },
+    {
+      "項目": "腳重傷首次及第二次一般移動皆扣2點",
+      "結果": "通過"
+    },
+    {
+      "項目": "腳重傷僅剩1點拒絕移動且位置不變",
+      "結果": "通過"
+    },
+    {
+      "項目": "一般移動保持1點／{}",
+      "結果": "通過"
+    },
+    {
+      "項目": "一般移動保持1點／{\"foot\":true,\"pain\":2}",
+      "結果": "通過"
+    },
+    {
+      "項目": "一般移動保持1點／{\"hand\":true}",
+      "結果": "通過"
+    },
+    {
+      "項目": "腳重傷障礙格不移動不扣點",
+      "結果": "通過"
+    },
+    {
+      "項目": "combatHp各種最大血量均不產生刻度",
+      "結果": "失敗",
+      "原因": "最大血量100仍輸出刻度"
+    },
+    {
+      "項目": "fallbackCombatHp各種最大血量均不產生刻度",
+      "結果": "失敗",
+      "原因": "最大血量100仍輸出刻度"
+    },
+    {
+      "項目": "備援普通近戰首次按手傷扣2點",
+      "結果": "失敗",
+      "原因": "備援近戰仍扣1點"
+    }
+  ],
+  "母檔": "ZeroCase_v5.9.5.zip",
+  "ZIP_SHA256": "ae84f3498541c8c40218046cd89fef51f6500621ae3aad7bf651ef2046f0fa26",
+  "全套回歸字串依賴失敗": {
+    "命令": "node scripts/test-v5.4.16-enemy-death-visual-commit.js",
+    "結果": "失敗",
+    "結束碼": 1,
+    "秒數": 0.06,
+    "輸出": "node:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: enemy mini HP bar must continue rendering from live HP\n    at Object.<anonymous> (/workspace/scratch/d0619395cd56/work_596/scripts/test-v5.4.16-enemy-death-visual-commit.js:12:1)\n    at Module._compile (node:internal/modules/cjs/loader:1872:14)\n    at Object..js (node:internal/modules/cjs/loader:2003:10)\n    at Module.load (node:internal/modules/cjs/loader:1594:32)\n    at Module._load (node:internal/modules/cjs/loader:1396:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.19.0\n"
+  },
+  "調查結論": "hp/max*100只在已授權移除的刻度函式存在，不能證明血條真值同步。改為實際執行原正式百分比函式驗證0／25／50／100與上下界，保留全部死亡及逐次刷新斷言。"
+}

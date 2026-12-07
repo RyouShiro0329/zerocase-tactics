@@ -1,0 +1,5 @@
+ZeroCase_v5.3.199
+Base checkpoint: ZeroCase_v5.3.198.zip
+Original uploaded base: ZeroCase_v5.3.198.zip
+Fix: runtime health accepts the canonical v5.3.197 item registry with 11 definitions after battery removal
+Standalone modules: 54

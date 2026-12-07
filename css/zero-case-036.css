@@ -1,0 +1,28 @@
+
+/* v27: extend the character-file frame downward instead of shrinking the contents. Keep the top roughly where it is and give the bottom controls room inside the frame. */
+@media (max-width:650px){
+  .zcCharacterConfirm .zcCharacterPanel{
+    height:92dvh!important;
+    max-height:92dvh!important;
+    top:-1dvh!important;
+    padding-bottom:14px!important;
+  }
+  .zcCharConfirmLayout{
+    height:100%!important;
+  }
+  .zcCharInfo{
+    padding-bottom:2px!important;
+  }
+  .zcConfirmActions{
+    margin-top:auto!important;
+    padding-bottom:2px!important;
+  }
+}
+@media (max-width:380px){
+  .zcCharacterConfirm .zcCharacterPanel{
+    height:90dvh!important;
+    max-height:90dvh!important;
+    top:0!important;
+    padding-bottom:12px!important;
+  }
+}

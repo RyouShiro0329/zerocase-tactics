@@ -1,0 +1,16 @@
+const fs=require('fs'),assert=require('assert');
+const terrain=fs.readFileSync('js/terrain/terrain-assets.js','utf8');
+const region=fs.readFileSync('js/exploration/region-system.js','utf8');
+assert(/hotel_3f:\{name:'旅館三樓',type:'building',player:(?:17|48),floor:3,mapRevision:(?:306|307|316)/.test(region),'三樓新版必須保留客房 authored map');
+for(const door of [79,83,87,139,143,147])assert(region.includes(String(door)),'缺少客房門格 '+door);
+for(const token of ["79:'301房'","83:'302房'","87:'303房'","139:'304房'","143:'305房'","147:'306房'"])assert(terrain.includes(token),'缺少房號 '+token);
+for(const name of ['床鋪','床頭櫃','衣櫃','行李','沙發','茶几','椅子','矮櫃','書桌'])assert(terrain.includes(name),'缺少物件標示 '+name);
+assert(terrain.includes('hotelObjectLabel'),'旅館物件必須具有右下角標示');
+assert(terrain.includes("right:3px;bottom:3px"),'物件標示必須固定在右下角');
+assert(region.includes('for(let c=2;c<=14;c++){walls.add((6-1)*15+c);walls.add((10-1)*15+c);}') ,'三樓必須使用上下客房／中央三格走廊配置');
+assert(region.includes('for(const c of [6,10]){for(let r=2;r<=5;r++)') ,'上方三間客房分隔必須保留至少 3×3 室內');
+assert(region.includes('for(let r=11;r<=14;r++)') ,'下方三間客房分隔必須保留至少 3×3 室內');
+assert(region.includes('Number(def.mapRevision||0)>Number(rec.map?.mapRevision||0)'),'舊存檔三樓地圖必須可局部遷移到新版，不得重置其他區域');
+assert(region.includes('\"slot\":134')||region.includes("slot:119"),'三樓必須保留下樓點');
+assert(region.includes('"slot":18')&&region.includes('散落行李'),'散落行李調查點不得改變');
+console.log('PASS v5.3.314 hotel 3F rooms and labels');

@@ -1,0 +1,10 @@
+'use strict';
+const fs=require('fs'),assert=require('assert');
+const safe=fs.readFileSync('js/safehouse/safehouse-controller.js','utf8'),health=fs.readFileSync('js/core/runtime-health.js','utf8');
+assert(safe.includes("const VERSION='5.3.324'"));
+assert(safe.includes('zcStorageDetailOverlay'));
+assert(!safe.includes('<div class=\"item-info\"><div class=\"item-name\">${shortName(id,def)}</div>${count}</div>'));
+assert(safe.includes('${count}</button><button type=\"button\" class=\"zcQuickTransfer'));
+assert(health.includes("ZERO_CASE_SAFEHOUSE?.version==='5.3.324'"));
+assert(health.includes("ZERO_CASE_SAFEHOUSE?.owner==='js/safehouse/safehouse-controller.js'"));
+console.log('PASS v5.3.324 safehouse icon-only grid + health owner');

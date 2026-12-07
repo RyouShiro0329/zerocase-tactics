@@ -1,0 +1,10 @@
+const fs=require('fs'),assert=require('assert');
+const region=fs.readFileSync('js/exploration/region-system.js','utf8');
+const safe=fs.readFileSync('js/safehouse/safehouse-controller.js','utf8');
+const storage=fs.readFileSync('js/safehouse/storage-state.js','utf8');
+const runtime=fs.readFileSync('js/core/game-runtime.js','utf8');
+assert(!region.includes('開始逃離'));assert(!region.includes('背後至少七隻'));assert(!region.includes('彈藥不足'));
+assert(safe.includes('可以收納任何物品。'));assert(!safe.includes('相當於兩個 20 格背包'));
+assert(safe.includes('zcSafehouseBagGrid'));assert(safe.includes('pointerdown'));assert(safe.includes('pointermove'));assert(safe.includes('pointerup'));
+assert(storage.includes("const VERSION='5.3.324'"));assert(storage.includes('inventoryIds'));assert(storage.includes('unequipIfNeeded'));assert(storage.includes('SLOT_COUNT=40'));
+console.log('v5.3.282 street/storage drag regression OK');

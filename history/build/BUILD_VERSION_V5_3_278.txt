@@ -1,0 +1,4 @@
+ZeroCase_v5.3.278
+Mother: ZeroCase_v5.3.277.zip
+Scope: safehouse 5x4 bag grid + slower drag auto-scroll + multi-slot hit-side exchange
+Save schema: 9

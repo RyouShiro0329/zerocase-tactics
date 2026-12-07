@@ -1,0 +1,17 @@
+{
+  "source_zip": "ZeroCase_v5.10.13.zip",
+  "source_size": 282389720,
+  "source_sha256": "8f7572df35cc05dd9ebbc54e898fbbb4deb0029098137dca4ffdd56b5e97f8d3",
+  "source_version": "5.10.13",
+  "source_build": 449,
+  "source_library_file_id": "libfile_cfda63df48a481918cd7c713174759ec",
+  "checkpoint_sha256": "a28d08c0b17a894686bbae352afee2ac308d656dd426663dc87c55b832ddaa17",
+  "checkpoint_role": "非正式復原差異，未取代正式母檔",
+  "source_sha_entries": 2276,
+  "source_baseline_command_pass": 248,
+  "authorized_baseline_failures": [
+    "初始化註冊器載入順序",
+    "首次觸控引用不存在音訊函式"
+  ],
+  "authorization": "使用者2026-10-22明確授權處置，繼續實作"
+}

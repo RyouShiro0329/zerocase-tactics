@@ -1,0 +1,16 @@
+通過：舊地圖入口無效且不動已保存的調查與領取紀錄
+通過：部分領取保持未完成，全部claims才完成；替代彈藥不再生成槍
+通過：滿背包不授獎、可重試；不同同格調查物件採獨立claims
+通過：門口有人不可關門、開關依原walls與單次音效結算
+通過：測試場往返保存火焰階段、污染環境及敵人HP，不動其他舊紀錄
+失敗：舊activeNode及無效目標不覆寫舊快照，切到測試場仍完整保留舊紀錄：AssertionError [ERR_ASSERTION]: '{"map":{"groundFires":[],"type":"test","environment":"normal","rows":40,"cols":40,"player":821,"escape":1600,"mapRevision":450,"walls":[],"cover":[],"connectors":[]},"enemies":[],"investigated":{"x":true},"investigationClaims":{"x":{"a":true}},"visited":true}' == '{"map":{"rows":20,"cols":20,"walls":[1]},"enemies":[{"key":"infected","hp":31}],"investigated":{"x":true},"investigationClaims":{"x":{"a":true}}}'
+    at /workspace/scratch/d2e4e0d40af6/work/scripts/test-v5.11.0-region-contracts.js:8:406
+    at test (/workspace/scratch/d2e4e0d40af6/work/scripts/test-v5.11.0-region-contracts.js:2:111)
+    at Object.<anonymous> (/workspace/scratch/d2e4e0d40af6/work/scripts/test-v5.11.0-region-contracts.js:8:1)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47

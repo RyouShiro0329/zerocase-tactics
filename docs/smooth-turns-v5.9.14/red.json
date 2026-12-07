@@ -1,0 +1,124 @@
+{
+  "修正前母檔": "ZeroCase_v5.9.13.zip",
+  "實際失敗": 18,
+  "保護既有行為": 5,
+  "結果": [
+    {
+      "項目": "正式敵回合沒有敵我提示與起始／逐敵空等",
+      "結果": "失敗",
+      "原因": "AssertionError [ERR_ASSERTION]: 2 == 0\n    at /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:34:280\n    at async test (/workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:8:34)\n    at async /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:34:2"
+    },
+    {
+      "項目": "兩輪完整敵人行動與真實流血、污染、藥效、冷卻各結算兩次",
+      "結果": "通過"
+    },
+    {
+      "項目": "未耗完整一輪不觸發敵人或狀態，歸零才自動接續",
+      "結果": "通過"
+    },
+    {
+      "項目": "敵人額外行動能力次數保持，沒有改成每隻僅動一次",
+      "結果": "通過"
+    },
+    {
+      "項目": "fallback亦移除切換提示且每輪只結算一次",
+      "結果": "失敗",
+      "原因": "AssertionError [ERR_ASSERTION]: 2 == 0\n    at /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:38:227\n    at async test (/workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:8:34)\n    at async /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:38:2"
+    },
+    {
+      "項目": "敵人行動可準備下一步，不提前補AP或修改HP",
+      "結果": "失敗",
+      "原因": "TypeError: api.canPlan is not a function\n    at /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:39:105\n    at async test (/workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:8:34)\n    at async /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:39:2"
+    },
+    {
+      "項目": "連點最多一個指令，後選取代前選且只執行一次",
+      "結果": "失敗",
+      "原因": "TypeError: api.planAction is not a function\n    at /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:40:167\n    at async test (/workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:8:34)\n    at async /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:40:2"
+    },
+    {
+      "項目": "準備攻擊與目標不扣彈，完成敵輪後走原槍械入口",
+      "結果": "失敗",
+      "原因": "TypeError: api.planAction is not a function\n    at /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:41:248\n    at async test (/workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:8:34)\n    at async /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:41:2"
+    },
+    {
+      "項目": "敵人索引漂移仍攻擊原目標，不改打其他敵人",
+      "結果": "失敗",
+      "原因": "TypeError: api.planAction is not a function\n    at /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:42:258\n    at async test (/workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:8:34)\n    at async /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:42:2"
+    },
+    {
+      "項目": "準備的目標死亡不改打其他敵人，也不消耗資源",
+      "結果": "失敗",
+      "原因": "TypeError: api.planAction is not a function\n    at /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:43:188\n    at async test (/workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:8:34)\n    at async /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:43:2"
+    },
+    {
+      "項目": "受擊失去瞄準後原強制瞄準門檻重新驗證",
+      "結果": "失敗",
+      "原因": "TypeError: api.planAction is not a function\n    at /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:44:247\n    at async test (/workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:8:34)\n    at async /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:44:2"
+    },
+    {
+      "項目": "彈藥不足與手傷AP不足由正式入口拒絕，不扣資源",
+      "結果": "失敗",
+      "原因": "TypeError: api.planAction is not a function\n    at /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:45:316\n    at async test (/workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:8:34)\n    at async /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:45:2"
+    },
+    {
+      "項目": "換圖、退出或死亡丟棄尚未執行指令",
+      "結果": "失敗",
+      "原因": "TypeError: api.planAction is not a function\n    at /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:46:169\n    at async test (/workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:8:34)\n    at async /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:46:2"
+    },
+    {
+      "項目": "取消準備不消耗AP並可重新選擇",
+      "結果": "失敗",
+      "原因": "TypeError: api.planAction is not a function\n    at /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:47:126\n    at async test (/workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:8:34)\n    at async /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:47:2"
+    },
+    {
+      "項目": "移動格指令保留到敵輪完成，再由原移動入口判斷",
+      "結果": "失敗",
+      "原因": "TypeError: api.planAction is not a function\n    at /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:48:140\n    at async test (/workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:8:34)\n    at async /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:48:2"
+    },
+    {
+      "項目": "敵輪完成後才執行指令，觀測到真實狀態、技能與震盪結算",
+      "結果": "失敗",
+      "原因": "TypeError: api.planAction is not a function\n    at /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:49:463\n    at test (/workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:8:40)\n    at /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:49:8"
+    },
+    {
+      "項目": "清場消耗完整一輪維持原結算，不產生敵輪或提示",
+      "結果": "通過"
+    },
+    {
+      "項目": "真實單一click路由在敵輪接受行動選擇，未立即執行",
+      "結果": "失敗",
+      "原因": "TypeError: api.plannedLabel is not a function\n    at /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:51:440\n    at async test (/workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:8:34)\n    at async /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:51:2"
+    },
+    {
+      "項目": "正式cinematic目標入口重新拒絕移出射程與射線阻擋",
+      "結果": "失敗",
+      "原因": "TypeError: api.planAction is not a function\n    at /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:52:258\n    at test (/workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:8:40)\n    at /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:52:8"
+    },
+    {
+      "項目": "正式移動入口重新拒絕被敵人佔據或腳傷AP不足",
+      "結果": "失敗",
+      "原因": "TypeError: api.planAction is not a function\n    at /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:53:392\n    at async test (/workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:8:34)\n    at async /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:53:2"
+    },
+    {
+      "項目": "重複enemyTurn不重建或清除目前暫存指令",
+      "結果": "失敗",
+      "原因": "TypeError: api.planAction is not a function\n    at /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:54:134\n    at async test (/workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:8:34)\n    at async /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:54:2"
+    },
+    {
+      "項目": "玩家攻擊忙碌或開場提示期間不能插入下一輪指令",
+      "結果": "失敗",
+      "原因": "TypeError: api.canPlan is not a function\n    at /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:55:122\n    at test (/workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:8:40)\n    at /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:55:8"
+    },
+    {
+      "項目": "提前結束與喘息耗完AP仍只推進完整一輪",
+      "結果": "通過"
+    }
+  ],
+  "審查修正前": [
+    {
+      "項目": "fallback等待非同步敵人動作完成後才結算狀態",
+      "結果": "失敗",
+      "原因": "AssertionError [ERR_ASSERTION]: true == false\n    at /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:57:341\n    at async test (/workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:8:34)\n    at async /workspace/scratch/531241b31cc3/work-v5.9.14/scripts/test-v5.9.14-smooth-turns.js:57:2"
+    }
+  ]
+}

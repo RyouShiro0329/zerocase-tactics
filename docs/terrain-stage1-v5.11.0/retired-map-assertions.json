@@ -1,0 +1,70 @@
+[
+  {
+    "command": "node scripts/test-v5.10.13-hotel-import.js",
+    "reason": "使用者明確刪除舊地圖及地圖圖片；此腳本原始位元組保留為歷史驗證，不宣稱本版通過。舊配置／圖像／樓梯斷言不再適用；通用調查、claims、防重領由test-v5.11.0-region-contracts.js覆蓋。"
+  },
+  {
+    "command": "node scripts/test-v5.10.12-hotel-geometry.js",
+    "reason": "使用者明確刪除舊地圖及地圖圖片；此腳本原始位元組保留為歷史驗證，不宣稱本版通過。舊配置／圖像／樓梯斷言不再適用；通用調查、claims、防重領由test-v5.11.0-region-contracts.js覆蓋。"
+  },
+  {
+    "command": "node scripts/test-v5.10.11-hotel-ps1.js",
+    "reason": "使用者明確刪除舊地圖及地圖圖片；此腳本原始位元組保留為歷史驗證，不宣稱本版通過。舊配置／圖像／樓梯斷言不再適用；通用調查、claims、防重領由test-v5.11.0-region-contracts.js覆蓋。"
+  },
+  {
+    "command": "node scripts/test-v5.8.1-hotel-painted.js",
+    "reason": "使用者明確刪除舊地圖及地圖圖片；此腳本原始位元組保留為歷史驗證，不宣稱本版通過。舊配置／圖像／樓梯斷言不再適用；通用調查、claims、防重領由test-v5.11.0-region-contracts.js覆蓋。"
+  },
+  {
+    "command": "node scripts/test-v5.8.2-hotel-labels-pickup-facing.js",
+    "reason": "使用者明確刪除舊地圖及地圖圖片；此腳本原始位元組保留為歷史驗證，不宣稱本版通過。舊配置／圖像／樓梯斷言不再適用；通用調查、claims、防重領由test-v5.11.0-region-contracts.js覆蓋。"
+  },
+  {
+    "command": "node scripts/test-v5.3.304-hotel-3f-procedural-terrain.js",
+    "reason": "使用者明確刪除舊地圖及地圖圖片；此腳本原始位元組保留為歷史驗證，不宣稱本版通過。舊配置／圖像／樓梯斷言不再適用；通用調查、claims、防重領由test-v5.11.0-region-contracts.js覆蓋。"
+  },
+  {
+    "command": "node scripts/test-v5.3.305-hotel-3f-rooms-labels.js",
+    "reason": "使用者明確刪除舊地圖及地圖圖片；此腳本原始位元組保留為歷史驗證，不宣稱本版通過。舊配置／圖像／樓梯斷言不再適用；通用調查、claims、防重領由test-v5.11.0-region-contracts.js覆蓋。"
+  },
+  {
+    "command": "node scripts/test-v5.3.306-hotel-3f-doors-investigation.js",
+    "reason": "使用者明確刪除舊地圖及地圖圖片；此腳本原始位元組保留為歷史驗證，不宣稱本版通過。舊配置／圖像／樓梯斷言不再適用；通用調查、claims、防重領由test-v5.11.0-region-contracts.js覆蓋。"
+  },
+  {
+    "command": "node scripts/test-v5.3.307-hotel-3f-door-clearance.js",
+    "reason": "使用者明確刪除舊地圖及地圖圖片；此腳本原始位元組保留為歷史驗證，不宣稱本版通過。舊配置／圖像／樓梯斷言不再適用；通用調查、claims、防重領由test-v5.11.0-region-contracts.js覆蓋。"
+  },
+  {
+    "command": "node scripts/test-v5.3.309-hotel-3f-door-leaf-only.js",
+    "reason": "使用者明確刪除舊地圖及地圖圖片；此腳本原始位元組保留為歷史驗證，不宣稱本版通過。舊配置／圖像／樓梯斷言不再適用；通用調查、claims、防重領由test-v5.11.0-region-contracts.js覆蓋。"
+  },
+  {
+    "command": "node scripts/test-v5.3.310-hotel-3f-door-assets-investigation-label.js",
+    "reason": "使用者明確刪除舊地圖及地圖圖片；此腳本原始位元組保留為歷史驗證，不宣稱本版通過。舊配置／圖像／樓梯斷言不再適用；通用調查、claims、防重領由test-v5.11.0-region-contracts.js覆蓋。"
+  },
+  {
+    "command": "node scripts/test-v5.3.311-hotel-3f-user-door-assets.js",
+    "reason": "使用者明確刪除舊地圖及地圖圖片；此腳本原始位元組保留為歷史驗證，不宣稱本版通過。舊配置／圖像／樓梯斷言不再適用；通用調查、claims、防重領由test-v5.11.0-region-contracts.js覆蓋。"
+  },
+  {
+    "command": "node scripts/test-v5.3.313-hotel-3f-door-contain.js",
+    "reason": "使用者明確刪除舊地圖及地圖圖片；此腳本原始位元組保留為歷史驗證，不宣稱本版通過。舊配置／圖像／樓梯斷言不再適用；通用調查、claims、防重領由test-v5.11.0-region-contracts.js覆蓋。"
+  },
+  {
+    "command": "node scripts/test-v5.3.314-hotel-3f-door-contain-priority.js",
+    "reason": "使用者明確刪除舊地圖及地圖圖片；此腳本原始位元組保留為歷史驗證，不宣稱本版通過。舊配置／圖像／樓梯斷言不再適用；通用調查、claims、防重領由test-v5.11.0-region-contracts.js覆蓋。"
+  },
+  {
+    "command": "node scripts/test-v5.3.315-hotel-visual-fit.js",
+    "reason": "使用者明確刪除舊地圖及地圖圖片；此腳本原始位元組保留為歷史驗證，不宣稱本版通過。舊配置／圖像／樓梯斷言不再適用；通用調查、claims、防重領由test-v5.11.0-region-contracts.js覆蓋。"
+  },
+  {
+    "command": "node scripts/test-v5.3.316-hotel-3f-authored-map.js",
+    "reason": "使用者明確刪除舊地圖及地圖圖片；此腳本原始位元組保留為歷史驗證，不宣稱本版通過。舊配置／圖像／樓梯斷言不再適用；通用調查、claims、防重領由test-v5.11.0-region-contracts.js覆蓋。"
+  },
+  {
+    "command": "node scripts/test-v5.3.318-hotel-furniture-label-layer.js",
+    "reason": "使用者明確刪除舊地圖及地圖圖片；此腳本原始位元組保留為歷史驗證，不宣稱本版通過。舊配置／圖像／樓梯斷言不再適用；通用調查、claims、防重領由test-v5.11.0-region-contracts.js覆蓋。"
+  }
+]

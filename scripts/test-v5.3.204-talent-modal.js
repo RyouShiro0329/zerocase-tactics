@@ -1,0 +1,11 @@
+const zcExternal=require('./test-utils/external-source');
+'use strict';
+const fs=require('fs'),assert=require('assert');
+const html=zcExternal.readFile('index.html','utf8');
+assert(html.includes('id="talentModal"'),'talent modal DOM missing');
+assert(html.includes('.exploreModal{display:none;position:fixed;inset:0;z-index:10040'),'talent modal fixed overlay CSS missing');
+assert(!html.includes('#investigationPanel \n.exploreModal{'),'talent modal CSS must not be scoped under investigationPanel');
+const controller=zcExternal.readFile('js/exploration/exploration-controller.js','utf8');
+assert(controller.includes("m.style.display='flex'"),'openTalents must show talent modal');
+assert(controller.includes("m.setAttribute('aria-hidden','false')"),'openTalents must expose talent modal');
+console.log('v5.3.204 talent modal regression: PASS');

@@ -1,0 +1,21 @@
+#!/usr/bin/env node
+'use strict';
+const fs=require('fs'),assert=require('assert'),vm=require('vm');
+const weapon=fs.readFileSync('js/weapons/weapon-registry.js','utf8'),items=fs.readFileSync('js/items/item-registry.js','utf8'),runtime=fs.readFileSync('js/core/game-runtime.js','utf8'),camera=fs.readFileSync('js/combat/cinematic-camera.js','utf8'),fx=fs.readFileSync('js/weapons/model70-effects.js','utf8'),standalone=JSON.parse(fs.readFileSync('build/standalone-modules.json','utf8'));
+assert(weapon.includes("playerDamage:{min:150,max:250}"),'Model 70 damage must be 150-250');
+assert(weapon.includes("range:7,playerRange:8,noise:17,fireMode:'single',requiresAim:true,aimCost:1,armorPiercing:true"),'Model 70 range/aim/AP/armor-piercing contract mismatch');
+assert(weapon.includes("capacity:5,reloadMode:'single',reloadAmount:1"),'Model 70 must use a five-round internal magazine with single-round loading');
+assert(weapon.includes("1:.40,2:.50,3:.60,4:.70,5:.80,6:.85,7:.90,8:.85"),'Model 70 hit curve mismatch');
+assert(items.includes("win_model70:{id:'win_model70'")&&items.includes("footprint:{width:2,height:1},weaponId:'win_model70'"),'Model 70 inventory footprint must be horizontal 2x1');
+assert(items.includes("ammo308:{id:'ammo308'")&&items.includes("ammoVisualKey:'ammo_308_win'"),'.308 Winchester inventory projection missing');
+assert(runtime.includes('瞄準（消耗行動值 1）'),'aim text must use plain action-value wording');
+assert(!runtime.includes('瞄準（1 AP）'),'old AP shorthand must be retired from combat aim button');
+assert(runtime.includes("applyPlayerDamageToEnemy(e,rawDamage,kind,options={})")&&runtime.includes('!options.armorPiercing'),'damage owner must support explicit armor piercing without consuming armor');
+assert(runtime.includes("applyPlayerDamageToEnemy(e,raw,'gun',{armorPiercing:true})"),'Model 70 fallback attack must request armor piercing');
+assert(camera.includes("applyPlayerDamageToEnemy(e,raw,'gun',{armorPiercing:true})"),'Model 70 cinematic attack must request armor piercing');
+assert(!weapon.match(/win_model70:[\s\S]{0,700}penetrationTargets/),'Model 70 must not have penetration targets');
+assert(fx.includes('tracerTail:true')&&fx.includes("'projectile'")&&fx.includes('shot-atlas-v5.9.13.png')&&fx.includes('context.drawImage'),'Model 70 PNG sniper projectile animation missing');
+assert(camera.includes("playLocalSfx?.('oldHunterBolt',.9,()=>window.playLocalSfx?.('model70Casing',.85))")&&runtime.includes("playLocalSfx?.('oldHunterBolt',.9,()=>window.playLocalSfx?.('model70Casing',.85))"),'automatic bolt-action presentation missing');
+assert(standalone.modules.includes('js/weapons/model70-effects.js'),'Model 70 effects module missing from standalone manifest');
+assert.strictEqual(standalone.modules.length,85,'standalone module count must be 82');
+console.log('PASS v5.3.359 Model 70 player stats, armor piercing, aim text, horizontal footprint, tracer/bolt VFX and standalone wiring');

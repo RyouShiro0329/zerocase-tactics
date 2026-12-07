@@ -1,0 +1,8 @@
+
+/* v2.8 — 明確分區：九宮格／事件／角色資訊／操作，不互相覆蓋 */
+#combat .combatSection{display:block!important;position:relative!important;flex:0 0 auto!important}
+#combat .combatGridSection{visibility:visible!important;opacity:1!important;min-height:0!important}
+#combat #grid{display:grid!important;visibility:visible!important;opacity:1!important}
+#combat .combatLogSection,#combat .combatStatusSection{min-height:0!important}
+#combat .combatUnit{z-index:2!important}
+#combat .enemyUnit{cursor:pointer!important}

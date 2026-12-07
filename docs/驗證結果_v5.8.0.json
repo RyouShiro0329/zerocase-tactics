@@ -1,0 +1,2373 @@
+{
+  "正式版本": "5.8.0",
+  "Build": 407,
+  "完整SHA": "通過",
+  "SHA檔案數": 1564,
+  "必要回歸": [
+    {
+      "命令": "node scripts/test-v5.8.0-http-assets.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.8.0-external-assets.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.7.11-near-future-world-timeline.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.7.10-handoff-baseline-guard.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.7.9-world-canon.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.7.8-injury-status-assets.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.7.7-bleeding-concussion-stack-ui.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.7.6-injury-body-equipment.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.7.5-oldhunter-magazine-privacy-true-damage.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.7.4-aim-laser-board-clip.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.7.3-aim-ui-fog-privacy.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.7.2-aim-crosshair-laser.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.7.1-combat-target-feedback.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.7.0-enemy-perception.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.6.2-variable-board-explicit-tracks.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.6.1-variable-board-render-size.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.6.0-variable-board-random-test.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.5.0-noise-alarm-camera.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.4.18-combat-float-700ms.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.4.17-enemy-death-sequence-commit.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.4.16-enemy-death-visual-commit.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.4.15-combat-float-rhythm.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.4.14-combat-phase-animation-lock.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.4.13-player-float-head-anchor.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.4.12-combat-float-overlay.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.4.11-combat-float-anchors.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.4.10-release-chain-guard.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.4.10-hp-feedback.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.4.9-heal-feedback-runtime-fix.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.4.8-heal-feedback-survivor-name.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.4.7-first-aid-dressing.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.4.6-tangle-overlay-lock.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.4.5-tangle-board-move.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.4.4-maggie-combo.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.4.3-root-archive.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.4.2-medical-use-sfx.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.371-runtime-health-save-schema.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.370-medical-resource-inventory.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.369-investigation-pickup-no-flash.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.368-material-visuals.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.367-quick-test-all-firearms.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.366-mp5-animation.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.365-equipment-maggie-visuals.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.364-injury-action-guards.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.363-model70-casing.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.362-aim-vision-hit.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.361-media-asset-integrity.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.360-vfx-visual-sanity.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.357-model70-quick-test.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.356-model70-player.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.355-investigation-ui-maggie-test-loadout.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.354-investigation-loot-pickup.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.352-backup-retirement.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.351-model500-revolver-text.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.350-model500-maggie-portrait.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.349-model500-fx-inventory-click.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.348-model500.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.346-equipment-switch-sfx.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.347-equipment-switch-second-segment.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.345-firearm-projectile-speed-contract.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.344-fal-350ms-762-casing.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.344-fal-natural-shot-cadence.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/check-version-consistency.js --release --target-zip=ZeroCase_v5.8.0.zip",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/check-runtime-owners.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/build-standalone.js --check",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.190-regressions.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.191-state-contract.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.192-combat-owner.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.193-save-system.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.194-weapon-registry.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.195-enemy-registry.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.196-item-registry.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.197-action-stamina.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.198-visibility.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.199-runtime-health-item-registry.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.200-combat-loot-inventory.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.201-inventory-weapons.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.202-inventory-exploration.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.203-skill-tree.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.204-talent-modal.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.205-combat-ranges.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.206-infected-replacement.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.207-predator.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.208-breacher.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.209-breacher-armor.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.210-devourer.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.211-devourer-armor.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.212-devourer-tank.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.213-harvester.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.214-incubator.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.215-incubator-asset-text.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.216-human-tactics.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.217-human-survival.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.218-human-coordination.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.219-human-crossfire.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.220-human-squad-plan.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.221-version-consistency.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.222-armed-raiders.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.223-oldhunter-audio-names.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.224-encounter-confirm.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.225-status-treatment-escape.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.226-model10-audio-target-text.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.227-encounter-lore.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.228-encounter-lore-cleanup.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.229-persistent-regions.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.230-interaction-connectors.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.231-hotel-exploration.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.232-world-exploration.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.233-world-map-asset.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.234-world-map-android.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.237-release-layout.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.238-world-map-3x3.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.240-exploration-lifecycle-recovery.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.242-exploration-viewport.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.252-zerocase-branding.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.253-interaction-split-connectors.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.254-investigate-dispatch-overlay.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.255-investigation-audio.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.256-investigation-connector-audio.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.257-region-floor-stairs-audio.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.258-camera-connector-label.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.259-player-centered-viewport.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.260-player-centered-zero-based-camera.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.261-region-opening-escape-camera.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.262-floor-opening-camera-speed.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.263-fog-hidden-discovery.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.264-world-design-docs.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.265-world-state-runtime.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.266-crafting-safehouse-contract.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.267-crafting-safehouse-data.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.268-safehouse-discovery-scene.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.269-safehouse-storage.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.270-material-sources.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.271-district-exploration.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.272-hotel-exit-move-ui.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.273-safehouse-street-escape.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.274-street-storage-drag.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.275-escape-memo-cues-safehouse-bag.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.276-interaction-memo-drag-safehouse-icons.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.277-safehouse-layout-mapdesk.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.278-inventory-grid-drag.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.279-inventory-right-cell-drop.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.280-version-handoff-scopes.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.281-city-map-registry.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.281-city-map-asset-sync.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.282-safehouse-storage-ui.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.283-safehouse-storage-visuals.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.284-quick-test.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.285-safehouse-item-modal.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.286-safehouse-icon-grid-health.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.287-safehouse-quick-transfer-bars.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.288-champion-knuckles-asset.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.289-champion-knuckles-standalone.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.290-remington-870-asset.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.291-firearm-visual-assets.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.292-beretta-visual-owner.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.293-ammo-visual-assets.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.294-ammo-visual-owner.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.295-save-ribbon-asset.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.296-medical-items.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.297-champion-knuckles-counter.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.298-champion-knuckles-damage-cadence.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.300-world-entry-gate.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.301-world-links.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.302-world-events.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.303-world-event-guard.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.304-hotel-3f-procedural-terrain.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.305-hotel-3f-rooms-labels.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.306-hotel-3f-doors-investigation.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.307-hotel-3f-door-clearance.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.309-hotel-3f-door-leaf-only.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.310-hotel-3f-door-assets-investigation-label.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.311-hotel-3f-user-door-assets.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.313-hotel-3f-door-contain.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.314-hotel-3f-door-contain-priority.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.315-hotel-visual-fit.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.316-hotel-3f-authored-map.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.317-spatial-investigation-inventory.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.318-hotel-furniture-label-layer.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.319-save-slots.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.320-save-export-import.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.321-ui-cleanup-settings-save.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.322-safehouse-key-equipment.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.323-ammo-crafting-tier.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.324-police-weapon-shop-reloading-press.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.325-mp5.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.326-mp5-maggie-loadout.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.327-mp5-audio.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.328-door-mp5-unification.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.329-mp5-hit-accounting.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.330-mp5-projectile-vfx.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.331-mp5-short-projectile.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.332-mp5-burst-followthrough.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.333-mp5-five-projectile-damage.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.334-mp5-mobile-projectile-clarity.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.335-mp5-dedicated-vfx-assets.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.336-mp5-standalone-vfx-embed.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.337-fal-complete-values.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.338-fal-cinematic-audio.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.339-firearm-player-descriptions.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.340-fal-dedicated-vfx.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.341-fal-vfx-runtime-audio.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.342-fal-casing-cadence.js",
+      "結果": "通過"
+    }
+  ],
+  "JS語法": [
+    {
+      "檔案": "js/ai/enemy-ai.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/audio/beretta-reload-sfx.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/audio/beretta-shot-sfx.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/audio/bgm-registry.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/audio/combat-audio-controls.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/audio/combat-audio-init.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/audio/death-and-stairs-sfx.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/audio/door-sfx.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/audio/equipment-switch-sfx.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/audio/fal-sfx.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/audio/local-sfx-registry.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/audio/melee-sfx.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/audio/model10-sfx.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/audio/mp5-sfx.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/audio/shotgun-sfx.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/audio/ui-click-sfx.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/battlefield/terrain-system.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/camera/camera-controller.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/characters/character-detail.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/characters/character-intro.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/characters/character-selection-input.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/characters/maggie-intro-text.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/characters/maggie-skill-prototype.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/characters/skill-registry.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/characters/skill-system.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/combat/cinematic-camera.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/combat/combat-controller.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/combat/combat-map-pan.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/combat/combat-scroll-init.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/combat/combat-ui-cleanup.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/combat/noise-system.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/combat/player-action-system.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/combat/visibility-system.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/core/game-runtime.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/core/init-registry.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/core/modular-core-v4.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/core/module-manifest.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/core/module-registry.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/core/runtime-health.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/crafting/crafting-system.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/crafting/material-registry.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/crafting/material-source-registry.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/crafting/recipe-registry.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/dev/quick-test.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/enemies/enemy-registry.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/equipment/shotgun-equipment-patch.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/exploration/exploration-controller.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/exploration/exploration-input.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/exploration/region-system.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/inventory/inventory-grid.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/inventory/item-assets-v1-legacy.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/inventory/item-assets-v2.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/inventory/unified-item-visuals.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/inventory/v3_41_inventory_real_icons.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/items/item-registry.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/safehouse/memo-state.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/safehouse/safehouse-controller.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/safehouse/safehouse-state.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/safehouse/safehouse-upgrade-registry.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/safehouse/storage-state.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/save/save-slots-ui.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/save/save-system.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/status/status-system-v1.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/terrain/sterilization-assets.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/terrain/sterilization-base.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/terrain/terrain-assets.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/ui/combat-ui.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/ui/exploration-viewport-controller.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/ui/modal-portal.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/ui/scoped-ui-controller.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/units/enemy-data.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/weapons/ammo-visual-assets.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/weapons/model500-effects.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/weapons/model500-trajectory.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/weapons/model70-effects.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/weapons/remington-870-assets.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/weapons/remington-870-data.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/weapons/remington-870-renderer.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/weapons/remington-870-sfx-bridge.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/weapons/weapon-registry.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/weapons/weapon-visual-assets.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/world/world-links.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "js/world/world-state.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/build-standalone.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/check-runtime-owners.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/check-version-consistency.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-utils/external-source.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.190-regressions.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.191-state-contract.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.192-combat-owner.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.193-save-system.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.194-weapon-registry.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.195-enemy-registry.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.196-item-registry.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.197-action-stamina.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.198-visibility.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.199-runtime-health-item-registry.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.200-combat-loot-inventory.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.201-inventory-weapons.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.202-inventory-exploration.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.203-skill-tree.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.204-talent-modal.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.205-combat-ranges.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.206-infected-replacement.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.207-predator.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.208-breacher.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.209-breacher-armor.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.210-devourer.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.211-devourer-armor.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.212-devourer-tank.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.213-harvester.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.214-incubator.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.215-incubator-asset-text.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.216-human-tactics.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.217-human-survival.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.218-human-coordination.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.219-human-crossfire.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.220-human-squad-plan.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.221-version-consistency.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.222-armed-raiders.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.223-oldhunter-audio-names.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.224-encounter-confirm.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.225-status-treatment-escape.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.226-model10-audio-target-text.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.227-encounter-lore.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.228-encounter-lore-cleanup.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.229-persistent-regions.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.230-interaction-connectors.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.231-hotel-exploration.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.232-world-exploration.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.233-world-map-asset.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.234-world-map-android.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.237-release-layout.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.238-world-map-3x3.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.240-exploration-lifecycle-recovery.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.242-exploration-viewport.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.252-zerocase-branding.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.253-interaction-split-connectors.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.254-investigate-dispatch-overlay.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.255-investigation-audio.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.256-investigation-connector-audio.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.257-region-floor-stairs-audio.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.258-camera-connector-label.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.259-player-centered-viewport.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.260-player-centered-zero-based-camera.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.261-region-opening-escape-camera.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.262-floor-opening-camera-speed.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.263-fog-hidden-discovery.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.264-world-design-docs.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.265-world-state-runtime.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.266-crafting-safehouse-contract.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.267-crafting-safehouse-data.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.268-safehouse-discovery-scene.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.269-safehouse-storage.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.270-material-sources.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.271-district-exploration.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.272-hotel-exit-move-ui.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.273-safehouse-street-escape.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.274-street-storage-drag.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.275-escape-memo-cues-safehouse-bag.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.276-interaction-memo-drag-safehouse-icons.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.277-safehouse-layout-mapdesk.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.278-inventory-grid-drag.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.279-inventory-right-cell-drop.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.280-version-handoff-scopes.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.281-city-map-asset-sync.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.281-city-map-registry.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.282-safehouse-storage-ui.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.283-safehouse-storage-visuals.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.284-quick-test.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.285-safehouse-item-modal.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.286-safehouse-icon-grid-health.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.287-safehouse-quick-transfer-bars.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.288-champion-knuckles-asset.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.289-champion-knuckles-standalone.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.290-remington-870-asset.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.291-firearm-visual-assets.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.292-beretta-visual-owner.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.293-ammo-visual-assets.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.294-ammo-visual-owner.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.295-save-ribbon-asset.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.296-medical-items.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.297-champion-knuckles-counter.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.298-champion-knuckles-damage-cadence.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.300-world-entry-gate.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.301-world-links.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.302-world-events.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.303-world-event-guard.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.304-hotel-3f-procedural-terrain.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.305-hotel-3f-rooms-labels.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.306-hotel-3f-doors-investigation.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.307-hotel-3f-door-clearance.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.308-hotel-3f-open-door-visual.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.309-hotel-3f-door-leaf-only.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.310-hotel-3f-door-assets-investigation-label.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.311-hotel-3f-user-door-assets.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.312-hotel-3f-door-fit.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.313-hotel-3f-door-contain.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.314-hotel-3f-door-contain-priority.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.315-hotel-visual-fit.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.316-hotel-3f-authored-map.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.317-spatial-investigation-inventory.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.318-hotel-furniture-label-layer.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.319-save-slots.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.320-save-export-import.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.321-ui-cleanup-settings-save.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.322-safehouse-key-equipment.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.323-ammo-crafting-tier.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.324-police-weapon-shop-reloading-press.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.325-mp5.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.326-mp5-maggie-loadout.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.327-mp5-audio.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.328-door-mp5-unification.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.329-mp5-hit-accounting.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.330-mp5-projectile-vfx.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.331-mp5-short-projectile.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.332-mp5-burst-followthrough.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.333-mp5-five-projectile-damage.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.334-mp5-mobile-projectile-clarity.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.335-mp5-dedicated-vfx-assets.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.336-mp5-standalone-vfx-embed.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.337-fal-complete-values.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.338-fal-cinematic-audio.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.339-firearm-player-descriptions.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.340-fal-dedicated-vfx.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.341-fal-vfx-runtime-audio.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.342-fal-casing-cadence.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.344-fal-350ms-762-casing.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.344-fal-natural-shot-cadence.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.345-firearm-projectile-speed-contract.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.346-equipment-switch-sfx.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.347-equipment-switch-second-segment.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.348-model500.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.349-model500-fx-inventory-click.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.350-model500-maggie-portrait.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.351-model500-revolver-text.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.352-backup-retirement.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.353-inventory-pickup-sfx-guard.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.354-investigation-loot-pickup.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.355-investigation-ui-maggie-test-loadout.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.356-model70-player.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.357-model70-quick-test.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.358-model70-ui-damage.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.359-melee-vfx-png-integrity.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.360-vfx-visual-sanity.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.361-media-asset-integrity.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.362-aim-vision-hit.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.363-model70-casing.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.364-injury-action-guards.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.365-equipment-maggie-visuals.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.366-mp5-animation.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.367-quick-test-all-firearms.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.368-material-visuals.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.369-investigation-pickup-no-flash.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.370-medical-resource-inventory.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.3.371-runtime-health-save-schema.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.4.0-release-identity.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.4.1-release-identity.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.4.10-hp-feedback.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.4.10-release-chain-guard.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.4.11-combat-float-anchors.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.4.12-combat-float-overlay.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.4.13-player-float-head-anchor.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.4.14-combat-phase-animation-lock.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.4.15-combat-float-rhythm.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.4.16-enemy-death-visual-commit.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.4.17-enemy-death-sequence-commit.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.4.18-combat-float-700ms.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.4.2-medical-use-sfx.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.4.3-root-archive.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.4.4-maggie-combo.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.4.5-tangle-board-move.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.4.6-tangle-overlay-lock.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.4.7-first-aid-dressing.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.4.8-heal-feedback-survivor-name.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.4.9-heal-feedback-runtime-fix.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.5.0-noise-alarm-camera.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.6.0-variable-board-random-test.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.6.1-variable-board-render-size.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.6.2-variable-board-explicit-tracks.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.7.0-enemy-perception.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.7.1-combat-target-feedback.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.7.10-handoff-baseline-guard.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.7.11-near-future-world-timeline.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.7.2-aim-crosshair-laser.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.7.3-aim-ui-fog-privacy.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.7.4-aim-laser-board-clip.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.7.5-oldhunter-magazine-privacy-true-damage.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.7.6-injury-body-equipment.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.7.7-bleeding-concussion-stack-ui.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.7.8-injury-status-assets.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.7.9-world-canon.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.8.0-external-assets.js",
+      "結果": "通過"
+    },
+    {
+      "檔案": "scripts/test-v5.8.0-http-assets.js",
+      "結果": "通過"
+    }
+  ],
+  "額外回歸": [
+    {
+      "命令": "node scripts/test-v5.3.312-hotel-3f-door-fit.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.353-inventory-pickup-sfx-guard.js",
+      "結果": "通過"
+    },
+    {
+      "命令": "node scripts/test-v5.3.359-melee-vfx-png-integrity.js",
+      "結果": "通過"
+    }
+  ],
+  "Android／Termux實機": "未測試",
+  "瀏覽器實際畫面": "未測試：缺少可用瀏覽器執行檔",
+  "HTTP資產": {
+    "結果": "通過",
+    "根目錄與子路徑請求": 672,
+    "圖片完整解碼": 148,
+    "音訊metadata": 34,
+    "實際音訊播放": "未測試"
+  },
+  "來源等價": {
+    "原有素材": 95,
+    "素材異動": 0,
+    "JS非授權差異": 0,
+    "CSS非授權差異": 0,
+    "正規化HTML": "完全相同",
+    "審查": "未發現重大程式碼問題"
+  },
+  "報告階段": "封裝前已執行驗證；最終 ZIP 及保存後重取驗證另於交付回報，避免自引用 SHA。",
+  "差異稽核": {
+    "檔案總數": 1566,
+    "JS總數": 294,
+    "正式載入模組": 82,
+    "既有檔案修改": 121,
+    "原樣歸檔": 4,
+    "新增路徑": 202,
+    "實質刪除": 0,
+    "白名單外差異": 0,
+    "修改清單": [
+      "index.html",
+      "CURRENT_HANDOFF.md",
+      "ARCHITECTURE.md",
+      "DEVELOPMENT_RULES.md",
+      "RELEASE_IDENTITY.json",
+      "scripts/test-v5.3.232-world-exploration.js",
+      "scripts/test-v5.7.8-injury-status-assets.js",
+      "scripts/test-v5.3.350-model500-maggie-portrait.js",
+      "scripts/test-v5.3.242-exploration-viewport.js",
+      "scripts/test-v5.3.291-firearm-visual-assets.js",
+      "scripts/test-v5.3.227-encounter-lore.js",
+      "scripts/test-v5.3.195-enemy-registry.js",
+      "scripts/test-v5.3.338-fal-cinematic-audio.js",
+      "scripts/test-v5.3.355-investigation-ui-maggie-test-loadout.js",
+      "scripts/test-v5.3.341-fal-vfx-runtime-audio.js",
+      "scripts/test-v5.3.240-exploration-lifecycle-recovery.js",
+      "scripts/test-v5.4.9-heal-feedback-runtime-fix.js",
+      "scripts/test-v5.3.266-crafting-safehouse-contract.js",
+      "scripts/test-v5.3.336-mp5-standalone-vfx-embed.js",
+      "scripts/test-v5.3.218-human-coordination.js",
+      "scripts/test-v5.3.211-devourer-armor.js",
+      "scripts/test-v5.3.190-regressions.js",
+      "scripts/test-v5.3.323-ammo-crafting-tier.js",
+      "scripts/test-v5.3.346-equipment-switch-sfx.js",
+      "scripts/test-v5.3.320-save-export-import.js",
+      "scripts/test-v5.3.319-save-slots.js",
+      "scripts/test-v5.3.363-model70-casing.js",
+      "scripts/test-v5.3.199-runtime-health-item-registry.js",
+      "scripts/test-v5.3.325-mp5.js",
+      "scripts/test-v5.3.321-ui-cleanup-settings-save.js",
+      "scripts/test-v5.7.10-handoff-baseline-guard.js",
+      "scripts/test-v5.3.281-city-map-asset-sync.js",
+      "scripts/test-v5.3.365-equipment-maggie-visuals.js",
+      "scripts/test-v5.3.210-devourer.js",
+      "scripts/test-v5.3.322-safehouse-key-equipment.js",
+      "scripts/test-v5.3.252-zerocase-branding.js",
+      "scripts/test-v5.6.2-variable-board-explicit-tracks.js",
+      "scripts/test-v5.3.290-remington-870-asset.js",
+      "scripts/test-v5.3.216-human-tactics.js",
+      "scripts/test-v5.3.331-mp5-short-projectile.js",
+      "scripts/test-v5.3.197-action-stamina.js",
+      "scripts/test-v5.3.293-ammo-visual-assets.js",
+      "scripts/test-v5.3.194-weapon-registry.js",
+      "scripts/test-v5.3.348-model500.js",
+      "scripts/test-v5.3.360-vfx-visual-sanity.js",
+      "scripts/test-v5.3.238-world-map-3x3.js",
+      "scripts/test-v5.3.196-item-registry.js",
+      "scripts/test-v5.3.222-armed-raiders.js",
+      "scripts/test-v5.7.7-bleeding-concussion-stack-ui.js",
+      "scripts/test-v5.4.10-hp-feedback.js",
+      "scripts/test-v5.3.370-medical-resource-inventory.js",
+      "scripts/test-v5.3.344-fal-350ms-762-casing.js",
+      "scripts/test-v5.4.7-first-aid-dressing.js",
+      "scripts/test-v5.3.324-police-weapon-shop-reloading-press.js",
+      "scripts/test-v5.3.234-world-map-android.js",
+      "scripts/test-v5.3.359-melee-vfx-png-integrity.js",
+      "scripts/test-v5.7.6-injury-body-equipment.js",
+      "scripts/test-v5.3.204-talent-modal.js",
+      "scripts/build-standalone.js",
+      "scripts/test-v5.3.281-city-map-registry.js",
+      "scripts/test-v5.3.206-infected-replacement.js",
+      "scripts/test-v5.3.328-door-mp5-unification.js",
+      "scripts/test-v5.3.295-save-ribbon-asset.js",
+      "scripts/test-v5.3.209-breacher-armor.js",
+      "scripts/test-v5.3.289-champion-knuckles-standalone.js",
+      "scripts/test-v5.3.347-equipment-switch-second-segment.js",
+      "scripts/test-v5.3.237-release-layout.js",
+      "scripts/test-v5.3.208-breacher.js",
+      "scripts/test-v5.3.337-fal-complete-values.js",
+      "scripts/test-v5.3.223-oldhunter-audio-names.js",
+      "scripts/test-v5.3.233-world-map-asset.js",
+      "scripts/test-v5.3.224-encounter-confirm.js",
+      "scripts/test-v5.3.214-incubator.js",
+      "scripts/test-v5.3.364-injury-action-guards.js",
+      "scripts/test-v5.3.284-quick-test.js",
+      "scripts/test-v5.3.228-encounter-lore-cleanup.js",
+      "scripts/test-v5.3.361-media-asset-integrity.js",
+      "scripts/test-v5.3.212-devourer-tank.js",
+      "scripts/test-v5.6.1-variable-board-render-size.js",
+      "scripts/test-v5.3.217-human-survival.js",
+      "scripts/test-v5.3.327-mp5-audio.js",
+      "scripts/test-v5.3.311-hotel-3f-user-door-assets.js",
+      "scripts/test-v5.3.340-fal-dedicated-vfx.js",
+      "scripts/test-v5.3.368-material-visuals.js",
+      "scripts/test-v5.4.2-medical-use-sfx.js",
+      "scripts/test-v5.3.296-medical-items.js",
+      "scripts/test-v5.3.342-fal-casing-cadence.js",
+      "scripts/test-v5.3.213-harvester.js",
+      "scripts/test-v5.3.207-predator.js",
+      "scripts/test-v5.3.292-beretta-visual-owner.js",
+      "scripts/test-v5.3.352-backup-retirement.js",
+      "scripts/test-v5.3.215-incubator-asset-text.js",
+      "scripts/test-v5.4.10-release-chain-guard.js",
+      "build/runtime-owners.json",
+      "build/standalone-modules.json",
+      "js/weapons/weapon-registry.js",
+      "js/weapons/model500-effects.js",
+      "js/items/item-registry.js",
+      "js/audio/bgm-registry.js",
+      "js/audio/ui-click-sfx.js",
+      "js/audio/death-and-stairs-sfx.js",
+      "js/audio/door-sfx.js",
+      "js/audio/fal-sfx.js",
+      "js/audio/local-sfx-registry.js",
+      "js/audio/mp5-sfx.js",
+      "js/audio/equipment-switch-sfx.js",
+      "js/audio/model10-sfx.js",
+      "js/audio/beretta-shot-sfx.js",
+      "js/audio/melee-sfx.js",
+      "js/audio/shotgun-sfx.js",
+      "js/audio/beretta-reload-sfx.js",
+      "js/status/status-system-v1.js",
+      "js/save/save-system.js",
+      "js/terrain/sterilization-assets.js",
+      "js/terrain/terrain-assets.js",
+      "js/inventory/item-assets-v1-legacy.js",
+      "js/inventory/item-assets-v2.js",
+      "js/enemies/enemy-registry.js",
+      "js/core/module-manifest.js",
+      "js/core/game-runtime.js",
+      "js/core/runtime-health.js"
+    ],
+    "新增清單": [
+      "SHA256SUMS_v5.8.0.txt",
+      "BUILD_VERSION_V5_8_0.txt",
+      "UPDATE_AUDIT_V5_8_0_EXTERNAL_ASSETS.md",
+      "SHA256SUMS_v5.8.0.txt.sha256",
+      "scripts/test-v5.8.0-http-assets.js",
+      "scripts/test-v5.8.0-http-assets.py",
+      "scripts/test-v5.8.0-external-assets.js",
+      "docs/修改白名單_v5.8.0.json",
+      "docs/開發計畫_v5.8.0.md",
+      "docs/驗證結果_v5.8.0.json",
+      "docs/ASSET_NORMALIZATION_V5_8_0.md",
+      "docs/TERMUX_使用說明.md",
+      "build/external-styles.json",
+      "build/external-assets.json",
+      "css/zero-case-044.css",
+      "css/zero-case-056.css",
+      "css/zero-case-031.css",
+      "css/zero-case-043.css",
+      "css/zero-case-063.css",
+      "css/zero-case-003.css",
+      "css/zero-case-006.css",
+      "css/zero-case-028.css",
+      "css/zero-case-013.css",
+      "css/zero-case-050.css",
+      "css/zero-case-052.css",
+      "css/zero-case-045.css",
+      "css/zero-case-060.css",
+      "css/zero-case-066.css",
+      "css/zero-case-011.css",
+      "css/zero-case-037.css",
+      "css/zero-case-062.css",
+      "css/zero-case-022.css",
+      "css/zero-case-046.css",
+      "css/zero-case-017.css",
+      "css/zero-case-065.css",
+      "css/zero-case-033.css",
+      "css/zero-case-014.css",
+      "css/zero-case-040.css",
+      "css/zero-case-069.css",
+      "css/zero-case-027.css",
+      "css/zero-case-019.css",
+      "css/zero-case-053.css",
+      "css/zero-case-032.css",
+      "css/zero-case-029.css",
+      "css/zero-case-025.css",
+      "css/zero-case-042.css",
+      "css/zero-case-002.css",
+      "css/zero-case-036.css",
+      "css/zero-case-009.css",
+      "css/zero-case-012.css",
+      "css/zero-case-051.css",
+      "css/zero-case-004.css",
+      "css/zero-case-035.css",
+      "css/zero-case-023.css",
+      "css/zero-case-048.css",
+      "css/zero-case-007.css",
+      "css/zero-case-021.css",
+      "css/zero-case-020.css",
+      "css/zero-case-049.css",
+      "css/zero-case-054.css",
+      "css/zero-case-057.css",
+      "css/zero-case-071.css",
+      "css/zero-case-041.css",
+      "css/zero-case-010.css",
+      "css/zero-case-024.css",
+      "css/zero-case-030.css",
+      "css/zero-case-034.css",
+      "css/zero-case-018.css",
+      "css/zero-case-068.css",
+      "css/zero-case-001.css",
+      "css/zero-case-005.css",
+      "css/zero-case-058.css",
+      "css/zero-case-070.css",
+      "css/zero-case-059.css",
+      "css/zero-case-055.css",
+      "css/zero-case-047.css",
+      "css/zero-case-026.css",
+      "css/zero-case-067.css",
+      "css/zero-case-064.css",
+      "css/zero-case-008.css",
+      "css/zero-case-016.css",
+      "css/zero-case-015.css",
+      "css/zero-case-038.css",
+      "css/zero-case-061.css",
+      "css/zero-case-039.css",
+      "scripts/test-utils/external-source.js",
+      "history/audit/UPDATE_AUDIT_V5_7_11_NEAR_FUTURE_WORLD_TIMELINE.md",
+      "history/sha/SHA256SUMS_v5.7.11.txt.sha256",
+      "history/sha/SHA256SUMS_v5.7.11.txt",
+      "history/build/BUILD_VERSION_V5_7_11.txt",
+      "assets/extracted/audio/shotgun-sfx-003.mp3",
+      "assets/extracted/audio/local-sfx-registry-005.mp3",
+      "assets/extracted/audio/local-sfx-registry-004.mp3",
+      "assets/extracted/audio/melee-sfx-003.mp3",
+      "assets/extracted/audio/melee-sfx-002.mp3",
+      "assets/extracted/audio/beretta-shot-sfx-001.mp3",
+      "assets/extracted/audio/beretta-reload-sfx-001.mp3",
+      "assets/extracted/audio/shotgun-sfx-001.mp3",
+      "assets/extracted/audio/melee-sfx-001.mp3",
+      "assets/extracted/audio/ui-click-sfx-001.wav",
+      "assets/extracted/audio/shotgun-sfx-002.mp3",
+      "assets/extracted/audio/local-sfx-registry-006.mp3",
+      "assets/extracted/audio/local-sfx-registry-007.mp3",
+      "assets/extracted/audio/local-sfx-registry-003.mp3",
+      "assets/extracted/audio/bgm-registry-001.ogg",
+      "assets/extracted/audio/death-and-stairs-sfx-001.mp3",
+      "assets/extracted/audio/local-sfx-registry-008.mp3",
+      "assets/extracted/images/game-runtime-071.png",
+      "assets/extracted/images/bunker-cf496723.jpg",
+      "assets/extracted/images/game-runtime-013.png",
+      "assets/extracted/images/game-runtime-021.png",
+      "assets/extracted/images/item-assets-v2-004.webp",
+      "assets/extracted/images/game-runtime-032.png",
+      "assets/extracted/images/game-runtime-004.png",
+      "assets/extracted/images/truck-d49158a7.jpg",
+      "assets/extracted/images/command-2551caab.jpg",
+      "assets/extracted/images/old_hunter-0b928375.jpg",
+      "assets/extracted/images/game-runtime-042.png",
+      "assets/extracted/images/game-runtime-029.png",
+      "assets/extracted/images/game-runtime-060.png",
+      "assets/extracted/images/game-runtime-055.png",
+      "assets/extracted/images/item-assets-v2-002.webp",
+      "assets/extracted/images/game-runtime-058.png",
+      "assets/extracted/images/game-runtime-070.png",
+      "assets/extracted/images/game-runtime-025.png",
+      "assets/extracted/images/game-runtime-003.png",
+      "assets/extracted/images/game-runtime-068.png",
+      "assets/extracted/images/index-003.png",
+      "assets/extracted/images/game-runtime-012.png",
+      "assets/extracted/images/game-runtime-039.png",
+      "assets/extracted/images/game-runtime-066.png",
+      "assets/extracted/images/game-runtime-041.png",
+      "assets/extracted/images/game-runtime-026.png",
+      "assets/extracted/images/game-runtime-023.png",
+      "assets/extracted/images/game-runtime-067.png",
+      "assets/extracted/images/game-runtime-019.png",
+      "assets/extracted/images/game-runtime-044.png",
+      "assets/extracted/images/infected_female-efe647ad.jpg",
+      "assets/extracted/images/checkpoint-1119f4a3.jpg",
+      "assets/extracted/images/item-assets-v2-003.webp",
+      "assets/extracted/images/terrain-assets-002.png",
+      "assets/extracted/images/game-runtime-030.png",
+      "assets/extracted/images/game-runtime-037.png",
+      "assets/extracted/images/collector-cb2dbe76.jpg",
+      "assets/extracted/images/game-runtime-045.png",
+      "assets/extracted/images/terrain-assets-003.png",
+      "assets/extracted/images/game-runtime-001.png",
+      "assets/extracted/images/item-assets-v1-legacy-003.png",
+      "assets/extracted/images/game-runtime-062.png",
+      "assets/extracted/images/tower-164d723c.jpg",
+      "assets/extracted/images/game-runtime-040.png",
+      "assets/extracted/images/item-assets-v2-001.webp",
+      "assets/extracted/images/game-runtime-050.png",
+      "assets/extracted/images/incubator-b3d5526d.jpg",
+      "assets/extracted/images/game-runtime-006.png",
+      "assets/extracted/images/game-runtime-053.png",
+      "assets/extracted/images/game-runtime-049.png",
+      "assets/extracted/images/game-runtime-064.png",
+      "assets/extracted/images/game-runtime-024.png",
+      "assets/extracted/images/game-runtime-047.png",
+      "assets/extracted/images/game-runtime-016.png",
+      "assets/extracted/images/infected_male-b67a3bb2.jpg",
+      "assets/extracted/images/game-runtime-052.png",
+      "assets/extracted/images/game-runtime-009.png",
+      "assets/extracted/images/game-runtime-005.png",
+      "assets/extracted/images/throatcutter-29b341bc.jpg",
+      "assets/extracted/images/game-runtime-061.png",
+      "assets/extracted/images/fuel-97972e91.jpg",
+      "assets/extracted/images/index-001.jpg",
+      "assets/extracted/images/game-runtime-007.png",
+      "assets/extracted/images/game-runtime-015.png",
+      "assets/extracted/images/game-runtime-034.png",
+      "assets/extracted/images/game-runtime-046.png",
+      "assets/extracted/images/game-runtime-065.png",
+      "assets/extracted/images/game-runtime-014.png",
+      "assets/extracted/images/game-runtime-017.png",
+      "assets/extracted/images/game-runtime-008.png",
+      "assets/extracted/images/game-runtime-056.png",
+      "assets/extracted/images/item-assets-v1-legacy-002.png",
+      "assets/extracted/images/item-assets-v1-legacy-005.png",
+      "assets/extracted/images/game-runtime-036.png",
+      "assets/extracted/images/game-runtime-027.png",
+      "assets/extracted/images/game-runtime-043.png",
+      "assets/extracted/images/game-runtime-054.png",
+      "assets/extracted/images/harvester-6552be0c.jpg",
+      "assets/extracted/images/game-runtime-028.png",
+      "assets/extracted/images/game-runtime-002.png",
+      "assets/extracted/images/predator-c85d96e2.jpg",
+      "assets/extracted/images/game-runtime-011.png",
+      "assets/extracted/images/game-runtime-033.png",
+      "assets/extracted/images/item-assets-v1-legacy-006.png",
+      "assets/extracted/images/game-runtime-051.png",
+      "assets/extracted/images/item-assets-v1-legacy-004.png",
+      "assets/extracted/images/armory-6d85b01b.jpg",
+      "assets/extracted/images/game-runtime-031.png",
+      "assets/extracted/images/quickdraw-40cfd058.jpg",
+      "assets/extracted/images/breacher-3617a0a4.jpg",
+      "assets/extracted/images/index-004.png",
+      "assets/extracted/images/item-assets-v1-legacy-001.png",
+      "assets/extracted/images/terrain-assets-001.png",
+      "assets/extracted/images/game-runtime-048.png",
+      "assets/extracted/images/game-runtime-073.png"
+    ],
+    "歸檔清單": [
+      "BUILD_VERSION_V5_7_11.txt",
+      "SHA256SUMS_v5.7.11.txt.sha256",
+      "UPDATE_AUDIT_V5_7_11_NEAR_FUTURE_WORLD_TIMELINE.md",
+      "SHA256SUMS_v5.7.11.txt"
+    ]
+  }
+}

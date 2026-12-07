@@ -1,0 +1,4 @@
+ZeroCase_v5.3.280
+Mother: ZeroCase_v5.3.279.zip
+Scope: CURRENT_HANDOFF completeness-command version correction + scoped version consistency gate
+Save schema: 9

@@ -1,0 +1,27 @@
+
+/* v5.3.170 — inventory detail is a viewport-level popup. Inventory-only change. */
+#inventoryModal .inventory-grid .inventory-slot{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;}
+#inventoryModal .inventory-grid .inventory-slot:active{cursor:grabbing;}
+#inventoryModal .inventory-grid .inventory-slot.inventory-dragging{opacity:.28!important;}
+#inventoryModal .inventory-grid .inventory-slot.inventory-drag-target{border-color:#c9b985!important;box-shadow:inset 0 0 0 2px rgba(201,185,133,.35),inset 0 0 18px rgba(201,185,133,.12)!important;}
+.inventory-drag-ghost{position:fixed!important;z-index:110000!important;pointer-events:none!important;margin:0!important;opacity:.92!important;transform:scale(1.035)!important;box-shadow:0 18px 45px rgba(0,0,0,.7),0 0 0 1px rgba(201,185,133,.5)!important;filter:brightness(1.08)!important;}
+/* v5.3.178 — medical items are real inventory slots; drag preview contains icon only. */
+#inventoryModal .statusSupplyBox{display:block!important;margin:0 0 12px!important;padding:12px!important;border:1px solid rgba(199,178,122,.38)!important;border-radius:5px!important;background:linear-gradient(180deg,rgba(24,25,21,.96),rgba(8,9,8,.96))!important;box-sizing:border-box!important;}
+#inventoryModal .inventory-grid .statusSupplyRow{position:relative;width:100%;height:78px;min-height:78px;overflow:hidden;box-sizing:border-box;border:1px solid #57544a;border-radius:2px;background:linear-gradient(145deg,#1b1c18,#070807);box-shadow:inset 0 0 16px #000;color:#ddd8cb;text-align:left;padding:0;display:block;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;}
+#inventoryModal .inventory-grid .statusSupplyRow:active{cursor:grabbing;}
+#inventoryModal .inventory-grid .statusSupplyRow .statusSupplyIcon{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);object-fit:contain;display:block;filter:brightness(.78) contrast(1.12) saturate(.68);pointer-events:none;}
+#inventoryModal .inventory-grid .statusSupplyRow .statusSupplyText{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:15px 9px 6px;background:linear-gradient(transparent,rgba(0,0,0,.9));text-shadow:0 1px 3px #000;pointer-events:none;}
+#inventoryModal .inventory-grid .statusSupplyRow .statusSupplyText b{font-size:14px;line-height:1.15;}
+#inventoryModal .inventory-grid .statusSupplyRow .statusSupplyText .muted{font-size:11px;margin-top:2px;color:#c8ad70;}
+.inventory-drag-ghost{display:block!important;padding:0!important;background:linear-gradient(145deg,#1b1c18,#070807)!important;border:1px solid #57544a!important;}
+.inventory-drag-ghost .item-icon{position:absolute!important;inset:4px!important;width:auto!important;height:auto!important;border:0!important;background:transparent!important;}
+.inventory-drag-ghost .item-icon img{width:100%!important;height:100%!important;object-fit:contain!important;filter:brightness(.88) contrast(1.08) saturate(.72)!important;}
+
+#itemDetail{position:fixed!important;left:12px!important;top:12px!important;right:auto!important;bottom:auto!important;width:min(430px,calc(100vw - 34px))!important;max-height:calc(100dvh - 48px)!important;transform:none!important;margin:0!important;padding:16px!important;z-index:100020!important;overflow:auto!important;box-sizing:border-box!important;background:linear-gradient(145deg,#171815,#070807)!important;border:1px solid #706957!important;border-radius:8px!important;box-shadow:0 24px 90px rgba(0,0,0,.72)!important;}
+#itemDetail:before{display:none!important;}
+#itemDetail .detail-top{align-items:center;}
+#itemDetail .detail-icon{width:92px!important;height:92px!important;flex:0 0 92px!important;border-radius:2px!important;background:#030403!important;border:1px solid #625e53!important;overflow:hidden!important;}
+#itemDetail .detail-icon img{width:100%!important;height:100%!important;object-fit:contain!important;}
+#itemDetail .detail-actions{grid-template-columns:1fr 1fr!important;margin-top:16px!important;}
+#itemDetail .detail-actions button{min-height:52px!important;font-size:18px!important;}
+#itemDetail .detail-close{position:absolute;top:10px;right:10px;width:36px;height:36px;padding:0;border:1px solid #5b574c;background:#12130f;color:#d9d2c3;font-size:18px;line-height:1;border-radius:2px;z-index:2;}

@@ -1,0 +1,76 @@
+{
+  "母檔修正前": [
+    {
+      "項目": "正式owner提供六組PNG序列與原API，不再以CSS亮線代替",
+      "結果": "失敗",
+      "原因": "undefined == 6"
+    },
+    {
+      "項目": "射擊逐幀播放槍口、單發彈道、殘煙且在收尾全部清除",
+      "結果": "失敗",
+      "原因": "e.c.ZERO_CASE_MODEL70_EFFECTS.settle is not a function"
+    },
+    {
+      "項目": "命中血霧與未命中碎屑獨立選擇，不修改HP或彈藥",
+      "結果": "失敗",
+      "原因": "Expected values to be loosely deep-equal:\n\n[]\n\nshould loosely deep-equal\n\n[\n  'blood'\n]"
+    },
+    {
+      "項目": "拉栓退殼有六個連續影格與角色暫態動作，不改位置或樣式",
+      "結果": "失敗",
+      "原因": "e.c.ZERO_CASE_MODEL70_EFFECTS.recover is not a function"
+    },
+    {
+      "項目": "四方與斜向飛行終點由實際格中心決定，格0有效",
+      "結果": "失敗",
+      "原因": "e.c.ZERO_CASE_MODEL70_EFFECTS.settle is not a function"
+    },
+    {
+      "項目": "圖層以viewport裁切、目標回饋限單格，移動鏡頭後重新定位",
+      "結果": "失敗",
+      "原因": "e.c.ZERO_CASE_MODEL70_EFFECTS.settle is not a function"
+    },
+    {
+      "項目": "圖片錯誤或永不載入仍有限結束，不讓攻擊Promise失敗",
+      "結果": "失敗",
+      "原因": "1 == 0"
+    },
+    {
+      "項目": "切換地圖或離開戰鬥立即清理舊動畫，Promise正常收尾",
+      "結果": "失敗",
+      "原因": "e.c.ZERO_CASE_MODEL70_EFFECTS.settle is not a function"
+    },
+    {
+      "項目": "原始預覽保留，正式圖集完整解碼、六乘六透明格間及無彩色偽影",
+      "結果": "失敗",
+      "原因": "Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/PIL/Image.py\", line 3639, in open\n    fp = builtins.open(filename, \"rb\")\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'assets/vfx/model70/shot-atlas-v5.9.13.png'\n"
+    },
+    {
+      "項目": "正式cinematic實際命中與落空各只播對應回饋，扣一發且維持破甲與音序",
+      "結果": "失敗",
+      "原因": "c.ZERO_CASE_MODEL70_EFFECTS.settle is not a function"
+    },
+    {
+      "項目": "fallback等待彈道後結算，完整退殼收尾再扣一次AP；忙碌拒絕連點",
+      "結果": "失敗",
+      "原因": "命中結算必須在實際彈道後"
+    },
+    {
+      "項目": "正式射擊取消後不在新地圖結算舊目標傷害",
+      "結果": "失敗",
+      "原因": "clog is not defined"
+    },
+    {
+      "項目": "fallback致死等演出收尾才沿原owner提交一次擊殺、掉落與死亡音",
+      "結果": "失敗",
+      "原因": "1 == 0"
+    }
+  ],
+  "審查修正前": [
+    {
+      "項目": "fallback換圖取消後不得解除新場景的busy鎖",
+      "結果": "失敗",
+      "原因": "false == true"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+#!/usr/bin/env node
+'use strict';
+const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert');
+const root=path.resolve(__dirname,'..'),read=file=>fs.readFileSync(path.join(root,file),'utf8');
+const ctx={console,Object,Array,String,Number,Math};ctx.window=ctx;vm.createContext(ctx);
+vm.runInContext(read('js/weapons/weapon-registry.js'),ctx,{filename:'weapon-registry.js'});
+vm.runInContext(read('js/weapons/remington-870-data.js'),ctx,{filename:'remington-870-data.js'});
+const api=ctx.ZERO_CASE_WEAPON_REGISTRY,pistol=api.get('beretta92f'),shotgun=api.get('remington870');
+
+assert.strictEqual(api.version,'5.12.1');
+assert.strictEqual(api.resolve('9mm 手槍').id,'beretta92f');
+assert.strictEqual(api.resolve('貝瑞塔92F').id,'beretta92f');
+assert.strictEqual(api.resolve('pistol').id,'beretta92f');
+assert.strictEqual(api.resolve('Remington 870').id,'remington870');
+assert.strictEqual(api.resolve('雷明頓870').id,'remington870');
+assert.strictEqual(api.resolve('shotgun').id,'remington870');
+assert.strictEqual(api.resolve('無'),null);
+assert.strictEqual(api.range('貝瑞塔 92F'),5);
+assert.strictEqual(api.range('雷明頓 870'),4);
+assert.deepStrictEqual(JSON.parse(JSON.stringify(pistol.combat.playerDamage)),{min:30,max:40});
+assert.deepStrictEqual(JSON.parse(JSON.stringify(shotgun.combat.playerDamage)),{min:19,max:35});
+assert.strictEqual(shotgun.combat.pellets,8);
+assert.strictEqual(api.hitChance('shotgun',1,'player'),.92);
+assert.strictEqual(api.hitChance('shotgun',2,'player'),.78);
+assert.strictEqual(api.hitChance('shotgun',3,'player'),.62);
+assert.strictEqual(api.hitChance('shotgun',4,'player'),.45);
+assert.strictEqual(api.hitChance('shotgun',5,'enemy'),.52);
+assert.strictEqual(api.hitChance('shotgun',6,'enemy'),.40);
+assert.strictEqual(api.hitChance('shotgun',6,'fallbackEnemy'),.45);
+assert.deepStrictEqual(JSON.parse(JSON.stringify(api.ammoPoolDefault('pistol'))),{ammo:15,reserve:15,spareMagazines:1,magCapacity:15});
+assert.deepStrictEqual(JSON.parse(JSON.stringify(api.ammoPoolDefault('shotgun'))),{ammo:0,reserve:0,spareMagazines:0,magCapacity:8});
+assert.deepStrictEqual(Array.from(api.equipmentChoices('liao')),['9mm 手槍','貝瑞塔 92F','雷明頓 870','無']);
+assert.deepStrictEqual(Array.from(api.equipmentChoices('maggie')),['貝瑞塔 92F','雷明頓 870','無']);
+assert.strictEqual(ctx.ZERO_CASE_WEAPONS.remington870,shotgun);
+assert.strictEqual(ctx.ZERO_CASE_REMINGTON_870_DATA,shotgun);
+assert(Object.isFrozen(api)&&Object.isFrozen(api.definitions)&&Object.isFrozen(shotgun.combat));
+
+const manifest=JSON.parse(read('build/standalone-modules.json'));
+const registryAt=manifest.modules.indexOf('js/weapons/weapon-registry.js'),runtimeAt=manifest.modules.indexOf('js/core/game-runtime.js'),legacyAt=manifest.modules.indexOf('js/weapons/remington-870-data.js');
+assert(registryAt>=0&&registryAt<runtimeAt&&registryAt<legacyAt,'weapon registry must load before consumers');
+const expectedModules=Number(read('js/core/module-manifest.js').match(/expectedStandaloneModules:(\d+)/)?.[1]);
+assert(Number.isInteger(expectedModules)&&expectedModules>0,'module manifest must declare standalone module count');
+assert.strictEqual(manifest.modules.length,expectedModules);
+const owners=JSON.parse(read('build/runtime-owners.json'));
+assert.strictEqual(owners.criticalApis.ZERO_CASE_WEAPON_REGISTRY,'js/weapons/weapon-registry.js');
+assert.strictEqual(owners.criticalApis.ZERO_CASE_WEAPONS,'js/weapons/weapon-registry.js');
+
+const runtime=read('js/core/game-runtime.js'),terrain=read('js/terrain/terrain-assets.js'),cinematic=read('js/combat/cinematic-camera.js');
+assert(runtime.includes('ZERO_CASE_WEAPON_REGISTRY'),'runtime must consume weapon registry');
+assert(terrain.includes('ZERO_CASE_WEAPON_REGISTRY.range'),'terrain range must consume weapon registry');
+assert(cinematic.includes("ZERO_CASE_WEAPON_REGISTRY.hitChance"),'cinematic hit chance must consume weapon registry');
+console.log('v5.3.194 weapon registry OK: aliases, values, ammo, range, damage, hit chance, load order, owner');

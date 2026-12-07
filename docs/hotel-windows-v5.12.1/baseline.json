@@ -1,0 +1,15 @@
+{
+  "zip": "ZeroCase_v5.12.0.zip",
+  "size": 177866158,
+  "sha256": "5dfb89bf8bd35cf45f0d08ac205afc05c91f6db691704814314384c97417e362",
+  "version": "5.12.0",
+  "build": 452,
+  "parent": "5.11.1 Build451",
+  "baseline": {
+    "node": 233,
+    "passed": 233,
+    "environment": "CODEX_PRIMARY_RUNTIME_NODE_MODULES=/usr/local/slides_js/node_modules",
+    "sha": 2257,
+    "sha_self": true
+  }
+}

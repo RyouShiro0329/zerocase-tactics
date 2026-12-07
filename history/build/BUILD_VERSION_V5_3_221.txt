@@ -1,0 +1,3 @@
+ZeroCase_v5.3.221
+Base: ZeroCase_v5.3.220
+Release integrity: automated version-consistency gate and CURRENT_HANDOFF repair.

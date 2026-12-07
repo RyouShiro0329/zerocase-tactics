@@ -1,0 +1,74 @@
+
+/* v1.9 — character selection uses a compact, scrollable prologue */
+#characterSelect{
+  min-height:100dvh!important;height:100dvh!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+  box-sizing:border-box!important;
+  padding:14px 12px 28px!important;
+}
+#characterSelect .prologueHeader{
+  padding:6px 8px 10px!important;
+  margin-bottom:6px!important;
+}
+#characterSelect .prologueHeader h1{
+  font-size:clamp(25px,7vw,38px)!important;
+  margin:6px 0 5px!important;
+}
+#characterSelect .prologueHeader p{
+  font-size:14px!important;line-height:1.55!important;margin:0!important;
+}
+#characterSelect .characterGrid{
+  display:grid!important;
+  grid-template-columns:1fr!important;
+  gap:10px!important;
+}
+#characterSelect .characterCard{
+  min-height:0!important;
+  height:auto!important;
+  max-height:270px!important;
+  display:grid!important;
+  grid-template-columns:110px 1fr!important;
+  grid-template-rows:auto 1fr auto!important;
+  column-gap:13px!important;
+  padding:10px!important;
+}
+#characterSelect .characterCard .portrait,
+#characterSelect .characterCard .characterPortrait{
+  grid-row:1 / 4!important;
+  width:110px!important;height:210px!important;
+  min-height:0!important;margin:0!important;
+  overflow:hidden!important;
+}
+#characterSelect .characterCard .portrait img,
+#characterSelect .characterCard .characterPortrait img{
+  width:100%!important;height:100%!important;
+  object-fit:cover!important;object-position:center top!important;
+}
+#characterSelect .characterCard h2,
+#characterSelect .characterCard .name{
+  font-size:25px!important;margin:2px 0!important;
+}
+#characterSelect .characterCard p{
+  font-size:13px!important;line-height:1.4!important;margin:3px 0!important;
+}
+#characterSelect .characterCard button{
+  width:100%!important;min-height:42px!important;
+  padding:7px!important;font-size:14px!important;
+}
+@media(max-width:420px){
+  #characterSelect{padding:10px 9px 22px!important}
+  #characterSelect .prologueHeader{padding:4px 5px 7px!important}
+  #characterSelect .prologueHeader h1{font-size:28px!important}
+  #characterSelect .characterCard{
+    grid-template-columns:88px 1fr!important;column-gap:10px!important;
+    max-height:235px!important;padding:8px!important;
+  }
+  #characterSelect .characterCard .portrait,
+  #characterSelect .characterCard .characterPortrait{
+    width:88px!important;height:180px!important;
+  }
+  #characterSelect .characterCard h2,
+  #characterSelect .characterCard .name{font-size:22px!important}
+  #characterSelect .characterCard p{font-size:12px!important}
+  #characterSelect .characterCard button{min-height:38px!important;font-size:13px!important}
+}

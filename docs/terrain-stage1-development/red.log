@@ -1,0 +1,32 @@
+失敗：唯一地圖固定40×40，忽略舊生成參數且起點固定：20 == 40
+失敗：1600格全部可達、敵人不越界重疊、不占玩家與撤離點：null == 1600
+失敗：靜態格位不含格號與地形圖片，仍提供正式DOM格位幾何：400 == 1600
+失敗：Phaser為本地正式模組且地形呈現只有一個owner：The expression evaluated to a falsy value:
+
+  assert(m.modules.includes(p))
+
+失敗：舊地圖定義退役但舊region進度與claims不被清空：{
+  connectors: [
+    {
+      anchor: 22,
+      id: 'hotel_3f_legacy_200',
+      kind: 'investigation',
+      label: '床頭櫃',
+      legacyKey: '200',
+      materialSource: '',
+      reward: undefined,
+      slot: 22,
+      text: '床頭櫃抽屜沒有上鎖，裡面放著一只停在 23:41 的廉價電子錶。電池早已漏液，旁邊壓著半張寫有房號的便箋。',
+      title: '床頭櫃',
+      visual: 'nightstand'
+    },
+    {
+      anchor: 26,
+      id: 'hotel_3f_legacy_20',
+      kind: 'investigation',
+      label: '301 衣櫃',
+      legacyKey: '20',
+      materialSource: 'hotel_linen',
+   ... == null
+失敗：地圖圖片已刪除且manifest無殘留，其他角色／武器／聲音存在：103 == 0
+{"通過":0,"失敗":6}

@@ -1,0 +1,13 @@
+const zcExternal=require('./test-utils/external-source');
+'use strict';
+const fs=require('fs'),assert=require('assert');
+const asset=zcExternal.readFile('assets/items/champion-knuckles.jpg');
+const expected="knuckle:'assets/items/champion-knuckles.jpg'";
+const source=zcExternal.readFile('js/inventory/item-assets-v2.js','utf8');
+const html=zcExternal.readFile('index.html','utf8');
+const build=zcExternal.readFile('scripts/build-standalone.js','utf8');
+assert(source.includes("knuckle:'assets/items/champion-knuckles.jpg'"),'模組版 canonical 路徑遺失');
+assert(html.includes(expected),'standalone 未內嵌正式冠軍指虎 JPEG');
+assert(zcExternal.containsMedia(html,asset),'standalone 仍依賴冠軍指虎外部相對路徑');
+assert(build.includes('build/external-assets.json'),'standalone build 缺少冠軍指虎資產同步');
+console.log('PASS v5.3.298 champion knuckles standalone embed');

@@ -1,0 +1,5 @@
+
+#combat{touch-action:manipulation!important}
+#combat button,#combat [role="button"]{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#combat .combatActionLayer{pointer-events:none!important}
+#combat .combatActionLayer>*{pointer-events:auto!important}

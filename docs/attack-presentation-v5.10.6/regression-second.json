@@ -1,0 +1,1430 @@
+[
+  {
+    "command": "node scripts/test-v5.10.4-molotov-cue.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "[\n  {\n    \"項目\": \"離手同步真正呼嘯起音，素材低振幅前導不當成出手\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"冷啟播未開始不離手，起播後依相同聲軌起音\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"靜音／音訊拒絕／逾時仍有限完成一次傷害\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"預警比照腐殖紅色区域，中央火焰符號且無可見文字\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"地火圖片與傷害不因預警外觀改變\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"原音檔的實際呼嘯峰值與低音量前導經PCM驗證\",\n    \"結果\": \"通過\"\n  }\n]\n"
+  },
+  {
+    "command": "node scripts/test-v5.10.3-molotov-sync.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "[\n  {\n    \"項目\": \"碎裂聲在第一碰地幀開始，原第四幀傷害仍只提交一次\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"冷載入音效未開始時不先顯示碎裂，開始後完整播放八幀\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"音效拒絕或逾時不阻塞動畫、傷害與圖層收尾\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"音量零仍有八幀與一次傷害，但不建立播放\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"等待碎裂音效期間換圖／退出／玩家死亡禁止新場景傷害及碎裂\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"已投出施放者死亡不取消碎裂聲畫及落地\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"新遊戲落地WAV只去掉前導，碎裂起音與燃燒尾音原PCM完整保留\",\n    \"結果\": \"通過\"\n  }\n]\n"
+  },
+  {
+    "command": "node scripts/test-v5.10.2-arsonist.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "[\n  {\n    \"項目\": \"已預警格固定，躲開後只完成一次，不再重丟舊目擊位置\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"隊友當輪通報可越低障礙支援看不見的目標\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"排序較晚隊友的上一輪新通報仍能支援，兩輪前情報不得重投\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"舊通報缺時間與聲響不提供新投擲授權\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"仍由實際收到的位置瞄準，不讀隱藏玩家新位置\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"通報目標超過射程不投，貼身仍沿原小刀流程\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"牆壁／建築／關閉房門阻擋新通報投擲\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"預警後房門關閉會取消未丟出瓶子，沒有音效與傷害\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"Terrain斜角不穿牆，高地不越基地牆，沙包與低障礙可越\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"矩形地圖與開門通道合法，關門後阻擋\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"簡短瞄準提示，動畫不重複播報，實際傷害紀錄保留\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"正式外部WAV沿原音量與靜音設定，音量0不播\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"退出／換圖／死亡停止尾音；施放者死亡不影響已投出音效\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"播放失敗只讓聲音失敗，handle仍可取消\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"音訊啟動逾時有限取消，不阻塞投擲\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"實際投擲動畫等點燃後才飛行，碎裂同步impact，預警不播\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"實際投出後施放者死亡，兩段音效與落地仍完成\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"上一版存檔缺情報時間仍保留角色／敵人／待投格，損毀火焰仍拒絕\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"確認版精確分割成兩WAV，後段原bytes保持，原始三音檔完整留存\",\n    \"結果\": \"通過\"\n  }\n]\n"
+  },
+  {
+    "command": "node scripts/test-v5.10.1-molotov.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "[\n  {\n    \"項目\": \"真實十一型Registry通過；缺公共API仍拒絕\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"兩種預警不播投擲，下一輪投擲才落地；殺死預警者取消\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"已投出後施放者死亡仍落地，換圖取消\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"單格落地／下輪十字／再下輪一起熄滅，只扣一次15\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"多瓶落地可重複，重疊地火踏入／結算各15且無倒數標示\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"重複踏入、敵方友傷與死亡入口一次，邊界無橫向繞列\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"同中心刷新已擴散十字不縮回；施放者死亡清場仍結算\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"舊火焰缺階段遷移，新十字五槽保存，損毀階段拒絕\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"實際Runtime玩家點格及Terrain方向移動踏入一次，阻擋不扣\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"正式投瓶無DOM仍一次落地；換圖或玩家死亡取消\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"正式三PNG真透明、八幀與manifest完整驗證\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"八方向實際DOM投擲來自原點且固定落地；PNG幀／回呼／鏡頭清理\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"敵人實際AI移動進火只15\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"落地前換圖不扣血；孵化者投擲後換圖不在新圖結算\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"孵化者下一輪完整等待投擲再落地，投出後死亡不取消\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"Region離開重返將剩餘火焰對齊新回合，不延長壽命\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"投瓶逐幀遵守所在格迷霧，隱藏來源不因目標可見而暴露\",\n    \"結果\": \"通過\"\n  }\n]\n"
+  },
+  {
+    "command": "node scripts/test-v5.10.0-raiders.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "[\n  {\n    \"項目\": \"梟首正式數值與既有貝瑞塔彈匣\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"縱火客正式單格跨障礙資料\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"人類生成池包含兩型且每場最多一名首領\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"增援逐圈擴張避開障礙及單位，只有三名且排除首領\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"全圖空間不足有限收尾，角落與矩形棋盤不越界\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"首領全圖通報，原劫匪仍有距離限制且不通知感染者\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"失去視線後不更新全圖位置，首領視野6與LOS保持\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"首領雙發各自耗彈與傷害，正常15發換彈\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"只剩一發不補第二發，雙發可分別落空\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"縱火客越障礙鎖最後通報格，預告不傷害且不跟隨玩家\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"燃燒瓶單格直接傷害及友軍傷害只提交一次\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"火焰落地當輪不追加，下一完整輪十字15、再下輪熄滅\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"同輪重入不重扣，火焰刷新不疊加並從後輪算起\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"離開火焰不扣HP，清場仍按完整輪結算且不解除瞄準\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"火焰擊殺沿唯一死亡計數與掉落入口，死亡不重複\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"火焰與預告只呈現指定格且迷霧格不揭露\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"新增狀態保存與舊缺欄位預設不重觸發增援\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"異常新火焰存檔拒絕，合法新敵人與零格目標不遺失\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"燃燒瓶動畫有有限投擲與落地幀，無DOM仍一次落地\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"燃燒瓶飛行途中換圖不提交，圖層清理\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"原九型能力與索命客新圖完整保留\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"區域快照保存增援旗標、剩彈與待投目標，重建不復活首領\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"真實投瓶圖層走拋物線、旋轉與碎裂，落地一次且全部清理\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"新圖真透明、附件bytes與manifest實際驗證\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"縱火客抬手投擲使用專用動作且首領測試開場只有一名\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"實際五槽save/load保留區域新敵人旗標與火焰，缺欄位舊區域相容\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"新劫匪異常格位、投瓶越界與無效彈量存檔拒絕\",\n    \"結果\": \"通過\"\n  }\n]\n"
+  },
+  {
+    "command": "node scripts/test-v5.9.14-smooth-turns.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "[\n  {\n    \"項目\": \"正式敵回合沒有敵我提示與起始／逐敵空等\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"兩輪完整敵人行動與真實流血、污染、藥效、冷卻各結算兩次\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"未耗完整一輪不觸發敵人或狀態，歸零才自動接續\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"敵人額外行動能力次數保持，沒有改成每隻僅動一次\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"fallback亦移除切換提示且每輪只結算一次\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"敵人行動可準備下一步，不提前補AP或修改HP\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"連點最多一個指令，後選取代前選且只執行一次\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"準備攻擊與目標不扣彈，完成敵輪後走原槍械入口\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"敵人索引漂移仍攻擊原目標，不改打其他敵人\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"準備的目標死亡不改打其他敵人，也不消耗資源\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"受擊失去瞄準後原強制瞄準門檻重新驗證\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"彈藥不足與手傷AP不足由正式入口拒絕，不扣資源\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"換圖、退出或死亡丟棄尚未執行指令\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"取消準備不消耗AP並可重新選擇\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"移動格指令保留到敵輪完成，再由原移動入口判斷\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"敵輪完成後才執行指令，觀測到真實狀態、技能與震盪結算\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"清場消耗完整一輪維持原結算，不產生敵輪或提示\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"真實單一click路由在敵輪接受行動選擇，未立即執行\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"正式cinematic目標入口重新拒絕移出射程與射線阻擋\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"正式移動入口重新拒絕被敵人佔據或腳傷AP不足\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"重複enemyTurn不重建或清除目前暫存指令\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"玩家攻擊忙碌或開場提示期間不能插入下一輪指令\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"提前結束與喘息耗完AP仍只推進完整一輪\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"fallback等待非同步敵人動作完成後才結算狀態\",\n    \"結果\": \"通過\"\n  }\n]\n"
+  },
+  {
+    "command": "node scripts/test-v5.9.13-model70-animation.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "[\n  {\n    \"項目\": \"正式owner提供六組PNG序列與原API，不再以CSS亮線代替\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"射擊逐幀播放槍口、單發彈道、殘煙且在收尾全部清除\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"命中血霧與未命中碎屑獨立選擇，不修改HP或彈藥\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"拉栓退殼有六個連續影格與角色暫態動作，不改位置或樣式\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"四方與斜向飛行終點由實際格中心決定，格0有效\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"圖層以viewport裁切、目標回饋限單格，移動鏡頭後重新定位\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"圖片錯誤或永不載入仍有限結束，不讓攻擊Promise失敗\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"切換地圖或離開戰鬥立即清理舊動畫，Promise正常收尾\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"原始預覽保留，正式圖集完整解碼、六乘六透明格間及無彩色偽影\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"正式cinematic實際命中與落空各只播對應回饋，扣一發且維持破甲與音序\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"fallback等待彈道後結算，完整退殼收尾再扣一次AP；忙碌拒絕連點\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"正式射擊取消後不在新地圖結算舊目標傷害\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"fallback致死等演出收尾才沿原owner提交一次擊殺、掉落與死亡音\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"fallback換圖取消後不得解除新場景的busy鎖\",\n    \"結果\": \"通過\"\n  }\n]\n"
+  },
+  {
+    "command": "node scripts/test-v5.9.12-combat-reload.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "[\n  {\n    \"項目\": \"瞄準PNG留白校正後圓環與老獵人76%格寬相同，普通76%／82%保持\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"未瞄準清單可查看圖1與5百分點說明，戰鬥HUD仍不顯示\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"生效瞄準清單只有一列且HUD／詳情共用圖1\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"左輪穿透兩隻致死只排入待死亡，收尾各提交一次\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"正式左輪演出後重複收尾不重複擊殺／掉落／音效\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"fallback左輪真正致死提交一次且扣一發一AP\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"清場背包sw_model500已裝備快速填滿與正確彈池／成本\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"清場背包sw_model500未裝備快速填滿與正確彈池／成本\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"清場背包win_model70已裝備快速填滿與正確彈池／成本\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"清場背包win_model70未裝備快速填滿與正確彈池／成本\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"戰鬥存活敵人維持狙擊逐發1AP並立即保存彈池\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"有敵人且未裝備不得裝填別把槍\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"裝填拒絕：手傷AP不足不耗彈或AP\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"裝填拒絕：敵回合不耗彈或AP\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"裝填拒絕：忙碌不耗彈或AP\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"裝填拒絕：左輪不足整輪不耗彈或AP\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"裝填拒絕：已滿不耗彈或AP\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"裝填拒絕：無所有權不耗彈或AP\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"非戰鬥狙擊填滿與正確拉栓音，不耗AP\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"MP5共用9mm備彈，清場裝填不改手槍已裝彈數\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"schema17存檔往返保存裝填後兩把槍彈池，不新增死亡暫態\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"正式選目標致死收尾：gun單次擊殺／掉落與彈藥／AP\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"正式選目標致死收尾：skill:liao_precision單次擊殺／掉落與彈藥／AP\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"正式選目標致死收尾：skill:liao_rapid單次擊殺／掉落與彈藥／AP\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"清場快速裝填花最後1AP沿原owner只推進一次自己的回合\",\n    \"結果\": \"通過\"\n  }\n]\n"
+  },
+  {
+    "command": "node scripts/test-v5.9.10-aim-revolver.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "[\n  {\n    \"項目\": \"換槍後剩1AP可瞄準並跨回合維持\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"已瞄準在0AP重按不扣點亦不拒絕\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"零AP與手傷只有1AP都拒絕且不修改狀態\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"手傷2AP瞄準扣2點且保留\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"左輪解除強制瞄準、狙擊槍維持\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"canonical左輪未瞄準實際射擊有傷害、彈藥、噪音與正常AP\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"canonical左輪已瞄準實際射擊有傷害、彈藥、噪音與正常AP\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"fallback左輪未瞄準也可射擊\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"完整透明準星正式映射且三個consumer一致\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"完整左輪選目標流程未瞄準無錯誤且單次傷害／扣彈／扣AP\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"完整左輪選目標流程已瞄準無錯誤且單次傷害／扣彈／扣AP\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"左輪手傷1AP選目標拒絕且不扣彈／傷害\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"狙擊槍未瞄準正式選目標流程拒絕且狀態不變\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"左輪開射擊選目標入口無須瞄準、狙擊槍仍須瞄準\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"剩1AP瞄準接正式自然回合結算並保留\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"gun左輪未瞄準單次音效／特效／彈池與AP\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"skill:liao_precision左輪未瞄準單次音效／特效／彈池與AP\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"skill:liao_rapid左輪未瞄準單次音效／特效／彈池與AP\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"skill:mag_zero_range左輪未瞄準單次音效／特效／彈池與AP\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"fallback左輪真正傷害與單次SFX／FX／彈池／AP\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"實際Runtime Health接受新版左輪規則、不顯示錯誤橫幅\",\n    \"結果\": \"通過\"\n  }\n]\n"
+  },
+  {
+    "command": "node scripts/test-v5.9.9-persistent-aim-bandage.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "[\n  {\n    \"項目\": \"探索bandage成功止血只播放一次heal\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"探索bandage#1成功止血只播放一次heal\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"戰鬥bandage成功止血只播放一次heal\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"戰鬥bandage#1成功止血只播放一次heal\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"無流血拒絕使用且無聲\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"無繃帶拒絕使用且無聲\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"fal命中只加5個百分點、不疊加\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"mp5命中只加5個百分點、不疊加\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"remington870命中只加5個百分點、不疊加\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"sw_model500命中只加5個百分點、不疊加\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"win_model70命中只加5個百分點、不疊加\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"95%上限、敵人、未瞄準及頭傷減成保持\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"自然AP用盡與主動結束回合都保留瞄準\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"敵人未命中整輪後仍保留瞄準、回合正常刷新\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"清場續回合保留瞄準、流血非敵人命中不解除\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"playerMove移動保留瞄準及原AP成本\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"playerMoveToSlot移動保留瞄準及原AP成本\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"terrainPlayerMove移動保留瞄準及原AP成本\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"canonical受擊於狀態刷新前解除瞄準\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"fallback近戰命中解除、未進射程不解除\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"canonical槍擊打偏不解除、命中解除\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"成功換武器解除、同武器與防具更換不解除\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"Model500換彈保留瞄準、彈藥與AP正常扣除\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"隱藏戰鬥復原至探索清除瞄準、不能跨新戰鬥繼承\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"探索或無槍械的殘留瞄準不得顯示生效\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"戰鬥頁離開清除瞄準\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"瞄準圖示只在生效期間投影、不是負面傷勢\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"準星PNG原byte、完整解碼與真正Alpha\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"白色準心四臂縮短30%、其他幾何及敵方紅線保持\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"讀檔／新存檔／缺欄位舊檔與schema17保持\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"零傷害的實際命中仍解除瞄準\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"hr_topper88實際槍擊打偏保留、命中解除\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"win_model70實際槍擊打偏保留、命中解除\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"腐殖實際命中解除，避開範圍則保留\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"環境污染回合開始保留瞄準\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"背包Model500裝填保留瞄準與原彈池\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"canonical實際射擊及AP用盡仍維持瞄準\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"實際loadGame清除瞄準並同步武器／傷勢／彈藥\",\n    \"結果\": \"通過\"\n  }\n]\n"
+  },
+  {
+    "command": "node scripts/test-v5.9.8-injury-icons.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "[\n  {\n    \"項目\": \"handInjury使用附件原始位元組\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"handInjury真正Alpha與完整PNG解碼\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"handInjury正式registry與定義同步\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"handInjury戰鬥、清單與詳情實際呈現同一圖\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"handInjuryHTTP媒體清單SHA與大小一致\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"footInjury使用附件原始位元組\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"footInjury真正Alpha與完整PNG解碼\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"footInjury正式registry與定義同步\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"footInjury戰鬥、清單與詳情實際呈現同一圖\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"footInjuryHTTP媒體清單SHA與大小一致\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"夾板詳情沿既有狀態圖示來源\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"其他四種狀態圖示保持\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"原手腳圖片仍完整保留\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"手腳傷勢成本及消費owner保持\",\n    \"結果\": \"通過\"\n  }\n]\n"
+  },
+  {
+    "command": "node scripts/test-v5.9.7-inventory-splint.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "[\n  {\n    \"項目\": \"原始詳情丟棄在左、使用在右\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"正式浮窗丟棄在左、使用在右\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"探索複數選擇先關閉背包與詳情、不消耗\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"探索複數選擇治療handInjury只消耗一次並播放補血聲\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"探索複數選擇治療footInjury只消耗一次並播放補血聲\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"戰鬥複數選擇先關閉背包與詳情、不消耗\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"戰鬥複數選擇治療handInjury只消耗一次並播放補血聲\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"戰鬥複數選擇治療footInjury只消耗一次並播放補血聲\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"單一handInjury以splint成功處置播放一次補血聲\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"單一handInjury以splint#1成功處置播放一次補血聲\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"單一footInjury以splint成功處置播放一次補血聲\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"單一footInjury以splint#1成功處置播放一次補血聲\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"單一傷勢戰鬥使用沿原流程結算一次\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"沒有傷勢不消耗、不播放醫療音效\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"沒有夾板不開選擇、不消耗、不播音效\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"選擇後道具歸零，拒絕處置與結算\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"同一按鈕重複事件不重複消耗或播放\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"繃帶成功止血播放heal、抗生素保留瓶裝藥聲\",\n    \"結果\": \"通過\"\n  }\n]\n"
+  },
+  {
+    "command": "node scripts/test-v5.9.6-injury-ap-hp-bars.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "通過：手重傷首次及第二次開槍皆扣2點\n通過：手重傷僅剩1點時拒絕開槍\n通過：普通gun成本保持1點／{}\n通過：普通gun成本保持1點／{\"hand\":true,\"pain\":2}\n通過：普通gun成本保持1點／{\"foot\":true}\n通過：手重傷gun擊殺最後敵人仍扣2點\n通過：手重傷首次及第二次近戰皆扣2點\n通過：手重傷僅剩1點時拒絕近戰\n通過：普通melee成本保持1點／{}\n通過：普通melee成本保持1點／{\"hand\":true,\"pain\":2}\n通過：普通melee成本保持1點／{\"foot\":true}\n通過：手重傷melee擊殺最後敵人仍扣2點\n通過：手重傷近戰纏鬥略過位移後只扣一次2點\n通過：腳重傷首次及第二次一般移動皆扣2點\n通過：腳重傷僅剩1點拒絕移動且位置不變\n通過：一般移動保持1點／{}\n通過：一般移動保持1點／{\"foot\":true,\"pain\":2}\n通過：一般移動保持1點／{\"hand\":true}\n通過：腳重傷障礙格不移動不扣點\n通過：combatHp各種最大血量均不產生刻度\n通過：fallbackCombatHp各種最大血量均不產生刻度\n通過：備援普通近戰首次按手傷扣2點\n{\n  \"測試結果\": [\n    {\n      \"項目\": \"手重傷首次及第二次開槍皆扣2點\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"手重傷僅剩1點時拒絕開槍\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"普通gun成本保持1點／{}\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"普通gun成本保持1點／{\\\"hand\\\":true,\\\"pain\\\":2}\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"普通gun成本保持1點／{\\\"foot\\\":true}\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"手重傷gun擊殺最後敵人仍扣2點\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"手重傷首次及第二次近戰皆扣2點\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"手重傷僅剩1點時拒絕近戰\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"普通melee成本保持1點／{}\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"普通melee成本保持1點／{\\\"hand\\\":true,\\\"pain\\\":2}\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"普通melee成本保持1點／{\\\"foot\\\":true}\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"手重傷melee擊殺最後敵人仍扣2點\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"手重傷近戰纏鬥略過位移後只扣一次2點\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"腳重傷首次及第二次一般移動皆扣2點\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"腳重傷僅剩1點拒絕移動且位置不變\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"一般移動保持1點／{}\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"一般移動保持1點／{\\\"foot\\\":true,\\\"pain\\\":2}\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"一般移動保持1點／{\\\"hand\\\":true}\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"腳重傷障礙格不移動不扣點\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"combatHp各種最大血量均不產生刻度\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"fallbackCombatHp各種最大血量均不產生刻度\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"備援普通近戰首次按手傷扣2點\",\n      \"結果\": \"通過\"\n    }\n  ]\n}\n"
+  },
+  {
+    "command": "node scripts/test-v5.9.5-enemy-transparency.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "通過：assets/enemies/infected/infected_male-transparent.png／真透明／原尺寸／RGB 完全一致／正式清單\n通過：assets/enemies/infected/infected_female-transparent.png／真透明／原尺寸／RGB 完全一致／正式清單\n通過：assets/enemies/feral/predator-transparent.png／真透明／原尺寸／RGB 完全一致／正式清單\n通過：assets/enemies/experiment/breacher-transparent.png／真透明／原尺寸／RGB 完全一致／正式清單\n通過：assets/enemies/harvester/harvester-transparent.png／真透明／原尺寸／RGB 完全一致／正式清單\n通過：assets/enemies/incubator/incubator-transparent.png／真透明／原尺寸／RGB 完全一致／正式清單\n通過：assets/enemies/knife/throatcutter-transparent.png／真透明／原尺寸／RGB 完全一致／正式清單\n通過：assets/enemies/pistol/quickdraw-transparent.png／真透明／原尺寸／RGB 完全一致／正式清單\n通過：assets/enemies/shotgun/collector-v5.10.0-transparent.png／真透明／原尺寸／RGB 完全一致／正式清單\n通過：assets/enemies/boss/owlchief-v5.10.0-transparent.png／真透明／原尺寸／RGB 完全一致／正式清單\n通過：assets/enemies/arsonist/arsonist-v5.10.0-transparent.png／真透明／原尺寸／RGB 完全一致／正式清單\n通過：assets/enemies/oldhunter/old_hunter-transparent.png／真透明／原尺寸／RGB 完全一致／正式清單\n通過：九種正式實例、男女外觀選擇、HTTP 圖片共用與十張透明資產\n"
+  },
+  {
+    "command": "node scripts/test-v5.9.4-status-alignment.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "[\n  {\n    \"name\": \"污染1／7／99只顯示目前數字，零值隱藏、狀態值與詳情保持\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"CSS圖示及數字同一中心軸，污染與其餘狀態等寬且不增加高度\",\n    \"status\": \"通過\"\n  }\n]\n"
+  },
+  {
+    "command": "node scripts/test-v5.9.3-small-status-five-fall.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "[\n  {\n    \"name\": \"CSS尺寸預算：360px視窗四個狀態及污染完整數字放同排\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"CSS狀態區高度有界且更多圖示可局部捲動，事件欄保留原可見高度\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"五格同步完整下降與完整地面幀，只一次音效／觸地通知\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"正式邊界只播放合法格，完整五格下降不追蹤玩家\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"五格演出下降／等音訊／觸地延遲期間取消與換圖無殘留、無傷害通知\",\n    \"status\": \"通過\"\n  }\n]\n"
+  },
+  {
+    "command": "node scripts/test-v5.9.2-compact-status.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "[\n  {\n    \"name\": \"零狀態不建立佔位圖示；新增及解除同步可見圖示\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"所有傷勢與戰鬥效果共用精簡圖示，保留詳情入口及無存檔寫入\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"防護裝備只顯示名稱並預留護甲值，不顯示假數值或冗長標籤\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"污染與傷勢詳情保持效果／處置但不展開完整判定規則\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"回合與藥效數字不套用Terrain既有9px角落徽記\",\n    \"status\": \"通過\"\n  }\n]\n"
+  },
+  {
+    "command": "node scripts/test-v5.9.1-status-impact.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "[\n  {\n    \"name\": \"流血五層浮字使用實際扣血，致死不顯示超額傷害\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"污染環境／命中不洗事件紀錄，死亡仍提示\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"六種生效傷勢／污染圖示、完整數值；解除後無佔位\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"瞄準讀取正式API、藥效倒數與未來效果無存檔欄位\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"狀態簡短文本保留傷害／死亡／治療關鍵數值與藥品真實AP成本\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"腐植觸地事件在實際第3幀之後120ms一次，音效與完整演出保持\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"canonical落地前HP與污染保持、落地後一起且只一次\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"觸地結算前取消／換圖不扣舊場景HP；缺圖仍正常結算一次\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"戰鬥效果點擊後開啟完整詳情、標籤轉義且保留原傷勢清單\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"冷載入canonical傷害／污染仍等實際觸地，中心與四鄰命中只一次\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"觸地幀後但傷害延遲前換圖／取消，不執行fallback舊命中\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"HTML同一資訊卡左右分隔、CSS兩欄狀態不裁切；舊負載狀態欄移除\",\n    \"status\": \"通過\"\n  }\n]\n"
+  },
+  {
+    "command": "node scripts/test-v5.9.0-pollution-turns.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "[\n  {\n    \"name\": \"環境只在自己回合開始增加，正常地圖保持\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"九種敵人、零 HP 傷害、未命中與腐植單事件\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"污染不倒數、不因戰鬥結束歸零，100即死亡\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"抗生素實際減30、低於30清0、0拒絕消耗\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"舊schema感染倒數清除、新schema保留、缺欄位與異常拒絕\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"五槽／匯出匯入污染值持久化\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"清場移動按AP自動回合，流血／藥效／冷卻只結算一次\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"清場當下不提前结算；狀態致死不再補回合\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"渲染技能衍生值不可把0 AP補滿\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"污染值UI使用數值／100，不顯示死亡倒數\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"快速測試可選污染地圖與全部正式敵人；非法類型不開場\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"測試入口選單使用Registry正式ID與名稱\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"canonical實際近戰／收割者／腐植命中僅一次，閃避不加\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"runtime新存檔未帶schema仍保存污染，讀回醫療／傷勢同步\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"最後AP用於技能時清場仍結算\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"異常null污染拒絕prepare，缺欄位仍補0\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"旅館出口接續街道保留AP、回合与污染，真正新出發重置AP\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"安全屋實際入口只清污染，未發現不能清洗\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"Region污染標記可保存重載，舊地圖與正式地圖預設正常\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"震盪AP懲罰由正式行動owner一次扣除並清除\",\n    \"status\": \"通過\"\n  },\n  {\n    \"name\": \"Terrain實際污染地圖生成與指定敵人／無敵人開場只加1\",\n    \"status\": \"通過\"\n  }\n]\n"
+  },
+  {
+    "command": "node scripts/test-v5.8.13-combat-camera-framing.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "通過：收割者三格攻擊先同框，立即扣血並等待完整演出\n通過：15×15／20×20／矩形所有合法三格方向及縮放取景\n通過：遠距先看來源出手再回玩家受擊，本體過大近戰維持受擊取景\n通過：隱藏敵人真正攻擊前揭露來源，受擊鏡頭仍可回玩家\n通過：可見孵化者完整看投擲，隱藏孵化者不切鏡揭露\n通過：落地先看原鎖定落點、完整十字及上方下降；玩家移位不追蹤\n通過：落點上下左右地圖邊界保留全部合法十字格\n通過：落地命中在觸地事件提交HP，動畫等待期間鏡頭留在落點\n通過：落地準備時結束戰鬥或切換地圖，不播放舊落點／扣血\n通過：可見投擲結束且下一敵人隱藏時，等待完才回玩家\n通過：已完整同框不額外切鏡；取景幾何失效不中斷傷害\n通過：受擊浮字未結束，不切鏡下一個可見敵人或回玩家\n通過：玩家位於上方三格時，取景保留頭頂完整浮字行程\n通過：實際字級改變時，浮字安全範圍跟隨 computed font size\n"
+  },
+  {
+    "command": "node scripts/test-v5.8.12-incubator-direction-fall.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "孵化者八方向固定投擲、跨格下降、水平完整十字、原速音效同步、冷載入／拒絕／逾時／取消清理：通過\n"
+  },
+  {
+    "command": "node scripts/test-v5.8.11-enemy-motion-direction-spread.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "九種敵人動作、巨噬者八方向／格內幾何、canonical完整十字／未命中／離開範圍、15×15／20×20／矩形全部格位邊界、原時軸、一次音效、取消清理：通過\n"
+  },
+  {
+    "command": "node scripts/test-v5.8.10-zombie-audio-motion.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "巨噬者／孵化者專用音效、冷載入聲畫同步、原速完整幀時序、蓄力前衝回彈、拒絕／逾時、取消、視野與原速WAV內容直接回歸：通過\n"
+  },
+  {
+    "command": "node scripts/test-v5.8.7-zip-encoding.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "test_manifest_self_checksum_and_archive_name_are_checked (__main__.ZipEncodingTest.test_manifest_self_checksum_and_archive_name_are_checked) ... ok\ntest_missing_changed_unlisted_and_duplicate_files_are_rejected (__main__.ZipEncodingTest.test_missing_changed_unlisted_and_duplicate_files_are_rejected) ... ok\ntest_missing_utf8_flag_is_rejected_in_each_header (__main__.ZipEncodingTest.test_missing_utf8_flag_is_rejected_in_each_header) ... ok\ntest_mojibake_even_with_valid_utf8_flag_is_rejected (__main__.ZipEncodingTest.test_mojibake_even_with_valid_utf8_flag_is_rejected) ... ok\ntest_packager_rejects_incomplete_source_before_creating_zip (__main__.ZipEncodingTest.test_packager_rejects_incomplete_source_before_creating_zip) ... ok\ntest_valid_chinese_zip_and_standard_extraction (__main__.ZipEncodingTest.test_valid_chinese_zip_and_standard_extraction) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.011s\n\nOK\n"
+  },
+  {
+    "command": "node scripts/test-v5.8.0-http-assets.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "通過：HTTP 862 份檔案、231 張圖片完整解碼、46 份音訊 metadata 解碼。\n"
+  },
+  {
+    "command": "node scripts/test-v5.8.0-external-assets.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "通過：外部入口、82 模組、71 樣式、277 份媒體與漏檔／損毀／順序／路徑負向驗證。\n"
+  },
+  {
+    "command": "node scripts/test-v5.7.11-near-future-world-timeline.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.7.11 near-future world timeline regression OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.7.10-handoff-baseline-guard.js",
+    "結果": "失敗",
+    "code": 1,
+    "output": "node:assert:152\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: Version consistency FAILED: CURRENT_HANDOFF.md 正式基準版本不同步\n\n\nfalse !== true\n\n    at run (/workspace/scratch/cf5b7e9f214a/work-v5.10.6/scripts/test-v5.7.10-handoff-baseline-guard.js:8:107)\n    at Object.<anonymous> (/workspace/scratch/cf5b7e9f214a/work-v5.10.6/scripts/test-v5.7.10-handoff-baseline-guard.js:10:3)\n    at Module._compile (node:internal/modules/cjs/loader:1872:14)\n    at Object..js (node:internal/modules/cjs/loader:2003:10)\n    at Module.load (node:internal/modules/cjs/loader:1594:32)\n    at Module._load (node:internal/modules/cjs/loader:1396:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.19.0\n"
+  },
+  {
+    "command": "node scripts/test-v5.7.9-world-canon.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.7.9 world canon regression OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.7.8-injury-status-assets.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.8.0 injury status assets regression OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.7.7-bleeding-concussion-stack-ui.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.8.0 bleeding/concussion/stack UI regression OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.7.6-injury-body-equipment.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.8.0 injury/body equipment regression PASS\n"
+  },
+  {
+    "command": "node scripts/test-v5.7.5-oldhunter-magazine-privacy-true-damage.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.7.5 old hunter full reload / hidden reload privacy / true damage / shorter crosshair\n"
+  },
+  {
+    "command": "node scripts/test-v5.7.4-aim-laser-board-clip.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.7.5 board-local hunter laser / thin white crosshair arms\n"
+  },
+  {
+    "command": "node scripts/test-v5.7.3-aim-ui-fog-privacy.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.7.5 aim UI size / fog laser / lock privacy\n"
+  },
+  {
+    "command": "node scripts/test-v5.7.2-aim-crosshair-laser.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.7.5 white gap crosshair / hunter red LOS laser\n"
+  },
+  {
+    "command": "node scripts/test-v5.7.1-combat-target-feedback.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.7.5 combat target feedback / hunter preload / immediate player HP render\n"
+  },
+  {
+    "command": "node scripts/test-v5.7.0-enemy-perception.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.7.5 enemy perception / human intel / infected hearing / Old Hunter telegraph\n"
+  },
+  {
+    "command": "node scripts/test-v5.6.2-variable-board-explicit-tracks.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS\n"
+  },
+  {
+    "command": "node scripts/test-v5.6.1-variable-board-render-size.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS\n"
+  },
+  {
+    "command": "node scripts/test-v5.6.0-variable-board-random-test.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.6.1 variable board / 20x20 random quick test\n"
+  },
+  {
+    "command": "node scripts/test-v5.5.0-noise-alarm-camera.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS noise/alarm/camera perception-compatible regression\n"
+  },
+  {
+    "command": "node scripts/test-v5.4.18-combat-float-700ms.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.6.1 combat float 700ms regression: PASS\n"
+  },
+  {
+    "command": "node scripts/test-v5.4.17-enemy-death-sequence-commit.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.6.1 enemy death waits for full attack sequence commit\n"
+  },
+  {
+    "command": "node scripts/test-v5.4.16-enemy-death-visual-commit.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.6.1 enemy death visual commit + dynamic HP bar\n"
+  },
+  {
+    "command": "node scripts/test-v5.4.15-combat-float-rhythm.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.6.1 combat float rhythm regression OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.4.14-combat-phase-animation-lock.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.6.1 combat phase animation lock regression OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.4.13-player-float-head-anchor.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.6.1 player float head anchor regression: PASS\n"
+  },
+  {
+    "command": "node scripts/test-v5.4.12-combat-float-overlay.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.6.1 combat float overlay regression: PASS\n"
+  },
+  {
+    "command": "node scripts/test-v5.4.11-combat-float-anchors.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.6.1 combat float anchors regression: PASS\n"
+  },
+  {
+    "command": "node scripts/test-v5.4.10-release-chain-guard.js",
+    "結果": "失敗",
+    "code": 1,
+    "output": "node:assert:152\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: Version consistency FAILED: CURRENT_HANDOFF.md 正式基準版本不同步\n\n\nfalse !== true\n\n    at run (/workspace/scratch/cf5b7e9f214a/work-v5.10.6/scripts/test-v5.4.10-release-chain-guard.js:6:107)\n    at Object.<anonymous> (/workspace/scratch/cf5b7e9f214a/work-v5.10.6/scripts/test-v5.4.10-release-chain-guard.js:8:2)\n    at Module._compile (node:internal/modules/cjs/loader:1872:14)\n    at Object..js (node:internal/modules/cjs/loader:2003:10)\n    at Module.load (node:internal/modules/cjs/loader:1594:32)\n    at Module._load (node:internal/modules/cjs/loader:1396:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.19.0\n"
+  },
+  {
+    "command": "node scripts/test-v5.4.10-hp-feedback.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.6.1 HP feedback regression: PASS\n"
+  },
+  {
+    "command": "node scripts/test-v5.4.9-heal-feedback-runtime-fix.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.6.1 heal feedback runtime fix\n"
+  },
+  {
+    "command": "node scripts/test-v5.4.8-heal-feedback-survivor-name.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.6.1 heal feedback / survivor name regression OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.4.7-first-aid-dressing.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.4.7 first-aid dressing asset/text regression PASS\n"
+  },
+  {
+    "command": "node scripts/test-v5.4.6-tangle-overlay-lock.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "纏鬥選擇 overlay 鎖定與一般 backdrop 關閉：通過\n"
+  },
+  {
+    "command": "node scripts/test-v5.4.5-tangle-board-move.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "[ZeroCase] modular core initialized {\n  version: '4.1.0',\n  initialized: true,\n  modules: { combat: true, modals: true },\n  eventOwners: {\n    exploration: 'js/core/modular-core-v4.js',\n    combat: 'js/core/modular-core-v4.js',\n    modals: 'js/core/modular-core-v4.js'\n  }\n}\n纏鬥視窗、棋盤強制位移、略過及無合法格：通過\n"
+  },
+  {
+    "command": "node scripts/test-v5.4.4-maggie-combo.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "麥琪 24 格、攻擊順序、瞄準行動值與技能狀態：通過\n"
+  },
+  {
+    "command": "node scripts/test-v5.4.3-root-archive.js",
+    "結果": "失敗",
+    "code": 1,
+    "output": "node:child_process:981\n    throw err;\n    ^\n\nError: Command failed: /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node /workspace/scratch/cf5b7e9f214a/work-v5.10.6/scripts/check-version-consistency.js\nVersion consistency FAILED: CURRENT_HANDOFF.md 正式基準版本不同步\n\n    at genericNodeError (node:internal/errors:985:15)\n    at wrappedFn (node:internal/errors:539:14)\n    at checkExecSyncError (node:child_process:942:11)\n    at Object.execFileSync (node:child_process:978:15)\n    at Object.<anonymous> (/workspace/scratch/cf5b7e9f214a/work-v5.10.6/scripts/test-v5.4.3-root-archive.js:27:4)\n    at Module._compile (node:internal/modules/cjs/loader:1872:14)\n    at Object..js (node:internal/modules/cjs/loader:2003:10)\n    at Module.load (node:internal/modules/cjs/loader:1594:32)\n    at Module._load (node:internal/modules/cjs/loader:1396:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19) {\n  status: 1,\n  signal: null,\n  output: [\n    null,\n    Buffer(0) [Uint8Array] [],\n    Buffer(75) [Uint8Array] [\n       86, 101, 114, 115, 105, 111, 110,  32,  99, 111, 110, 115,\n      105, 115, 116, 101, 110,  99, 121,  32,  70,  65,  73,  76,\n       69,  68,  58,  32,  67,  85,  82,  82,  69,  78,  84,  95,\n       72,  65,  78,  68,  79,  70,  70,  46, 109, 100,  32, 230,\n      173, 163, 229, 188, 143, 229, 159, 186, 230, 186, 150, 231,\n      137, 136, 230, 156, 172, 228, 184, 141, 229, 144, 140, 230,\n      173, 165,  10\n    ]\n  ],\n  pid: 2184,\n  stdout: Buffer(0) [Uint8Array] [],\n  stderr: Buffer(75) [Uint8Array] [\n     86, 101, 114, 115, 105, 111, 110,  32,  99, 111, 110, 115,\n    105, 115, 116, 101, 110,  99, 121,  32,  70,  65,  73,  76,\n     69,  68,  58,  32,  67,  85,  82,  82,  69,  78,  84,  95,\n     72,  65,  78,  68,  79,  70,  70,  46, 109, 100,  32, 230,\n    173, 163, 229, 188, 143, 229, 159, 186, 230, 186, 150, 231,\n    137, 136, 230, 156, 172, 228, 184, 141, 229, 144, 140, 230,\n    173, 165,  10\n  ]\n}\n\nNode.js v24.19.0\n"
+  },
+  {
+    "command": "node scripts/test-v5.4.2-medical-use-sfx.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.4.2 medical use SFX regression: PASS\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.371-runtime-health-save-schema.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.4.7 runtime health save-schema regression OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.370-medical-resource-inventory.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.4.7 medical resource inventory OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.369-investigation-pickup-no-flash.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.4.7 調查拾取不重建卡片、不閃動且領取狀態正常：通過\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.368-material-visuals.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "六種材料真透明 PNG、物品投影、既有計數與 standalone 同步：通過\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.367-quick-test-all-firearms.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.4.7 麥琪快速測試六把槍、彈藥與背包容量：通過\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.366-mp5-animation.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.4.7 MP5 9 毫米彈頭、五發散射與命中動畫：通過\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.365-equipment-maggie-visuals.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.4.7 裝備槍圖與麥琪棋盤圖示：通過\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.364-injury-action-guards.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.8.0 重傷 AP 成本回歸：通過\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.363-model70-casing.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.4.7 Model 70 彈殼聲素材與拉栓後播放順序：通過\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.362-aim-vision-hit.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.362 瞄準視野／行動值／命中率／射擊後保留：通過\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.361-media-asset-integrity.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS media asset integrity/autodiscovery: 295 physical/embedded media payloads validated; future matching files/data URIs are auto-enrolled\nPASS media sequence count guard: existing v5.3.360 media/animation sequences did not lose entries\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.360-vfx-visual-sanity.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.361 VFX visual sanity: 12 melee frames decode and contain no abnormal green/cyan artifact concentration\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.357-model70-quick-test.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.359 Model 70 quick test: Maggie equipped, 5+25 .308, official random combat owner\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.356-model70-player.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.359 Model 70 player stats, armor piercing, aim text, horizontal footprint, tracer/bolt VFX and standalone wiring\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.355-investigation-ui-maggie-test-loadout.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.359 investigation UI backdrop/button styling and Maggie pickup-test backpack\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.354-investigation-loot-pickup.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.359 investigation physical rewards require explicit visual pickup and preserve partial claims\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.352-backup-retirement.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.359 one-off backup retirement / formal checkpoint policy\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.351-model500-revolver-text.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.359 Model 500 revolver terminology regression OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.350-model500-maggie-portrait.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.359 Model 500 FAL-scale + Maggie alpha portrait regression OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.349-model500-fx-inventory-click.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.359 Model 500 特效尺度與背包點擊音：PASS\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.348-model500.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "Model 500 registry and terrain-bounded trajectory OK\nModel 500 aim, loadout, audiovisual, and old-save contracts OK\nModel 500 independent penetration/terminal damage and terminal-miss log OK\nModel 500 aim AP gate and five-round cylinder exchange OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.346-equipment-switch-sfx.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.359 equipment switch SFX regression OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.347-equipment-switch-second-segment.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.359 equipment switch second-segment regression OK c2984e3a3ff16a1959ea9aaf2c3d69cf9781a5a275c750af68f283e5f8fd7c59\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.345-firearm-projectile-speed-contract.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.359 firearm projectile speed contract OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.344-fal-350ms-762-casing.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.359 FAL 350ms cadence + 7.62 casing regression OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.344-fal-natural-shot-cadence.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.359 FAL natural shot + 350ms cadence regression OK\n"
+  },
+  {
+    "command": "node scripts/check-version-consistency.js --release",
+    "結果": "失敗",
+    "code": 1,
+    "output": "Version consistency FAILED: CURRENT_HANDOFF.md 正式基準版本不同步\n"
+  },
+  {
+    "command": "node scripts/check-runtime-owners.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "Runtime owners OK: 5 event scopes, 57 critical APIs\n"
+  },
+  {
+    "command": "node scripts/build-standalone.js --check",
+    "結果": "通過",
+    "code": 0,
+    "output": "通過：HTTP 入口、82 個外部模組、71 份樣式、277 份原始媒體及相對路徑驗證。\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.190-regressions.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "[ZeroCase] modular core initialized {\n  version: '4.1.0',\n  initialized: true,\n  modules: { exploration: true, modals: true },\n  eventOwners: {\n    exploration: 'js/core/modular-core-v4.js',\n    combat: 'js/core/modular-core-v4.js',\n    modals: 'js/core/modular-core-v4.js'\n  }\n}\nv5.3.190 regressions OK: 600 base maps, terrain/range, status/medical, owner/standalone gates\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.191-state-contract.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.191 state contract OK: shared state, camera, renderer decorators, inventory refresh, old-save medical defaults\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.192-combat-owner.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.192 combat owner OK: 7 public APIs, provider routing, fallback, handoff gate\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.193-save-system.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.324 save system: five slots, legacy migration, per-slot backup, delete and independent data\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.194-weapon-registry.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.194 weapon registry OK: aliases, values, ammo, range, damage, hit chance, load order, owner\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.195-enemy-registry.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.195 enemy registry OK: definitions, stats, profiles, spawn pools, classification, load order, owner\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.196-item-registry.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.196 item registry OK: definitions, inventory fields, effects, loot RNG, consumers, load order, owner, save schema\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.197-action-stamina.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.197 action/stamina OK: AP lifecycle, catch breath, victory cap, legacy removal, owner and UI\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.198-visibility.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.198 visibility OK: three layers, aimed range extension, terrain LOS, high ground, reveal lifecycle, render/target integration and owner\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.199-runtime-health-item-registry.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.199 runtime health OK: item registry v5.3.359 / 21 definitions accepted without false failure banner\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.200-combat-loot-inventory.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.200 combat loot OK: live reindex, 20-slot capacity, stack acceptance, scrolling, inventory return flow\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.201-inventory-weapons.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.201 inventory weapons OK: starting gear, ammo pools, two-slot contiguity, reload rules, touch isolation, save migration\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.202-inventory-exploration.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.202 inventory/exploration OK: non-stack weapons, hidden units, default weapon order, resilient world exploration grid\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.203-skill-tree.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.203 skill tree regression: PASS\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.204-talent-modal.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.204 talent modal regression: PASS\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.205-combat-ranges.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.205 combat ranges OK: vision 5, pistol range/damage parity, shotgun range parity\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.206-infected-replacement.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.206 infected replacement OK: name, HP, damage, no special effect, two random embedded appearances, source assets\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.207-predator.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.207 predator OK: stats, double actions, obstacle vaulting, full-cell icon, source asset\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.208-breacher.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.208 breacher OK: HP/damage, range 2, armor compatible, nonstack AP shock, full-cell icon, source asset\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.209-breacher-armor.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.214 breacher armor OK: 3 charges, 30% all-damage reduction, shield UI, old firearm flat reduction removed\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.210-devourer.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.214 devourer OK: name, 3x30% armor, right-side vertical shields, combat stats preserved\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.211-devourer-armor.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.214 devourer armor regression: PASS\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.212-devourer-tank.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.214 devourer tank regression: PASS\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.213-harvester.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.214 harvester regression: PASS\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.214-incubator.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.214 incubator regression: PASS\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.215-incubator-asset-text.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.215 incubator asset/text regression: PASS\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.216-human-tactics.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.216 human tactics regression: PASS\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.217-human-survival.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.222 human survival regression: PASS (superseded wounded retreat removed in v5.3.222)\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.218-human-coordination.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.222 human coordination/ambush regression: PASS\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.219-human-crossfire.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.222 human crossfire regression OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.220-human-squad-plan.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.222 human squad plan regression OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.221-version-consistency.js",
+    "結果": "失敗",
+    "code": 1,
+    "output": "node:child_process:981\n    throw err;\n    ^\n\nError: Command failed: /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node /workspace/scratch/cf5b7e9f214a/work-v5.10.6/scripts/check-version-consistency.js\nVersion consistency FAILED: CURRENT_HANDOFF.md 正式基準版本不同步\n\n    at genericNodeError (node:internal/errors:985:15)\n    at wrappedFn (node:internal/errors:539:14)\n    at checkExecSyncError (node:child_process:942:11)\n    at Object.execFileSync (node:child_process:978:15)\n    at Object.<anonymous> (/workspace/scratch/cf5b7e9f214a/work-v5.10.6/scripts/test-v5.3.221-version-consistency.js:5:4)\n    at Module._compile (node:internal/modules/cjs/loader:1872:14)\n    at Object..js (node:internal/modules/cjs/loader:2003:10)\n    at Module.load (node:internal/modules/cjs/loader:1594:32)\n    at Module._load (node:internal/modules/cjs/loader:1396:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19) {\n  status: 1,\n  signal: null,\n  output: [\n    null,\n    Buffer(0) [Uint8Array] [],\n    Buffer(75) [Uint8Array] [\n       86, 101, 114, 115, 105, 111, 110,  32,  99, 111, 110, 115,\n      105, 115, 116, 101, 110,  99, 121,  32,  70,  65,  73,  76,\n       69,  68,  58,  32,  67,  85,  82,  82,  69,  78,  84,  95,\n       72,  65,  78,  68,  79,  70,  70,  46, 109, 100,  32, 230,\n      173, 163, 229, 188, 143, 229, 159, 186, 230, 186, 150, 231,\n      137, 136, 230, 156, 172, 228, 184, 141, 229, 144, 140, 230,\n      173, 165,  10\n    ]\n  ],\n  pid: 2690,\n  stdout: Buffer(0) [Uint8Array] [],\n  stderr: Buffer(75) [Uint8Array] [\n     86, 101, 114, 115, 105, 111, 110,  32,  99, 111, 110, 115,\n    105, 115, 116, 101, 110,  99, 121,  32,  70,  65,  73,  76,\n     69,  68,  58,  32,  67,  85,  82,  82,  69,  78,  84,  95,\n     72,  65,  78,  68,  79,  70,  70,  46, 109, 100,  32, 230,\n    173, 163, 229, 188, 143, 229, 159, 186, 230, 186, 150, 231,\n    137, 136, 230, 156, 172, 228, 184, 141, 229, 144, 140, 230,\n    173, 165,  10\n  ]\n}\n\nNode.js v24.19.0\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.222-armed-raiders.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.222 armed raiders regression: PASS\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.223-oldhunter-audio-names.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.266 old hunter audio/names regression: PASS\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.224-encounter-confirm.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.282 encounter confirm regression: PASS\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.225-status-treatment-escape.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.225 status/treatment/escape regression: PASS\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.226-model10-audio-target-text.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.226 Model 10 audio/target text OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.227-encounter-lore.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.266 encounter lore regression: PASS\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.228-encounter-lore-cleanup.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.266 encounter lore cleanup regression: PASS\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.229-persistent-regions.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.266 persistent regions OK\n[ZeroCase region opening camera] ReferenceError: requestAnimationFrame is not defined\n    at evalmachine.<anonymous>:133:25\n    at new Promise (<anonymous>)\n    at evalmachine.<anonymous>:133:10\n    at runRegionOpeningCamera (evalmachine.<anonymous>:138:128)\n    at openNode (evalmachine.<anonymous>:140:1123)\n    at Object.enter (evalmachine.<anonymous>:119:297)\n    at Object.<anonymous> (/workspace/scratch/cf5b7e9f214a/work-v5.10.6/scripts/test-v5.3.229-persistent-regions.js:5:121)\n    at Module._compile (node:internal/modules/cjs/loader:1872:14)\n    at Object..js (node:internal/modules/cjs/loader:2003:10)\n    at Module.load (node:internal/modules/cjs/loader:1594:32)\n[ZeroCase region opening camera] ReferenceError: requestAnimationFrame is not defined\n    at evalmachine.<anonymous>:133:25\n    at new Promise (<anonymous>)\n    at evalmachine.<anonymous>:133:10\n    at runRegionOpeningCamera (evalmachine.<anonymous>:138:128)\n    at openNode (evalmachine.<anonymous>:140:1123)\n    at evalmachine.<anonymous>:199:3105\n    at evalmachine.<anonymous>:121:481\n    at setTimeout (/workspace/scratch/cf5b7e9f214a/work-v5.10.6/scripts/test-v5.3.229-persistent-regions.js:1:288)\n    at showMapTransition (evalmachine.<anonymous>:121:455)\n    at Object.useConnector (evalmachine.<anonymous>:199:3054)\n[ZeroCase region opening camera] ReferenceError: requestAnimationFrame is not defined\n    at evalmachine.<anonymous>:133:25\n    at new Promise (<anonymous>)\n    at evalmachine.<anonymous>:133:10\n    at runRegionOpeningCamera (evalmachine.<anonymous>:138:128)\n    at openNode (evalmachine.<anonymous>:140:1123)\n    at evalmachine.<anonymous>:199:3105\n    at evalmachine.<anonymous>:121:481\n    at setTimeout (/workspace/scratch/cf5b7e9f214a/work-v5.10.6/scripts/test-v5.3.229-persistent-regions.js:1:288)\n    at showMapTransition (evalmachine.<anonymous>:121:455)\n    at Object.useConnector (evalmachine.<anonymous>:199:3054)\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.230-interaction-connectors.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.266 interaction/connectors regression OK\n[ZeroCase region opening camera] ReferenceError: requestAnimationFrame is not defined\n    at evalmachine.<anonymous>:133:25\n    at new Promise (<anonymous>)\n    at evalmachine.<anonymous>:133:10\n    at runRegionOpeningCamera (evalmachine.<anonymous>:138:128)\n    at openNode (evalmachine.<anonymous>:140:1123)\n    at Object.enter (evalmachine.<anonymous>:119:297)\n    at Object.<anonymous> (/workspace/scratch/cf5b7e9f214a/work-v5.10.6/scripts/test-v5.3.230-interaction-connectors.js:20:37)\n    at Module._compile (node:internal/modules/cjs/loader:1872:14)\n    at Object..js (node:internal/modules/cjs/loader:2003:10)\n    at Module.load (node:internal/modules/cjs/loader:1594:32)\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.231-hotel-exploration.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.266 hotel exploration regression OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.232-world-exploration.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.266 world exploration tests OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.233-world-map-asset.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.266 world map asset/event preservation tests OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.234-world-map-android.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.266 Android world map regression OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.237-release-layout.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.4.7 release/layout regression OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.238-world-map-3x3.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.238 historical world-map regression superseded by v5.3.266: OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.240-exploration-lifecycle-recovery.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.266 exploration lifecycle recovery regression OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.242-exploration-viewport.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.266 exploration viewport regression OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.252-zerocase-branding.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.266 ZeroCase branding regression OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.253-interaction-split-connectors.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.266 interaction split/connectors regression OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.254-investigate-dispatch-overlay.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.266 investigate dispatch/overlay regression OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.255-investigation-audio.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.266 investigation audio regression OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.256-investigation-connector-audio.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.266 investigation connector audio regression OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.257-region-floor-stairs-audio.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.266 region floor stairs audio\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.258-camera-connector-label.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.266 camera follow + connector labels\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.259-player-centered-viewport.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.266 player-centered viewport\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.260-player-centered-zero-based-camera.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.266 zero-based player centered camera\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.261-region-opening-escape-camera.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.261 region opening escape camera\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.262-floor-opening-camera-speed.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.266 floor opening camera speed\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.263-fog-hidden-discovery.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.282 fog-hidden discovery regression\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.264-world-design-docs.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.266 world design docs contract OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.265-world-state-runtime.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.266 world state runtime\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.266-crafting-safehouse-contract.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.359 crafting/safehouse contract + release gate\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.267-crafting-safehouse-data.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.282 crafting/safehouse data layer\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.268-safehouse-discovery-scene.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.282 safehouse discovery/scene\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.269-safehouse-storage.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.282 safehouse storage\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.270-material-sources.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.282 material sources OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.271-district-exploration.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.282 district exploration OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.272-hotel-exit-move-ui.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.282 hotel exit path + move UI regression OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.273-safehouse-street-escape.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.282 safehouse street escape regression OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.274-street-storage-drag.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.282 street/storage drag regression OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.275-escape-memo-cues-safehouse-bag.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.282 escape labels + hidden memo + faction cues + horizontal safehouse bag\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.276-interaction-memo-drag-safehouse-icons.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.282 interaction/memo/drag/safehouse/icons\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.277-safehouse-layout-mapdesk.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.277 safehouse layout/map desk regression OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.278-inventory-grid-drag.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.283 safehouse 5x4 bag + slower drag auto-scroll + multi-slot hit-side exchange\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.279-inventory-right-cell-drop.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.282 two-slot right-cell drop anchor + handoff reference correction\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.280-version-handoff-scopes.js",
+    "結果": "失敗",
+    "code": 1,
+    "output": "node:child_process:981\n    throw err;\n    ^\n\nError: Command failed: /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node /tmp/zc-handoff-scope-gate-yh5IxV/scripts/check-version-consistency.js\nVersion consistency FAILED: CURRENT_HANDOFF.md 正式基準版本不同步\n\n    at genericNodeError (node:internal/errors:985:15)\n    at wrappedFn (node:internal/errors:539:14)\n    at checkExecSyncError (node:child_process:942:11)\n    at Object.execFileSync (node:child_process:978:15)\n    at Object.<anonymous> (/workspace/scratch/cf5b7e9f214a/work-v5.10.6/scripts/test-v5.3.280-version-handoff-scopes.js:11:114)\n    at Module._compile (node:internal/modules/cjs/loader:1872:14)\n    at Object..js (node:internal/modules/cjs/loader:2003:10)\n    at Module.load (node:internal/modules/cjs/loader:1594:32)\n    at Module._load (node:internal/modules/cjs/loader:1396:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19) {\n  status: 1,\n  signal: null,\n  output: [\n    null,\n    Buffer(0) [Uint8Array] [],\n    Buffer(75) [Uint8Array] [\n       86, 101, 114, 115, 105, 111, 110,  32,  99, 111, 110, 115,\n      105, 115, 116, 101, 110,  99, 121,  32,  70,  65,  73,  76,\n       69,  68,  58,  32,  67,  85,  82,  82,  69,  78,  84,  95,\n       72,  65,  78,  68,  79,  70,  70,  46, 109, 100,  32, 230,\n      173, 163, 229, 188, 143, 229, 159, 186, 230, 186, 150, 231,\n      137, 136, 230, 156, 172, 228, 184, 141, 229, 144, 140, 230,\n      173, 165,  10\n    ]\n  ],\n  pid: 3066,\n  stdout: Buffer(0) [Uint8Array] [],\n  stderr: Buffer(75) [Uint8Array] [\n     86, 101, 114, 115, 105, 111, 110,  32,  99, 111, 110, 115,\n    105, 115, 116, 101, 110,  99, 121,  32,  70,  65,  73,  76,\n     69,  68,  58,  32,  67,  85,  82,  82,  69,  78,  84,  95,\n     72,  65,  78,  68,  79,  70,  70,  46, 109, 100,  32, 230,\n    173, 163, 229, 188, 143, 229, 159, 186, 230, 186, 150, 231,\n    137, 136, 230, 156, 172, 228, 184, 141, 229, 144, 140, 230,\n    173, 165,  10\n  ]\n}\n\nNode.js v24.19.0\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.281-city-map-registry.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.282 city map registry/state rendering OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.281-city-map-asset-sync.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.282 city map asset/standalone byte sync OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.282-safehouse-storage-ui.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.282 safehouse storage mobile UI / sort / safehouse-only gate / implicit map discovery\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.283-safehouse-storage-visuals.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.283 safehouse storage mobile UI / sort / safehouse-only gate / implicit map discovery\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.284-quick-test.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.359 quick test entry: Maggie / Model 70 / official random combat\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.285-safehouse-item-modal.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.324 safehouse item modal + canonical names\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.286-safehouse-icon-grid-health.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.324 safehouse icon-only grid + health owner\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.287-safehouse-quick-transfer-bars.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.298 safehouse quick-transfer bars\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.288-champion-knuckles-asset.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.298 champion knuckles asset\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.289-champion-knuckles-standalone.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.298 champion knuckles standalone embed\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.290-remington-870-asset.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.298 Remington 870 asset + standalone embed\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.291-firearm-visual-assets.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.291 firearm visual assets: PASS\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.292-beretta-visual-owner.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.298 Beretta visual owner: PASS\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.293-ammo-visual-assets.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.298 ammunition visual assets OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.294-ammo-visual-owner.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.298 ammo visual owner OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.295-save-ribbon-asset.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.298 save ribbon asset f6a95474ab8b39801881bd9fab6ad97b7801ed1cbdde111f7b0f4a82f11ad281\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.296-medical-items.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.324 medical items 8fa29e8dd68a c4ca95bd792e 0e2f41767959\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.297-champion-knuckles-counter.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.298 champion knuckles counter\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.298-champion-knuckles-damage-cadence.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.298 champion knuckles damage + cadence\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.300-world-entry-gate.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.300 world entry gate\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.301-world-links.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.301 all world links registry\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.302-world-events.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.302 world event prerequisites and save defaults\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.303-world-event-guard.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.303 event owner and gate guard\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.304-hotel-3f-procedural-terrain.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.304 hotel 3F procedural terrain\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.305-hotel-3f-rooms-labels.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.314 hotel 3F rooms and labels\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.306-hotel-3f-doors-investigation.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.314 hotel 3F doors and investigation object\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.307-hotel-3f-door-clearance.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.307 hotel 3F door clearance and open-door visual\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.309-hotel-3f-door-leaf-only.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.314 hotel 3F door leaf-only visual\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.310-hotel-3f-door-assets-investigation-label.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.314 hotel 3F door assets + investigation text-only label\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.311-hotel-3f-user-door-assets.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.314 hotel 3F user door assets\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.313-hotel-3f-door-contain.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.314 hotel door contain OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.314-hotel-3f-door-contain-priority.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.314 hotel door contain priority\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.315-hotel-visual-fit.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS: 房門維持 contain 並橫向拉寬 1.25 倍\nPASS: 房門仍採完整 contain 顯示\nPASS: 散落行李提把與箱體同角度旋轉\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.316-hotel-3f-authored-map.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.359 hotel 3F authored map\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.317-spatial-investigation-inventory.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.317 九宮格調查／互動、同格選單、調查獎勵背包、家具標籤旋轉\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.318-hotel-furniture-label-layer.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.359 旅館旋轉家具標籤獨立層\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.319-save-slots.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.359 five-slot save manager UI and overwrite ribbon rule\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.320-save-export-import.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.359 portable save export/import: format v1, integrity, migration, backup, no ribbon consumption\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.321-ui-cleanup-settings-save.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.324 safehouse arrange button removed + settings save closes settings first\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.322-safehouse-key-equipment.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.324 safehouse key equipment / ammo gate / no weapon crafting\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.323-ammo-crafting-tier.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.324 Tier 1 ammo crafting: 9mm x5, 12g x3, transactional costs, 3-tier progression, no damage-upgrade ammo or weapon crafting\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.324-police-weapon-shop-reloading-press.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.324 district -> police -> weapon shop -> carried reloading press -> safehouse secure/install\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.325-mp5.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.359 MP5: burst-only, 30-round magazine, shared 9mm reserve, independent loaded state, acquisition, save schema 12\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.326-mp5-maggie-loadout.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.359 MP5/Maggie: horizontal 2x1 footprint locked, Maggie new-game backpack contains full-mag MP5 without changing equipped shotgun or old saves\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.327-mp5-audio.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.359 MP5 audio regression: PASS\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.328-door-mp5-unification.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.359 door SFX + MP5 visual/damage/multi-projectile log unification\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.329-mp5-hit-accounting.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.359 MP5 hit accounting regression: OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.330-mp5-projectile-vfx.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.359 MP5 projectile VFX regression: OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.331-mp5-short-projectile.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.359 MP5: five-round burst, 29–41 damage, 95ms cadence, 5/4/3/2/1 short scattered projectiles\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.332-mp5-burst-followthrough.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.359 MP5 follow-through/text/scatter regression: PASS\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.333-mp5-five-projectile-damage.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.359 MP5 five-projectile/damage regression: PASS\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.334-mp5-mobile-projectile-clarity.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.334 MP5 mobile projectile clarity invariant regression: PASS\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.335-mp5-dedicated-vfx-assets.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.359 MP5 dedicated VFX assets regression: PASS\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.336-mp5-standalone-vfx-embed.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.359 MP5 standalone VFX embedding: PASS\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.337-fal-complete-values.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.359 FAL: 58-72 damage x3, 8-range hit table, 20-round magazine, 350ms burst, 2x1 assets, Maggie pickup-test loadout starts without FAL\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.338-fal-cinematic-audio.js",
+    "結果": "失敗",
+    "code": 1,
+    "output": "node:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: standalone missing FAL SFX module\n    at Object.<anonymous> (/workspace/scratch/cf5b7e9f214a/work-v5.10.6/scripts/test-v5.3.338-fal-cinematic-audio.js:24:31)\n    at Module._compile (node:internal/modules/cjs/loader:1872:14)\n    at Object..js (node:internal/modules/cjs/loader:2003:10)\n    at Module.load (node:internal/modules/cjs/loader:1594:32)\n    at Module._load (node:internal/modules/cjs/loader:1396:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.19.0\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.339-firearm-player-descriptions.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.359 firearm player descriptions: only ammo/capacity/fire mode/reload mode are exposed; combat internals retained\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.340-fal-dedicated-vfx.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.3.359 FAL dedicated three-frame muzzle/projectile/impact VFX\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.341-fal-vfx-runtime-audio.js",
+    "結果": "失敗",
+    "code": 1,
+    "output": "node:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: standalone must include the FAL SFX owner\n    at Object.<anonymous> (/workspace/scratch/cf5b7e9f214a/work-v5.10.6/scripts/test-v5.3.341-fal-vfx-runtime-audio.js:34:1)\n    at Module._compile (node:internal/modules/cjs/loader:1872:14)\n    at Object..js (node:internal/modules/cjs/loader:2003:10)\n    at Module.load (node:internal/modules/cjs/loader:1594:32)\n    at Module._load (node:internal/modules/cjs/loader:1396:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.19.0\n"
+  },
+  {
+    "command": "node scripts/test-v5.3.342-fal-casing-cadence.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.3.359 FAL dedicated 7.62 casing + 350ms cadence regression OK\n"
+  },
+  {
+    "command": "node scripts/test-v5.8.1-hotel-painted.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "通過：旅館三樓層、四格樓梯、新版素材、調查與領取遷移、跨樓層入口及敵人不重疊。\n"
+  },
+  {
+    "command": "node scripts/test-v5.8.2-hotel-labels-pickup-facing.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "通過：labels\n通過：pickup\n通過：facing\n"
+  },
+  {
+    "command": "node scripts/test-v5.8.3-combat-hp-bars.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.8.3 三陣營血條色／扣血動畫／無血量刻度\n"
+  },
+  {
+    "command": "node scripts/test-v5.8.4-release-cache-busting.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.8.6：82 JS／71 CSS 全部綁定目前版本 query，過期 cache token 會被發布閘門阻擋\n"
+  },
+  {
+    "command": "node scripts/test-v5.8.5-enemy-vision-balance.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "v5.8.6 enemy vision balance + incubator cross regression: PASS\n"
+  },
+  {
+    "command": "node scripts/test-v5.8.6-ai-memory-alarm-search.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "PASS v5.8.6 AI memory travel / local search / 3-round alarm regression\n"
+  },
+  {
+    "command": "node scripts/test-v5.8.8-zombie-vfx.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "喪屍六段圖集、逐幀裁切、格內／viewport、縮放、視野、冷載入失敗／逾時、取消清理、四種攻擊與固定落點直接回歸：通過\n"
+  },
+  {
+    "command": "node scripts/test-v5.8.9-zombie-vfx-sizing.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "六段可見本體98%等比例放大、單格裁切、施放者本體中心、十字中心固定落點、視野與鏡頭直接回歸：通過\n"
+  },
+  {
+    "command": "node scripts/test-v5.9.11-aim-torso.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "[\n  {\n    \"項目\": \"孵化者正式機率35%，既有血量／傷害／距離／污染保持\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"35%以下施加軀幹重傷並沿既有流血，不施加其他部位\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"35%邊界拒絕；1000個固定樣本恰350次且不再二次抽籤\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"既有軀幹傷重複命中只增加一層流血且上限5層\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"正式腐殖落地：命中正傷害門檻與單次污染／傷勢\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"正式腐殖落地：零傷害正傷害門檻與單次污染／傷勢\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"正式腐殖落地：範圍外正傷害門檻與單次污染／傷勢\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"正式腐殖落地：取消正傷害門檻與單次污染／傷勢\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"圖1狀態PNG原始bytes與三個實際顯示入口一致\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"兩張PNG完整RGBA透明解碼，原尺寸與四角透明保持\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"瞄準PNG準心與普通四臂共用既有選目標CSS，圖2原bytes\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"正式棋盤隨瞄準／解除／非戰鬥同步準心類別\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"正式選目標只對可見且可射擊敵人提供準心\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"Runtime備援棋盤也沿正式瞄準API同步準心\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"schema17保留軀幹傷／流血與污染，舊缺欄位不授予新傷勢\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"新PNG正式媒體清單含正確MIME／SHA，舊準心素材保持\",\n    \"結果\": \"通過\"\n  }\n]\n"
+  },
+  {
+    "command": "node scripts/test-v5.10.5-hearing-ai-visuals.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "{\n  \"測試\": [\n    {\n      \"項目\": \"腳步在視野外7格可聽、8格不可聽與牆格衰減\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"八方位不漏一格斜向\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"槍聲最遠12/14/16格\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"陣營搜索與移除記憶倒數\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"自己發聲不更新自身記憶、音量不影響聽覺\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"有效目擊不被普通聲響取代\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"失去目擊後新聲源取代舊位置\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"警報一次生成、遠方增援取得固定目的地、不持續刷新\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"途中不過期，抵達後兩完整回合清除搜索\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"空槍先裝填，不因失去目擊或側翼角色移動\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"側翼在射程內不為分數犧牲射擊\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"不可達情報有可達調查終點\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"槍口格中心與左右朝向，UI不翻轉\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"雙發散射有差異，單發不偏移且維持目標格內\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"逐發玩家裝填成功才發聲且保留彈藥消耗\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"縱火客已投出副本不會聽見自己的點火與落地\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"下一張圖第一輪同方向腳步不被上一場抑制\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"抵達實際AI後仍有兩完整搜索回合\",\n      \"結果\": \"通過\"\n    },\n    {\n      \"項目\": \"實際雙發動畫火光共用槍口且兩發彈道不同\",\n      \"結果\": \"通過\"\n    }\n  ]\n}\n"
+  },
+  {
+    "command": "node scripts/test-v5.10.6-attack-presentation.js",
+    "結果": "通過",
+    "code": 0,
+    "output": "[\n  {\n    \"項目\": \"普通地形射擊先揭露render→鏡頭→320ms→attack，命中與miss一致\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"空槍裝填不揭露不切攻擊鏡頭\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"老獵人瞄準不揭露，下一次真正射擊前揭露\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"燃燒瓶及腐殖投擲出手前揭露，預警不揭露\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"關門取消燃燒瓶不揭露\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"鏡頭等待時換圖／玩家死亡／施放者死亡取消尚未出手\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"揭露在snapshot保持，清除後重新隱藏，不開周圍格\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"正面梟首及玩家不翻，男女感染者依原姿勢朝向\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"移動時所有側向喪屍轉向，上下保留最後方向\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"槍口是格中心，與圖片矩形及鏡像無關\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"可見遠處動作有30%音量下限，不可見仍依物理距離\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"實際燃燒瓶遠可見播整段throw，不可見不播，靜音保持\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"Boss開場同map一次、無Boss不播、新map可再播，音量受設定\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"Boss／radio靜音不播，換圖取消正在播放的音效\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"梟首有通報收件者才播，同輪一次；不因radio揭露\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"動畫途中換圖不傷害新場景，快槍不補第二發\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"戰鬥與背包手槍裝填完成彈藥更新及後續流程\",\n    \"結果\": \"通過\"\n  },\n  {\n    \"項目\": \"移動朝向不寫入JSON存檔\",\n    \"結果\": \"通過\"\n  }\n]\n"
+  }
+]

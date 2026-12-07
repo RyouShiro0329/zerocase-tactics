@@ -1,0 +1,7 @@
+const assert=require('assert'),fs=require('fs'),vm=require('vm');
+const code=fs.readFileSync('js/enemies/enemy-registry.js','utf8'),ctx={window:{},console};vm.createContext(ctx);vm.runInContext(code,ctx);const api=ctx.window.ZERO_CASE_ENEMY_REGISTRY,e=api.create('incubator',1),p=api.profile('incubator');
+assert.strictEqual(api.version,'5.12.1');assert.strictEqual(e.name,'孵化者');assert.strictEqual(e.hp,50);assert.strictEqual(e.maxHp,50);assert.strictEqual(e.damageMin,10);assert.strictEqual(e.damageMax,20);assert.strictEqual(p.artillery.range,5);assert.strictEqual(p.artillery.radius,1);assert.strictEqual(p.artillery.debuffChance,.35);assert(api.spawnPools.zombie.includes('incubator'));
+const ai=fs.readFileSync('js/combat/cinematic-camera.js','utf8');assert(ai.includes('_artilleryTargetSlot'));assert(ai.includes('resolveArtillery'));assert(ai.includes('_artilleryTargetSlot=player'));assert(ai.includes('準備投擲腐殖體'));assert(ai.includes('applyArtilleryDebuff'));
+const terrain=fs.readFileSync('js/terrain/terrain-assets.js','utf8');assert(terrain.includes('artilleryWarning'));assert(terrain.includes('☣'));assert(terrain.includes('dist')===false||terrain.includes('warnHit'));
+const status=fs.readFileSync('js/status/status-system-v1.js','utf8');assert(status.includes('applyArtilleryDebuff'));assert(status.includes("return {applied:true,type:'torsoInjury',repeated:applied.repeated}"));assert(ai.includes("applyAttackPollution?.(e,'artillery',true)"));
+console.log('v5.3.214 incubator regression: PASS');

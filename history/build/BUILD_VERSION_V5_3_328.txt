@@ -1,0 +1,3 @@
+ZeroCase_v5.3.328
+Base: ZeroCase_v5.3.327.zip
+Scope: door open/close SFX; MP5 canonical image; MP5 45±6 damage; shared multi-projectile hit log format.

@@ -1,0 +1,14 @@
+{
+  "finding": "逐檔稽核發現三個必要測試同步未列入原預期清單，當時尚未發布。",
+  "files": [
+    "scripts/test-v5.3.361-media-asset-integrity.js",
+    "scripts/test-v5.3.357-model70-quick-test.js",
+    "scripts/test-v5.10.3-molotov-sync.js"
+  ],
+  "reason": [
+    "第三方引擎內建Base64片段不得被誤當完整遊戲PNG；維持全部遊戲媒體檢查，改驗上游固定SHA",
+    "20×20隨機測試入口斷言依本次明確40×40固定場需求同步",
+    "既有全assets原bytes檢查僅豁免本次精確刪除白名單，其餘原媒體持續逐bytes驗證"
+  ],
+  "correction": "保留異常紀錄；三檔先回復同一正式ZIP原bytes，補列精確預期白名單後，才重新套用已保存的必要差異；最終完整回歸與SHA重跑，未改母檔或更換來源。"
+}

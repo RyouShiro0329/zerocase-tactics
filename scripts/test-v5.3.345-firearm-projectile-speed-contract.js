@@ -1,0 +1,17 @@
+const fs=require('fs');
+const assert=require('assert');
+const runtime=fs.readFileSync('js/core/game-runtime.js','utf8');
+const cine=fs.readFileSync('js/combat/cinematic-camera.js','utf8');
+assert(runtime.includes('FIREARM_PROJECTILE_SPEED_CONTRACT_V1'),'missing shared projectile speed contract');
+assert(runtime.includes('maxRangeMs*Math.min(dist,range)/range'),'runtime timing must scale with tile distance / weapon range');
+assert(cine.includes("window.firearmProjectileDuration(fromSlot,toSlot,weaponKind,base)"),'cinematic owner must delegate to shared timing contract');
+assert(!cine.includes('weaponBase+(dist-5)*28'),'legacy fixed-floor projectile timing remains');
+for(const id of ['beretta92f','remington870']) assert(runtime.includes("firearmProjectileDuration")&&runtime.includes(id),id+' fallback path not distance-aware');
+assert(runtime.includes("firearmProjectileDuration(from,to,weapon.id,weapon.combat.projectileMs)"),'burst firearms must consume shared distance timing');
+assert(runtime.includes("firearmProjectileDuration(e.slot,playerSlot,firearm.id,firearm.combat.projectileMs)"),'armed enemy pistol timing not shared');
+assert(runtime.includes("playShotgunFx(e.slot,playerSlot,firearmProjectileDuration(e.slot,playerSlot,firearm.id,firearm.combat.projectileMs))"),'armed enemy shotgun timing not shared');
+assert(runtime.includes('Math.max(70,Math.min(420,Number(duration||420)*.52))'),'pistol close-range floor too high');
+assert(runtime.includes('Math.max(80,Math.min(460,Number(duration||420)*.52))'),'shotgun close-range floor too high');
+assert(runtime.includes('Math.max(70,duration)'),'FAL close-range floor contract missing');
+assert(runtime.includes('Math.max(28,Math.min(82,Math.round(Number(duration||650)*.126)))'),'MP5 must scale its projectile lifetime from shared duration');
+console.log('v5.3.359 firearm projectile speed contract OK');

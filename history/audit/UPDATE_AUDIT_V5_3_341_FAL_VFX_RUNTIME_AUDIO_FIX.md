@@ -1,0 +1,83 @@
+# ZeroCase v5.3.341 更新稽核｜FAL VFX 執行期與三連發音訊修正
+
+- 基準：`ZeroCase_v5.3.340.zip`，SHA-256 `07bb50ebcaae99283355da7a9e508db119898acfce5df8f015a33a309f68b6a6`，183,654,345 bytes。
+- 實機回報：FAL 開火顯示 `combatFxCellSize is not defined`；三連發槍聲長尾重疊聽感多於三聲。
+- VFX 根因：`playFalShotFx()` 使用不存在的 `combatFxCellSize()`。修正為沿用正式 `combatFxCell()` 取得來源格尺寸，並在格位／FX layer 缺失時安全返回。
+- 穩定性：FAL shot／burst VFX promise 例外被隔離，不再中斷技能或正式攻擊結算。
+- 音訊：保留 `assets/audio/player/fal-shot.mp3` 原始 bytes；`js/audio/fal-sfx.js` 對 `shot` 限制 210ms 播放窗，避免 1.78 秒長尾於 125ms burst 中重疊成額外槍響；reload 不受影響。
+- 不變：FAL 58～72／發、三發獨立命中／傷害、125ms cadence、射程 8、20 發彈匣、7.62×51mm NATO、LOS、高地、換彈、存檔與其他武器。
+- 新增回歸：`scripts/test-v5.3.341-fal-vfx-runtime-audio.js`。
+- Android `content://` 最終動畫與三聲槍響需使用者實機驗收。
+- 修改前／後檔案數：1005 → 1010；JS：220 → 221；standalone：77 模組；刪除檔案 0。
+- 新增檔案：`BUILD_VERSION_V5_3_341.txt`、`UPDATE_AUDIT_V5_3_341_FAL_VFX_RUNTIME_AUDIO_FIX.md`、`scripts/test-v5.3.341-fal-vfx-runtime-audio.js`、`SHA256SUMS_v5.3.341.txt`、`SHA256SUMS_v5.3.341.txt.sha256`。
+- 修改既有檔案共 69 個；其中真正功能行為只改 `js/core/game-runtime.js` 與 `js/audio/fal-sfx.js`，其餘為文件、正式版本 metadata、standalone 重建與目前正式版本斷言同步。完整清單：
+  - `ARCHITECTURE.md`
+  - `CURRENT_HANDOFF.md`
+  - `DEVELOPMENT_RULES.md`
+  - `build/runtime-owners.json`
+  - `build/standalone-modules.json`
+  - `index.html`
+  - `js/audio/door-sfx.js`
+  - `js/audio/fal-sfx.js`
+  - `js/audio/mp5-sfx.js`
+  - `js/core/game-runtime.js`
+  - `js/core/module-manifest.js`
+  - `js/core/runtime-health.js`
+  - `js/crafting/recipe-registry.js`
+  - `js/enemies/enemy-registry.js`
+  - `js/exploration/region-system.js`
+  - `js/items/item-registry.js`
+  - `js/save/save-system.js`
+  - `js/weapons/weapon-registry.js`
+  - `scripts/test-v5.3.194-weapon-registry.js`
+  - `scripts/test-v5.3.195-enemy-registry.js`
+  - `scripts/test-v5.3.196-item-registry.js`
+  - `scripts/test-v5.3.199-runtime-health-item-registry.js`
+  - `scripts/test-v5.3.207-predator.js`
+  - `scripts/test-v5.3.208-breacher.js`
+  - `scripts/test-v5.3.209-breacher-armor.js`
+  - `scripts/test-v5.3.210-devourer.js`
+  - `scripts/test-v5.3.211-devourer-armor.js`
+  - `scripts/test-v5.3.212-devourer-tank.js`
+  - `scripts/test-v5.3.213-harvester.js`
+  - `scripts/test-v5.3.214-incubator.js`
+  - `scripts/test-v5.3.215-incubator-asset-text.js`
+  - `scripts/test-v5.3.216-human-tactics.js`
+  - `scripts/test-v5.3.217-human-survival.js`
+  - `scripts/test-v5.3.218-human-coordination.js`
+  - `scripts/test-v5.3.222-armed-raiders.js`
+  - `scripts/test-v5.3.224-encounter-confirm.js`
+  - `scripts/test-v5.3.227-encounter-lore.js`
+  - `scripts/test-v5.3.228-encounter-lore-cleanup.js`
+  - `scripts/test-v5.3.229-persistent-regions.js`
+  - `scripts/test-v5.3.230-interaction-connectors.js`
+  - `scripts/test-v5.3.232-world-exploration.js`
+  - `scripts/test-v5.3.237-release-layout.js`
+  - `scripts/test-v5.3.242-exploration-viewport.js`
+  - `scripts/test-v5.3.266-crafting-safehouse-contract.js`
+  - `scripts/test-v5.3.284-quick-test.js`
+  - `scripts/test-v5.3.296-medical-items.js`
+  - `scripts/test-v5.3.316-hotel-3f-authored-map.js`
+  - `scripts/test-v5.3.318-hotel-furniture-label-layer.js`
+  - `scripts/test-v5.3.319-save-slots.js`
+  - `scripts/test-v5.3.320-save-export-import.js`
+  - `scripts/test-v5.3.321-ui-cleanup-settings-save.js`
+  - `scripts/test-v5.3.322-safehouse-key-equipment.js`
+  - `scripts/test-v5.3.323-ammo-crafting-tier.js`
+  - `scripts/test-v5.3.324-police-weapon-shop-reloading-press.js`
+  - `scripts/test-v5.3.325-mp5.js`
+  - `scripts/test-v5.3.326-mp5-maggie-loadout.js`
+  - `scripts/test-v5.3.327-mp5-audio.js`
+  - `scripts/test-v5.3.328-door-mp5-unification.js`
+  - `scripts/test-v5.3.329-mp5-hit-accounting.js`
+  - `scripts/test-v5.3.330-mp5-projectile-vfx.js`
+  - `scripts/test-v5.3.331-mp5-short-projectile.js`
+  - `scripts/test-v5.3.332-mp5-burst-followthrough.js`
+  - `scripts/test-v5.3.333-mp5-five-projectile-damage.js`
+  - `scripts/test-v5.3.335-mp5-dedicated-vfx-assets.js`
+  - `scripts/test-v5.3.336-mp5-standalone-vfx-embed.js`
+  - `scripts/test-v5.3.337-fal-complete-values.js`
+  - `scripts/test-v5.3.338-fal-cinematic-audio.js`
+  - `scripts/test-v5.3.339-firearm-player-descriptions.js`
+  - `scripts/test-v5.3.340-fal-dedicated-vfx.js`
+- 發布前驗證：CURRENT_HANDOFF 140/140、JS 語法 221/221、runtime owner 5 個事件範圍／47 個關鍵 API、standalone 77 模組同步、版本一致性與完整 SHA 清單 1008/1008 均通過；正式 ZIP 完成後須再從重新取得 ZIP 重跑。

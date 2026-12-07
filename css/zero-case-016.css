@@ -1,0 +1,29 @@
+
+/* v2.0 — clean exploration HUD + full-screen combat */
+body.normalMode .stats{display:none!important}
+body.normalMode .app>main{padding-top:10px!important}
+body.normalMode .locationCard{flex-basis:76px!important;min-height:76px!important}
+body.normalMode .app>header{flex-basis:72px!important;height:72px!important}
+
+/* Keep the status button prominent in the bottom utility row. */
+.statusQuickBtn{display:inline-flex!important}
+
+/* Combat is its own full-screen scene: action controls never cover the location/background. */
+#combat{
+  position:fixed!important;inset:0!important;z-index:100!important;
+  width:100%!important;height:100dvh!important;min-height:100dvh!important;
+  overflow:hidden!important;background:#070807!important;
+}
+#combat .combatScene{
+  height:100dvh!important;min-height:0!important;
+  display:flex!important;flex-direction:column!important;
+  box-sizing:border-box!important;
+}
+#combat .combatHead{flex:0 0 48px!important;height:48px!important}
+#combat .grid{flex:0 0 auto!important}
+#combat .combatBtns{margin-top:auto!important}
+#combat .combatActionLayer{
+  position:fixed!important;inset:0!important;z-index:110!important;
+  pointer-events:none!important;
+}
+#combat .combatActionLayer>*{pointer-events:auto!important}

@@ -1,0 +1,5 @@
+ZeroCase_v5.3.198
+Base checkpoint: ZeroCase_v5.3.197.zip
+Original uploaded base: ZeroCase_v5.3.196.zip
+Feature: combat-only three-layer fog of war, firearm-extended vision and high-ground attack reveal
+Standalone modules: 54

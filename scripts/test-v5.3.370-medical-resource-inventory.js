@@ -1,0 +1,17 @@
+const zcExternal=require('./test-utils/external-source');
+'use strict';
+const assert=require('assert'),fs=require('fs'),vm=require('vm');
+const ctx={window:{ZERO_CASE_WEAPON_REGISTRY:{resolve:()=>null,get:()=>null}},console};ctx.window.window=ctx.window;vm.createContext(ctx);vm.runInContext(zcExternal.readFile('js/items/item-registry.js','utf8'),ctx);const R=ctx.window.ZERO_CASE_ITEM_REGISTRY;
+assert.strictEqual(R.version,'5.12.1');
+for(const [id,max] of Object.entries({med:5,bandage:5,painkiller:5,antibiotic:3,splint:2}))assert.strictEqual(R.get(id).maxStack,max,id+' stack cap');
+assert.deepStrictEqual([R.get('medicalBag').resourceMax,R.get('medicalBag').maxHealPerUse,R.get('medicalBag').footprint.width],[120,60,1]);
+assert.deepStrictEqual([R.get('traumaKit').resourceMax,R.get('traumaKit').maxHealPerUse,R.get('traumaKit').footprint.width],[400,100,2]);
+let S={med:6,bandages:6,painkillers:6,antibiotics:4,splints:3,medicalBags:[120,37],traumaKitCharges:[400,163],saveRibbons:0,ownedItems:{},materials:{},weaponAmmo:{}};
+const tokens=JSON.parse(JSON.stringify(R.inventoryTokens(S)));
+for(const t of ['med#0','med#1','bandage#0','bandage#1','painkiller#0','painkiller#1','antibiotic#0','antibiotic#1','splint#0','splint#1','medicalBag#0','medicalBag#1','traumaKit#0','traumaKit#1'])assert(tokens.includes(t),t+' missing');
+assert.strictEqual(R.stackCount(S,'med#0'),5);assert.strictEqual(R.stackCount(S,'med#1'),1);assert.strictEqual(R.resourceRemaining(S,'medicalBag#1'),37);assert.strictEqual(R.consumeResource(S,'medicalBag#1',20),20);assert.strictEqual(S.medicalBags[1],17);assert.strictEqual(R.consumeResource(S,'medicalBag#1',17),17);assert.deepStrictEqual(JSON.parse(JSON.stringify(S.medicalBags)),[120]);
+const png=zcExternal.readFile('assets/items/medical-bag.png');assert(png.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])),'medical bag PNG');assert.strictEqual(png[25],6,'medical bag must be RGBA PNG');const html=zcExternal.readFile('index.html','utf8');assert(html.includes('assets/items/medical-bag.png'),'standalone must not depend on external medical bag PNG');assert(zcExternal.containsMedia(html,png),'standalone medical bag bytes mismatch');
+const inventory=zcExternal.readFile('js/inventory/inventory-grid.js','utf8');assert(inventory.includes('inventoryTokens(state)'),'inventory must allocate stack/resource instances');assert(!inventory.includes('!window.ZERO_CASE_ITEM_REGISTRY.isTreatment(id)'),'treatments must occupy backpack slots');
+const runtime=zcExternal.readFile('js/core/game-runtime.js','utf8');assert(runtime.includes("def.useKind==='resourceHeal'"));assert(runtime.includes('def.maxHealPerUse'));assert(runtime.includes('consumeResource(S,selectedItem,heal)'));
+const save=zcExternal.readFile('js/save/save-system.js','utf8');assert(save.includes('const CURRENT_SCHEMA=17;'));assert(save.includes('Array(oldTrauma).fill(400)'));
+console.log('v5.4.7 medical resource inventory OK');

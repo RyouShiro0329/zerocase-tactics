@@ -1,0 +1,26 @@
+
+/* v2.1 — event log is a real fixed-height scrolling window */
+.app>main>.card:has(#log){
+  flex:1 1 auto!important;
+  min-height:0!important;
+  height:auto!important;
+  display:flex!important;
+  flex-direction:column!important;
+  overflow:hidden!important;
+}
+.app>main>.card:has(#log) .title{
+  flex:0 0 auto!important;
+}
+.app>main>.card:has(#log) #log{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  height:0!important;
+  max-height:none!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  overscroll-behavior:contain!important;
+  scrollbar-width:thin!important;
+  padding:7px 9px!important;
+  box-sizing:border-box!important;
+}
+#log .logEntry,#log>div{overflow-wrap:anywhere!important}

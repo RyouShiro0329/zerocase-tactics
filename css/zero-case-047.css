@@ -1,0 +1,29 @@
+
+/* Final combat map: 15×15 world, 5×5 viewport, one-finger pan only. Pinch/wheel zoom intentionally removed. */
+#combat .gridViewport{
+  overflow:auto!important;
+  overflow-x:auto!important;
+  overflow-y:auto!important;
+  touch-action:none!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior:contain!important;
+  scrollbar-width:none!important;
+  cursor:grab!important;
+}
+#combat .gridViewport::-webkit-scrollbar{display:none!important;width:0!important;height:0!important;}
+#combat .gridViewport.isDragging{cursor:grabbing!important;}
+#combat .grid{
+  display:grid!important;
+  grid-template-columns:repeat(15,minmax(0,1fr))!important;
+  grid-template-rows:repeat(15,minmax(0,1fr))!important;
+  width:240%!important;
+  height:240%!important;
+  min-width:240%!important;
+  min-height:240%!important;
+  max-width:none!important;
+  max-height:none!important;
+  gap:1px!important;
+  touch-action:none!important;
+  user-select:none!important;
+  -webkit-user-select:none!important;
+}

@@ -1,0 +1,6 @@
+
+/* v5.3.186 — multi-cell base textures; original image bytes unchanged. */
+#combat .baseMap .terrainArt.baseAsset{background-color:#000!important;background-repeat:no-repeat!important;filter:none!important;}
+#combat .baseMap .terrainArt.basePassage{box-shadow:inset 0 0 0 2px #9ea97e!important;}
+#combat .baseMap .terrainArt.basePassage span{color:#d7ebbb!important;}
+#combat .baseMap .cell{border-radius:0!important;}

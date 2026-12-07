@@ -1,0 +1,3 @@
+{
+  "母檔實際紅測試": "失敗：桌面文件縮小且保留占格：undefined == 0.32\n失敗：歪斜資產切換新正視來源，原圖保留：文件矮櫃\n失敗：普通門兩側牆與開口共格：The expression evaluated to a falsy value:\n\n  assert(html.includes('hotelDoorWall'))\n\n失敗：未發現的供電門圖可見，但連接仍隱藏上鎖：The expression evaluated to a falsy value:\n\n  assert(html.includes('powered-door.png'))\n\n失敗：垂直牆與窗方向，自動及手動覆寫：The expression evaluated to a falsy value:\n\n  assert(t.hotelPaintedTerrain(13,m).includes('rotate(90)'))\n\n通過：原座標占格互動與門狀態不变\n{\"通過\":1,\"失敗\":5}\n"
+}

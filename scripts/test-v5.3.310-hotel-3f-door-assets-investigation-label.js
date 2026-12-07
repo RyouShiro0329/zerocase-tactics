@@ -1,0 +1,14 @@
+'use strict';
+const fs=require('fs'),assert=require('assert');
+const terrain=fs.readFileSync('js/terrain/terrain-assets.js','utf8');
+const closed=fs.readFileSync('assets/terrain/hotel-door-closed.svg','utf8');
+const opened=fs.readFileSync('assets/terrain/hotel-door-open-left-hinge.svg','utf8');
+assert(terrain.includes('HOTEL_DOOR_ICONS'),'房門必須使用正式圖示資產映射');
+assert(terrain.includes('hotelDoorIcon'),'房門渲染必須使用 img 圖示，不再用 CSS i 門板');
+assert(!terrain.includes('#combat .hotel-door i{'),'不得保留舊 CSS 幾何門板 owner');
+assert(terrain.includes('.investigationFresh,#grid .regionConnectorCell.investigationDone{border-color:transparent!important;background:transparent!important;box-shadow:none!important}'),'調查提示必須取消框線、背景與發光');
+assert(closed.includes('cx="101" cy="64"'),'關門門把必須在右側');
+assert(opened.includes('x="13" y="11" width="30" height="106"'),'開門門片必須繞左側鉸鏈轉成縱向');
+assert(opened.includes('cx="34" cy="101"'),'開門後門把必須跟隨同一門片到遠離左鉸鏈的一端');
+assert(terrain.includes("const open=!m.walls.has(s)"),'房門開關仍由既有 walls 狀態決定');
+console.log('PASS v5.3.314 hotel 3F door assets + investigation text-only label');

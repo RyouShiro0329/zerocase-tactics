@@ -1,0 +1,4 @@
+ZeroCase_v5.3.281
+Mother: ZeroCase_v5.3.280.zip
+Scope: approved 1536×1536 city map + canonical 10×10 entrance slots + known/locked/unlocked markers
+Save schema: 9

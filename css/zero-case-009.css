@@ -1,0 +1,27 @@
+
+#combat .combatBtns{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:6px!important}
+#combat .combatBtns button{
+  background:linear-gradient(180deg,#292a26,#0d0e0c)!important;
+  color:#ddd8cb!important;border:1px solid #555248!important;
+  box-shadow:inset 0 0 12px #000,0 2px 7px #000!important;
+}
+#combat .combatBtns button:active{background:linear-gradient(180deg,#3a3932,#12130f)!important}
+#combat .cell .mname{
+  position:absolute!important;left:0;right:0;bottom:5px;z-index:4;
+  color:#fff!important;font-weight:800!important;text-align:center;
+  font-size:11px!important;text-shadow:0 2px 6px #000!important;
+}
+#equipmentModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.86);z-index:10000!important;padding:18px 12px;overflow:auto}
+.equipmentSlots{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.eqSlot{
+  background:linear-gradient(#24251f,#0c0d0b);border:1px solid #514e44;
+  padding:12px;border-radius:3px;min-height:74px;display:flex;flex-direction:column;gap:5px
+}
+.eqSlot span{font-size:11px;color:#858176;letter-spacing:1px}
+.eqSlot b{font-size:16px;color:#e1ddd1}
+.eqSlot button{
+  margin-top:auto;background:#1b1c18!important;border:1px solid #59564c!important;
+  color:#d8d2c4!important;padding:7px!important;border-radius:2px
+}
+.equipmentHint{margin-top:12px;color:#8d8a81;font-size:12px;line-height:1.5;border-top:1px solid #403e37;padding-top:10px}
+@media(max-width:620px){.equipmentSlots{grid-template-columns:1fr 1fr}.eqSlot{min-height:70px;padding:10px}}

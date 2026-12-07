@@ -1,0 +1,4 @@
+
+#equipmentModal,#statusModal,#inventoryModal{z-index:10000!important;}
+#combatResultOverlay{z-index:99998!important;}
+.lootRealIcon{display:block;width:42px;height:42px;object-fit:contain;border-radius:6px;}

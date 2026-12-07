@@ -1,0 +1,13 @@
+'use strict';
+const fs=require('fs'),assert=require('assert');
+const terrain=fs.readFileSync('js/terrain/terrain-assets.js','utf8');
+const cine=fs.readFileSync('js/combat/cinematic-camera.js','utf8');
+assert(terrain.includes("hunterAimedPlayer"),'player must receive hunter reticle class');
+assert(terrain.includes("background:#fff"),'player-owned gun target reticle must use the current white crosshair language');
+assert(terrain.includes("rgba(235,36,36,.96)"),'enemy hunter reticle on player must be red');
+assert(terrain.includes("d<=7&&los"),'hunter reticle must disappear visually as soon as LOS/range is broken');
+assert(!cine.includes('zeroCaseHunterAimWarning'),'large hunter warning overlay must be removed');
+assert(!cine.includes('老獵人正在瞄準你。'),'large/log hunter warning text must be removed');
+assert(cine.includes("if(e.reloading===true||Number(e.enemyAmmo||0)<=0){clearHunterAim(e);await aiAttack(e)"),'Old Hunter must reload before aiming/tactical action when rifle is not ready');
+assert(cine.includes("S.hp=clamp(S.hp-n,0,S.maxHp);(window.renderCombat||render12)();window.ZERO_CASE_HP_FEEDBACK"),'player HP bar must render immediately at damage commit before later feedback');
+console.log('PASS v5.7.5 combat target feedback / hunter preload / immediate player HP render');

@@ -1,0 +1,10 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const root=process.cwd(),code=fs.readFileSync(root+'/js/enemies/enemy-registry.js','utf8');
+const context={window:{ZERO_CASE_WEAPON_REGISTRY:{resolve:()=>null}},Math,JSON,Object,Number,String,Array};vm.createContext(context);vm.runInContext(code,context);
+const api=context.window.ZERO_CASE_ENEMY_REGISTRY,p=api.profile('experiment'),e=api.create('experiment',1);
+assert.strictEqual(api.version,'5.12.1');assert.strictEqual(e.name,'巨噬者');assert.strictEqual(e.hp,500);assert.strictEqual(e.armorCharges,3);
+assert.strictEqual(p.meleeRange,2);assert.strictEqual(p.armor.charges,3);assert.strictEqual(p.armor.damageMultiplier,.70);assert.strictEqual(p.firearmFlatReduction,undefined);assert.strictEqual(p.onMeleeHitApPenalty,1);
+const runtime=fs.readFileSync(root+'/js/core/game-runtime.js','utf8'),terrain=fs.readFileSync(root+'/js/terrain/terrain-assets.js','utf8');
+assert(runtime.includes('armor&&d>0&&Number(e.armorCharges||0)>0'));assert(runtime.includes('Math.ceil(d*Number(armor.damageMultiplier||1))'));assert(!runtime.includes('profile.firearmFlatReduction'));
+assert(runtime.includes('enemyArmorShields'));assert(terrain.includes('enemyArmorShields'));assert(terrain.includes('clip-path:polygon(50% 0,95% 18%,86% 70%,50% 100%,14% 70%,5% 18%)'));
+console.log('v5.3.214 breacher armor OK: 3 charges, 30% all-damage reduction, shield UI, old firearm flat reduction removed');

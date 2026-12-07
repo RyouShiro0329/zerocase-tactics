@@ -1,0 +1,4 @@
+ZERO CASE v5.3.165
+Inventory grid UI only; preserve v5.3.164 gameplay and all unrelated content.
+Base: v5.3.164
+Change: Resident Evil-style inventory grid expanded to 20 slots, arranged as two vertical columns of 10; every item occupies exactly one slot.

@@ -1,0 +1,18 @@
+
+#combat .gridViewport{overflow:auto!important;touch-action:none!important;-webkit-overflow-scrolling:touch!important;}
+#combat .grid{display:grid!important;grid-template-columns:repeat(15,minmax(0,1fr))!important;grid-template-rows:repeat(15,minmax(0,1fr))!important;width:300%!important;height:300%!important;min-width:300%!important;min-height:300%!important;max-width:none!important;max-height:none!important;gap:1px!important;background:#4a473f!important;}
+#combat .grid .cell{position:relative!important;overflow:hidden!important;min-width:0!important;min-height:0!important;box-sizing:border-box!important;}
+.terrainArt.building,.terrainArt.vehicle,.terrainArt.barrier{background:linear-gradient(145deg,#171814,#080907)!important;display:block!important;}
+.terrainArt .terrainShape{position:absolute;inset:;border:1px solid rgba(205,198,173,.42);box-shadow:inset 0 0 14px #000,0 2px 5px #000;background:linear-gradient(135deg,rgba(95,91,77,.48),rgba(17,18,15,.9));}
+.terrainArt.building .terrainShape{inset:7%;border-radius:2px;border-color:rgba(164,157,138,.55);background:linear-gradient(135deg,#3a3932,#12130f 62%,#070807);}
+.terrainArt.vehicle .terrainShape{inset:25% ;border-radius:5px;background:linear-gradient(180deg,#35382f,#151712);border-color:rgba(116,122,102,.65);box-shadow:inset 0 0 8px #000,0 2px 4px #000;}
+.terrainArt.barrier .terrainShape{inset:12% 5%;background:repeating-linear-gradient(90deg,#403e35 0 7px,#171814 7px 12px);border-color:rgba(180,171,145,.5);}
+.terrainArt{position:absolute!important;inset:0!important;z-index:0!important;overflow:hidden!important;background:#050605!important;}
+.terrainArt img{display:block!important;width:100%!important;height:100%!important;object-fit:fill!important;object-position:center!important;min-width:100%!important;min-height:100%!important;}
+.terrainArt.wall img{filter:brightness(.58) contrast(1.2) saturate(.50)!important;}
+.terrainArt.cover img{filter:brightness(.68) contrast(1.15) saturate(.58)!important;}
+.terrainArt.escape img{filter:brightness(.78) contrast(1.12) saturate(.70)!important;}
+.terrainArt span{position:absolute!important;right:3px;bottom:3px;z-index:2;padding:2px 4px;background:rgba(0,0,0,.70);border:1px solid rgba(220,214,190,.32);border-radius:2px;color:#e4ded0;font-size:9px;line-height:1;text-shadow:0 1px 3px #000;}
+.terrainArt.cover span{color:#d8c18b}.terrainArt.escape span{color:#b8d59e}
+#combat .grid .combatUnit{z-index:5!important}.combatTurnLocked #combat .grid{pointer-events:none!important}
+@media(max-width:430px){#combat .grid .terrainArt span{font-size:8px;padding:2px 3px}}

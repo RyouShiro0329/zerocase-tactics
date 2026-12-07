@@ -1,0 +1,1193 @@
+{
+  "母檔": {
+    "檔名": "ZeroCase_v5.8.8.zip",
+    "版本": "5.8.8",
+    "Build": 415,
+    "大小": 112096648,
+    "SHA256": "7a6f3c4f5318323e4445b0282c5d17f07b49caeb1f408053654309d8a744bc47",
+    "持久識別": "libfile_11dd925aeeac819186ae8a8bd02731a7"
+  },
+  "母檔驗證": {
+    "完整SHA1695筆／自身": "通過",
+    "版本／ZIP／owner／HTTP": "通過",
+    "必要命令": 211,
+    "通過": 211,
+    "失敗": 0,
+    "未測試": 0,
+    "JS語法": 302
+  },
+  "直接回歸": "修改前可見本體尺寸直接測試失敗，修改後通過；前版完整內容回歸保留並通過。",
+  "未測試": [
+    "Android／觸控：沒有實體裝置。",
+    "瀏覽器實際動畫／音效與完整人工遊玩：沒有可執行瀏覽器。"
+  ],
+  "新版": {
+    "版本": "5.8.9",
+    "Build": 416,
+    "Parent": "5.8.8／415"
+  },
+  "工作樹必要回歸": {
+    "通過": 212,
+    "失敗": 0,
+    "未測試": 0
+  },
+  "語法": {
+    "通過": 303,
+    "失敗": 0,
+    "未測試": 0
+  },
+  "必要命令結果": [
+    {
+      "command": "node scripts/test-v5.8.7-zip-encoding.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.8.0-http-assets.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.8.0-external-assets.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.7.11-near-future-world-timeline.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.7.10-handoff-baseline-guard.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.7.9-world-canon.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.7.8-injury-status-assets.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.7.7-bleeding-concussion-stack-ui.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.7.6-injury-body-equipment.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.7.5-oldhunter-magazine-privacy-true-damage.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.7.4-aim-laser-board-clip.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.7.3-aim-ui-fog-privacy.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.7.2-aim-crosshair-laser.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.7.1-combat-target-feedback.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.7.0-enemy-perception.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.6.2-variable-board-explicit-tracks.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.6.1-variable-board-render-size.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.6.0-variable-board-random-test.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.5.0-noise-alarm-camera.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.4.18-combat-float-700ms.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.4.17-enemy-death-sequence-commit.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.4.16-enemy-death-visual-commit.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.4.15-combat-float-rhythm.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.4.14-combat-phase-animation-lock.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.4.13-player-float-head-anchor.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.4.12-combat-float-overlay.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.4.11-combat-float-anchors.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.4.10-release-chain-guard.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.4.10-hp-feedback.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.4.9-heal-feedback-runtime-fix.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.4.8-heal-feedback-survivor-name.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.4.7-first-aid-dressing.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.4.6-tangle-overlay-lock.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.4.5-tangle-board-move.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.4.4-maggie-combo.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.4.3-root-archive.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.4.2-medical-use-sfx.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.371-runtime-health-save-schema.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.370-medical-resource-inventory.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.369-investigation-pickup-no-flash.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.368-material-visuals.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.367-quick-test-all-firearms.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.366-mp5-animation.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.365-equipment-maggie-visuals.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.364-injury-action-guards.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.363-model70-casing.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.362-aim-vision-hit.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.361-media-asset-integrity.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.360-vfx-visual-sanity.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.357-model70-quick-test.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.356-model70-player.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.355-investigation-ui-maggie-test-loadout.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.354-investigation-loot-pickup.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.352-backup-retirement.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.351-model500-revolver-text.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.350-model500-maggie-portrait.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.349-model500-fx-inventory-click.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.348-model500.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.346-equipment-switch-sfx.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.347-equipment-switch-second-segment.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.345-firearm-projectile-speed-contract.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.344-fal-350ms-762-casing.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.344-fal-natural-shot-cadence.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/check-version-consistency.js --release",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/check-runtime-owners.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/build-standalone.js --check",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.190-regressions.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.191-state-contract.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.192-combat-owner.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.193-save-system.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.194-weapon-registry.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.195-enemy-registry.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.196-item-registry.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.197-action-stamina.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.198-visibility.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.199-runtime-health-item-registry.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.200-combat-loot-inventory.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.201-inventory-weapons.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.202-inventory-exploration.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.203-skill-tree.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.204-talent-modal.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.205-combat-ranges.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.206-infected-replacement.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.207-predator.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.208-breacher.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.209-breacher-armor.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.210-devourer.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.211-devourer-armor.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.212-devourer-tank.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.213-harvester.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.214-incubator.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.215-incubator-asset-text.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.216-human-tactics.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.217-human-survival.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.218-human-coordination.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.219-human-crossfire.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.220-human-squad-plan.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.221-version-consistency.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.222-armed-raiders.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.223-oldhunter-audio-names.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.224-encounter-confirm.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.225-status-treatment-escape.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.226-model10-audio-target-text.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.227-encounter-lore.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.228-encounter-lore-cleanup.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.229-persistent-regions.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.230-interaction-connectors.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.231-hotel-exploration.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.232-world-exploration.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.233-world-map-asset.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.234-world-map-android.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.237-release-layout.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.238-world-map-3x3.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.240-exploration-lifecycle-recovery.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.242-exploration-viewport.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.252-zerocase-branding.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.253-interaction-split-connectors.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.254-investigate-dispatch-overlay.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.255-investigation-audio.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.256-investigation-connector-audio.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.257-region-floor-stairs-audio.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.258-camera-connector-label.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.259-player-centered-viewport.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.260-player-centered-zero-based-camera.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.261-region-opening-escape-camera.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.262-floor-opening-camera-speed.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.263-fog-hidden-discovery.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.264-world-design-docs.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.265-world-state-runtime.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.266-crafting-safehouse-contract.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.267-crafting-safehouse-data.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.268-safehouse-discovery-scene.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.269-safehouse-storage.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.270-material-sources.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.271-district-exploration.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.272-hotel-exit-move-ui.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.273-safehouse-street-escape.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.274-street-storage-drag.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.275-escape-memo-cues-safehouse-bag.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.276-interaction-memo-drag-safehouse-icons.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.277-safehouse-layout-mapdesk.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.278-inventory-grid-drag.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.279-inventory-right-cell-drop.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.280-version-handoff-scopes.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.281-city-map-registry.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.281-city-map-asset-sync.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.282-safehouse-storage-ui.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.283-safehouse-storage-visuals.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.284-quick-test.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.285-safehouse-item-modal.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.286-safehouse-icon-grid-health.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.287-safehouse-quick-transfer-bars.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.288-champion-knuckles-asset.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.289-champion-knuckles-standalone.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.290-remington-870-asset.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.291-firearm-visual-assets.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.292-beretta-visual-owner.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.293-ammo-visual-assets.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.294-ammo-visual-owner.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.295-save-ribbon-asset.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.296-medical-items.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.297-champion-knuckles-counter.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.298-champion-knuckles-damage-cadence.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.300-world-entry-gate.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.301-world-links.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.302-world-events.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.303-world-event-guard.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.304-hotel-3f-procedural-terrain.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.305-hotel-3f-rooms-labels.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.306-hotel-3f-doors-investigation.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.307-hotel-3f-door-clearance.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.309-hotel-3f-door-leaf-only.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.310-hotel-3f-door-assets-investigation-label.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.311-hotel-3f-user-door-assets.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.313-hotel-3f-door-contain.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.314-hotel-3f-door-contain-priority.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.315-hotel-visual-fit.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.316-hotel-3f-authored-map.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.317-spatial-investigation-inventory.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.318-hotel-furniture-label-layer.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.319-save-slots.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.320-save-export-import.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.321-ui-cleanup-settings-save.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.322-safehouse-key-equipment.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.323-ammo-crafting-tier.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.324-police-weapon-shop-reloading-press.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.325-mp5.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.326-mp5-maggie-loadout.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.327-mp5-audio.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.328-door-mp5-unification.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.329-mp5-hit-accounting.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.330-mp5-projectile-vfx.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.331-mp5-short-projectile.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.332-mp5-burst-followthrough.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.333-mp5-five-projectile-damage.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.334-mp5-mobile-projectile-clarity.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.335-mp5-dedicated-vfx-assets.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.336-mp5-standalone-vfx-embed.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.337-fal-complete-values.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.338-fal-cinematic-audio.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.339-firearm-player-descriptions.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.340-fal-dedicated-vfx.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.341-fal-vfx-runtime-audio.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.3.342-fal-casing-cadence.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.8.1-hotel-painted.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.8.2-hotel-labels-pickup-facing.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.8.3-combat-hp-bars.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.8.4-release-cache-busting.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.8.5-enemy-vision-balance.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.8.6-ai-memory-alarm-search.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.8.8-zombie-vfx.js",
+      "status": "通過",
+      "returncode": 0
+    },
+    {
+      "command": "node scripts/test-v5.8.9-zombie-vfx-sizing.js",
+      "status": "通過",
+      "returncode": 0
+    }
+  ],
+  "白名單差異": {
+    "狀態": "通過",
+    "既有修改": 53,
+    "實質新增": 9,
+    "原樣歸檔": 4,
+    "實質刪除": 0,
+    "白名單外": [],
+    "既有素材與AI": "全部原位元組保留",
+    "總檔案": 1706,
+    "JavaScript": 303,
+    "修改清單": [
+      "ARCHITECTURE.md",
+      "CURRENT_HANDOFF.md",
+      "DEVELOPMENT_RULES.md",
+      "RELEASE_IDENTITY.json",
+      "build/runtime-owners.json",
+      "build/standalone-modules.json",
+      "index.html",
+      "js/core/game-runtime.js",
+      "js/core/module-manifest.js",
+      "js/core/runtime-health.js",
+      "js/enemies/enemy-registry.js",
+      "js/items/item-registry.js",
+      "js/save/save-system.js",
+      "js/weapons/weapon-registry.js",
+      "scripts/test-v5.3.194-weapon-registry.js",
+      "scripts/test-v5.3.195-enemy-registry.js",
+      "scripts/test-v5.3.196-item-registry.js",
+      "scripts/test-v5.3.199-runtime-health-item-registry.js",
+      "scripts/test-v5.3.207-predator.js",
+      "scripts/test-v5.3.208-breacher.js",
+      "scripts/test-v5.3.209-breacher-armor.js",
+      "scripts/test-v5.3.210-devourer.js",
+      "scripts/test-v5.3.211-devourer-armor.js",
+      "scripts/test-v5.3.212-devourer-tank.js",
+      "scripts/test-v5.3.213-harvester.js",
+      "scripts/test-v5.3.214-incubator.js",
+      "scripts/test-v5.3.215-incubator-asset-text.js",
+      "scripts/test-v5.3.216-human-tactics.js",
+      "scripts/test-v5.3.217-human-survival.js",
+      "scripts/test-v5.3.218-human-coordination.js",
+      "scripts/test-v5.3.222-armed-raiders.js",
+      "scripts/test-v5.3.224-encounter-confirm.js",
+      "scripts/test-v5.3.227-encounter-lore.js",
+      "scripts/test-v5.3.228-encounter-lore-cleanup.js",
+      "scripts/test-v5.3.237-release-layout.js",
+      "scripts/test-v5.3.242-exploration-viewport.js",
+      "scripts/test-v5.3.266-crafting-safehouse-contract.js",
+      "scripts/test-v5.3.284-quick-test.js",
+      "scripts/test-v5.3.296-medical-items.js",
+      "scripts/test-v5.3.319-save-slots.js",
+      "scripts/test-v5.3.320-save-export-import.js",
+      "scripts/test-v5.3.321-ui-cleanup-settings-save.js",
+      "scripts/test-v5.3.322-safehouse-key-equipment.js",
+      "scripts/test-v5.3.323-ammo-crafting-tier.js",
+      "scripts/test-v5.3.324-police-weapon-shop-reloading-press.js",
+      "scripts/test-v5.3.325-mp5.js",
+      "scripts/test-v5.3.331-mp5-short-projectile.js",
+      "scripts/test-v5.3.338-fal-cinematic-audio.js",
+      "scripts/test-v5.3.340-fal-dedicated-vfx.js",
+      "scripts/test-v5.3.341-fal-vfx-runtime-audio.js",
+      "scripts/test-v5.3.352-backup-retirement.js",
+      "scripts/test-v5.3.370-medical-resource-inventory.js",
+      "scripts/test-v5.8.8-zombie-vfx.js"
+    ],
+    "新增清單": [
+      "BUILD_VERSION_V5_8_9.txt",
+      "SHA256SUMS_v5.8.9.txt",
+      "SHA256SUMS_v5.8.9.txt.sha256",
+      "UPDATE_AUDIT_V5_8_9_ZOMBIE_VFX_SIZE.md",
+      "docs/zombie-vfx-v5.8.9/plan.md",
+      "docs/zombie-vfx-v5.8.9/validation.json",
+      "docs/zombie-vfx-v5.8.9/whitelist.json",
+      "history/audit/UPDATE_AUDIT_V5_8_8_ZOMBIE_VFX.md",
+      "history/build/BUILD_VERSION_V5_8_8.txt",
+      "history/sha/SHA256SUMS_v5.8.8.txt",
+      "history/sha/SHA256SUMS_v5.8.8.txt.sha256",
+      "scripts/test-v5.8.9-zombie-vfx-sizing.js",
+      "scripts/test-v5.8.9-zombie-visible-bounds.py"
+    ],
+    "歸檔清單": {
+      "BUILD_VERSION_V5_8_8.txt": "history/build/BUILD_VERSION_V5_8_8.txt",
+      "UPDATE_AUDIT_V5_8_8_ZOMBIE_VFX.md": "history/audit/UPDATE_AUDIT_V5_8_8_ZOMBIE_VFX.md",
+      "SHA256SUMS_v5.8.8.txt": "history/sha/SHA256SUMS_v5.8.8.txt",
+      "SHA256SUMS_v5.8.8.txt.sha256": "history/sha/SHA256SUMS_v5.8.8.txt.sha256"
+    }
+  },
+  "獨立審查": "無Critical／Important。Minor寬高比例直接斷言已補上；刻意壓扁圖片負向樣本實際失敗，正式比例正向通過。",
+  "owner／HTTP": "通過；owner5／53、82runtime模組、71CSS、242媒體。",
+  "存檔相容": "Save schema16／欄位與save owner行為不變；新／舊／缺欄位／異常資料與載入同步相關既有必要回歸全部通過。",
+  "完整SHA": "1704筆與自身校驗；正式封裝工具輸出前強制檢查來源全量SHA、版本、owner／HTTP、212必要命令與303JS語法，再標準解壓重跑。",
+  "最終ZIP與保存後驗證": "最終ZIP重新解壓、完整SHA／版本／owner／HTTP／全部必要回歸與保存後重取，實際ZIP大小／SHA／結果於最終交付回報。"
+}

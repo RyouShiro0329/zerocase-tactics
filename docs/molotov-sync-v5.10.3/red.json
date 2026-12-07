@@ -1,0 +1,67 @@
+{
+  "母檔回歸紅燈": [
+    {
+      "項目": "碎裂聲在第一碰地幀開始，原第四幀傷害仍只提交一次",
+      "結果": "失敗",
+      "原因": "第一碰地幀已顯示，碎裂聲卻尚未啟動"
+    },
+    {
+      "項目": "冷載入音效未開始時不先顯示碎裂，開始後完整播放八幀",
+      "結果": "失敗",
+      "原因": "音訊未開始卻已碎裂"
+    },
+    {
+      "項目": "音效拒絕或逾時不阻塞動畫、傷害與圖層收尾",
+      "結果": "通過"
+    },
+    {
+      "項目": "音量零仍有八幀與一次傷害，但不建立播放",
+      "結果": "通過"
+    },
+    {
+      "項目": "等待碎裂音效期間换圖／退出／玩家死亡禁止新場景傷害及碎裂",
+      "結果": "失敗",
+      "原因": "1 == 0"
+    },
+    {
+      "項目": "已投出施放者死亡不取消碎裂聲畫及落地",
+      "結果": "通過"
+    },
+    {
+      "項目": "新遊戲落地WAV只去掉前導，碎裂起音與燃燒尾音原PCM完整保留",
+      "結果": "失敗",
+      "原因": "Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/wave.py\", line 649, in open\n    return Wave_read(f)\n           ^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/wave.py\", line 282, in __init__\n    f = builtins.open(f, 'rb')\n        ^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/531241b31cc3/baseline-sync-20261010/assets/audio/molotov/impact-v5.10.3.wav'\n"
+    }
+  ],
+  "實際起音切點紅燈": [
+    {
+      "項目": "碎裂聲在第一碰地幀開始，原第四幀傷害仍只提交一次",
+      "結果": "通過"
+    },
+    {
+      "項目": "冷載入音效未開始時不先顯示碎裂，開始後完整播放八幀",
+      "結果": "通過"
+    },
+    {
+      "項目": "音效拒絕或逾時不阻塞動畫、傷害與圖層收尾",
+      "結果": "通過"
+    },
+    {
+      "項目": "音量零仍有八幀與一次傷害，但不建立播放",
+      "結果": "通過"
+    },
+    {
+      "項目": "等待碎裂音效期間換圖／退出／玩家死亡禁止新場景傷害及碎裂",
+      "結果": "通過"
+    },
+    {
+      "項目": "已投出施放者死亡不取消碎裂聲畫及落地",
+      "結果": "通過"
+    },
+    {
+      "項目": "新遊戲落地WAV只去掉前導，碎裂起音與燃燒尾音原PCM完整保留",
+      "結果": "失敗",
+      "原因": "Traceback (most recent call last):\n  File \"<string>\", line 6, in <module>\nAssertionError\n"
+    }
+  ]
+}

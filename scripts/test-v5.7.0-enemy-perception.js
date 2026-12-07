@@ -1,0 +1,20 @@
+'use strict';
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const enemySrc=fs.readFileSync('js/enemies/enemy-registry.js','utf8');
+const noiseSrc=fs.readFileSync('js/combat/noise-system.js','utf8');
+const cine=fs.readFileSync('js/combat/cinematic-camera.js','utf8');
+const ctx={window:{},console};vm.createContext(ctx);vm.runInContext(enemySrc,ctx);const R=ctx.window.ZERO_CASE_ENEMY_REGISTRY;
+const expect={infected:[4,1.35],feral:[6,1.5],experiment:[4,1.2],harvester:[6,1.4],incubator:[7,1.5],knife:[6,1],pistol:[8,1],shotgun:[7,1],oldhunter:[10,1.1]};
+for(const [key,[vision,hearing]] of Object.entries(expect)){const p=R.profile(key).perception;assert.strictEqual(p.visionRange,vision,key+' vision');assert.strictEqual(p.hearingMultiplier,hearing,key+' hearing');}
+assert.strictEqual(R.profile('oldhunter').perception.confirmRange,7);assert.strictEqual(R.profile('oldhunter').perception.memoryTurns,undefined);assert.strictEqual(R.profile('oldhunter').perception.communicationRange,7);
+for(const k of ['knife','pistol','shotgun'])assert.strictEqual(R.profile(k).perception.communicationRange,7,k+' communication');
+assert(noiseSrc.includes('event.intensity*mult'),'hearing multiplier must affect effective sound');
+assert(noiseSrc.includes("event.source==='player'&&event.kind!=='movement'"),'infected agitation must be player-noise driven');
+assert(noiseSrc.includes('man(src.slot,e.slot)<=Number(sp.agitationRange||0)'),'agitation must remain local');
+assert(cine.includes('aiCanSeePlayer(e)'),'enemy perception must be independent from player fog');
+assert(cine.includes("profile.family==='human')aiShareHumanIntel"),'humans must share confirmed intel');
+assert(cine.includes('Without current visual confirmation'),'hidden AI must use memory rather than live player state');
+assert(cine.includes('aiChooseStepToward(e,goal)'),'memory/noise investigation must target remembered slot');
+assert(cine.includes("e.weapon==='win_model70'"));assert(cine.includes('beginHunterAim(e)'));assert(cine.includes('stillValid=confirmed'));assert(cine.includes('e._hunterAimRound=Number(SW.round||1)'));
+assert(!cine.includes('const enemyVisible=!!window.ZERO_CASE_VISIBILITY?.isCurrentlyVisible?.(S.combatMap,from);\n    if(!enemyVisible){'),'player visibility must not gate enemy perception');
+console.log('PASS v5.7.5 enemy perception / human intel / infected hearing / Old Hunter telegraph');

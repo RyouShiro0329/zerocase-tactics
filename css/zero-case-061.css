@@ -1,0 +1,13 @@
+
+/* v28: only lift the three character-file buttons upward on mobile so the complete controls remain inside the visible frame. */
+@media (max-width:650px){
+  .zcCharacterConfirm .zcConfirmActions{
+    position:relative!important;
+    top:-24px!important;
+  }
+}
+@media (max-width:380px){
+  .zcCharacterConfirm .zcConfirmActions{
+    top:-20px!important;
+  }
+}

@@ -1,0 +1,10 @@
+
+#combat .combatBtns{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:6px!important}
+#combat .combatBtns button{height:52px!important;min-height:52px!important;padding:6px 3px!important;font-size:14px!important;letter-spacing:0!important}
+#combat .cell .mname{color:#fff!important;font-weight:800!important;text-shadow:0 2px 5px #000,0 0 3px #000!important}
+#combat .cell .mini{bottom:0!important;height:4px!important;background:#211!important}
+#combat .cell .mini i{display:block;height:100%;background:#c84b4b!important;box-shadow:0 0 5px rgba(210,70,70,.35)}
+@media(max-width:620px){
+ #combat .combatBtns{grid-template-columns:repeat(3,1fr)!important}
+ #combat .combatBtns button{font-size:13px!important}
+}

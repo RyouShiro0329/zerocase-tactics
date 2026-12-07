@@ -1,0 +1,12 @@
+const fs=require('fs'),assert=require('assert');
+const runtime=fs.readFileSync('js/core/game-runtime.js','utf8');
+const cinematic=fs.readFileSync('js/combat/cinematic-camera.js','utf8');
+assert(runtime.includes("value>0?'#63d67a':'#ff5252',700,'1.55em'"),'player combat float must be 700ms');
+assert(runtime.includes("spawnCombatFloat('-'+n,p.x,p.y-4,'#ff5252',700,'1.35em')"),'enemy combat float must be 700ms');
+assert(cinematic.includes('const HIT_PAUSE_MS=700;'),'cinematic hit pause must match 700ms float contract');
+assert(cinematic.includes('const damageRhythm=Promise.all(hitPlan.map'),'burst damage must be scheduled per-shot');
+assert((cinematic.match(/await Promise\.all\(\[burstFx,damageRhythm\]\)/g)||[]).length===2,'MP5 and FAL must both wait for rhythmic hit resolution');
+assert(cinematic.includes('i*interval+impactDelay'),'MP5 damage must follow per-shot impact cadence');
+assert(cinematic.includes('i*interval+projectileMs'),'FAL damage must follow per-shot projectile cadence');
+assert(cinematic.includes("const pelletDamages=[];for(let i=0;i<pellets;i++)"),'shotgun pellet aggregation must remain unchanged');
+console.log('v5.6.1 combat float rhythm regression OK');

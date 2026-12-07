@@ -1,0 +1,19 @@
+
+.status-panel{width:min(520px,94vw)!important}
+.statusMainGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.statusMetric{background:linear-gradient(180deg,#24251f,#0c0d0b);border:1px solid #514e44;padding:13px;border-radius:3px;display:flex;justify-content:space-between;gap:8px}
+.statusMetric span{color:#8f8a7d;font-size:13px}
+.statusMetric b{color:#e0dbcf;font-size:17px}
+.statusSection{margin-top:14px;border-top:1px solid #45433c;padding-top:12px}
+.statusSectionTitle{color:#c7b27a;font-size:14px;margin-bottom:8px}
+.conditionItem{display:inline-block;padding:6px 9px;margin:0 6px 6px 0;border:1px solid #71494a;color:#e0a2a2;background:#17100f}
+.combatActionScene{
+  position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;
+  background:rgba(0,0,0,.72);padding:20px;box-sizing:border-box
+}
+.actionSceneCard{
+  width:min(420px,90vw);background:linear-gradient(180deg,#171914,#080907);
+  border:1px solid #686254;box-shadow:0 20px 70px #000;padding:20px;border-radius:4px
+}
+.actionSceneText{font-size:18px;line-height:1.7;color:#e1ddd1;margin:12px 0 18px}
+.actionSceneCard button{width:100%;min-height:48px;background:#151610;border:1px solid #555248;color:#ddd8cb}

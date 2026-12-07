@@ -1,0 +1,77 @@
+[
+  {
+    "項目": "孵化者正式機率35%，既有血量／傷害／距離／污染保持",
+    "結果": "失敗",
+    "原因": "0.7 == 0.35"
+  },
+  {
+    "項目": "35%以下施加軀幹重傷並沿既有流血，不施加其他部位",
+    "結果": "失敗",
+    "原因": "false == true"
+  },
+  {
+    "項目": "35%邊界拒絕；1000個固定樣本恰350次且不再二次抽籤",
+    "結果": "失敗",
+    "原因": "0 == 350"
+  },
+  {
+    "項目": "既有軀幹傷重複命中只增加一層流血且上限5層",
+    "結果": "通過"
+  },
+  {
+    "項目": "正式腐殖落地：命中正傷害門檻與單次污染／傷勢",
+    "結果": "失敗",
+    "原因": "0.7 == 0.35"
+  },
+  {
+    "項目": "正式腐殖落地：零傷害正傷害門檻與單次污染／傷勢",
+    "結果": "通過"
+  },
+  {
+    "項目": "正式腐殖落地：範圍外正傷害門檻與單次污染／傷勢",
+    "結果": "通過"
+  },
+  {
+    "項目": "正式腐殖落地：取消正傷害門檻與單次污染／傷勢",
+    "結果": "通過"
+  },
+  {
+    "項目": "圖1狀態PNG原始bytes與三個實際顯示入口一致",
+    "結果": "失敗",
+    "原因": "'assets/status/aim-v5.9.10.svg' == 'assets/status/aim-v5.9.11.png'"
+  },
+  {
+    "項目": "兩張PNG完整RGBA透明解碼，原尺寸與四角透明保持",
+    "結果": "失敗",
+    "原因": "Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/PIL/Image.py\", line 3639, in open\n    fp = builtins.open(filename, \"rb\")\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'assets/status/aim-v5.9.11.png'\n"
+  },
+  {
+    "項目": "瞄準PNG準心與普通四臂共用既有選目標CSS，圖2原bytes",
+    "結果": "失敗",
+    "原因": "The expression evaluated to a falsy value:\n\n  assert(css.includes('#grid.targetModeGun.targetModeAimed .gunTargetableEnemy::before{display:none}'))\n"
+  },
+  {
+    "項目": "正式棋盤隨瞄準／解除／非戰鬥同步準心類別",
+    "結果": "失敗",
+    "原因": "The expression evaluated to a falsy value:\n\n  assert(classes.has('targetModeAimed'))\n"
+  },
+  {
+    "項目": "正式選目標只對可見且可射擊敵人提供準心",
+    "結果": "通過"
+  },
+  {
+    "項目": "Runtime備援棋盤也沿正式瞄準API同步準心",
+    "結果": "失敗",
+    "原因": "The expression evaluated to a falsy value:\n\n  assert(classes.has('targetModeAimed'))\n"
+  },
+  {
+    "項目": "schema17保留軀幹傷／流血與污染，舊缺欄位不授予新傷勢",
+    "結果": "失敗",
+    "原因": "false == true"
+  },
+  {
+    "項目": "新PNG正式媒體清單含正確MIME／SHA，舊準心素材保持",
+    "結果": "失敗",
+    "原因": "The expression evaluated to a falsy value:\n\n  assert(a)\n"
+  }
+]

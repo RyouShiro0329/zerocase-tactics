@@ -1,0 +1,4 @@
+ZeroCase_v5.3.197
+Base: ZeroCase_v5.3.196.zip
+Feature: canonical combat action points, stamina, catch breath, save migration, battery-system removal
+Standalone modules: 53

@@ -1,0 +1,12 @@
+const zcExternal=require('./test-utils/external-source');
+'use strict';
+const fs=require('fs'),assert=require('assert');
+const asset=zcExternal.readFile('assets/weapons/remington-870.jpg');
+const source=zcExternal.readFile('js/weapons/remington-870-assets.js','utf8');
+const html=zcExternal.readFile('index.html','utf8');
+const expected='weaponImage: "assets/weapons/remington-870.jpg"';
+assert(source.includes('weaponImage: \"assets/weapons/remington-870.jpg\"'),'模組版 870 正式資產路徑遺失');
+assert(html.includes(expected),'standalone 870 data URI 與正式 JPEG bytes 不一致');
+assert(zcExternal.containsMedia(html,asset),'standalone 仍依賴 870 外部相對路徑');
+assert(asset.length>50000,'870 正式資產大小異常');
+console.log('PASS v5.3.298 Remington 870 asset + standalone embed');

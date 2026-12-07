@@ -1,0 +1,117 @@
+[
+  {
+    "path": "assets/terrain/hotel-ps1/rectified/cabinet.png",
+    "mime": "image/png",
+    "size": 1540658,
+    "sha256": "d05576cd0aabc030d5736d79341f8264c995f85c4a6e886ec113e51d62c88f45",
+    "sources": [
+      "js/exploration/region-system.js"
+    ],
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "alphaRange": [
+      0,
+      255
+    ],
+    "contentBounds": [
+      0,
+      0,
+      1235,
+      1254
+    ]
+  },
+  {
+    "path": "assets/terrain/hotel-ps1/rectified/stairs.png",
+    "mime": "image/png",
+    "size": 1764003,
+    "sha256": "36c3d0a44e6398b2ea5907abb84373d4f55754e1623bab48d4b50a055aedbd8d",
+    "sources": [
+      "js/exploration/region-system.js"
+    ],
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "alphaRange": [
+      0,
+      255
+    ],
+    "contentBounds": [
+      0,
+      2,
+      1196,
+      1254
+    ]
+  },
+  {
+    "path": "assets/terrain/hotel-ps1/rectified/cabinet-wide.png",
+    "mime": "image/png",
+    "size": 1879547,
+    "sha256": "076499dceffc965e67edec3430eb959736b59e02216e40f5b19ee00649957d54",
+    "sources": [
+      "js/exploration/region-system.js"
+    ],
+    "dimensions": [
+      1774,
+      887
+    ],
+    "alphaRange": [
+      0,
+      255
+    ],
+    "contentBounds": [
+      0,
+      0,
+      1774,
+      863
+    ]
+  },
+  {
+    "path": "assets/terrain/hotel-ps1/rectified/shelf.png",
+    "mime": "image/png",
+    "size": 1873233,
+    "sha256": "c939c16dd9bc63d96703dec54b9bdd7687e09ca33d9964ca0b7a4dc7e620b362",
+    "sources": [
+      "js/exploration/region-system.js"
+    ],
+    "dimensions": [
+      1748,
+      900
+    ],
+    "alphaRange": [
+      0,
+      255
+    ],
+    "contentBounds": [
+      0,
+      29,
+      1747,
+      883
+    ]
+  },
+  {
+    "path": "assets/terrain/hotel-ps1/rectified/cart.png",
+    "mime": "image/png",
+    "size": 1875752,
+    "sha256": "1fe3a78596aa154c58432b8fc393d650cfbcceb974cd0b8c0f519d21d31e451c",
+    "sources": [
+      "js/exploration/region-system.js"
+    ],
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "alphaRange": [
+      0,
+      255
+    ],
+    "contentBounds": [
+      0,
+      0,
+      1246,
+      1254
+    ]
+  }
+]
