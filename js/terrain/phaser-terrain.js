@@ -3,7 +3,7 @@
  const OWNER='js/terrain/phaser-terrain.js';
  let game=null,scene=null,graphics=null,surface=null,viewport=null,resizeObserver=null;
  let dirty=true,signature='',width=0,height=0,dpr=1,tileSignature='';
- let sprites=[],objectSprites=[];
+ let sprites=[],objectSprites=[],lightSprite=null,glowSprite=null;
  const assetKey=path=>'zc-hotel-'+String(path||'').replace(/[^a-zA-Z0-9]/g,'-');
  function tileTexture(w,h){
   const key=[w,h,dpr].join(':');if(tileSignature===key)return;tileSignature=key;
@@ -54,7 +54,7 @@
   window.removeEventListener('resize',markDirty);
   document.removeEventListener('visibilitychange',markDirty);
   if(game)game.destroy(true);game=scene=graphics=null;
-  surface?.remove();surface=null;viewport=null;signature='';tileSignature='';sprites=[];objectSprites=[];width=height=0;
+  surface?.remove();surface=null;viewport=null;signature='';tileSignature='';sprites=[];objectSprites=[];lightSprite=glowSprite=null;width=height=0;
  }
  function paint(){
   if(!scene||!graphics||!viewport)return;
@@ -92,7 +92,8 @@
    const img=floor?.tileAssets?.[floor.tiles[r*cols+c]];
    const tile=floor?.tiles[r*cols+c],broken=tile==='window'&&map.brokenWindows?.has?.(r*cols+c+1);
    const base=broken&&scene.textures.exists('zc-window-shattered')?'zc-window-shattered':img&&scene.textures.exists(assetKey(img))?assetKey(img):'zc-empty-cell';
-   const texture=floor&&STRUCTURE.has(tile)?rotatedTile(base,tileAngle(floor,r,c)):base;
+   const PROC=window.ZERO_CASE_PROCEDURAL_HOTEL,useProc=!!PROC?.enabled?.(floor);
+   const texture=useProc?PROC.cellTexture(scene,floor,r,c,broken):floor&&STRUCTURE.has(tile)?rotatedTile(base,tileAngle(floor,r,c)):base;
    if(sprite.texture.key!==texture)sprite.setTexture(texture);
    sprite.setVisible(true).setPosition(x,y).setDisplaySize(bounds.width*dpr,bounds.height*dpr);
   }
@@ -101,6 +102,15 @@
   const geom=window.ZERO_CASE_REGIONS?.hotelObjectGeometry;let objectsUsed=0;
   if(floor&&geom){for(const o of floor.objects){
     if(['spawn','enemy','exit'].includes(o.kind))continue;
+    const PROC=window.ZERO_CASE_PROCEDURAL_HOTEL;
+    if(PROC?.enabled?.(floor)&&PROC.handles(o)){
+     const g=geom(o,cols),ox=o.x-1,oy=o.y-1,open=o.kind==='door'&&!o.locked&&!map.walls.has((o.y-1)*cols+o.x);
+     const pt=PROC.objectTexture(scene,o,g,open),drawW=g.w*strideX,drawH=g.h*strideY,edgeX=ox*strideX-left,edgeY=oy*strideY-top,upH=pt.up*strideY;
+     if(edgeX+drawW<0||edgeY+drawH<0||edgeX>width||edgeY-upH>height)continue;
+     const ob=objectSprites[objectsUsed]||(objectSprites[objectsUsed]=scene.add.image(0,0,pt.key));objectsUsed++;
+     if(ob.texture.key!==pt.key)ob.setTexture(pt.key);
+     ob.setOrigin(.5,1).setDepth(10+oy+g.h+(['blood','bloodtrail','body','stairs'].includes(o.kind)?-50:0)).setVisible(true).setPosition((edgeX+drawW/2)*dpr,(edgeY+drawH)*dpr).setDisplaySize(drawW*dpr,(drawH+upH)*dpr);
+     continue;}
     let src=o.assetPath;if(!src||!src.startsWith('assets/procedural/'))continue;
     if(o.kind==='door'&&!o.locked&&!map.walls.has((o.y-1)*cols+o.x))src='assets/procedural/door-open-d0.png';
     const texture=assetKey(src);if(!scene.textures.exists(texture))continue;
@@ -112,9 +122,15 @@
     const offsetX=Number(o.visualOffsetX||0)*strideX,offsetY=Number(o.visualOffsetY||0)*strideY;
     const ob=objectSprites[objectsUsed]||(objectSprites[objectsUsed]=scene.add.image(0,0,texture).setOrigin(.5));objectsUsed++;
     if(ob.texture.key!==texture)ob.setTexture(texture);
-    ob.setVisible(true).setPosition((edgeX+drawW/2+offsetX)*dpr,(edgeY+drawH/2+offsetY)*dpr).setDisplaySize(dw*dpr,dh*dpr);
+    ob.setOrigin(.5).setDepth(10+oy+g.h).setVisible(true).setPosition((edgeX+drawW/2+offsetX)*dpr,(edgeY+drawH/2+offsetY)*dpr).setDisplaySize(dw*dpr,dh*dpr);
   }}
   for(let i=objectsUsed;i<objectSprites.length;i++)objectSprites[i].setVisible(false);
+  const PROC=window.ZERO_CASE_PROCEDURAL_HOTEL;
+  if(PROC?.enabled?.(floor)){const lt=PROC.lightTextures(scene,floor);
+   lightSprite=lightSprite||scene.add.image(0,0,lt.light).setOrigin(0).setDepth(1000).setBlendMode(Phaser.BlendModes.MULTIPLY);
+   glowSprite=glowSprite||scene.add.image(0,0,lt.glow).setOrigin(0).setDepth(1001).setBlendMode(Phaser.BlendModes.ADD);
+   for(const [sp,k] of [[lightSprite,lt.light],[glowSprite,lt.glow]]){if(sp.texture.key!==k)sp.setTexture(k);sp.setVisible(true).setPosition(-left*dpr,-top*dpr).setDisplaySize(cols*strideX*dpr,rows*strideY*dpr);}}
+  else{lightSprite?.setVisible(false);glowSprite?.setVisible(false);}
  }
  function sync(){
   const vp=document.getElementById('gridViewport');
@@ -125,7 +141,7 @@
    viewport=vp;surface=document.createElement('div');surface.id='zcPhaserTerrainSurface';surface.setAttribute('aria-hidden','true');vp.prepend(surface);
    game=new Phaser.Game({type:Phaser.CANVAS,parent:surface,width:Math.max(1,vp.clientWidth),height:Math.max(1,vp.clientHeight),backgroundColor:'#4a473f',transparent:false,
     banner:false,audio:{noAudio:true},input:{mouse:false,touch:false,keyboard:false,gamepad:false},render:{antialias:true,pixelArt:false,roundPixels:false},
-    scene:{create(){scene=this;graphics=this.add.graphics();
+    scene:{create(){scene=this;graphics=this.add.graphics().setDepth(-1);
       const assets=new Set(),layout=window.ZERO_CASE_HOTEL_LAYOUT;
       for(const f of layout?.floors||[]){for(const p of Object.values(f.tileAssets||{}))assets.add(p);for(const o of f.objects||[])if(o.assetPath?.startsWith('assets/procedural/'))assets.add(o.assetPath);}
       assets.add('assets/procedural/door-open-d0.png');
