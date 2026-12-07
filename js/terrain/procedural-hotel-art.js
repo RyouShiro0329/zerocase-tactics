@@ -35,7 +35,7 @@
 
  /* ---------- 牆與窗 ---------- */
  const CAP=14;
- function wallTop(g,R){g.fillStyle='#16120f';g.fillRect(0,0,S,S);grain(g,R,0,0,S,S,40,'#000',.3);g.fillStyle='rgba(255,230,200,.05)';g.fillRect(0,0,S,1);}
+ function wallTop(g,R){g.fillStyle='#2e2721';g.fillRect(0,0,S,S);grain(g,R,0,0,S,S,60,'#000',.3);g.strokeStyle='rgba(255,230,200,.12)';g.lineWidth=2;g.strokeRect(3,3,S-6,S-6);g.strokeStyle='rgba(0,0,0,.5)';g.strokeRect(6,6,S-12,S-12);}
  function damask(g,cx,cy){g.beginPath();g.moveTo(cx,cy-8);g.quadraticCurveTo(cx+6,cy-2,cx,cy+7);g.quadraticCurveTo(cx-6,cy-2,cx,cy-8);g.fill();g.fillRect(cx-4,cy+7,8,1.5);}
  function wallFace(g,R,win,broken){g.fillStyle='#16120f';g.fillRect(0,0,S,CAP);g.fillStyle='#3a2414';g.fillRect(0,CAP,S,6);g.fillStyle='rgba(255,220,170,.15)';g.fillRect(0,CAP,S,1.5);
   const fy=CAP+6,wy=S-30;g.fillStyle=shade('#3c4531',.92+R()*.1);g.fillRect(0,fy,S,wy-fy);
