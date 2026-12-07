@@ -4,7 +4,8 @@
 (function(){'use strict';
  const FLOORS=new Set(['hotel_3f']);
  const S=96;                                   // 每格貼圖的基準像素（正方形，顯示時由 Phaser 拉成格子比例）
- let off=false;try{off=/[?&]art=old\b/.test(location.search);}catch(e){}
+ let off=false,PS=false;try{off=/[?&]art=old\b/.test(location.search);PS=/[?&]art=ps\b/.test(location.search);}catch(e){}
+ const ST=PS?'ps':'re';
  const STRUCT=new Set(['wall','window']);
  const FLAT=new Set(['blood','bloodtrail','body','stairs']);
  const KINDS=new Set(['bed','nightstand','wardrobe','desk','chair','luggage','fridge','cabinet','shelf','cart','document','blood','bloodtrail','body','stairs','door']);
@@ -90,8 +91,12 @@
  };
 
  /* ---------- 對外：貼圖快取 ---------- */
- const cache=new Map();
- function add(scene,key,draw){if(scene.textures.exists(key))return key;const c=draw();scene.textures.addCanvas(key,c);return key;}
+ /* PS 風格：縮成低解析度、降色階並加上 4×4 抖色，顯示時用最近點放大成大顆像素 */
+ function pixelate(src,f,levels){const w=Math.max(1,Math.round(src.width/f)),h=Math.max(1,Math.round(src.height/f)),c=mk(w,h),g=c.getContext('2d');g.imageSmoothingEnabled=true;g.drawImage(src,0,0,w,h);
+  const d=g.getImageData(0,0,w,h),a=d.data;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4,b=(4*((2*(x&1)+3*(y&1))&3)+((2*((x>>1)&1)+3*((y>>1)&1))&3))/16;
+   for(let k=0;k<3;k++)a[i+k]=Math.min(255,Math.floor(a[i+k]/255*levels+b)/levels*255);a[i+3]=a[i+3]<128?0:255;}
+  g.putImageData(d,0,0);return c;}
+ function add(scene,key,draw,soft){key=ST+'-'+key;if(scene.textures.exists(key))return key;let c=draw();if(PS)c=pixelate(c,soft?2:4,soft?24:14);scene.textures.addCanvas(key,c);if(PS)scene.textures.get(key).setFilter(Phaser.Textures.FilterMode.NEAREST);return key;}
  const T=(f,r,c)=>r>=0&&c>=0&&r<f.rows&&c<f.cols?f.tiles[r*f.cols+c]:'wall';
  function cellTexture(scene,f,r,c,broken){const t=T(f,r,c),v=hash(r,c,7)%6;
   if(STRUCT.has(t)){const below=T(f,r+1,c),face=r+1<f.rows&&!STRUCT.has(below),win=t==='window';
@@ -105,8 +110,8 @@
  /* 回傳 {key, up}：up 是貼圖在占格上方多出來的高度（以格為單位），用來畫出家具的立面 */
  function objectTexture(scene,o,g,open){const flat=FLAT.has(o.kind)||o.kind==='document',up=flat?0:1.25,w=g.w*S,h=g.h*S,num=(String(o.name||'').match(/\d+/)||[''])[0];
   const key='zcp-o-'+o.kind+'-'+String(o.id||o.x+'_'+o.y)+'-'+g.w+'x'+g.h+(o.kind==='door'?(open?'-open':'-shut'):'');
-  add(scene,key,()=>{const cv=mk(w,h+up*S),ctx=cv.getContext('2d');ctx.translate(0,up*S);F[o.kind](ctx,rng(hash(o.x,o.y,o.kind.length)),w,h,open,num);return cv;});
-  return{key,up};}
+  const k2=add(scene,key,()=>{const cv=mk(w,h+up*S),ctx=cv.getContext('2d');ctx.translate(0,up*S);F[o.kind](ctx,rng(hash(o.x,o.y,o.kind.length)),w,h,open,num);return cv;});
+  return{key:k2,up};}
 
  /* ---------- 打光：昏暗的底色，加上被牆擋住的光池 ---------- */
  const L=32;
@@ -123,13 +128,14 @@
   while(q.length){const[r,c]=q.shift();p.rect(c*L-1,r*L-1,L+2,L+2);if(STRUCT.has(T(f,r-1,c)))p.rect(c*L-1,(r-1)*L,L+2,L+1);
    for(const[dr,dc]of[[1,0],[-1,0],[0,1],[0,-1]]){const nr=r+dr,nc=c+dc,k=nr+','+nc;if(seen.has(k)||STRUCT.has(T(f,nr,nc))||doorCells.has(k)||Math.max(Math.abs(nr-Lt.r),Math.abs(nc-Lt.c))>R)continue;seen.add(k);q.push([nr,nc]);}}
   return p;}
- function lightTextures(scene,f){const mkey='zcp-light-'+f.id,gkey='zcp-glow-'+f.id;if(scene.textures.exists(mkey))return{light:mkey,glow:gkey};
+ function lightTextures(scene,f){const mkey=ST+'-zcp-light-'+f.id,gkey=ST+'-zcp-glow-'+f.id;if(scene.textures.exists(mkey))return{light:mkey,glow:gkey};
   const doorCells=new Set((f.objects||[]).filter(o=>o.kind==='door').map(o=>(o.y-1)+','+(o.x-1)));
-  const ls=lights(f),W=f.cols*L,H=f.rows*L,lm=mk(W,H),g=lm.getContext('2d');g.fillStyle='#55525e';g.fillRect(0,0,W,H);
+  const ls=lights(f),W=f.cols*L,H=f.rows*L,lm=mk(W,H),g=lm.getContext('2d');g.fillStyle=PS?'#a8a4ae':'#55525e';g.fillRect(0,0,W,H);
   for(const Lt of ls){g.save();g.clip(region(f,Lt,doorCells));g.globalCompositeOperation='lighter';const x=Lt.x*L,y=Lt.y*L,rad=Lt.rad*L,[cr,cg,cb]=Lt.col;
    const gr=g.createRadialGradient(x,y,2,x,y,rad);gr.addColorStop(0,`rgba(${cr},${cg},${cb},${Lt.a})`);gr.addColorStop(.45,`rgba(${cr},${cg},${cb},${Lt.a*.45})`);gr.addColorStop(1,`rgba(${cr},${cg},${cb},0)`);g.fillStyle=gr;g.fillRect(x-rad,y-rad,rad*2,rad*2);g.restore();}
   const gl=mk(W,H),gg=gl.getContext('2d');for(const Lt of ls){if(Lt.col[2]>150)continue;const x=Lt.x*L,y=Lt.y*L,gr=gg.createRadialGradient(x,y,0,x,y,L*.8);gr.addColorStop(0,`rgba(${Lt.col[0]},${Lt.col[1]},${Lt.col[2]},.35)`);gr.addColorStop(1,'rgba(0,0,0,0)');gg.fillStyle=gr;gg.fillRect(x-L,y-L,L*2,L*2);}
-  scene.textures.addCanvas(mkey,lm);scene.textures.addCanvas(gkey,gl);return{light:mkey,glow:gkey};}
+  if(PS){scene.textures.addCanvas(mkey,pixelate(lm,4,10));scene.textures.addCanvas(gkey,pixelate(gl,4,10));scene.textures.get(mkey).setFilter(Phaser.Textures.FilterMode.NEAREST);scene.textures.get(gkey).setFilter(Phaser.Textures.FilterMode.NEAREST);}
+  else{scene.textures.addCanvas(mkey,lm);scene.textures.addCanvas(gkey,gl);}return{light:mkey,glow:gkey};}
 
  window.ZERO_CASE_PROCEDURAL_HOTEL=Object.freeze({
   enabled:f=>!off&&!!f&&FLOORS.has(f.id),
