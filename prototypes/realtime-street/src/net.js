@@ -24,7 +24,7 @@ async function fbBackend(code) {
   }
   const F = FB, db = F.db, base = 'rooms/zc-' + code, me = 'f' + rid();
   const pRef = F.ref(db, base + '/peers/' + me), eRef = F.ref(db, base + '/ev'), offs = [];
-  let peersCb = null, evCb = null, first = null;
+  let peersCb = null, evCb = null, first = null, last = null;
   const firstP = new Promise(r => first = r);
   await F.onDisconnect(pRef).remove();
   await F.set(pRef, { p: '{}', t: F.serverTimestamp() });
@@ -33,12 +33,12 @@ async function fbBackend(code) {
   offs.push(F.onValue(F.ref(db, base + '/peers'), snap => {
     const v = snap.val() || {}, list = [];
     for (const [id, x] of Object.entries(v)) { let p = {}; try { p = JSON.parse(x.p) } catch (e) { } list.push({ id, p }); }
-    first(list); peersCb?.(list);
+    last = list; first(list); peersCb?.(list);
   }));
   return {
     me, kind: 'fb', first: () => firstP,
     presence: p => F.set(pRef, { p: JSON.stringify(p), t: F.serverTimestamp() }),
-    onPeers: f => peersCb = f, onEv: f => evCb = f,
+    onPeers: f => { peersCb = f; if (last) f(last); }, onEv: f => evCb = f,   // 名單只在變動時才通知，登記前已到的那份要補送
     emit: async o => { const r = F.push(eRef); await F.set(r, { f: me, m: o.m, i: o.i, n: o.n, s: o.s, t: F.serverTimestamp() }); setTimeout(() => F.remove(r).catch(() => { }), 60000); },
     leave: async () => { for (const o of offs) try { o() } catch (e) { } await F.remove(pRef).catch(() => { }); await F.onDisconnect(pRef).cancel().catch(() => { }); },
   };
