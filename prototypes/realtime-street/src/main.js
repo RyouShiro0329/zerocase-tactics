@@ -369,12 +369,15 @@ for (const k in WPN) INV.mags[k] = WPN[k].cap;
 const stick = { L: null, R: null };
 function bindZone(zone, side) {
   const el = $(side === 'L' ? 'stickL' : 'stickR');
-  zone.addEventListener('pointerdown', e => { audio(); if (paused) return; zone.setPointerCapture(e.pointerId); const [x, y] = local(e); stick[side] = { id: e.pointerId, ox: x, oy: y, x: 0, y: 0 }; el.style.display = 'block'; el.style.left = x + 'px'; el.style.top = y + 'px'; el.firstChild.style.transform = ''; if (side === 'R') { aim.on = true; aim.t = 0; } });
+  zone.addEventListener('pointerdown', e => { audio(); if (e.pointerType === 'mouse') return; if (paused) return; zone.setPointerCapture(e.pointerId); const [x, y] = local(e); stick[side] = { id: e.pointerId, ox: x, oy: y, x: 0, y: 0 }; el.style.display = 'block'; el.style.left = x + 'px'; el.style.top = y + 'px'; el.firstChild.style.transform = ''; if (side === 'R') { aim.on = true; aim.t = 0; } });
   zone.addEventListener('pointermove', e => { const s = stick[side]; if (!s || s.id !== e.pointerId) return; const [x, y] = local(e); let dx = x - s.ox, dy = y - s.oy; const d = Math.hypot(dx, dy), m = 55; if (d > m) { dx *= m / d; dy *= m / d; } s.x = dx / m; s.y = dy / m; el.firstChild.style.transform = `translate(${dx}px,${dy}px)`; });
-  const up = e => { const s = stick[side]; if (!s || s.id !== e.pointerId) return; if (side === 'R') { if (Math.hypot(s.x, s.y) > .35 && !paused) fire(); else if (!paused) log('取消射擊。', '#9a9286'); aim.on = false; aim.t = 0; aim.tgt = null; } stick[side] = null; el.style.display = 'none'; };
+  const up = e => { if (e.pointerType === 'mouse') return; const s = stick[side]; if (!s || s.id !== e.pointerId) return; if (side === 'R') { if (Math.hypot(s.x, s.y) > .35 && !paused) fire(); else if (!paused) log('取消射擊。', '#9a9286'); aim.on = false; aim.t = 0; aim.tgt = null; } stick[side] = null; el.style.display = 'none'; };
   zone.addEventListener('pointerup', up); zone.addEventListener('pointercancel', up);
 }
 bindZone($('lz'), 'L'); bindZone($('rz'), 'R');
+// 滑鼠：用 mousedown（按住右鍵時再按左鍵，pointerdown 不會再觸發）
+for (const z of [$('lz'), $('rz')]) z.addEventListener('mousedown', e => { audio(); mouseDown(e); });
+addEventListener('mouseup', e => mouseUp(e));
 // 多指操作：手機瀏覽器只對「第一根手指」發出 click。左手按著搖桿移動時，右手點按鈕是第二根手指，click 會被吞掉。
 // 這裡自己補：第二根以後的手指一按到按鈕就直接觸發（不等放開，邊走邊按反應比較快）
 const tappable = t => t?.closest?.('button, .slot, [data-tap]');
@@ -383,8 +386,47 @@ addEventListener('pointerdown', e => { if (e.isPrimary || e.pointerType !== 'tou
 // 有些瀏覽器其實會補發原生 click：已經代點過的就擋掉，避免開門又馬上關上
 addEventListener('click', e => { if (!synthing && synth && tappable(e.target) === synth && performance.now() - synthAt < 600) { e.stopImmediatePropagation(); e.preventDefault(); synth = null; } }, true);
 addEventListener('pointercancel', e => tapDown.delete(e.pointerId), true);
-const keys = {}; addEventListener('keydown', e => { keys[e.key.toLowerCase()] = 1; audio(); if (e.key === 'f') toggleFlash(); if (e.key === 'e') $('bAct').click(); if (e.key === 'q') punch(); if (e.key === 'r') $('bRel').click(); if (e.key === 'i' || e.key === 'tab') { e.preventDefault(); bagOpen() ? closeBag() : $('bBag').click(); } });
-addEventListener('keyup', e => keys[e.key.toLowerCase()] = 0);
+// —— 電腦版：鍵盤＋滑鼠 ——
+// WASD／方向鍵移動、Shift 跑步；右鍵按住瞄準（越久越準）、左鍵開槍（沒按右鍵就是腰射，比較不準）
+// E 互動、Space／V 近戰、R 裝填、Tab／I 背包、C 潛行、F 手電筒、滾輪縮放
+const keys = {}, mouse = { x: 0, y: 0, on: false, rmb: false, hip: 0 };
+const PCKEY = { bAct: 'E', bMelee: 'Space', bRel: 'R', bBag: 'Tab', bSneak: 'C' };
+function pcMode() { if (mouse.on) return; mouse.on = true; root.classList.add('pc'); for (const k in PCKEY) $(k)?.setAttribute('data-k', PCKEY[k]); }
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) pcMode();
+addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+addEventListener('contextmenu', e => e.preventDefault());
+addEventListener('dragstart', e => e.preventDefault());
+function mouseDown(e) {
+  pcMode(); mouse.x = e.clientX; mouse.y = e.clientY; if (paused || switching) return;
+  if (e.button === 2) { mouse.rmb = true; aim.on = true; aim.t = 0; aim.tgt = null; mouseAim(); }
+  else if (e.button === 0) {
+    if (!aim.on) { aim.on = true; aim.t = 0; mouseAim(); aim.tgt = pickTarget(); const t = aim.tgt; if (t) { const dx = t.x - P.x, dz = t.z - P.z, l = Math.hypot(dx, dz) || 1; aim.dx = dx / l; aim.dz = dz / l; } else { aim.dx = aim.rx; aim.dz = aim.rz; } mouse.hip = .35; }
+    fire();
+  }
+}
+function mouseUp(e) { if (e.button === 2) { mouse.rmb = false; if (mouse.hip <= 0) { aim.on = false; aim.t = 0; aim.tgt = null; } } }
+const ray0 = new THREE.Raycaster(), ndc = new THREE.Vector2(), aimPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -.7), hitV = new THREE.Vector3();
+function mouseAim() {
+  const r = canvas.getBoundingClientRect(); ndc.set((mouse.x - r.left) / r.width * 2 - 1, -(mouse.y - r.top) / r.height * 2 + 1);
+  ray0.setFromCamera(ndc, cam); if (!ray0.ray.intersectPlane(aimPlane, hitV)) return;
+  const dx = hitV.x - P.x, dz = hitV.z - P.z, l = Math.hypot(dx, dz); if (l > .2) { aim.rx = dx / l; aim.rz = dz / l; }
+}
+addEventListener('keydown', e => {
+  if (e.target?.tagName === 'INPUT') return; keys[e.code] = 1; audio(); pcMode();
+  if (e.code === 'Tab' || e.code === 'Space') e.preventDefault();
+  if (e.repeat) return;
+  if (e.code === 'Escape') { if (bagOpen()) closeBag(); else if (!$('card').hidden) $('cx').click(); return; }
+  if (e.code === 'KeyI' || e.code === 'Tab') { bagOpen() ? closeBag() : $('bBag').click(); return; }
+  if (!$('card').hidden) { if (e.code === 'KeyE' || e.code === 'Enter' || e.code === 'Space') $('cx').click(); return; }
+  if (bagOpen()) return;
+  if (e.code === 'KeyF') toggleFlash();
+  else if (e.code === 'KeyE') $('bAct').click();
+  else if (e.code === 'Space' || e.code === 'KeyV' || e.code === 'KeyQ') punch();
+  else if (e.code === 'KeyR') $('bRel').click();
+  else if (e.code === 'KeyC' || e.code === 'ControlLeft') $('bSneak').click();
+});
+addEventListener('keyup', e => { keys[e.code] = 0; });
+addEventListener('blur', () => { for (const k in keys) keys[k] = 0; if (mouse.rmb) { mouse.rmb = false; aim.on = false; } });
 canvas.addEventListener('wheel', e => { e.preventDefault(); viewH = clamp(viewH * (e.deltaY > 0 ? 1.1 : 1 / 1.1), 6, 28); updateCam(); }, { passive: false });
 // 螢幕方向 → 世界方向（鏡頭從東南方往西北看）
 const scr2w = (sx, sy) => [.7071 * (sx + sy), .7071 * (sy - sx)];
@@ -419,7 +461,10 @@ function update(dt, now) {
   // —— 玩家 ——
   let mx = 0, mz = 0, mag = 0;
   if (stick.L) { [mx, mz] = scr2w(stick.L.x, stick.L.y); mag = Math.hypot(stick.L.x, stick.L.y); }
-  const kx = (keys.d ? 1 : 0) - (keys.a ? 1 : 0), ky = (keys.s ? 1 : 0) - (keys.w ? 1 : 0); if (kx || ky) { [mx, mz] = scr2w(kx, ky); const l = Math.hypot(mx, mz); mx /= l; mz /= l; mag = keys.shift ? 1 : .8; }
+  const kx = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0), ky = (keys.KeyS || keys.ArrowDown ? 1 : 0) - (keys.KeyW || keys.ArrowUp ? 1 : 0);
+  if (kx || ky) { [mx, mz] = scr2w(kx, ky); const l = Math.hypot(mx, mz); mx /= l; mz /= l; mag = keys.ShiftLeft || keys.ShiftRight ? 1 : .8; }
+  if (mouse.on && aim.on && !stick.R) mouseAim();
+  if (mouse.hip > 0) { mouse.hip -= dt; if (mouse.hip <= 0 && !mouse.rmb) { if (P.burst > 0) mouse.hip = .05; else { aim.on = false; aim.t = 0; aim.tgt = null; } } }
   if (stick.R) { const [ax, az] = scr2w(stick.R.x, stick.R.y), l = Math.hypot(ax, az); if (l > .3) { aim.rx = ax / l; aim.rz = az / l; } }
   // 瞄準輔助：搖桿只要大致指向敵人就鎖定，槍口自動對準；沒有敵人時才是自由瞄準
   if (aim.on) { const t = pickTarget(); if (t !== aim.tgt) { if (aim.tgt && t) aim.t *= .5; aim.tgt = t; }
@@ -523,7 +568,7 @@ function frame(now) {
   renderer.render(postScene, postCam);
   uiT -= dt || .016; if (uiT <= 0) { uiT = .15; hud(); }
   frames++; if (now - fpsT > 1000) { fps = Math.round(frames * 1000 / (now - fpsT)); frames = 0; fpsT = now; if (started && HQ && !qChecked && (qN = (qN || 0) + 1) >= 4) { qChecked = true; if (fps < 28) { setQ(false); log('畫面有點卡，已自動降低畫質。（右上可以切回）', '#e0a46a'); } } }
-  if (!started && pending === 0 && !ready) { ready = true; $('load').innerHTML = '<div class="ttl">零號病例<small>即時原型・廢棄旅館 → 街區</small></div><button id="go">進入遊戲</button><span class="tip">建議戴耳機</span>'; $('go').onclick = startGame; }
+  if (!started && pending === 0 && !ready) { ready = true; $('load').innerHTML = '<div class="ttl">零號病例<small>即時原型・廢棄旅館 → 街區</small></div><button id="go">進入遊戲</button><span class="tip">建議戴耳機</span>' + (mouse.on ? '<span class="tip pck">WASD 移動・Shift 跑步・右鍵瞄準・左鍵開槍<br>E 互動・Space 近戰・R 裝填・Tab 背包・C 潛行・F 手電筒・滾輪縮放</span>' : ''); $('go').onclick = startGame; }
   else if (!started && !ready) $('load').textContent = `正在建造場景…（地面 ${CHUNKS.size} 塊）`;
 }
 
