@@ -2,8 +2,9 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
-export const F = window.__FLOOR;
-export const W = F.cols, H = F.rows;
+// 樓層：每層一份地圖資料。setFloor() 切換時把下面這些變數整組換掉（第一次進入時才建造，之後沿用）
+export let F, W, H, SOLID, OPQ, DOORS, COMP, BLD, BH, LIGHTS, EMIT, FLAMES, SPOTMARK, OBJ, LIT, extraDecals, INDOOR = false, ROOT;
+let DOORSET, DECALS, doorMeshes;
 export const I = (x, y) => y * W + x;
 export const inb = (x, y) => x >= 0 && y >= 0 && x < W && y < H;
 export const U = 1 / 1.9;                 // 一格約 1.9 公尺；1 公尺 = U 單位
@@ -14,18 +15,19 @@ const STY = (x, y) => inb(x, y) ? (F.styles[I(x, y)] || '') : '';
 const DEC = (x, y) => inb(x, y) ? (F.decos[I(x, y)] || '') : '';
 
 /* ---------------- 規則格 ---------------- */
-export const SOLID = new Uint8Array(W * H), OPQ = new Uint8Array(W * H);
-F.tiles.forEach((t, i) => { if (t === 'wall') SOLID[i] = OPQ[i] = 1; });
-export const DOORS = [];
 const SKIP = new Set(['spawn', 'enemy', 'exit', 'investigation', 'stairs', 'decal', 'blood', 'body', 'gap', 'streetname', 'sign', 'tank', 'escape', 'bikes']);
+function rules() {
+SOLID = new Uint8Array(W * H); OPQ = new Uint8Array(W * H); DOORS = [];
+F.tiles.forEach((t, i) => { if (t === 'wall') SOLID[i] = OPQ[i] = 1; });
 for (const o of F.objects) {
   const x0 = o.x - 1, y0 = o.y - 1;
   if (o.kind === 'door') { DOORS.push({ o, x: x0, y: y0, open: o.state === 'open', a: o.state === 'open' ? 1 : 0 }); continue; }
   if (SKIP.has(o.kind)) continue;
   for (let j = 0; j < o.h; j++) for (let i = 0; i < o.w; i++) { if (!inb(x0 + i, y0 + j)) continue; if (o.blocksMove) SOLID[I(x0 + i, y0 + j)] = 1; if (o.blocksLOS) OPQ[I(x0 + i, y0 + j)] = 1; }
 }
-export function applyDoors() { for (const d of DOORS) { const i = I(d.x, d.y); SOLID[i] = d.open ? 0 : 1; OPQ[i] = d.open ? 0 : 1; } }
 applyDoors();
+}
+export function applyDoors() { for (const d of DOORS) { const i = I(d.x, d.y); SOLID[i] = d.open ? 0 : 1; OPQ[i] = d.open ? 0 : 1; } }
 export const solidAt = (x, y) => !inb(x, y) || SOLID[I(x, y)] === 1;
 export const opaqueAt = (x, y) => !inb(x, y) || OPQ[I(x, y)] === 1;
 export function los(ax, az, bx, bz) {
@@ -36,13 +38,13 @@ export function los(ax, az, bx, bz) {
 }
 
 /* ---------------- 建築：把相連的牆和室內合成一棟 ---------------- */
-const DOORSET = new Set(DOORS.map(d => I(d.x, d.y)));
 const isIn = i => (F.styles[i] || '').endsWith(':in');
 const inBld = i => F.tiles[i] === 'wall' || isIn(i) || DOORSET.has(i);
-export const COMP = new Int16Array(W * H).fill(-1);
-export const BLD = [];
-export const BH = new Float32Array(W * H);         // 每格牆的高度（單位）
 const STYH = { hotel: 13, police: 10, mall: 8.5, fire: 9, brick: 9.5, shop: 5.5, store: 5.5, conc: 7.5, '': 7 };
+export const WALL_IN = 1.45;   // 室內樓層的牆高（約 2.75 公尺）
+function buildings() {
+DOORSET = new Set(DOORS.map(d => I(d.x, d.y)));
+COMP = new Int16Array(W * H).fill(-1); BLD = []; BH = new Float32Array(W * H);
 for (let i = 0; i < W * H; i++) {
   if (COMP[i] >= 0 || !inBld(i)) continue;
   const id = BLD.length, b = { id, walls: [], ins: [], cut: 0, cutT: 0, seen: 0, vis: 0 }; BLD.push(b);
@@ -56,8 +58,9 @@ for (let i = 0; i < W * H; i++) {
   for (const j of b.walls) {
     const x = j % W, y = (j / W) | 0, st = (F.styles[j] || '').split(':')[0];
     const v = b.hasRoom ? 0 : [0, 0, 3, 6, 0, 1.5][Math.floor(hash(Math.floor(x / 6), Math.floor(y / 5), id) * 6)];
-    BH[j] = ((STYH[st] ?? 7) + v) * U;
+    BH[j] = INDOOR ? WALL_IN : ((STYH[st] ?? 7) + v) * U;
   }
+}
 }
 
 /* ---------------- 共用材質與貼圖 ---------------- */
@@ -96,10 +99,22 @@ function roofTex() {
   return ctex(c);
 }
 const FAC = facadeTex(), ROOF = roofTex();
+// 室內剖切：玩家與鏡頭之間的牆與高家具只留下牆腳（著色器裡直接丟掉像素），x,y＝玩家位置，z＝開關
+export const CUT = { value: new THREE.Vector4(0, 0, 0, 0) };
+export function cutMat(m) {
+  m.onBeforeCompile = sh => {
+    sh.uniforms.uCut = CUT;
+    sh.vertexShader = 'varying vec3 vWP;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.)).xyz;');
+    sh.fragmentShader = 'varying vec3 vWP;\nuniform vec4 uCut;\n' + sh.fragmentShader.replace('void main() {', 'void main() {\n if (uCut.z > .5 && vWP.y > .2) { vec2 d = vWP.xz - uCut.xy; float fr = dot(d, vec2(.7071)); float la = abs(dot(d, vec2(.7071, -.7071))); if (fr > .25 && fr < 9. && la < 2.2 + fr * .4) discard; }');
+  };
+  m.customProgramCacheKey = () => 'cut'; return m;
+}
 export const MAT = {
   side: new THREE.MeshStandardMaterial({ map: FAC.map, emissiveMap: FAC.em, emissive: 0xffffff, emissiveIntensity: 1.4, vertexColors: true, roughness: .85, side: THREE.DoubleSide }),
   top: new THREE.MeshStandardMaterial({ map: ROOF, vertexColors: true, roughness: .95, side: THREE.DoubleSide }),
   roofIn: new THREE.MeshStandardMaterial({ map: ROOF, roughness: .95, side: THREE.DoubleSide, color: 0x8a8680 }),
+  inSide: cutMat(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .92, side: THREE.DoubleSide })),
+  inTop: cutMat(new THREE.MeshStandardMaterial({ color: 0x1a1816, roughness: 1, side: THREE.DoubleSide })),
 };
 const SCOL = { hotel: [.62, .44, .38], brick: [.56, .33, .26], police: [.52, .55, .62], mall: [.72, .68, .6], fire: [.62, .27, .22], shop: [.66, .6, .5], store: [.7, .7, .72], conc: [.6, .6, .58], '': [.5, .5, .5] };
 
@@ -109,7 +124,7 @@ function buildBuilding(b) {
   const pu = 1 / (24 * U), pv = 1 / (15 * U), ru = 1 / 4;
   const hAt = (x, y) => inb(x, y) && COMP[I(x, y)] === b.id && F.tiles[I(x, y)] === 'wall' ? BH[I(x, y)] : 0;
   for (const j of b.walls) {
-    const x = j % W, y = (j / W) | 0, h = BH[j], st = (F.styles[j] || '').split(':')[0], col = SCOL[st] || SCOL[''];
+    const x = j % W, y = (j / W) | 0, h = BH[j], st = (F.styles[j] || '').split(':')[0], col = INDOOR ? (st === 'window' ? [.2, .26, .34] : [.58, .53, .46]) : SCOL[st] || SCOL[''];
     const tv = .85 + hash(x >> 2, y >> 2, 3) * .3, tc = col.map(v => v * tv);
     quad(1, [x, h, y], [x + 1, h, y], [x + 1, h, y + 1], [x, h, y + 1], [0, 1, 0], [[x * ru, y * ru], [(x + 1) * ru, y * ru], [(x + 1) * ru, (y + 1) * ru], [x * ru, (y + 1) * ru]], [.75, .75, .75]);
     let nh;
@@ -122,8 +137,8 @@ function buildBuilding(b) {
   g.setAttribute('position', new THREE.Float32BufferAttribute(all(P), 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(all(N), 3));
   g.setAttribute('uv', new THREE.Float32BufferAttribute(all(UV), 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(all(C), 3));
   g.addGroup(0, P[0].length / 3, 0); g.addGroup(P[0].length / 3, P[1].length / 3, 1);
-  const m = new THREE.Mesh(g, [MAT.side, MAT.top]); m.castShadow = m.receiveShadow = true; b.mesh = m;
-  if (b.ins.length) {
+  const m = new THREE.Mesh(g, INDOOR ? [MAT.inSide, MAT.inTop] : [MAT.side, MAT.top]); m.castShadow = m.receiveShadow = true; b.mesh = m;
+  if (b.ins.length && !INDOOR) {
     let rh = 0, n = 0; for (const j of b.walls) { rh += BH[j]; n++; } rh = rh / n;
     const rp = [], rn = [], ruv = [];
     for (const j of b.ins) { const x = j % W, y = (j / W) | 0; for (const v of [[x, rh, y], [x + 1, rh, y], [x + 1, rh, y + 1], [x, rh, y], [x + 1, rh, y + 1], [x, rh, y + 1]]) { rp.push(...v); rn.push(0, 1, 0); ruv.push(v[0] * ru, v[2] * ru); } }
@@ -132,7 +147,6 @@ function buildBuilding(b) {
   }
   let sx = 0, sz = 0; for (const j of b.walls.concat(b.ins)) { sx += j % W; sz += (j / W) | 0; } const n = b.walls.length + b.ins.length; b.cx = sx / n + .5; b.cz = sz / n + .5;
 }
-BLD.forEach(buildBuilding);
 
 /* ---------------- 地面：連續材質，對齊世界座標，分塊烘焙 ---------------- */
 export const CH = 8, PPM = 80, TP = 4 * PPM;  // 一塊 8×8 格，每格 80px；花紋 4 格一循環
@@ -181,14 +195,16 @@ function decal(g, kind, x, y, r) {
   }
   g.restore();
 }
-const DECALS = [];
+function decalsInit() {
+DECALS = []; extraDecals = [];
 for (const o of F.objects) {
   const x0 = o.x - 1, y0 = o.y - 1;
   if (o.kind === 'decal') DECALS.push({ k: o.variant, x: x0 + .5 + (hash(x0, y0, 1) - .5) * .4, y: y0 + .5 + (hash(x0, y0, 2) - .5) * .4, s: hash(x0, y0, 9) * 1e9 });
   if (o.kind === 'blood' || o.kind === 'body') DECALS.push({ k: 'blood', x: x0 + .5, y: y0 + .5, s: hash(x0, y0, 5) * 1e9 });
   if (o.kind === 'bikes') DECALS.push({ k: 'bikes', x: x0 + o.w / 2, y: y0 + .5, s: 77 });
+  if (o.kind === 'bloodtrail') for (let k = 0; k < 4; k++) DECALS.push({ k: 'blood', x: x0 + .2 + k * .25, y: y0 + .5 + (hash(x0, y0, k) - .5) * .4, s: hash(x0, y0, 30 + k) * 1e9 });
 }
-export const extraDecals = [];       // 遊戲中新增的血跡
+}
 function paintChunk(cx, cy) {
   const S = CH * PPM, c = cnv(S, S), g = c.getContext('2d'), rs = CH * 8, rc = cnv(rs, rs), rg = rc.getContext('2d');
   const ox = cx * CH, oy = cy * CH;
@@ -257,12 +273,11 @@ export function bakeChunk(cx, cy) {
 
 /* ---------------- 物件模型 ---------------- */
 const mats = new Map();
-export function M(color, o = {}) { const k = color + JSON.stringify(o); if (!mats.has(k)) mats.set(k, new THREE.MeshStandardMaterial({ color, roughness: .7, ...o })); return mats.get(k); }
+export function M(color, o = {}) { const k = color + JSON.stringify(o); if (!mats.has(k)) mats.set(k, cutMat(new THREE.MeshStandardMaterial({ color, roughness: .7, ...o }))); return mats.get(k); }
 export function box(w, h, d, mat, x = 0, y = 0, z = 0, parent) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y + h / 2, z); m.castShadow = m.receiveShadow = true; parent && parent.add(m); return m; }
 function cyl(r1, r2, h, mat, x, y, z, parent, seg = 10) { const m = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, seg), mat); m.position.set(x, y + h / 2, z); m.castShadow = m.receiveShadow = true; parent && parent.add(m); return m; }
 const GLASS = M(0x1c242e, { roughness: .1, metalness: .3 });
-export const LIGHTS = [];      // {x,y,z,col,int,range,k,ph}
-export const EMIT = [];        // 需要動畫的發光材質
+
 
 function vehicle(g, L, Wd, Hh, color, opt = {}) {
   const body = M(color, { roughness: opt.burnt ? .95 : .35, metalness: opt.burnt ? 0 : .3 });
@@ -299,14 +314,10 @@ void main(){vec2 p=vUv;float t=uT*1.6+uS;float y=p.y;
  gl_FragColor=vec4(c*f*1.8,f);}`
   });
 }
-export const FLAMES = [];
-export const SPOTMARK = [];
-export const OBJ = new THREE.Group();
 
 function place(g, x, z, rot = 0) { g.position.set(x, 0, z); g.rotation.y = rot; OBJ.add(g); return g; }
 function roofH(x, y) { return inb(x, y) && F.tiles[I(x, y)] === 'wall' ? BH[I(x, y)] : 0; }
 
-const doorMeshes = [];
 export function buildObjects() {
   // 開過的門：用相鄰牆判斷方向
   for (const d of DOORS) {
@@ -321,6 +332,7 @@ export function buildObjects() {
   for (const o of F.objects) {
     const x0 = o.x - 1, y0 = o.y - 1, cx = x0 + o.w / 2, cz = y0 + o.h / 2, horiz = o.w >= o.h, L = Math.max(o.w, o.h), Wd = Math.min(o.w, o.h);
     const rot = horiz ? 0 : Math.PI / 2, jit = (hash(x0, y0, 4) - .5) * .18, g = new THREE.Group();
+    if (INDOOR && indoorObj(o, g, x0, y0, cx, cz, L, Wd, rot)) { spotFor(o, cx, cz); continue; }
     switch (o.kind) {
       case 'car': case 'taxi': case 'police': case 'wreck': {
         const one = o.w === 1 && o.h === 1, len = one ? 2.2 : L * .95, wid = .92;
@@ -396,20 +408,81 @@ export function buildObjects() {
         break;
       }
       case 'investigation': {
-        const m = new THREE.Mesh(new THREE.OctahedronGeometry(.09), new THREE.MeshBasicMaterial({ color: 0xffd878 })); m.position.set(cx, .6, cz); m.userData.dyn = true; OBJ.add(m); SPOTMARK.push({ o, m, x: x0, y: y0 }); break;
+        spotFor(o, cx, cz, true); break;
       }
       case 'exit': { const r = new THREE.Mesh(new THREE.RingGeometry(.7, .82, 32), new THREE.MeshBasicMaterial({ color: 0x78e696, transparent: true, opacity: .8 })); r.rotation.x = -Math.PI / 2; r.position.set(cx, .03, cz); r.userData.dyn = true; OBJ.add(r); EMIT.push({ k: 'exit', m: r }); break; }
     }
   }
+  if (INDOOR) windowLights();
   // 屋頂設備
+  if (!INDOOR) {
   const ac = new THREE.InstancedMesh(new THREE.BoxGeometry(.55, .35, .45), M(0x8a8a86, { metalness: .3 }), 400); let n = 0; const mtx = new THREE.Matrix4();
   for (const b of BLD) for (const j of b.walls) { const x = j % W, y = (j / W) | 0, h = hash(x, y, 19); if (h < .05 && n < 400) { mtx.makeRotationY(hash(x, y, 20) * 3); mtx.setPosition(x + .5, BH[j] + .17, y + .5); ac.setMatrixAt(n++, mtx); } }
   ac.count = n; ac.castShadow = true; OBJ.add(ac);
+  }
   // 火光聚成幾個光源
   const cl = new Map(); for (const o of F.objects) if (o.kind === 'fire') { const k = ((o.x - 1) / 2 | 0) + ',' + ((o.y - 1) / 2 | 0); const e = cl.get(k) || { x: 0, z: 0, n: 0 }; e.x += o.x - .5; e.z += o.y - .5; e.n++; cl.set(k, e); }
   for (const e of cl.values()) LIGHTS.push({ x: e.x / e.n, y: 1.1, z: e.z / e.n, col: new THREE.Color(1, .5, .16), int: 14, range: 6, k: 'fire', ph: Math.random() * 9 });
   mergeStatic(OBJ);
   return OBJ;
+}
+// 可調查的物件：上方浮一顆黃色菱形
+function hasInteract(o) { const it = o.interaction; return !!it && it.enabled !== false && !!(it.text || it.rewards?.some(r => r.kind)); }
+function spotFor(o, cx, cz, force) {
+  if (!force && (!hasInteract(o) || ['door', 'stairs', 'exit', 'enemy', 'spawn'].includes(o.kind))) return;
+  const m = new THREE.Mesh(new THREE.OctahedronGeometry(.09), new THREE.MeshBasicMaterial({ color: 0xffd878 })); m.position.set(cx, .6, cz); m.userData.dyn = true; OBJ.add(m);
+  SPOTMARK.push({ o, m, x: o.x - 1, y: o.y - 1, cx, cz });
+}
+// 室內家具（尺寸用公尺換算：1 公尺 = U 單位）
+const mU = v => v * U;
+function indoorObj(o, g, x0, y0, cx, cz, L, Wd, rot) {
+  const wood = M(0x4a3424, { roughness: .8 }), woodL = M(0x6a4c34, { roughness: .8 }), white = M(0xd8d4c8, { roughness: .9 }), metal = M(0x8a8e92, { metalness: .5, roughness: .45 });
+  const r = rng(hash(x0, y0, 41) * 1e9), dirRot = -((o.direction || 0) * Math.PI / 180);
+  const onFurniture = () => F.objects.some(p => p !== o && ['desk', 'table', 'counter', 'nightstand', 'cabinet'].includes(p.kind) && o.x >= p.x && o.x < p.x + p.w && o.y >= p.y && o.y < p.y + p.h);
+  switch (o.kind) {
+    case 'bed': box(L * .95, mU(.3), Wd * .85, wood, 0, 0, 0, g); box(L * .9, mU(.2), Wd * .8, white, 0, mU(.3), 0, g); box(.25, mU(.12), Wd * .6, M(0xe8e4dc), -L * .36, mU(.5), 0, g); box(L * .55, mU(.05), Wd * .82, M([0x6a2a2a, 0x2a3a5a, 0x4a4a3a][r() * 3 | 0], { roughness: 1 }), L * .2, mU(.5), 0, g); place(g, cx, cz, rot); return true;
+    case 'nightstand': box(.42, mU(.55), .4, woodL, 0, 0, 0, g); box(.1, mU(.25), .1, M(0xe8d8b0, { emissive: 0x302010 }), .1, mU(.55), 0, g); place(g, cx, cz, dirRot); return true;
+    case 'wardrobe': box(o.w * .9, mU(2), o.h * .55, wood, 0, 0, 0, g); box(.02, mU(1.8), o.h * .56, M(0x2a1e14), 0, mU(.1), 0, g); place(g, cx, cz, 0); return true;
+    case 'desk': case 'table': { const w = o.w * .9, d = o.h * (o.kind === 'table' ? .8 : .6); box(w, mU(.04), d, woodL, 0, mU(.74), 0, g); for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) box(.04, mU(.74), .04, M(0x2a2622), a * (w / 2 - .04), 0, b * (d / 2 - .04), g); place(g, cx, cz, 0); return true; }
+    case 'chair': box(.38, mU(.05), .38, woodL, 0, mU(.45), 0, g); box(.38, mU(.45), .04, woodL, 0, mU(.45), -.17, g); for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) box(.03, mU(.45), .03, M(0x2a2622), a * .16, 0, b * .16, g); place(g, cx, cz, dirRot + (r() - .5) * .8); return true;
+    case 'luggage': box(.48, mU(.65), .26, M([0x2a3a4a, 0x5a2a24, 0x3a3a3a, 0x6a5a3a][r() * 4 | 0], { roughness: .6 }), 0, 0, 0, g); box(.2, mU(.08), .04, M(0x111), 0, mU(.65), 0, g); place(g, cx, cz, r() * 6.28); if (r() < .5) { g.rotation.z = Math.PI / 2; g.position.y = .13; } return true;
+    case 'sofa': { const fab = M(0x5a3a3a, { roughness: 1 }); box(L * .95, mU(.42), Wd * .8, fab, 0, 0, 0, g); box(L * .95, mU(.45), .16, fab, 0, mU(.42), -Wd * .32, g); for (const sd of [-1, 1]) box(.14, mU(.6), Wd * .8, fab, sd * L * .45, 0, 0, g); place(g, cx, cz, rot + dirRot); return true; }
+    case 'toilet': box(.3, mU(.4), .42, white, 0, 0, .05, g); box(.32, mU(.38), .14, white, 0, mU(.4), -.15, g); place(g, cx, cz, dirRot); return true;
+    case 'sink': box(.5, mU(.82), .36, white, 0, 0, 0, g); box(.4, mU(.6), .02, M(0x9ab0c0, { metalness: .8, roughness: .1 }), 0, mU(1.1), -.2, g); place(g, cx, cz, dirRot); return true;
+    case 'shower': box(.9, mU(.06), .9, white, 0, 0, 0, g); box(.9, mU(1.9), .02, M(0x9fc0d0, { transparent: true, opacity: .25, roughness: .05 }), 0, 0, .44, g); place(g, cx, cz, 0); return true;
+    case 'cabinet': box(o.w * .9, mU(.9), o.h * .5, wood, 0, 0, 0, g); place(g, cx, cz, 0); return true;
+    case 'counter': box(o.w * .95, mU(1.05), o.h * .6, M(0x3a2a20), 0, 0, 0, g); box(o.w * .97, mU(.04), o.h * .64, M(0x6a5a48), 0, mU(1.05), 0, g); place(g, cx, cz, 0); return true;
+    case 'shelf': box(o.w * .9, mU(1.9), o.h * .4, metal, 0, 0, 0, g); for (let k = 1; k < 4; k++) box(o.w * .85, mU(.15), o.h * .3, M(0xc8c0b0, { roughness: 1 }), 0, mU(k * .45), 0, g); place(g, cx, cz, 0); return true;
+    case 'fridge': box(.5, mU(.85), .5, M(0xc8d0d4, { emissive: 0x60a0c0, emissiveIntensity: .15 }), 0, 0, 0, g); place(g, cx, cz, 0); LIGHTS.push({ x: cx, y: .3, z: cz + .3, col: new THREE.Color(.6, .85, 1), int: 1.6, range: 2, k: 'neon', ph: r() * 9 }); return true;
+    case 'crate': box(.7, mU(.6), .7, M(0x8a6e48), 0, 0, 0, g); place(g, cx, cz, (r() - .5) * .6); return true;
+    case 'cart': box(.9, mU(.9), .45, M(0x5a6a7a, { metalness: .4 }), 0, mU(.1), 0, g); box(.8, mU(.25), .4, white, 0, mU(1), 0, g); place(g, cx, cz, rot); return true;
+    case 'plant': cyl(.14, .11, mU(.4), M(0x6a4a34), 0, 0, 0, g, 8); for (let k = 0; k < 3; k++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(.18 + r() * .08, 0), M(0x2a4020, { flatShading: true, roughness: .9 })); m.position.set((r() - .5) * .2, mU(.55) + r() * .2, (r() - .5) * .2); m.castShadow = true; g.add(m); } place(g, cx, cz, 0); return true;
+    case 'document': { const y = onFurniture() ? mU(.78) : .01; box(.22, .01, .3, M(0xe8e4d8, { roughness: 1 }), 0, y, 0, g); place(g, cx, cz, r() * 1.5); return true; }
+    case 'casings': for (let k = 0; k < 6; k++) cyl(.012, .012, .04, M(0xc8a040, { metalness: .8, roughness: .3 }), (r() - .5) * .5, .01, (r() - .5) * .5, g, 5).rotation.z = Math.PI / 2; place(g, cx, cz, 0); return true;
+    case 'body': {   // 倒臥的屍體
+      const cloth = M(0x2a3040, { roughness: 1 }), skin = M(0x9a8a7a, { roughness: .9 });
+      box(.2, .1, .34, cloth, 0, 0, 0, g); box(.13, .1, .13, skin, 0, 0, -.26, g); for (const sd of [-1, 1]) { box(.07, .08, .4, M(0x1e2228), sd * .055, 0, .36, g); box(.06, .07, .3, cloth, sd * .16, 0, -.05, g).rotation.y = sd * .4; }
+      place(g, cx, cz, r() * 6.28); g.position.y = .01; return true;
+    }
+    case 'stairs': {   // 樓梯間：往上是一級級台階，往下是黑洞洞的樓梯井加扶手
+      const num = id => +(String(id).match(/(\d)f/) || [0, 0])[1], up = num(o.targetFloor) > num(F.id), conc = M(0x6a6660, { roughness: .95 }), rail = M(0x2a2826, { metalness: .6, roughness: .5 });
+      if (up) for (let k = 0; k < 7; k++) box(o.w * .9 / 7 + .01, WALL_IN * (k + 1) / 8, o.h * .8, conc, -o.w * .45 + (k + .5) * o.w * .9 / 7, 0, 0, g);
+      else { const pit = new THREE.Mesh(new THREE.PlaneGeometry(o.w * .9, o.h * .8), new THREE.MeshBasicMaterial({ color: 0x050506 })); pit.rotation.x = -Math.PI / 2; pit.position.y = .012; g.add(pit);
+        for (let k = 0; k < 6; k++) box(.05, .006, o.h * .78, M(0x4a4640), -o.w * .4 + k * o.w * .16, .012, 0, g); }
+      for (const sd of [-1, 1]) { box(o.w * .9, .04, .04, rail, 0, .55, sd * o.h * .42, g); for (const e of [-1, 1]) box(.04, .55, .04, rail, e * o.w * .44, 0, sd * o.h * .42, g); }
+      const t = signTexture(o.name, '#f0e8d0', '#3a2a20'), sg = new THREE.Mesh(new THREE.PlaneGeometry(.7, .22), new THREE.MeshBasicMaterial({ map: t, side: THREE.DoubleSide })); sg.position.set(0, WALL_IN * .78, -o.h * .45); g.add(sg);
+      place(g, cx, cz, 0); return true;
+    }
+    case 'light': box(.3, .04, .3, M(0xfff0c8, { emissive: 0xffe0a0, emissiveIntensity: 2 }), 0, WALL_IN - .06, 0, g); place(g, cx, cz, 0); LIGHTS.push({ x: cx, y: WALL_IN - .15, z: cz, col: new THREE.Color(1, .85, .62), int: 7, range: 5.5, k: 'neon', ph: r() * 9 }); return true;
+  }
+  return false;
+}
+// 月光從窗戶透進來
+function windowLights() {
+  for (let j = 0; j < W * H; j++) {
+    if ((F.styles[j] || '') !== 'window' || hash(j, 3, 5) > .45) continue; const x = j % W, y = (j / W) | 0;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { if (T(x + dx, y + dy) === 'wall' || !inb(x + dx, y + dy)) continue; LIGHTS.push({ x: x + .5 + dx * .9, y: 1.1, z: y + .5 + dy * .9, col: new THREE.Color(.55, .65, .9), int: 2.4, range: 3.6, k: 'moon' }); break; }
+  }
 }
 // 靜態物件依材質與 16×16 區域合併，大幅減少繪製次數
 function mergeStatic(root) {
@@ -426,8 +499,23 @@ function mergeStatic(root) {
 export function animateDoors(dt) { for (const d of doorMeshes) { d.a += ((d.open ? 1 : 0) - d.a) * Math.min(1, dt * 8); const m = d.mesh; if (m.v === 'shutter') { m.leaf.position.y = d.a * 2 * U + 2.1 * U / 2; m.leaf.scale.y = 1 - d.a * .9; } else if (m.v === 'auto') m.pivot.position.x = -.48 - d.a * .9; else m.pivot.rotation.y = -d.a * 1.45; } }
 
 /* ---------------- 光照圖（給殭屍判斷你是不是站在亮處） ---------------- */
-export const LIT = new Float32Array(W * H);
 export function computeLit() {
   for (const L of LIGHTS) { if (L.k === 'neon' && L.int < 5) continue; const R = Math.ceil(L.range * .8);
     for (let y = Math.floor(L.z) - R; y <= Math.floor(L.z) + R; y++) for (let x = Math.floor(L.x) - R; x <= Math.floor(L.x) + R; x++) { if (!inb(x, y)) continue; const d = Math.hypot(x + .5 - L.x, y + .5 - L.z); if (d > L.range * .8) continue; if (!los(L.x, L.z, x + .5, y + .5)) continue; LIT[I(x, y)] = Math.max(LIT[I(x, y)], 1 - d / (L.range * .8)); } }
+}
+
+/* ---------------- 切換樓層 ---------------- */
+const CACHE = {};
+export function setFloor(f) {
+  let c = CACHE[f.id];
+  if (!c) {
+    F = f; W = f.cols; H = f.rows; INDOOR = !!f.indoor;
+    rules(); buildings(); BLD.forEach(buildBuilding); decalsInit();
+    OBJ = new THREE.Group(); LIGHTS = []; EMIT = []; FLAMES = []; SPOTMARK = []; doorMeshes = [];
+    buildObjects(); LIT = new Float32Array(W * H); computeLit();
+    ROOT = new THREE.Group(); for (const b of BLD) { ROOT.add(b.mesh); if (b.roof) ROOT.add(b.roof); } ROOT.add(OBJ);
+    c = CACHE[f.id] = { F, W, H, SOLID, OPQ, DOORS, DOORSET, COMP, BLD, BH, DECALS, extraDecals, LIGHTS, EMIT, FLAMES, SPOTMARK, OBJ, doorMeshes, LIT, INDOOR, ROOT, fresh: true };
+  } else c.fresh = false;
+  ({ F, W, H, SOLID, OPQ, DOORS, DOORSET, COMP, BLD, BH, DECALS, extraDecals, LIGHTS, EMIT, FLAMES, SPOTMARK, OBJ, doorMeshes, LIT, INDOOR, ROOT } = c);
+  return c;
 }

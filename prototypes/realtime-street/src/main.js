@@ -1,7 +1,11 @@
 import * as THREE from 'three';
 import { ITEMS, WPN, MELEE, INV, add as invAdd, take as invTake, count as invCount, initAudio, play, groan, rain as rainLoop, setListener, bindBag, openBag, closeBag, bagOpen, renderBag } from './gear.js';
-import { F, W, H, I, inb, U, hash, SOLID, OPQ, DOORS, applyDoors, solidAt, opaqueAt, los, BLD, COMP, BH, CH, bakeChunk, buildObjects, LIGHTS, EMIT, FLAMES, SPOTMARK, animateDoors, LIT, computeLit, M, box, extraDecals } from './world.js';
-import { landFire, landGoo, initEnemies, spawnEnemy, updateEnemies, renderEnemies, hearNoise, provoke, inGoo, EDEF, hazards } from './enemies.js';
+import { F, W, H, I, inb, U, hash, SOLID, OPQ, DOORS, applyDoors, solidAt, opaqueAt, los, BLD, COMP, BH, CH, bakeChunk, LIGHTS, EMIT, FLAMES, SPOTMARK, animateDoors, LIT, M, box, extraDecals, setFloor, ROOT, INDOOR, CUT } from './world.js';
+import { landFire, landGoo, initEnemies, spawnEnemy, updateEnemies, renderEnemies, hearNoise, provoke, inGoo, EDEF, hazards, clearHazards } from './enemies.js';
+
+// 樓層：從廢棄旅館三樓開始，走樓梯往下，出了一樓大門就是街區
+const FLOORS = window.__FLOORS, START_FLOOR = 'hotel_3f';
+setFloor(FLOORS[START_FLOOR]);
 
 const $ = id => document.getElementById(id);
 const rnd = (a, b) => a + Math.random() * (b - a), rint = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
@@ -80,15 +84,17 @@ const hemi = new THREE.HemisphereLight(0x6a7aa0, 0x1a1814, .95); scene.add(hemi)
 const moon = new THREE.DirectionalLight(0x9ab0e0, .8); moon.castShadow = true; moon.shadow.mapSize.set(1536, 1536);
 Object.assign(moon.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 80 }); moon.shadow.bias = -.0015; moon.shadow.normalBias = .03;
 scene.add(moon, moon.target);
+if (INDOOR) { hemi.intensity = .55; moon.intensity = .18; }
 const flash = new THREE.SpotLight(0xfff1dc, 9, 13, .42, .55, 1); flash.castShadow = true; flash.shadow.mapSize.set(512, 512); flash.shadow.bias = -.002; flash.shadow.camera.near = .2;
 scene.add(flash, flash.target);
 const muzzle = new THREE.PointLight(0xffd08a, 0, 7, 2); scene.add(muzzle);
 const POOL = []; for (let i = 0; i < 8; i++) { const p = new THREE.PointLight(0xffffff, 0, 6, 2); scene.add(p); POOL.push(p); }
 
 /* =============== 世界 =============== */
-for (const b of BLD) { scene.add(b.mesh); if (b.roof) scene.add(b.roof); }
-scene.add(buildObjects());
-computeLit();
+// 每層一組：地圖模型（ROOT）＋ 這層的敵人與特效（ACT）
+const FST = {};
+let ACT = null;
+scene.add(ROOT);
 const CHUNKS = new Map(); let gpuGround = 0;
 function chunksFor(now) {
   const R = .5 * Math.hypot(viewH * vw() / vh(), viewH * 1.5) + 6, need = [];
@@ -101,6 +107,7 @@ function chunksFor(now) {
   if (CHUNKS.size > 18) { const arr = [...CHUNKS.entries()].sort((a, b) => a[1].last - b[1].last); while (CHUNKS.size > 18) { const [k, c] = arr.shift(); if (c.last === now) break; scene.remove(c.m); c.m.material.map.dispose(); c.m.material.roughnessMap.dispose(); c.m.material.dispose(); c.m.geometry.dispose(); gpuGround -= c.m.userData.bytes; CHUNKS.delete(k); } }
   return need.length;
 }
+function dropChunks() { for (const c of CHUNKS.values()) { scene.remove(c.m); c.m.material.map.dispose(); c.m.material.roughnessMap.dispose(); c.m.material.dispose(); c.m.geometry.dispose(); gpuGround -= c.m.userData.bytes; } CHUNKS.clear(); }
 function rebakeAround(x, z) { const k = Math.floor(x / CH) + ',' + Math.floor(z / CH), c = CHUNKS.get(k); if (!c) return; scene.remove(c.m); c.m.material.map.dispose(); c.m.material.roughnessMap.dispose(); gpuGround -= c.m.userData.bytes; CHUNKS.delete(k); }
 
 /* =============== 角色模型 =============== */
@@ -139,21 +146,35 @@ function animHuman(u, dt) {
 }
 
 /* =============== 玩家與敵人 =============== */
-const SPAWN = F.objects.find(o => o.kind === 'spawn'), EXIT = F.objects.find(o => o.kind === 'exit');
+let SPAWN = F.objects.find(o => o.kind === 'spawn'), EXIT = F.objects.find(o => o.kind === 'exit');
 const P = { x: SPAWN.x - .5, z: SPAWN.y - .5, fx: 1, fz: 0, hp: 200, mhp: 200, st: 100, mag: 5, res: 25, band: 1, med: 0, cyc: 0, burst: 0, burstT: 0, kick: 0, swapT: 0, bleed: 0, bleedT: 0, painT: 0, infect: 0, hurtLimb: 0, dazeT: 0, burnT: 0, healMax: 3, healId: null, bolt: 0, punchT: 0, punchCd: 0, sneak: false, relT: 0, healT: 0, r: .22, moveSpeed: 0, hurtT: 0, dead: false };
 P.mesh = makeHuman({ pants: 0x2a3348, shirt: 0x5a4632, skin: 0xe8c4a8, hair: 0xd8b060, longHair: true, gun: true }); scene.add(P.mesh); setTimeout(setGunLook);
 // 敵人：舊版 11 種全部接上。街區地圖原本只有感染者／割喉者／索命客，這裡把部分位置換成其他種類，方便一次看到全部
 const TEST_ENEMIES = { 5: 'harvester', 7: 'incubator', 9: 'pistol', 12: 'oldhunter', 14: 'arsonist', 15: 'feral', 16: 'owlchief', 21: 'experiment' };
 const Z = [];
-initEnemies({ scene, P, Z, get cam() { return cam; }, makeHuman, animHuman, los, astar: (...a) => astar(...a), moveUnit: (u, x, z) => moveUnit(u, x, z), collide: u => collide(u), solidAt, opaqueAt, SOLID, OPQ, inb, I, LIGHTS,
+initEnemies({ get scene() { return ACT; }, P, Z, get cam() { return cam; }, makeHuman, animHuman, los, astar: (...a) => astar(...a), moveUnit: (u, x, z) => moveUnit(u, x, z), collide: u => collide(u), solidAt, opaqueAt, get SOLID() { return SOLID; }, get OPQ() { return OPQ; }, inb, I, get LIGHTS() { return LIGHTS; },
   hurt: (d, t) => hurt(d, t), log: (t, c) => log(t, c), play, groan, tracer: (...a) => tracer(...a), makeNoise: (...a) => makeNoise(...a), damage: (...a) => damage(...a),
   visibleAt: (x, z) => window.__forceVis || visibleAt(x, z), seenAt: (x, z) => seen[Math.floor(z * FV) * FW + Math.floor(x * FV)] === 1, pLit: () => LIT[I(P.x | 0, P.z | 0)] > .3, flOn: () => flOn,
   muzzle: (x, z) => { muzzle.position.set(x, .8, z); muzzle.intensity = 26; }, firstSight: e => firstSight(e) });
-F.objects.filter(o => o.kind === 'enemy' || o.kind === 'spawn' || o.kind === 'exit').forEach((o, i) => { if (o.kind === 'enemy') spawnEnemy(TEST_ENEMIES[i] || o.enemyId || 'infected', o.x - .5, o.y - .5); });
-const SPOTS = SPOTMARK.map(s => ({ ...s, done: false, name: s.o.name, text: s.o.interaction?.text || '', rewards: s.o.interaction?.rewards || [] }));
-const STAIRS = F.objects.filter(o => o.kind === 'stairs').map(o => ({ x: o.x - .5, z: o.y - .5, ax: o.arrivalX - .5, az: o.arrivalY - .5, v: o.variant, name: o.name }));
+// 舊版獎勵「已上膛的 Beretta 92F」拆成手槍＋9mm 子彈
+const fixRewards = rs => (rs || []).flatMap(r => r.kind === 'beretta92f_loaded' ? [{ kind: 'pistol', quantity: 1 }, { kind: 'ammo9', quantity: r.reserveAmmo || 15 }] : r.kind ? [r] : []);
+const floorNum = id => +(String(id).match(/(\d)f/) || [0, 0])[1];
+let SPOTS = [], STAIRS = [];
+// 第一次進入某層：生出這層的敵人、調查點、樓梯；之後回來沿用（敵人死活、搜過的櫃子都會保留）
+function floorState() {
+  let st = FST[F.id]; if (st) return st;
+  st = FST[F.id] = { act: new THREE.Group(), z: [], seen: null, fogC: null };
+  const prevAct = ACT; ACT = st.act; const keep = Z.splice(0);
+  F.objects.filter(o => o.kind === 'enemy' || o.kind === 'spawn' || o.kind === 'exit').forEach((o, i) => { if (o.kind === 'enemy') spawnEnemy((F.indoor ? null : TEST_ENEMIES[i]) || o.enemyId || 'infected', o.x - .5, o.y - .5); });
+  st.z = Z.splice(0); Z.push(...keep); ACT = prevAct;
+  st.spots = SPOTMARK.map(s => ({ ...s, x: s.cx - .5, y: s.cz - .5, done: false, name: s.o.name, text: s.o.interaction?.text || '', rewards: fixRewards(s.o.interaction?.rewards) }));
+  st.stairs = F.objects.filter(o => o.kind === 'stairs').map(o => { const fl = o.targetFloor && o.targetFloor !== F.id; return { x: fl ? o.x - 1 + o.w / 2 : o.x - .5, z: fl ? o.y - 1 + o.h / 2 : o.y - .5, ax: o.arrivalX - .5, az: o.arrivalY - .5, v: o.variant, name: o.name, to: o.targetFloor, r: Math.max(o.w, o.h) * .6 }; });
+  return st;
+}
+function useFloorState() { const st = floorState(); ACT = st.act; scene.add(ACT); Z.splice(0, Z.length, ...st.z); SPOTS = st.spots; STAIRS = st.stairs; SPAWN = F.objects.find(o => o.kind === 'spawn'); EXIT = F.objects.find(o => o.kind === 'exit'); return st; }
 const RWID = { ammo9: 'ammo9', med: 'med' };
-const RW = { cloth: '布料', med: '急救藥', chemicals: '化學品', bandage: '繃帶', fuel: '燃料', painkiller: '止痛藥', splint: '夾板', electronics: '電子零件', metal_parts: '金屬零件', gunpowder: '火藥', antibiotic: '抗生素', ammo9: '9mm 子彈' };
+const RW = { cloth: '布料', med: '急救藥', chemicals: '化學品', bandage: '繃帶', fuel: '燃料', painkiller: '止痛藥', splint: '夾板', electronics: '電子零件', metal_parts: '金屬零件', gunpowder: '火藥', antibiotic: '抗生素', ammo9: '9mm 子彈', pistol: 'Beretta 92F 手槍' };
+useFloorState();
 
 /* =============== 碰撞 =============== */
 function collide(u) {
@@ -168,10 +189,17 @@ function collide(u) {
 function moveUnit(u, dx, dz) { const steps = Math.ceil(Math.hypot(dx, dz) / .1) || 1; for (let i = 0; i < steps; i++) { u.x += dx / steps; u.z += dz / steps; collide(u); } }
 
 /* =============== 視野與迷霧 =============== */
-const FV = 4, FW = W * FV, FHh = H * FV;
-const vis = new Uint8Array(FW * FHh), seen = new Uint8Array(FW * FHh), fogT = new Uint8Array(FW * FHh * 2), fogC = new Float32Array(FW * FHh * 2), fogD = new Uint8Array(FW * FHh * 2);
-const fogTex = new THREE.DataTexture(fogD, FW, FHh, THREE.RGFormat, THREE.UnsignedByteType); fogTex.magFilter = fogTex.minFilter = THREE.LinearFilter; fogTex.needsUpdate = true;
-post.uniforms.tFog.value = fogTex;
+const FV = 4; let FW, FHh, vis, seen, fogT, fogC, fogD, fogTex = null;
+// 迷霧陣列跟著樓層大小重配；每層「看過的地方」分開記
+function allocFog(st) {
+  FW = W * FV; FHh = H * FV; const n = FW * FHh;
+  st.seen ||= new Uint8Array(n); st.fogC ||= new Float32Array(n * 2);
+  vis = new Uint8Array(n); seen = st.seen; fogT = new Uint8Array(n * 2); fogC = st.fogC; fogD = new Uint8Array(n * 2);
+  if (fogTex) fogTex.dispose();
+  fogTex = new THREE.DataTexture(fogD, FW, FHh, THREE.RGFormat, THREE.UnsignedByteType); fogTex.magFilter = fogTex.minFilter = THREE.LinearFilter; fogTex.needsUpdate = true;
+  post.uniforms.tFog.value = fogTex; post.uniforms.uMap.value.set(W, H);
+}
+allocFog(FST[F.id]);
 const markCell = (x, z) => { for (let j = 0; j < FV; j++) for (let i = 0; i < FV; i++) vis[(z * FV + j) * FW + x * FV + i] = 1; };
 function vision() {
   vis.fill(0); for (const b of BLD) b.vis = 0;
@@ -357,7 +385,8 @@ let actTarget = null;
 $('bAct').onclick = async () => {
   audio(); const a = actTarget; if (!a || paused) return;
   if (a.k === 'door') { const d = a.d; if (d.open && Math.hypot(P.x - d.x - .5, P.z - d.y - .5) < .45) return; d.open = !d.open; applyDoors(); play(d.open ? 'door_open' : 'door_close', .9); log(d.open ? `你推開了${d.o.name || '門'}。` : `你把${d.o.name || '門'}關上。`); makeNoise(P.x, P.z, 2.5); }
-  else if (a.k === 'spot') { const s = a.s; s.done = true; s.m.visible = false; play('rummage', .8); let t = s.text; if (s.rewards.length) { t += '\n\n你找到：' + s.rewards.map(r => (RW[r.kind] || r.kind) + (r.quantity > 1 ? ' ×' + r.quantity : '')).join('、') + '。'; const lost = []; for (const r of s.rewards) { const id = RWID[r.kind] || r.kind, n = r.quantity || 1; if (!ITEMS[id]) continue; const got = invAdd(id, n); if (got < n) lost.push(ITEMS[id].name + (n - got > 1 ? ' ×' + (n - got) : '')); } if (lost.length) t += '\n\n背包放不下：' + lost.join('、') + '。'; play('pickup', .8); } makeNoise(P.x, P.z, 2); await card(s.name, t); }
+  else if (a.k === 'spot') { const s = a.s; s.done = true; s.m.visible = false; play('rummage', .8); let t = s.text; const rws = s.rewards.filter(r => !(WPN[r.kind] && invCount(r.kind))); if (rws.length) { t += '\n\n你找到：' + rws.map(r => (RW[r.kind] || r.kind) + (r.quantity > 1 ? ' ×' + r.quantity : '')).join('、') + '。'; const lost = []; for (const r of rws) { const id = RWID[r.kind] || r.kind, n = r.quantity || 1; if (!ITEMS[id]) continue; const got = invAdd(id, n); if (got < n) lost.push(ITEMS[id].name + (n - got > 1 ? ' ×' + (n - got) : '')); } if (lost.length) t += '\n\n背包放不下：' + lost.join('、') + '。'; play('pickup', .8); } makeNoise(P.x, P.z, 2); await card(s.name, t); }
+  else if (a.k === 'stairs' && s_isFloor(a.s)) { const s = a.s, down = floorNum(s.to) < floorNum(F.id); await enterFloor(s.to, s.ax, s.az, down ? `你踩著積灰的樓梯往下走，來到${FLOORS[s.to].name}。` : `你回到${FLOORS[s.to].name}。`); }
   else if (a.k === 'stairs') { const s = a.s; play('stairs', .8); await card(s.v === 'ladder' ? '防火梯 → 屋頂' : '地鐵站', s.v === 'ladder' ? '你爬上屋頂，在雨裡穿過兩棟樓，從另一頭的防火梯爬下來，落在第七街。' : '你走下樓梯，摸黑穿過月台，從 4 號出口爬回地面。'); P.x = s.ax; P.z = s.az; for (const c of fogC.keys()) fogC[c] = 0; }
 };
 
@@ -406,9 +435,11 @@ function update(dt, now) {
   actTarget = null; let best = 1.1;
   for (const d of DOORS) { const dd = Math.hypot(P.x - d.x - .5, P.z - d.y - .5); if (dd < best) { best = dd; actTarget = { k: 'door', d, label: d.open ? `關上${d.o.name}` : `打開${d.o.name}` }; } }
   for (const s of SPOTS) { if (s.done) continue; const dd = Math.hypot(P.x - s.x - .5, P.z - s.y - .5); if (dd < best) { best = dd; actTarget = { k: 'spot', s, label: `搜索：${s.name}` }; } }
-  for (const s of STAIRS) { const dd = Math.hypot(P.x - s.x, P.z - s.z); if (dd < Math.min(best, .8)) { best = dd; actTarget = { k: 'stairs', s, label: s.v === 'ladder' ? '爬防火梯' : '下地鐵' }; } }
+  for (const s of STAIRS) { const dd = Math.hypot(P.x - s.x, P.z - s.z); if (dd < Math.min(best, s_isFloor(s) ? s.r + .3 : .8)) { best = dd; actTarget = { k: 'stairs', s, label: s_isFloor(s) ? s.name : s.v === 'ladder' ? '爬防火梯' : '下地鐵' }; } }
+  // —— 旅館一樓大門 → 街區 ——
+  if (F.indoor && EXIT && !switching && Math.hypot(P.x - (EXIT.x - .5), P.z - (EXIT.y - .5)) < .9) { const sp = FLOORS.district_street.objects.find(o => o.kind === 'spawn'); enterFloor('district_street', sp.x - .5, sp.y - .5, '你推開旅館的玻璃門，雨水打在臉上。街上比裡面更糟。'); }
   // —— 勝利 ——
-  if (!won && Math.hypot(P.x - (EXIT.x - .5), P.z - (EXIT.y - .5)) < 1.4) { won = true; card('抵達十字路口', '你穿過燒焦的公車，躲進對面的巷子。身後的街上，雨還在下。\n\n（即時原型到這裡結束。）', '再玩一次').then(() => location.reload()); }
+  if (!won && !F.indoor && Math.hypot(P.x - (EXIT.x - .5), P.z - (EXIT.y - .5)) < 1.4) { won = true; card('抵達十字路口', '你穿過燒焦的公車，躲進對面的巷子。身後的街上，雨還在下。\n\n（即時原型到這裡結束。）', '再玩一次').then(() => location.reload()); }
 }
 function hurt(dm, text) { if (P.dead) return; P.hp = Math.max(0, P.hp - dm); P.hurtT = .6; P.healT = 0; log(text + `（-${dm}）`, '#e06a5a'); if (Math.random() < .5) { extraDecals.push({ k: 'blood', x: P.x, y: P.z, s: Math.random() * 1e9 }); rebakeAround(P.x, P.z); }
   if (P.hp <= 0) { P.dead = true; card('麥琪倒下了', '雨水沖淡了地上的血。\n\n街上的東西慢慢圍了過來。', '重新開始').then(() => location.reload()); } }
@@ -427,6 +458,7 @@ function updateLights(now) {
 }
 // 擋住玩家的建築：剖開
 function updateCutaway(dt) {
+  if (INDOOR) return;
   for (const b of BLD) b.cutT = 0;
   const cpi = COMP[I(P.x | 0, P.z | 0)]; if (cpi >= 0) BLD[cpi].cutT = 1;
   for (let t = .3; t < 14; t += .25) { const x = P.x + .7071 * t, z = P.z + .7071 * t, hh = .9 + t * Math.SQRT2 * PITCH_TAN * .7071; if (!inb(x | 0, z | 0)) break; const j = I(x | 0, z | 0); const c = COMP[j]; if (c >= 0 && F.tiles[j] === 'wall' && BH[j] > hh) BLD[c].cutT = 1; }
@@ -453,7 +485,7 @@ function frame(now) {
   moon.position.set(camT.x - 10, 25, camT.z + 6); moon.target.position.copy(camT);
   flash.visible = flOn && !P.dead; flash.position.set(P.x + P.fx * .2, .78, P.z + P.fz * .2); flash.target.position.set(P.x + P.fx * 4, .2, P.z + P.fz * 4);
   muzzle.intensity *= .6;
-  setListener(P.x, P.z); updateLights(now); updateCutaway(dt || .016);
+  setListener(P.x, P.z); updateLights(now); updateCutaway(dt || .016); CUT.value.set(P.x, P.z, INDOOR ? 1 : 0, 0);
   for (const f of FLAMES) { f.quaternion.copy(cam.quaternion); f.material.uniforms.uT.value = now / 1000; }
   for (let i = fx3.length - 1; i >= 0; i--) { const f = fx3[i]; f.t += dt || .016; f.o.material.opacity = 1 - f.t / f.d; if (f.t > f.d) { scene.remove(f.o); f.o.geometry.dispose(); f.o.material.dispose(); fx3.splice(i, 1); } }
   aimLine();
@@ -461,13 +493,13 @@ function frame(now) {
   renderer.setRenderTarget(rt); renderer.render(scene, cam);
   const calls = renderer.info.render.calls; renderer.setRenderTarget(null); window.__calls = calls;
   post.uniforms.uInv.value.multiplyMatrices(cam.matrixWorld, cam.projectionMatrixInverse);
-  post.uniforms.uT.value = now / 1000; post.uniforms.uRain.value = rainOn ? 1 : 0; post.uniforms.uHurt.value = P.hurtT / .6 + (P.hp < 60 ? .35 + .15 * Math.sin(now / 250) : 0);
+  post.uniforms.uT.value = now / 1000; post.uniforms.uRain.value = rainOn && !INDOOR ? 1 : 0; post.uniforms.uHurt.value = P.hurtT / .6 + (P.hp < 60 ? .35 + .15 * Math.sin(now / 250) : 0);
 
   renderer.render(postScene, postCam);
   uiT -= dt || .016; if (uiT <= 0) { uiT = .15; hud(); }
   frames++; if (now - fpsT > 1000) { fps = Math.round(frames * 1000 / (now - fpsT)); frames = 0; fpsT = now; if (started && HQ && !qChecked && (qN = (qN || 0) + 1) >= 4) { qChecked = true; if (fps < 28) { setQ(false); log('畫面有點卡，已自動降低畫質。（右上可以切回）', '#e0a46a'); } } }
-  if (!started && pending === 0 && !ready) { ready = true; $('load').innerHTML = '<div class="ttl">零號病例<small>即時街區原型</small></div><button id="go">進入遊戲</button><span class="tip">建議戴耳機</span>'; $('go').onclick = startGame; }
-  else if (!started && !ready) $('load').textContent = `正在建造街區…（地面 ${CHUNKS.size} 塊）`;
+  if (!started && pending === 0 && !ready) { ready = true; $('load').innerHTML = '<div class="ttl">零號病例<small>即時原型・廢棄旅館 → 街區</small></div><button id="go">進入遊戲</button><span class="tip">建議戴耳機</span>'; $('go').onclick = startGame; }
+  else if (!started && !ready) $('load').textContent = `正在建造場景…（地面 ${CHUNKS.size} 塊）`;
 }
 
 const aimGeo = new THREE.BufferGeometry(); aimGeo.setAttribute('position', new THREE.Float32BufferAttribute(new Array(9).fill(0), 3));
@@ -490,11 +522,33 @@ function hud() {
   $('status').innerHTML = `${P.hp}/${P.mhp}　${lit ? '<span class="lit">站在亮處</span>' : '暗處'}${P.sneak ? '・潛行' : ''}${P.bleed ? '・<b style="color:#e06a5a">流血</b>' : ''}${P.hurtLimb ? `・<b style="color:#e06a5a">${{ arm: '手臂', leg: '腿', torso: '軀幹' }[P.hurtLimb]}重傷</b>` : ''}${P.dazeT > 0 ? '・暈眩' : ''}${P.infect >= 1 ? `・感染 ${P.infect | 0}%` : ''}${P.painT > 0 ? '・止痛中' : ''}`;
   const w = W0(), it = ITEMS[INV.firearm];
   $('ammo').innerHTML = `${it.icon ? `<img src="${it.icon}" alt="">` : ''}<span><small>${it.name}</small><br>${magOf()}<small> / ${invCount(w.ammo)}</small>${P.swapT > 0 ? '<small>　換槍中</small>' : P.relT > 0 ? '<small>　裝填中</small>' : P.cyc > .2 && w.cyc ? `<small>　${w.mode === 'pump' ? '上膛' : '拉槍機'}</small>` : ''}</span>`;
-  const ex = EXIT.x - .5 - P.x, ez = EXIT.y - .5 - P.z, dist = Math.hypot(ex, ez) * 1.9;
-  const sx = .7071 * (ex - ez), sy = .7071 * (ex + ez) * .63; $('arrow').style.transform = `rotate(${Math.atan2(sx, -sy)}rad)`; $('objt').textContent = `逃到十字路口　約 ${Math.round(dist)} 公尺`;
+  const ob = objective(), ex = ob.x - P.x, ez = ob.z - P.z, dist = Math.hypot(ex, ez) * 1.9;
+  const sx = .7071 * (ex - ez), sy = .7071 * (ex + ez) * .63; $('arrow').style.transform = `rotate(${Math.atan2(sx, -sy)}rad)`; $('objt').textContent = `${F.indoor ? F.name + '・' : ''}${ob.t}　約 ${Math.round(dist)} 公尺`;
   $('bAct').textContent = actTarget ? actTarget.label : '互動'; $('bAct').disabled = !actTarget;
   $('bRel').disabled = magOf() >= w.cap || !invCount(w.ammo); $('bMelee').textContent = INV.melee === 'fieldKnife' ? '刀' : '近戰';
   renderMsg();
+}
+// 目前目標：樓上找往下的樓梯 → 一樓找大門 → 街上逃到十字路口
+function objective() {
+  if (!F.indoor) return { x: EXIT.x - .5, z: EXIT.y - .5, t: '逃到十字路口' };
+  if (EXIT) return { x: EXIT.x - .5, z: EXIT.y - .5, t: '離開旅館' };
+  const s = STAIRS.find(s => floorNum(s.to) < floorNum(F.id)) || STAIRS[0]; return { x: s.x, z: s.z, t: '找到下樓的樓梯' };
+}
+const s_isFloor = s => !!s.to && s.to !== F.id && !!FLOORS[s.to];
+// 換樓層：畫面淡出 → 收起這層 → 建好（或取回）下一層 → 淡入
+let switching = false;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+async function enterFloor(id, ax, az, text) {
+  if (switching) return; switching = true; paused = true; stick.L = stick.R = null; aim.on = false; aim.tgt = null; P.burst = 0; document.querySelectorAll('.stick').forEach(e => e.style.display = 'none');
+  play('stairs', .8); $('fade').classList.add('on'); await wait(380);
+  clearHazards(); FST[F.id].z = Z.slice(); for (const e of Z) { e.mark = null; e.lockT = 0; }
+  scene.remove(ROOT); scene.remove(ACT); dropChunks();
+  setFloor(FLOORS[id]); scene.add(ROOT); const st = useFloorState(); allocFog(st);
+  P.x = ax; P.z = az; P.fireKey = null; camT.set(P.x, 0, P.z); hemi.intensity = INDOOR ? .55 : .95; moon.intensity = INDOOR ? .18 : .8;
+  vision(); for (let i = 0; i < fogC.length; i++) fogC[i] = Math.max(fogC[i], fogT[i]); fogStep(0);
+  for (let i = 0; i < 40 && chunksFor(performance.now()); i++);
+  await wait(60); $('fade').classList.remove('on'); paused = false; last = performance.now(); switching = false;
+  if (text) log(text);
 }
 // 第一次看到某種敵人：顯示舊版立繪與特性
 const sighted = new Set(), banQ = []; let banT = 0;
@@ -510,10 +564,9 @@ function startGame() {
   audio(); const el = document.documentElement;
   try { Promise.resolve(el.requestFullscreen ? el.requestFullscreen({ navigationUI: 'hide' }) : el.webkitRequestFullscreen?.()).then(() => screen.orientation?.lock?.('landscape')).catch(() => { }).finally(() => setTimeout(orient, 250)); } catch (e) { }
   started = true; last = performance.now(); $('load').remove();
-  const j = SPOTS.find(s => Math.hypot(s.x + .5 - P.x, s.y + .5 - P.z) < 1.1); if (j) { j.done = true; j.m.visible = false; }
-  log('左半邊拖曳移動，推到底是跑步；右半邊拖曳瞄準，放開開槍。拉回中間再放開可以取消。');
+    log('左半邊拖曳移動，推到底是跑步；右半邊拖曳瞄準，放開開槍。拉回中間再放開可以取消。');
 }
 addEventListener('fullscreenchange', () => setTimeout(orient, 200));
 addEventListener('resize', orient); addEventListener('orientationchange', () => setTimeout(orient, 200));
 orient(); requestAnimationFrame(t => { last = t; frame(t); });
-window.__G = { landFire, landGoo, solid: solidAt, get gt() { return GT; }, P, Z, spawnEnemy, EDEF, hazards, get sighted() { return [...sighted]; }, aim, fire, punch, INV, equip, reload, useItem, openBag, closeBag, get paused() { return paused; }, CHUNKS, get fps() { return fps; }, get ground() { return gpuGround; }, renderer, cam, setView(v) { viewH = v; updateCam(); }, tp(x, z) { P.x = x; P.z = z; }, revealAll() { seen.fill(1); for (const b of BLD) b.seen = 1; }, stick, keys };
+window.__G = { enterFloor, get floor() { return F.id; }, get stairs() { return STAIRS; }, get spots() { return SPOTS; }, get switching() { return switching; }, landFire, landGoo, solid: solidAt, get gt() { return GT; }, P, Z, spawnEnemy, EDEF, hazards, get sighted() { return [...sighted]; }, aim, fire, punch, INV, equip, reload, useItem, openBag, closeBag, get paused() { return paused; }, CHUNKS, get fps() { return fps; }, get ground() { return gpuGround; }, renderer, cam, setView(v) { viewH = v; updateCam(); }, tp(x, z) { P.x = x; P.z = z; }, revealAll() { seen.fill(1); for (const b of BLD) b.seen = 1; }, stick, keys };

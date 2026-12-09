@@ -98,6 +98,7 @@ button.on{border-color:#e0b050;color:#ffe2a0}
 #rotq{position:fixed;inset:0;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:9;font-size:16px;text-align:center;padding:24px}
 #rotq button{height:48px;padding:0 22px}
 #rotq svg{width:70px;height:70px}
+#fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .35s;z-index:6}#fade.on{opacity:1;pointer-events:auto}
 #load{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,#1a1410,#000 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;font-size:14px;letter-spacing:.1em;color:#9a9286;z-index:7}
 #load .ttl{font-size:30px;letter-spacing:.3em;color:#e6e0d4;text-align:center;font-weight:500}
 #load .ttl small{display:block;font-size:12px;letter-spacing:.2em;color:#8c3a2e;margin-top:6px}
@@ -126,10 +127,11 @@ button.on{border-color:#e0b050;color:#ffe2a0}
   <div class="bb"><div id="grid"></div><div id="det"></div></div></div></div>
  <div id="card" hidden><div><h3 id="ch"></h3><div id="cb"></div><button id="cx">繼續</button></div></div>
  </div>
+ <div id="fade"></div>
  <div id="load">正在建造街區…</div>
 </div>
 <div id="rotq"><svg viewBox="0 0 64 64"><rect x="20" y="6" width="24" height="44" rx="4" fill="none" stroke="#e6e0d4" stroke-width="3"/><path d="M50 40a18 18 0 0 1-18 18" fill="none" stroke="#e0b050" stroke-width="3"/><path d="M28 54l4 4-4 4" fill="none" stroke="#e0b050" stroke-width="3"/></svg><div>這個遊戲是橫向畫面，請把手機轉成橫向。</div><button id="rotGo">不轉手機，直接橫向顯示</button></div>
-<script>window.__FLOOR=/*FLOOR*/null;window.__FACE=/*FACE*/"";</script>
+<script>window.__FLOORS=/*FLOOR*/null;window.__FACE=/*FACE*/"";</script>
 <script>/*BUNDLE*/</script>
 </body>
 </html>

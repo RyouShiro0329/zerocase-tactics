@@ -363,3 +363,10 @@ export function renderEnemies(dt, now) {
   for (const m of MARKS) m.material.opacity = .45 + .4 * Math.sin(now / 90);
 }
 export const hazards = () => ({ fires: HAZ.filter(h => h.k === 'fire').length, goo: HAZ.filter(h => h.k === 'goo').length, lobs: LOBS.length });
+// 換樓層：清掉地上的火、黏液、飛行中的投擲物（要在切換樓層「之前」呼叫，才會從舊樓層的光源表移除）
+export function clearHazards() {
+  for (const l of LOBS) l.m.removeFromParent(); LOBS.length = 0;
+  for (const h of HAZ) { if (h.k === 'fire') { for (const s of h.sprites) s.removeFromParent(); const i = G.LIGHTS.indexOf(h.light); if (i >= 0) G.LIGHTS.splice(i, 1); } else h.m.removeFromParent(); } HAZ.length = 0;
+  for (const m of MARKS) m.removeFromParent(); MARKS.length = 0;
+  for (const u of [G.P, ...G.Z]) { u.fireKey = null; if (u.mark) u.mark = null; u.lockT = 0; }
+}
