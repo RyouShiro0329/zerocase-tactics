@@ -112,9 +112,10 @@ function rebakeAround(x, z) { const k = Math.floor(x / CH) + ',' + Math.floor(z 
 
 /* =============== 角色模型 =============== */
 const S = 1.9 * U * .5;  // 人高約 0.95 單位（1.8 公尺）
+// 人物材質不套用剖牆效果，否則站在鏡頭與玩家之間的敵人會被切掉
 function makeHuman(o) {
   const g = new THREE.Group(), body = new THREE.Group(); g.add(body); body.scale.setScalar(.5);
-  const mk = (w, h, d, c, x, y, z, par) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), M(c, { roughness: .85 })); m.position.set(x, y, z); m.castShadow = true; par.add(m); return m; };
+  const mk = (w, h, d, c, x, y, z, par) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), M(c, { roughness: .85 }, false)); m.position.set(x, y, z); m.castShadow = true; par.add(m); return m; };
   const limb = (w, h, d, c, x, y, z) => { const p = new THREE.Group(); p.position.set(x, y, z); body.add(p); const m = mk(w, h, d, c, 0, -h / 2, 0, p); return p; };
   const legL = limb(.15, .86, .17, o.pants, -.1, .86, 0), legR = limb(.15, .86, .17, o.pants, .1, .86, 0);
   const torso = mk(.42, .62, .24, o.shirt, 0, 1.17, 0, body);
@@ -343,8 +344,9 @@ function useItem(id) {
   closeBag(); P.healT = h.t; P.healMax = h.t; P.healId = id; play(h.snd, .8); log(`你停下來處理傷勢……（${h.t} 秒，不能移動）`);
 }
 bindBag({
-  onOpen() { paused = true; stick.L = stick.R = null; aim.on = false; document.querySelectorAll('.stick').forEach(e => e.style.display = 'none'); },
-  onClose() { paused = false; last = performance.now(); hud(); },
+  // 背包不暫停：左搖桿照常移動，裝填、流血、敵人都繼續（背包只蓋住右半邊，暫時不能瞄準）
+  onOpen() { if (stick.R) { stick.R = null; $('stickR').style.display = 'none'; } aim.on = false; aim.tgt = null; },
+  onClose() { hud(); },
   equip, use: useItem,
   useLabel: id => HEAL[id]?.lbl,
   statusHtml: () => `<div class="st2">生命 ${P.hp}/${P.mhp}${P.bleed ? '　<b style="color:#e06a5a">流血中</b>' : ''}${P.infect ? `　感染 ${P.infect}%` : ''}${P.painT > 0 ? '　止痛中' : ''}<br>槍械：${ITEMS[INV.firearm].name}<br>近戰：${ITEMS[INV.melee].name}</div>`,

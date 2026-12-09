@@ -273,7 +273,7 @@ export function bakeChunk(cx, cy) {
 
 /* ---------------- 物件模型 ---------------- */
 const mats = new Map();
-export function M(color, o = {}) { const k = color + JSON.stringify(o); if (!mats.has(k)) mats.set(k, cutMat(new THREE.MeshStandardMaterial({ color, roughness: .7, ...o }))); return mats.get(k); }
+export function M(color, o = {}, cut = true) { const k = color + JSON.stringify(o) + cut; if (!mats.has(k)) { const m = new THREE.MeshStandardMaterial({ color, roughness: .7, ...o }); mats.set(k, cut ? cutMat(m) : m); } return mats.get(k); }
 export function box(w, h, d, mat, x = 0, y = 0, z = 0, parent) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y + h / 2, z); m.castShadow = m.receiveShadow = true; parent && parent.add(m); return m; }
 function cyl(r1, r2, h, mat, x, y, z, parent, seg = 10) { const m = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, seg), mat); m.position.set(x, y + h / 2, z); m.castShadow = m.receiveShadow = true; parent && parent.add(m); return m; }
 const GLASS = M(0x1c242e, { roughness: .1, metalness: .3 });
