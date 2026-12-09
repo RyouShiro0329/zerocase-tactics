@@ -538,7 +538,7 @@ function mergeStatic(root) {
 }
 export function animateDoors(dt) { for (const d of doorMeshes) { d.a += ((d.open ? 1 : 0) - d.a) * Math.min(1, dt * 8); const m = d.mesh; if (m.v === 'shutter') { m.leaf.position.y = d.a * 2 * U + 2.1 * U / 2; m.leaf.scale.y = 1 - d.a * .9; } else if (m.v === 'auto') m.pivot.position.x = -.48 - d.a * .9; else m.pivot.rotation.y = -d.a * 1.45; } }
 
-/* ---------------- 光照圖（給殭屍判斷你是不是站在亮處） ---------------- */
+/* ---------------- 光照圖（給感染者判斷你是不是站在亮處） ---------------- */
 export function computeLit() {
   for (const L of LIGHTS) { if (L.k === 'neon' && L.int < 5) continue; const R = Math.ceil(L.range * .8);
     for (let y = Math.floor(L.z) - R; y <= Math.floor(L.z) + R; y++) for (let x = Math.floor(L.x) - R; x <= Math.floor(L.x) + R; x++) { if (!inb(x, y)) continue; const d = Math.hypot(x + .5 - L.x, y + .5 - L.z); if (d > L.range * .8) continue; if (!los(L.x, L.z, x + .5, y + .5)) continue; LIT[I(x, y)] = Math.max(LIT[I(x, y)], 1 - d / (L.range * .8)); } }

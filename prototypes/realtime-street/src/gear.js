@@ -52,7 +52,7 @@ export function play(k, vol = 1, x, z, opt = {}) {
 }
 let rainNode = null, rainWanted = false;
 export function rain(on) { rainWanted = on; if (on && !rainNode && BUF.rain) rainNode = play('rain', .28, undefined, undefined, { loop: true, rate: 1 }); else if (!on && rainNode) { try { rainNode.s.stop(); } catch (e) { } rainNode = null; } }
-// 沒有素材的聲音（殭屍低吼）用合成
+// 沒有素材的聲音（感染者低吼）用合成
 export function groan(vol, x, z) {
   if (!AC) return; const d = Math.hypot(x - L.x, z - L.z); vol *= Math.max(0, 1 - d / 16); if (vol < .02) return;
   const t = AC.currentTime, o = AC.createOscillator(), f = AC.createBiquadFilter(), g = AC.createGain(), b = 60 + Math.random() * 45;
