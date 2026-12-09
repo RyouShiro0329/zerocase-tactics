@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { ITEMS, WPN, MELEE, INV, add as invAdd, take as invTake, count as invCount, initAudio, play, groan, rain as rainLoop, setListener, bindBag, openBag, closeBag, bagOpen, renderBag } from './gear.js';
 import { F, W, H, I, inb, U, hash, SOLID, OPQ, DOORS, applyDoors, solidAt, opaqueAt, los, BLD, COMP, BH, CH, bakeChunk, buildObjects, LIGHTS, EMIT, FLAMES, SPOTMARK, animateDoors, LIT, computeLit, M, box, extraDecals } from './world.js';
+import { landFire, landGoo, initEnemies, spawnEnemy, updateEnemies, renderEnemies, hearNoise, provoke, inGoo, EDEF, hazards } from './enemies.js';
 
 const $ = id => document.getElementById(id);
 const rnd = (a, b) => a + Math.random() * (b - a), rint = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
@@ -136,20 +137,16 @@ function animHuman(u, dt) {
 
 /* =============== 玩家與敵人 =============== */
 const SPAWN = F.objects.find(o => o.kind === 'spawn'), EXIT = F.objects.find(o => o.kind === 'exit');
-const P = { x: SPAWN.x - .5, z: SPAWN.y - .5, fx: 1, fz: 0, hp: 200, mhp: 200, st: 100, mag: 5, res: 25, band: 1, med: 0, cyc: 0, burst: 0, burstT: 0, kick: 0, swapT: 0, bleed: 0, bleedT: 0, painT: 0, infect: 0, hurtLimb: 0, healMax: 3, healId: null, bolt: 0, punchT: 0, punchCd: 0, sneak: false, relT: 0, healT: 0, r: .22, moveSpeed: 0, hurtT: 0, dead: false };
+const P = { x: SPAWN.x - .5, z: SPAWN.y - .5, fx: 1, fz: 0, hp: 200, mhp: 200, st: 100, mag: 5, res: 25, band: 1, med: 0, cyc: 0, burst: 0, burstT: 0, kick: 0, swapT: 0, bleed: 0, bleedT: 0, painT: 0, infect: 0, hurtLimb: 0, dazeT: 0, burnT: 0, healMax: 3, healId: null, bolt: 0, punchT: 0, punchCd: 0, sneak: false, relT: 0, healT: 0, r: .22, moveSpeed: 0, hurtT: 0, dead: false };
 P.mesh = makeHuman({ pants: 0x2a3348, shirt: 0x5a4632, skin: 0xe8c4a8, hair: 0xd8b060, longHair: true, gun: true }); scene.add(P.mesh); setTimeout(setGunLook);
-const ZTYPES = {
-  infected: { name: '感染者', hp: 90, sp: .5, chase: .78, dmg: [12, 20], rng: 0 },
-  knife: { name: '割喉者', hp: 100, sp: .9, chase: 1.45, dmg: [20, 30], rng: 0, human: true },
-  shotgun: { name: '索命客', hp: 120, sp: .7, chase: .9, dmg: [30, 50], rng: 6.5, human: true },
-};
-const ZC = [[0x4a4a3e, 0x2a2a30], [0x6a2a24, 0x30302c], [0x3a4a5a, 0x222428], [0x8a8070, 0x3a3428], [0x2a3a2a, 0x2a2622], [0x7a7a80, 0x1a1a22]];
-const Z = F.objects.filter(o => o.kind === 'enemy').map((o, i) => {
-  const t = ZTYPES[o.enemyId] || ZTYPES.infected, c = ZC[i % ZC.length];
-  const z = { t, name: t.name, x: o.x - .5, z: o.y - .5, hp: t.hp, mhp: t.hp, fx: Math.cos(i * 2.3), fz: Math.sin(i * 2.3), state: t.human ? 'idle' : (i % 3 === 0 ? 'wander' : 'idle'), r: .22, isZ: !t.human, cd: 0, windup: 0, stag: 0, path: null, pathT: 0, think: Math.random() * .3, tgt: null, lostT: 0, aimT: 0, wanderT: 0, groanT: rnd(2, 8), dead: false, deadT: 0 };
-  z.mesh = makeHuman(t.human ? { pants: 0x1c1c20, shirt: o.enemyId === 'shotgun' ? 0x2a241e : 0x1e2226, skin: 0xd8b49a, hair: 0x1a1410, gun: o.enemyId === 'shotgun', knife: o.enemyId === 'knife' } : { pants: c[1], shirt: c[0], skin: 0x9aa08a, hair: 0x2a2620, blood: true });
-  scene.add(z.mesh); return z;
-});
+// 敵人：舊版 11 種全部接上。街區地圖原本只有感染者／割喉者／索命客，這裡把部分位置換成其他種類，方便一次看到全部
+const TEST_ENEMIES = { 5: 'harvester', 7: 'incubator', 9: 'pistol', 12: 'oldhunter', 14: 'arsonist', 15: 'feral', 16: 'owlchief', 21: 'experiment' };
+const Z = [];
+initEnemies({ scene, P, Z, get cam() { return cam; }, makeHuman, animHuman, los, astar: (...a) => astar(...a), moveUnit: (u, x, z) => moveUnit(u, x, z), collide: u => collide(u), solidAt, opaqueAt, SOLID, OPQ, inb, I, LIGHTS,
+  hurt: (d, t) => hurt(d, t), log: (t, c) => log(t, c), play, groan, tracer: (...a) => tracer(...a), makeNoise: (...a) => makeNoise(...a), damage: (...a) => damage(...a),
+  visibleAt: (x, z) => window.__forceVis || visibleAt(x, z), seenAt: (x, z) => seen[Math.floor(z * FV) * FW + Math.floor(x * FV)] === 1, pLit: () => LIT[I(P.x | 0, P.z | 0)] > .3, flOn: () => flOn,
+  muzzle: (x, z) => { muzzle.position.set(x, .8, z); muzzle.intensity = 26; }, firstSight: e => firstSight(e) });
+F.objects.filter(o => o.kind === 'enemy' || o.kind === 'spawn' || o.kind === 'exit').forEach((o, i) => { if (o.kind === 'enemy') spawnEnemy(TEST_ENEMIES[i] || o.enemyId || 'infected', o.x - .5, o.y - .5); });
 const SPOTS = SPOTMARK.map(s => ({ ...s, done: false, name: s.o.name, text: s.o.interaction?.text || '', rewards: s.o.interaction?.rewards || [] }));
 const STAIRS = F.objects.filter(o => o.kind === 'stairs').map(o => ({ x: o.x - .5, z: o.y - .5, ax: o.arrivalX - .5, az: o.arrivalY - .5, v: o.variant, name: o.name }));
 const RWID = { ammo9: 'ammo9', med: 'med' };
@@ -157,9 +154,10 @@ const RW = { cloth: '布料', med: '急救藥', chemicals: '化學品', bandage:
 
 /* =============== 碰撞 =============== */
 function collide(u) {
+  const solid = u.blk || solidAt;
   const x0 = Math.floor(u.x) - 1, z0 = Math.floor(u.z) - 1;
   for (let y = z0; y <= z0 + 2; y++) for (let x = x0; x <= x0 + 2; x++) {
-    if (!solidAt(x, y)) continue;
+    if (!solid(x, y)) continue;
     const nx = clamp(u.x, x, x + 1), nz = clamp(u.z, y, y + 1), dx = u.x - nx, dz = u.z - nz, d = Math.hypot(dx, dz);
     if (d < u.r) { if (d > 1e-5) { u.x = nx + dx / d * u.r; u.z = nz + dz / d * u.r; } else { u.x += (u.x - x - .5) > 0 ? .01 : -.01; } }
   }
@@ -208,12 +206,13 @@ $('face').src = window.__FACE;
 /* =============== 噪音 =============== */
 const noiseRings = [];
 function makeNoise(x, z, r, src) {
-  for (const e of Z) { if (e.dead || e === src) continue; const d = Math.hypot(e.x - x, e.z - z); if (d > r) continue; if (e.state !== 'chase') { e.state = 'investigate'; e.tgt = [x + rnd(-1, 1), z + rnd(-1, 1)]; e.path = null; } }
+  for (const e of Z) { if (e.dead || e === src) continue; hearNoise(e, x, z, r); }
   if (r > 3) noiseRings.push({ x, z, r, t: 0 });
 }
 
+const SOLIDAT = solidAt;
 /* =============== 尋路（A*，8 方向，不切牆角） =============== */
-function astar(sx, sz, tx, tz) {
+function astar(sx, sz, tx, tz, solidAt = SOLIDAT) {
   sx |= 0; sz |= 0; tx |= 0; tz |= 0; if (!inb(tx, tz) || solidAt(tx, tz)) return null;
   const N = W * H, g = new Float32Array(N).fill(1e9), from = new Int32Array(N).fill(-1), open = [], closed = new Uint8Array(N);
   const s = I(sx, sz), t = I(tx, tz); g[s] = 0; open.push([Math.hypot(tx - sx, tz - sz), s]); let it = 0;
@@ -237,7 +236,7 @@ function raycast(ax, az, dx, dz, R, ignore) {
   return { x: ax + dx * R, z: az + dz * R, t: R };
 }
 const W0 = () => WPN[INV.firearm];
-const spread = () => { const w = W0(), mv = P.moveSpeed > .05 ? .08 : 0, k = clamp(aim.t / w.aimTime, 0, 1); return w.spread[0] + (w.spread[1] - w.spread[0]) * k + mv + P.kick; };
+const spread = () => { const w = W0(), mv = P.moveSpeed > .05 ? .08 : 0, k = clamp(aim.t / w.aimTime, 0, 1); return (P.hurtLimb === 'arm' ? .06 : 0) + (P.dazeT > 0 ? .1 : 0) + w.spread[0] + (w.spread[1] - w.spread[0]) * k + mv + P.kick; };
 const magOf = () => INV.mags[INV.firearm] || 0;
 function fire() {
   const w = W0(); if (!w || P.cyc > 0 || P.swapT > 0 || P.healT > 0 || P.burst > 0) return;
@@ -264,9 +263,10 @@ function shoot() {
   else P.burstT = w.bi;
 }
 function damage(e, dm, dx, dz, head) {
+  if (e.armor > 0 && dm > 0) { dm = Math.round(dm * .7); e.armor--; play('bite', .7, e.x, e.z); if (visibleAt(e.x, e.z)) log(`硬化組織擋掉了部分傷害。（還剩 ${e.armor} 層）`, '#c0b0a0'); }
   e.hp -= dm; e.stag = .45; moveUnit(e, dx * .25, dz * .25); play(head ? 'headshot' : 'flesh', head ? .9 : .7, e.x, e.z);
   if (Math.random() < .6) { extraDecals.push({ k: 'blood', x: e.x + dx * .3, y: e.z + dz * .3, s: Math.random() * 1e9 }); rebakeAround(e.x, e.z); }
-  if (e.hp <= 0 && !e.dead) { e.dead = true; e.deadT = 0; e.moveSpeed = 0; } else if (e.state !== 'chase') { e.state = 'chase'; e.tgt = [P.x, P.z]; }
+  if (e.hp <= 0 && !e.dead) { e.dead = true; e.deadT = 0; e.moveSpeed = 0; e.aimT = e.lockT = e.windup = e.shotQ = 0; if (visibleAt(e.x, e.z)) log(`${e.name}倒下了。`, '#c0b0a0'); } else if (!e.dead && e.state !== 'chase') provoke(e);
 }
 function punch() {
   const m = MELEE[INV.melee]; if (!m || P.punchCd > 0 || P.st < m.st || P.healT > 0 || P.swapT > 0) return; P.punchCd = m.cd; P.punchT = .3; P.st -= m.st;
@@ -349,7 +349,9 @@ $('bAct').onclick = async () => {
 /* =============== 遊戲迴圈 =============== */
 let qChecked = false, qN = 0, last = performance.now(), visT = 0, uiT = 0, stepT = 0, won = false, frames = 0, fpsT = 0, fps = 0, started = false;
 const PITCH_TAN = 1.25 / Math.SQRT2;
+let GT = 0;
 function update(dt, now) {
+  GT += dt;
   // —— 玩家 ——
   let mx = 0, mz = 0, mag = 0;
   if (stick.L) { [mx, mz] = scr2w(stick.L.x, stick.L.y); mag = Math.hypot(stick.L.x, stick.L.y); }
@@ -358,68 +360,30 @@ function update(dt, now) {
   const busy = P.healT > 0 || P.dead;
   let sp = 0;
   if (mag > .12 && !busy) {
-    const run = mag > .92 && !aim.on && !P.sneak && P.st > 5;
+    const run = mag > .92 && !aim.on && !P.sneak && P.st > 5 && P.hurtLimb !== 'leg';
     sp = P.sneak ? .55 : aim.on ? .5 : run ? 1.75 : .95 * Math.min(1, mag / .8);
+    sp *= (P.hurtLimb === 'leg' ? .7 : 1) * (P.dazeT > 0 ? .5 : 1) * (inGoo() ? .7 : 1);
     if (run) P.st = Math.max(0, P.st - 14 * dt);
     const l = Math.hypot(mx, mz); moveUnit(P, mx / l * sp * dt, mz / l * sp * dt);
     if (!aim.on) { P.fx += (mx / l - P.fx) * Math.min(1, dt * 12); P.fz += (mz / l - P.fz) * Math.min(1, dt * 12); }
     stepT -= dt * sp; if (stepT <= 0) { stepT = .55; play('step', run ? .55 : P.sneak ? .12 : .3); makeNoise(P.x, P.z, run ? 5 : P.sneak ? .9 : 2.2); }
   }
-  if (sp < 1.2) P.st = Math.min(100, P.st + (P.painT > 0 ? 15 : 9) * dt);
+  if (sp < 1.2) P.st = Math.min(100, P.st + (P.painT > 0 ? 15 : 9) * (P.hurtLimb === 'torso' ? .5 : 1) * dt);
   if (aim.on) { P.fx += (aim.dx - P.fx) * Math.min(1, dt * 16); P.fz += (aim.dz - P.fz) * Math.min(1, dt * 16); aim.t += dt; }
   const fl = Math.hypot(P.fx, P.fz) || 1; P.fx /= fl; P.fz /= fl;
   P.moveSpeed = sp; P.bolt = Math.max(0, P.bolt - dt); P.punchCd = Math.max(0, P.punchCd - dt); P.punchT = Math.max(0, P.punchT - dt); P.hurtT = Math.max(0, P.hurtT - dt);
   // 武器：連發、拉槍機／泵動、換槍、後座回穩、裝填
   { const w = W0();
-    P.cyc = Math.max(0, P.cyc - dt); P.swapT = Math.max(0, P.swapT - dt); P.kick = Math.max(0, P.kick - dt * .6); P.painT = Math.max(0, P.painT - dt);
+    P.cyc = Math.max(0, P.cyc - dt); P.swapT = Math.max(0, P.swapT - dt); P.kick = Math.max(0, P.kick - dt * .6); P.painT = Math.max(0, P.painT - dt); P.dazeT = Math.max(0, P.dazeT - dt); P.burnT = Math.max(0, P.burnT - dt);
     if (P.burst > 0) { P.burstT -= dt; if (P.burstT <= 0) shoot(); }
     if (P.relT > 0) { P.relT += dt;
-      if (w.reload === 'mag') { if (P.relT >= w.rt) { const n = invTake(w.ammo, Math.min(w.cap - magOf(), invCount(w.ammo))); INV.mags[INV.firearm] += n; P.relT = 0; } }
-      else if (P.relT >= w.rt) { P.relT = .001; if (magOf() < w.cap && invCount(w.ammo)) { invTake(w.ammo, 1); INV.mags[INV.firearm]++; play(w.rlEach, .55); } if (magOf() >= w.cap || !invCount(w.ammo)) { P.relT = 0; if (w.rlEnd) play(w.rlEnd, .7); else if (w.cyc) play(w.cyc, .7); } } } }
+      const rt = w.rt * (P.hurtLimb === 'arm' ? 1.4 : 1);
+      if (w.reload === 'mag') { if (P.relT >= rt) { const n = invTake(w.ammo, Math.min(w.cap - magOf(), invCount(w.ammo))); INV.mags[INV.firearm] += n; P.relT = 0; } }
+      else if (P.relT >= rt) { P.relT = .001; if (magOf() < w.cap && invCount(w.ammo)) { invTake(w.ammo, 1); INV.mags[INV.firearm]++; play(w.rlEach, .55); } if (magOf() >= w.cap || !invCount(w.ammo)) { P.relT = 0; if (w.rlEnd) play(w.rlEnd, .7); else if (w.cyc) play(w.cyc, .7); } } } }
   if (P.bleed) { P.bleedT -= dt; if (P.bleedT <= 0) { P.bleedT = 1.5; P.hp = Math.max(1, P.hp - 1); if (Math.random() < .25) { extraDecals.push({ k: 'blood', x: P.x, y: P.z, s: Math.random() * 1e9 }); rebakeAround(P.x, P.z); } } }
   if (P.healT > 0) { P.healT -= dt; $('prog').style.display = 'block'; $('prog').firstChild.style.width = (1 - P.healT / P.healMax) * 100 + '%'; if (P.healT <= 0) { const id = P.healId; if (invTake(id, 1)) log(HEAL[id].run(), '#9fc79a'); $('prog').style.display = 'none'; } } else $('prog').style.display = 'none';
   // —— 敵人 ——
-  const pLit = LIT[I(P.x | 0, P.z | 0)] > .3;
-  for (const e of Z) {
-    if (e.dead) { e.deadT += dt; continue; }
-    e.cd = Math.max(0, e.cd - dt); e.stag = Math.max(0, e.stag - dt);
-    const dx = P.x - e.x, dz = P.z - e.z, d = Math.hypot(dx, dz);
-    e.think -= dt;
-    if (e.think <= 0 && !P.dead) {
-      e.think = .25;
-      let R = e.state === 'idle' ? 4 : 5.5; if (pLit) R *= 1.8; if (flOn && (-dx * P.fx - dz * P.fz) / (d || 1) > .7) R = Math.max(R, 13); if (P.sneak) R *= .6;
-      const inCone = (dx * e.fx + dz * e.fz) / (d || 1) > -.2 || d < 1.2;
-      if (d < R && inCone && los(e.x, e.z, P.x, P.z)) { if (e.state !== 'chase') { if (visibleAt(e.x, e.z)) log(`${e.name}發現你了。`, '#e06a5a'); if (e.isZ) snd('groan', 1, e.x, e.z); } e.state = 'chase'; e.tgt = [P.x, P.z]; e.lostT = 0; e.sees = true; }
-      else { e.sees = false; if (e.state === 'chase') { e.lostT += .25; if (e.lostT > 5) { e.state = 'investigate'; } } }
-      if ((e.state === 'chase' || e.state === 'investigate') && e.tgt) {
-        const tx = e.state === 'chase' && e.sees ? P.x : e.tgt[0], tz = e.state === 'chase' && e.sees ? P.z : e.tgt[1];
-        if (e.state === 'chase' && e.sees) e.tgt = [P.x, P.z];
-        if (los(e.x, e.z, tx, tz)) e.path = [[tx, tz]]; else if ((e.pathT -= .25) <= 0) { e.path = astar(e.x, e.z, tx, tz); e.pathT = .75; }
-      }
-    }
-    let spd = 0;
-    if (e.stag > 0) { }
-    else if (e.state === 'chase' || e.state === 'investigate') {
-      if (!e.t.human && d < .6 && e.state === 'chase') { if (e.windup <= 0 && e.cd <= 0) { e.windup = .45; play('claw', .7, e.x, e.z); } }
-      else if (e.t.rng && e.state === 'chase' && e.sees && d < e.t.rng) { if (e.aimT <= 0 && e.cd <= 0) { e.aimT = .9; log(`${e.name}舉起了霰彈槍——`, '#e06a5a'); } }
-      if (e.windup > 0) { e.windup -= dt; e.fx = dx / d; e.fz = dz / d; if (e.windup <= 0) { e.cd = 1.3; if (d < .78) { const dm = rint(...e.t.dmg); play('bite', 1, e.x, e.z); hurt(dm, `${e.name}撲上來咬住你。`); if (Math.random() < .4 && !P.bleed) { P.bleed = 1; P.bleedT = 1.5; log('傷口在流血。打開背包用繃帶包紮。', '#e06a5a'); } P.infect = Math.min(100, P.infect + 5); } } }
-      else if (e.aimT > 0) { e.aimT -= dt; e.fx = dx / d; e.fz = dz / d; if (e.aimT <= 0) { e.cd = 2.6; const ok = los(e.x, e.z, P.x, P.z); tracer(e.x, e.z, P.x + rnd(-.3, .3), P.z + rnd(-.3, .3), 0xffa070); play('sg_fire', 1, e.x, e.z, { range: 30 }); makeNoise(e.x, e.z, 18, e); if (ok && Math.random() < clamp(.85 - d * .06, .25, .8)) hurt(Math.round(rint(...e.t.dmg) * clamp(1.2 - d / 8, .4, 1)), `${e.name}開槍打中了你。`); else log('霰彈打在你身邊的牆上。'); } }
-      else if (e.t.rng && e.sees && d < 3.5) { spd = -e.t.sp * .6; }
-      else if (e.t.human && e.t.dmg && !e.t.rng && d < .7 && e.state === 'chase') { if (e.cd <= 0) { e.cd = 1; const dm = rint(...e.t.dmg); play('knife', 1, e.x, e.z); hurt(dm, `${e.name}一刀劃過你的手臂。`); if (!P.bleed) { P.bleed = 1; P.bleedT = 1.5; log('傷口在流血。', '#e06a5a'); } } }
-      else if (e.path && e.path.length) {
-        const [tx, tz] = e.path[0], ddx = tx - e.x, ddz = tz - e.z, dd = Math.hypot(ddx, ddz);
-        if (dd < .2) { e.path.shift(); if (!e.path.length && e.state === 'investigate') { e.state = 'wander'; e.wanderT = 3; } }
-        else { spd = e.state === 'chase' ? e.t.chase : e.t.sp; e.fx += (ddx / dd - e.fx) * Math.min(1, dt * 6); e.fz += (ddz / dd - e.fz) * Math.min(1, dt * 6); }
-      }
-    } else if (e.state === 'wander') { e.wanderT -= dt; if (e.wanderT <= 0) { e.wanderT = rnd(2, 5); const a = Math.random() * 6.28; e.fx = Math.cos(a); e.fz = Math.sin(a); e.wstop = Math.random() < .35; } if (!e.wstop) spd = e.t.sp * .5; }
-    const fl2 = Math.hypot(e.fx, e.fz) || 1; e.fx /= fl2; e.fz /= fl2;
-    if (spd) { const sx = e.x, sz = e.z; if (spd < 0) moveUnit(e, -dx / d * -spd * dt, -dz / d * -spd * dt); else moveUnit(e, e.fx * spd * dt, e.fz * spd * dt); if (e.state === 'wander' && Math.hypot(e.x - sx, e.z - sz) < spd * dt * .3) e.wanderT = 0; }
-    e.moveSpeed = Math.abs(spd); if (spd > .3 && (e.stepT = (e.stepT || 0) - dt * spd) <= 0) { e.stepT = .45; if (visibleAt(e.x, e.z) || Math.hypot(dx, dz) < 6) play('zstep', .35, e.x, e.z, { range: 9 }); }
-    for (const o of Z) { if (o === e || o.dead) continue; const ox = e.x - o.x, oz = e.z - o.z, od = Math.hypot(ox, oz); if (od < .42 && od > 1e-4) { const p = (.42 - od) / 2; e.x += ox / od * p; e.z += oz / od * p; } }
-    if (d < .4 && d > 1e-4) { e.x -= dx / d * (.4 - d); e.z -= dz / d * (.4 - d); }
-    collide(e);
-    if (e.isZ && e.state === 'chase' && (e.groanT -= dt) <= 0) { e.groanT = rnd(3, 7); snd('groan', .7, e.x, e.z); }
-  }
+  updateEnemies(dt);
   // —— 互動對象 ——
   actTarget = null; let best = 1.1;
   for (const d of DOORS) { const dd = Math.hypot(P.x - d.x - .5, P.z - d.y - .5); if (dd < best) { best = dd; actTarget = { k: 'door', d, label: d.open ? `關上${d.o.name}` : `打開${d.o.name}` }; } }
@@ -464,7 +428,7 @@ function frame(now) {
   // 角色
   P.mesh.position.set(P.x, 0, P.z); P.mesh.rotation.y = Math.atan2(P.fx, P.fz); P.mesh.userData.body.position.y = P.sneak ? -.08 : 0; P.mesh.userData.body.scale.y = P.sneak ? .44 : .5; animHuman(P, dt);
   if (P.dead) { P.mesh.rotation.x = -Math.PI / 2 * .95; P.mesh.position.y = .12; }
-  for (const e of Z) { e.mesh.position.set(e.x, 0, e.z); e.mesh.rotation.y = Math.atan2(e.fx, e.fz); e.mesh.visible = visibleAt(e.x, e.z) || (e.dead && seen[Math.floor(e.z * FV) * FW + Math.floor(e.x * FV)]); if (e.dead) { const k = Math.min(1, e.deadT * 3); e.mesh.rotation.order = 'YXZ'; e.mesh.rotation.x = -Math.PI / 2 * k; e.mesh.position.y = .1 * k; } else animHuman(e, dt); }
+  renderEnemies(dt, now); banners(dt);
   for (const s of SPOTS) if (!s.done) { s.m.visible = visibleAt(s.x + .5, s.y + .5); s.m.rotation.y = now / 600; s.m.position.y = .55 + Math.sin(now / 400) * .06; }
   animateDoors(dt);
   // 光
@@ -501,7 +465,7 @@ function aimLine() {
 function hud() {
   $('hpb').style.width = P.hp / P.mhp * 100 + '%'; $('stb').style.width = P.st + '%';
   const lit = LIT[I(P.x | 0, P.z | 0)] > .3;
-  $('status').innerHTML = `${P.hp}/${P.mhp}　${lit ? '<span class="lit">站在亮處</span>' : '暗處'}${P.sneak ? '・潛行' : ''}${P.bleed ? '・<b style="color:#e06a5a">流血</b>' : ''}${P.painT > 0 ? '・止痛中' : ''}`;
+  $('status').innerHTML = `${P.hp}/${P.mhp}　${lit ? '<span class="lit">站在亮處</span>' : '暗處'}${P.sneak ? '・潛行' : ''}${P.bleed ? '・<b style="color:#e06a5a">流血</b>' : ''}${P.hurtLimb ? `・<b style="color:#e06a5a">${{ arm: '手臂', leg: '腿', torso: '軀幹' }[P.hurtLimb]}重傷</b>` : ''}${P.dazeT > 0 ? '・暈眩' : ''}${P.infect >= 1 ? `・感染 ${P.infect | 0}%` : ''}${P.painT > 0 ? '・止痛中' : ''}`;
   const w = W0(), it = ITEMS[INV.firearm];
   $('ammo').innerHTML = `${it.icon ? `<img src="${it.icon}" alt="">` : ''}<span><small>${it.name}</small><br>${magOf()}<small> / ${invCount(w.ammo)}</small>${P.swapT > 0 ? '<small>　換槍中</small>' : P.relT > 0 ? '<small>　裝填中</small>' : P.cyc > .2 && w.cyc ? `<small>　${w.mode === 'pump' ? '上膛' : '拉槍機'}</small>` : ''}</span>`;
   const ex = EXIT.x - .5 - P.x, ez = EXIT.y - .5 - P.z, dist = Math.hypot(ex, ez) * 1.9;
@@ -510,10 +474,19 @@ function hud() {
   $('bRel').disabled = magOf() >= w.cap || !invCount(w.ammo); $('bMelee').textContent = INV.melee === 'fieldKnife' ? '刀' : '近戰';
   renderMsg();
 }
+// 第一次看到某種敵人：顯示舊版立繪與特性
+const sighted = new Set(), banQ = []; let banT = 0;
+function firstSight(e) { if (sighted.has(e.type)) return; sighted.add(e.type); banQ.push(e); }
+function banners(dt) {
+  if (banT > 0) { banT -= dt; if (banT <= 0) $('eban').hidden = true; return; }
+  const e = banQ.shift(); if (!e) return; const d = e.def;
+  $('eban').innerHTML = `<img src="${d.img[e.variant] || d.img[0]}" alt=""><div><b>${d.name}</b><small>${d.threat}${d.weapon ? '・' + d.weapon : ''}</small><p>${esc(d.rt || d.trait)}</p><i>${esc(d.lore)}</i></div>`;
+  $('eban').hidden = false; banT = 6;
+}
 async function intro() {
   log('左半邊拖曳移動，推到底是跑步；右半邊拖曳瞄準，放開開槍。');
   const j = SPOTS.find(s => Math.hypot(s.x + .5 - P.x, s.y + .5 - P.z) < 1.1); if (j) { j.done = true; j.m.visible = false; await card(j.name, j.text); }
 }
 addEventListener('resize', orient); addEventListener('orientationchange', () => setTimeout(orient, 200));
 orient(); requestAnimationFrame(t => { last = t; frame(t); });
-window.__G = { P, Z, aim, fire, punch, INV, equip, reload, useItem, openBag, closeBag, get paused() { return paused; }, CHUNKS, get fps() { return fps; }, get ground() { return gpuGround; }, renderer, cam, setView(v) { viewH = v; updateCam(); }, tp(x, z) { P.x = x; P.z = z; }, revealAll() { seen.fill(1); for (const b of BLD) b.seen = 1; }, stick, keys };
+window.__G = { landFire, landGoo, solid: solidAt, get gt() { return GT; }, P, Z, spawnEnemy, EDEF, hazards, get sighted() { return [...sighted]; }, aim, fire, punch, INV, equip, reload, useItem, openBag, closeBag, get paused() { return paused; }, CHUNKS, get fps() { return fps; }, get ground() { return gpuGround; }, renderer, cam, setView(v) { viewH = v; updateCam(); }, tp(x, z) { P.x = x; P.z = z; }, revealAll() { seen.fill(1); for (const b of BLD) b.seen = 1; }, stick, keys };

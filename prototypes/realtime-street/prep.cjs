@@ -2,7 +2,7 @@
 const fs=require('fs'),path=require('path'),{execSync}=require('child_process');process.chdir(__dirname);
 const T=process.env.ZT||path.resolve(__dirname,'../..')+'/', Z=process.env.ZZ||path.resolve(__dirname,'extra')+'/';
 const window={};global.window=window;
-for(const f of ['js/weapons/ammo-visual-assets.js','js/weapons/weapon-visual-assets.js','js/inventory/item-assets-v1-legacy.js','js/inventory/item-assets-v2.js','js/weapons/weapon-registry.js','js/items/item-registry.js'])new Function('window',fs.readFileSync(T+f,'utf8'))(window);
+for(const f of ['js/weapons/ammo-visual-assets.js','js/weapons/weapon-visual-assets.js','js/inventory/item-assets-v1-legacy.js','js/inventory/item-assets-v2.js','js/weapons/weapon-registry.js','js/items/item-registry.js','js/enemies/enemy-registry.js'])new Function('window',fs.readFileSync(T+f,'utf8'))(window);
 const R=window.ZERO_CASE_ITEM_REGISTRY,WR=window.ZERO_CASE_WEAPON_REGISTRY;
 const IDS=['win_model70','pistol','mp5','fal','sw_model500','remington870','championKnuckles','fieldKnife','ammo308','ammo9','ammo762','ammo500','shell','med','bandage','painkiller','splint','antibiotic','cloth','gunpowder','metal_parts','chemicals','electronics','fuel'];
 const EXTRA_ICON={remington870:'assets/weapons/remington-870.jpg',fieldKnife:''};
@@ -26,9 +26,19 @@ const S={
  pickup:T+'assets/extracted/audio/local-sfx-registry-008.mp3',zipper:T+'assets/extracted/audio/local-sfx-registry-005.mp3',rummage:T+'assets/extracted/audio/local-sfx-registry-003.mp3',
  equip:T+'assets/audio/ui/equipment-switch.wav',heal:T+'assets/audio/medical/heal-use.wav',pill:T+'assets/audio/medical/bottle-medicine-use.wav',click:T+'assets/extracted/audio/ui-click-sfx-001.wav',
  bite:T+'assets/audio/enemies/zombies/source/423010__ogsoundfx__monster-bite-on-armor-wav.wav',headshot:T+'assets/audio/enemies/zombies/source/470586__silverillusionist__headshot-2.wav',flesh:T+'assets/audio/enemies/zombies/source/641040__magnuswaker__gross-impact.wav',
- dryfire:Z+'sfx/dryfire.mp3',rain:Z+'sfx/rain_outdoor_loop.ogg',stairs:T+'assets/extracted/audio/local-sfx-registry-004.mp3'};
-const sfx={};let tot=0;
-for(const[k,src]of Object.entries(S)){const o='out/assets/sfx/'+k+'.mp3';if(!fs.existsSync(o))execSync(`ffmpeg -loglevel error -y -i "${src}" -ac 1 -ar 44100 -b:a ${k==='rain'?'64k':'96k'} "${o}"`);sfx[k]='assets/sfx/'+k+'.mp3';tot+=fs.statSync(o).size;}
-fs.writeFileSync('src/gamedata.json',JSON.stringify({items,sfx}));
+ dryfire:Z+'sfx/dryfire.mp3',
+ boss_in:T+'assets/audio/enemies/boss/boss-entrance-v5.10.6.wav',radio:T+'assets/audio/enemies/boss/owlchief-radio-v5.10.6.wav',
+ hunt_fire:T+'assets/audio/enemies/oldhunter/oldhunter_rifle_fire.mp3',hunt_bolt:T+'assets/audio/enemies/oldhunter/oldhunter_bolt_load.mp3',rev_cock:T+'assets/audio/enemies/quickdraw/model10_revolver_cock.mp3',
+ exp_atk:T+'assets/audio/enemies/zombies/experiment-attack.wav',inc_throw:T+'assets/audio/enemies/zombies/incubator-throw.wav',inc_fall:T+'assets/audio/enemies/zombies/incubator-fall.wav',acid:T+'assets/audio/enemies/zombies/source/674223__silverillusionist__acid-breath-attack.wav',
+ molo_throw:T+'assets/audio/molotov/throw-v5.10.2.wav',molo_hit:T+'assets/audio/molotov/impact-v5.10.3.wav',beretta_rl:T+'assets/extracted/audio/beretta-reload-sfx-001.mp3',rain:Z+'sfx/rain_outdoor_loop.ogg',stairs:T+'assets/extracted/audio/local-sfx-registry-004.mp3'};
+const sfx={};let tot=0;const TRIM={acid:2.2};
+for(const[k,src]of Object.entries(S)){const o='out/assets/sfx/'+k+'.mp3';if(!fs.existsSync(o))execSync(`ffmpeg -loglevel error -y -i "${src}" ${TRIM[k]?`-t ${TRIM[k]} -af afade=out:st=${(TRIM[k]-.4).toFixed(2)}:d=0.4`:''} -ac 1 -ar 44100 -b:a ${k==='rain'?'64k':'96k'} "${o}"`);sfx[k]='assets/sfx/'+k+'.mp3';tot+=fs.statSync(o).size;}
+// 敵人：沿用 enemy-registry 的名稱、血量、傷害、說明；立繪縮成 webp
+const ER=window.ZERO_CASE_ENEMY_REGISTRY;fs.mkdirSync('out/assets/enemies',{recursive:true});
+const enemies={};
+for(const[id,d]of Object.entries(ER.definitions)){const imgs=(d.imageVariants||[d.image]).map((src,k)=>{const o=`assets/enemies/${id}${k?'_'+k:''}.webp`;if(!fs.existsSync('out/'+o))execSync(`convert "${T+src}" -trim -resize x360 -quality 80 "out/${o}"`);return o;});
+ enemies[id]={id,name:d.name,hp:d.maxHp,dmg:[d.damageMin,d.damageMax],threat:d.threat,behavior:d.behavior,trait:d.trait,desc:d.desc,lore:d.encounterLore,weapon:d.weaponLabel||'',faction:d.faction,boss:d.rank==='boss',img:imgs};}
+if(!fs.existsSync('out/assets/fire.webp'))execSync(`convert "${T}assets/vfx/molotov/fire-v5.10.1.png" -resize 1024x512! -quality 82 "out/assets/fire.webp"`);
+fs.writeFileSync('src/gamedata.json',JSON.stringify({items,sfx,enemies}));
 const isz=fs.readdirSync('out/assets/icons').reduce((a,f)=>a+fs.statSync('out/assets/icons/'+f).size,0);
 console.log('items',Object.keys(items).length,'icons',(isz/1024|0)+'KB','sfx',Object.keys(sfx).length,(tot/1024|0)+'KB',Object.values(items).filter(i=>!i.icon).map(i=>i.id));
