@@ -34,7 +34,8 @@ html,body{margin:0;height:100%;background:#000;color:#e6e0d4;font-family:"Noto S
 #status .lit{color:#ffcf70}
 #tr{position:absolute;right:8px;top:6px;display:flex;gap:6px;align-items:center}
 #ammo{font-size:18px;font-weight:700;margin-right:6px;font-variant-numeric:tabular-nums;pointer-events:none}
-#ammo small{font-size:12px;color:#9a9286;font-weight:400}
+#ammo{display:flex;align-items:center;gap:6px;line-height:1.1}#ammo img{height:30px;max-width:64px;object-fit:contain;border-radius:3px;background:rgba(0,0,0,.4)}
+#ammo small{font-size:11px;color:#9a9286;font-weight:400}
 button{font:inherit;color:#e6e0d4;background:rgba(18,17,15,.72);border:1px solid rgba(230,224,212,.25);border-radius:8px}
 #tr button{height:36px;min-width:40px;font-size:13px;padding:0 8px}
 button.on{border-color:#e0b050;color:#ffe2a0}
@@ -56,6 +57,30 @@ button.on{border-color:#e0b050;color:#ffe2a0}
 #card h3{margin:0 0 8px;font-weight:500;letter-spacing:.08em}
 #card p{margin:0 0 .8em;line-height:1.8;font-size:14px;white-space:pre-wrap}
 #card button{width:100%;height:44px;margin-top:4px}
+#bag{position:absolute;inset:0;background:rgba(0,0,0,.62);display:flex;align-items:center;justify-content:center;z-index:6;padding:10px}
+#bag[hidden]{display:none}
+.bw{width:min(760px,100%);max-height:100%;display:flex;flex-direction:column;background:linear-gradient(145deg,#171815,#070807);border:1px solid #706957;border-radius:8px;box-shadow:0 24px 90px rgba(0,0,0,.72);overflow:hidden}
+.bh{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid #3a372f}
+.bh b{font-size:16px;font-weight:500;letter-spacing:.1em}.bh span{font-size:12px;color:#9a9286}.bh .ps{color:#e0b050}
+.bh button{margin-left:auto;height:36px;padding:0 14px;font-size:13px}
+.bb{display:flex;gap:10px;padding:10px;min-height:0;overflow:auto}
+#grid{flex:0 0 auto;display:grid;grid-template-columns:repeat(5,62px);grid-template-rows:repeat(4,62px);gap:5px}
+.slot{position:relative;padding:0;border-radius:3px;background:#0b0c0a;border:1px solid #4a473e;overflow:hidden}
+.slot.empty{border-style:dashed;border-color:#2c2a25;background:transparent}
+.slot img{width:100%;height:100%;object-fit:contain;display:block}
+.slot .noimg{font-size:11px;padding:4px;display:block;color:#cfc8b8}
+.slot i{position:absolute;right:3px;bottom:2px;font-style:normal;font-size:11px;font-weight:700;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}
+.slot em{position:absolute;left:0;top:0;font-style:normal;font-size:10px;background:#8c3a2e;color:#fff;padding:1px 4px;border-bottom-right-radius:3px}
+.slot.sel{border-color:#e0b050;box-shadow:0 0 0 1px #e0b050 inset}
+.slot.eq{border-color:#a8554a}
+#det{flex:1 1 auto;min-width:180px;font-size:13px;line-height:1.6;color:#d8d2c4}
+#det .dh{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+#det .dh img{width:96px;height:64px;object-fit:contain;background:#030403;border:1px solid #625e53;border-radius:2px}
+#det .dh b{font-size:15px;font-weight:500;display:block}#det .dh small{color:#a8a090;font-size:12px}
+#det p{margin:0 0 8px}#det .hint2{color:#8b8578}
+#det .acts{display:flex;gap:6px}#det .acts button{flex:1;height:42px;font-size:14px;border-color:#8c7a50}
+#det .st2{border-top:1px solid #3a372f;padding-top:8px;color:#b8b0a0}
+@media(max-height:330px){#grid{grid-template-columns:repeat(5,52px);grid-template-rows:repeat(4,52px)}}
 #rotq{position:fixed;inset:0;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:9;font-size:16px;text-align:center;padding:24px}
 #rotq button{height:48px;padding:0 22px}
 #rotq svg{width:70px;height:70px}
@@ -75,7 +100,10 @@ button.on{border-color:#e0b050;color:#ffe2a0}
  <div id="msg"></div>
  <div id="act"></div>
  <div id="prog"><b></b></div>
- <div id="btns"><button id="bAct">互動</button><button id="bMelee">近戰</button><button id="bRel">裝填</button><button id="bSneak">潛行</button><button id="bMed">包紮</button></div>
+ <div id="btns"><button id="bAct">互動</button><button id="bMelee">近戰</button><button id="bRel">裝填</button><button id="bSneak">潛行</button><button id="bBag">背包</button></div>
+ <div id="bag" hidden><div class="bw">
+  <div class="bh"><b>背包</b><span id="bagCap"></span><span class="ps">時間暫停中</span><button id="bagX">關閉</button></div>
+  <div class="bb"><div id="grid"></div><div id="det"></div></div></div></div>
  <div id="card" hidden><div><h3 id="ch"></h3><div id="cb"></div><button id="cx">繼續</button></div></div>
  <div id="load">正在建造街區…</div>
 </div>
