@@ -148,11 +148,20 @@ function think(e, d, dx, dz) {
   e.sees = vis && e.state === 'chase';
   if ((e.state === 'chase' || e.state === 'investigate') && e.tgt) {
     const [tx, tz] = e.sees ? [P.x, P.z] : e.tgt;
-    if (G.los(e.x, e.z, tx, tz) && !e.blk) e.path = [[tx, tz]];
-    else if ((e.pathT -= .25) <= 0) { e.path = G.astar(e.x, e.z, tx, tz, e.blk || undefined); e.pathT = .75; }
+    // 直線「走得過去」才直衝；看得到但中間有車、櫃台、家具擋著時，改用 A* 繞路
+    e.forceA = Math.max(0, (e.forceA || 0) - .25);
+    if (!e.forceA && walkClear(e, tx, tz)) e.path = [[tx, tz]];
+    else if ((e.pathT -= .25) <= 0 || !e.path || e.path.length === 1 && !e.forceA) { const pth = G.astar(e.x, e.z, tx, tz, e.blk || undefined); e.pathT = .75; if (pth) e.path = pth; else if (!e.forceA) e.path = null; }
   }
 }
 
+// 用身體寬度檢查一段直線上有沒有擋路的格子（看得到不代表走得過去）
+function walkClear(e, tx, tz) {
+  const solid = e.blk || G.solidAt, dx = tx - e.x, dz = tz - e.z, L = Math.hypot(dx, dz), n = Math.ceil(L / .15), r = e.r * .9, tcx = Math.floor(tx), tcz = Math.floor(tz);
+  for (let i = 1; i <= n; i++) { const x = e.x + dx * i / n, z = e.z + dz * i / n;
+    for (const [ox, oz] of [[r, r], [r, -r], [-r, r], [-r, -r]]) { const cx = Math.floor(x + ox), cz = Math.floor(z + oz); if (cx === tcx && cz === tcz) continue; if (solid(cx, cz)) return false; } }
+  return true;
+}
 /* ---------------- 攻擊 ---------------- */
 function injure(part) {
   const P = G.P; part = part || ['arm', 'leg', 'torso'][Math.random() * 3 | 0]; P.hurtLimb = part;
@@ -312,7 +321,10 @@ function tick(e, dt) {
     if (!mv.back) { e.fx += (mv.x - e.fx) * Math.min(1, dt * 6); e.fz += (mv.z - e.fz) * Math.min(1, dt * 6); const l = Math.hypot(e.fx, e.fz) || 1; G.moveUnit(e, e.fx / l * spd * dt, e.fz / l * spd * dt); }
     else G.moveUnit(e, mv.x * spd * dt, mv.z * spd * dt);
     const moved = Math.hypot(e.x - sx, e.z - sz);
-    if (moved < spd * dt * .3) { if (e.state === 'wander') e.wanderT = 0; if (mv.back) e.strafe = -e.strafe || 1; }
+    if (moved < spd * dt * .3) { if (e.state === 'wander') e.wanderT = 0; if (mv.back) e.strafe = -e.strafe || 1;
+      // 卡住超過 0.4 秒：接下來 2 秒強制用 A* 找路
+      else if ((e.stuckT = (e.stuckT || 0) + dt) > .4) { e.stuckT = 0; e.forceA = 2; e.pathT = 0; e.path = G.astar(e.x, e.z, ...(e.sees ? [G.P.x, G.P.z] : e.tgt || [G.P.x, G.P.z]), e.blk || undefined) || e.path; } }
+    else e.stuckT = 0;
     spd = moved / dt;
   }
   const fl = Math.hypot(e.fx, e.fz) || 1; e.fx /= fl; e.fz /= fl;
