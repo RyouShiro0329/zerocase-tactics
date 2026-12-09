@@ -539,7 +539,13 @@ function frame(now) {
   visT -= dt; if (visT <= 0 || !started) { visT = .1; vision(); }
   fogStep(dt || .016);
   // 鏡頭
-  const look = aim.on ? (aim.tgt ? Math.min(1.6, Math.hypot(aim.tgt.x - P.x, aim.tgt.z - P.z) * .4) : 1.6) : .8; camT.x += (P.x + P.fx * look - camT.x) * Math.min(1, (dt || .016) * 4); camT.z += (P.z + P.fz * look - camT.z) * Math.min(1, (dt || .016) * 4); camT.y = 0;
+  const look = aim.on ? (aim.tgt ? Math.min(1.6, Math.hypot(aim.tgt.x - P.x, aim.tgt.z - P.z) * .4) : 1.6) : .8; let tx = P.x + P.fx * look, tz = P.z + P.fz * look, ck = 4;
+  // 電腦：按住右鍵時鏡頭往游標方向探出去，可以看遠一點（放開不會開槍）
+  if (mouse.rmb && !paused) { const r = canvas.getBoundingClientRect(), nx = clamp((mouse.x - r.left) / r.width * 2 - 1, -1, 1), ny = clamp((mouse.y - r.top) / r.height * 2 - 1, -1, 1);
+    const rt = new THREE.Vector3(1, 0, 0).applyQuaternion(cam.quaternion), up = new THREE.Vector3(0, 1, 0).applyQuaternion(cam.quaternion); rt.y = 0; up.y = 0; rt.normalize(); up.normalize();
+    const hw = viewH * vw() / vh() / 2 * .7, hh = viewH / 2 * 1.35;
+    tx = P.x + rt.x * nx * hw - up.x * ny * hh; tz = P.z + rt.z * nx * hw - up.z * ny * hh; ck = 3; }
+  camT.x += (tx - camT.x) * Math.min(1, (dt || .016) * ck); camT.z += (tz - camT.z) * Math.min(1, (dt || .016) * ck); camT.y = 0;
   if (!started) camT.set(P.x, 0, P.z);
   const sk = camShake > .01 ? [(Math.random() - .5) * camShake, (Math.random() - .5) * camShake] : [0, 0]; camShake *= Math.pow(.02, dt || .016);
   camT.x += sk[0]; camT.z += sk[1]; updateCam(); camT.x -= sk[0]; camT.z -= sk[1];
