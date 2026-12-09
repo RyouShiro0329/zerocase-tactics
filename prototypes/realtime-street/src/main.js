@@ -366,7 +366,7 @@ for (const k in WPN) INV.mags[k] = WPN[k].cap;
 const stick = { L: null, R: null };
 function bindZone(zone, side) {
   const el = $(side === 'L' ? 'stickL' : 'stickR');
-  zone.addEventListener('pointerdown', e => { audio(); if (paused) return; zone.setPointerCapture(e.pointerId); const [x, y] = local(e); stick[side] = { id: e.pointerId, ox: x, oy: y, x: 0, y: 0 }; el.style.display = 'block'; el.style.left = x + 'px'; el.style.top = y + 'px'; el.firstChild.style.transform = ''; $('hl').style.display = $('hr').style.display = 'none'; if (side === 'R') { aim.on = true; aim.t = 0; } });
+  zone.addEventListener('pointerdown', e => { audio(); if (paused) return; zone.setPointerCapture(e.pointerId); const [x, y] = local(e); stick[side] = { id: e.pointerId, ox: x, oy: y, x: 0, y: 0 }; el.style.display = 'block'; el.style.left = x + 'px'; el.style.top = y + 'px'; el.firstChild.style.transform = ''; if (side === 'R') { aim.on = true; aim.t = 0; } });
   zone.addEventListener('pointermove', e => { const s = stick[side]; if (!s || s.id !== e.pointerId) return; const [x, y] = local(e); let dx = x - s.ox, dy = y - s.oy; const d = Math.hypot(dx, dy), m = 55; if (d > m) { dx *= m / d; dy *= m / d; } s.x = dx / m; s.y = dy / m; el.firstChild.style.transform = `translate(${dx}px,${dy}px)`; });
   const up = e => { const s = stick[side]; if (!s || s.id !== e.pointerId) return; if (side === 'R') { if (Math.hypot(s.x, s.y) > .35 && !paused) fire(); else if (!paused) log('取消射擊。', '#9a9286'); aim.on = false; aim.t = 0; aim.tgt = null; } stick[side] = null; el.style.display = 'none'; };
   zone.addEventListener('pointerup', up); zone.addEventListener('pointercancel', up);
@@ -578,7 +578,10 @@ function firstSight(e) { if (sighted.has(e.type)) return; sighted.add(e.type); b
 function banners(dt) {
   if (banT > 0) { banT -= dt; if (banT <= 0) $('eban').hidden = true; return; }
   const e = banQ.shift(); if (!e) return; const d = e.def;
-  $('eban').innerHTML = `<img src="${d.img[e.variant] || d.img[0]}" alt=""><div><b>${d.name}</b><small>${d.threat}</small><p>${esc(d.moves ? d.moves.map((m, i) => '①②③④'[i] + m).join('\n') : d.rt || d.trait)}</p></div>`;
+  const names = d.moves ? d.moves.map((t, i) => `<span style="white-space:nowrap">${'①②③④'[i]}${esc(t.split('：')[0])}</span>`).join(' ') : '';
+  $('eban').innerHTML = `<img src="${d.img[e.variant] || d.img[0]}" alt=""><div><b>${d.name}</b><small>${d.threat}</small><p>${names || esc(d.rt || d.trait)}</p>${d.moves ? '<em>點卡片看招式說明</em>' : ''}</div>`;
+  $('eban').onclick = d.moves ? () => { $('eban').hidden = true; banT = 0; card(`${d.name}（${d.threat}）`, d.moves.map((t, i) => '①②③④'[i] + t).join('\n\n') + '\n\n' + (d.rt || '')); } : null;
+  root.style.setProperty('--ebr', ($('tr').offsetWidth + 18) + 'px');   // 敵人卡片放在右上按鈕列的左邊
   $('eban').hidden = false; banT = d.moves ? 8 : 4.5;
 }
 // 按「進入遊戲」：開全螢幕、鎖橫向（瀏覽器不允許時，改用畫面旋轉）
