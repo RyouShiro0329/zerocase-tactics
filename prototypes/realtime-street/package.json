@@ -1,0 +1,1 @@
+{"name":"zerocase-realtime-street","private":true,"scripts":{"build":"node build.cjs"},"devDependencies":{"three":"0.160.0","esbuild":"0.24.0"}}

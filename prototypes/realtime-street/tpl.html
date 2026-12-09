@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>零號病例・即時街區原型</title>
+<meta name="claude:search" content="雨夜街區的即時生存動作遊戲原型，斜俯視 3D 畫面，玩家用左右兩個虛擬搖桿移動與瞄準射擊，躲避或擊倒殭屍，搜索地點並逃到十字路口。有手電筒光錐、火光、警燈、路燈、雨水反光與戰爭迷霧，橫向畫面操作。">
+<style>
+/*
+VOICE 硬派、寫實、雨夜求生
+IDEA  一台斜俯視的生存遊戲，介面像沾了雨的戰術裝備
+PICTURE 整個畫面就是 3D 街區
+COLOUR 黑、濕灰、鈉燈橘、警燈紅藍
+TYPE  Noto Sans TC
+*/
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#000;color:#e6e0d4;font-family:"Noto Sans TC","PingFang TC",sans-serif;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#root{position:fixed;left:0;top:0;width:100vw;height:100vh;overflow:hidden}
+#root.rot{width:100vh;height:100vw;transform-origin:0 0;transform:rotate(90deg) translateY(-100%)}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block}
+.zone{position:absolute;top:0;bottom:0}
+#lz{left:0;width:45%}#rz{right:0;width:55%}
+.stick{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:2px solid rgba(230,224,212,.25);background:rgba(0,0,0,.18);pointer-events:none;display:none}
+.stick i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:rgba(230,224,212,.35)}
+#stickR{border-color:rgba(230,90,70,.45)}#stickR i{background:rgba(230,90,70,.45)}
+.hint{position:absolute;bottom:18px;font-size:12px;color:rgba(230,224,212,.35);pointer-events:none}
+#hl{left:22px}#hr{right:120px}
+#tl{position:absolute;left:10px;top:8px;display:flex;gap:8px;align-items:center;pointer-events:none}
+#face{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 12%;border:2px solid #4f86c6;background:#222}
+.bar{width:150px;height:8px;background:rgba(255,255,255,.12);border-radius:4px;overflow:hidden;margin:3px 0}
+.bar b{display:block;height:100%;background:#d0443a;transition:width .15s}
+.bar.st b{background:#d8c27a}
+#status{font-size:11px;color:#b8b0a0;letter-spacing:.04em}
+#status .lit{color:#ffcf70}
+#tr{position:absolute;right:8px;top:6px;display:flex;gap:6px;align-items:center}
+#ammo{font-size:18px;font-weight:700;margin-right:6px;font-variant-numeric:tabular-nums;pointer-events:none}
+#ammo small{font-size:12px;color:#9a9286;font-weight:400}
+button{font:inherit;color:#e6e0d4;background:rgba(18,17,15,.72);border:1px solid rgba(230,224,212,.25);border-radius:8px}
+#tr button{height:36px;min-width:40px;font-size:13px;padding:0 8px}
+button.on{border-color:#e0b050;color:#ffe2a0}
+#btns{position:absolute;right:10px;bottom:10px;display:grid;grid-template-columns:repeat(2,58px);gap:7px}
+#btns button{height:50px;font-size:14px}
+#btns button:disabled{opacity:.35}
+#bAct{grid-column:1/3;height:44px!important;border-color:rgba(120,230,150,.5)!important}
+#msg{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:min(52%,520px);text-align:center;font-size:13px;line-height:1.5;pointer-events:none;text-shadow:0 1px 3px #000}
+#msg div{transition:opacity 1s}
+#obj{position:absolute;left:12px;top:62px;font-size:12px;color:#bff0c8;pointer-events:none;text-shadow:0 1px 3px #000;display:flex;align-items:center;gap:6px}
+#arrow{display:inline-block;width:16px;height:16px;transition:transform .2s}
+#act{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font-size:13px;color:#ffe2a0;pointer-events:none;text-shadow:0 1px 3px #000}
+#prog{position:absolute;left:50%;top:58%;transform:translateX(-50%);width:140px;height:6px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden;display:none}
+#prog b{display:block;height:100%;width:0;background:#e6e0d4}
+#hurt{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px rgba(200,20,10,.0);transition:box-shadow .25s}
+#card{position:absolute;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
+#card[hidden]{display:none}
+#card>div{max-width:560px;max-height:88%;overflow:auto;background:#12100e;border:1px solid #4a4236;border-top:3px solid #8c3a2e;border-radius:6px;padding:14px 18px}
+#card h3{margin:0 0 8px;font-weight:500;letter-spacing:.08em}
+#card p{margin:0 0 .8em;line-height:1.8;font-size:14px;white-space:pre-wrap}
+#card button{width:100%;height:44px;margin-top:4px}
+#rotq{position:fixed;inset:0;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:9;font-size:16px;text-align:center;padding:24px}
+#rotq button{height:48px;padding:0 22px}
+#rotq svg{width:70px;height:70px}
+#load{position:absolute;inset:0;background:#000;display:flex;align-items:center;justify-content:center;font-size:14px;letter-spacing:.1em;color:#9a9286;z-index:4}
+</style>
+</head>
+<body>
+<div id="root">
+ <canvas id="c"></canvas>
+ <div id="hurt"></div>
+ <div class="zone" id="lz"></div><div class="zone" id="rz"></div>
+ <div class="stick" id="stickL"><i></i></div><div class="stick" id="stickR"><i></i></div>
+ <div class="hint" id="hl">左半邊拖曳：移動（推到底跑步）</div><div class="hint" id="hr">右半邊拖曳：瞄準，放開開槍</div>
+ <div id="tl"><img id="face" alt=""><div><div class="bar"><b id="hpb"></b></div><div class="bar st"><b id="stb"></b></div><div id="status"></div></div></div>
+ <div id="obj"><svg id="arrow" viewBox="0 0 16 16"><path d="M8 1 14 14 8 10 2 14Z" fill="#bff0c8"/></svg><span id="objt"></span></div>
+ <div id="tr"><div id="ammo"></div><button id="mFl" class="on">手電筒</button><button id="mRain" class="on">雨</button><button id="mQ">畫質高</button><button id="zIn">＋</button><button id="zOut">－</button></div>
+ <div id="msg"></div>
+ <div id="act"></div>
+ <div id="prog"><b></b></div>
+ <div id="btns"><button id="bAct">互動</button><button id="bMelee">近戰</button><button id="bRel">裝填</button><button id="bSneak">潛行</button><button id="bMed">包紮</button></div>
+ <div id="card" hidden><div><h3 id="ch"></h3><div id="cb"></div><button id="cx">繼續</button></div></div>
+ <div id="load">正在建造街區…</div>
+</div>
+<div id="rotq"><svg viewBox="0 0 64 64"><rect x="20" y="6" width="24" height="44" rx="4" fill="none" stroke="#e6e0d4" stroke-width="3"/><path d="M50 40a18 18 0 0 1-18 18" fill="none" stroke="#e0b050" stroke-width="3"/><path d="M28 54l4 4-4 4" fill="none" stroke="#e0b050" stroke-width="3"/></svg><div>這個遊戲是橫向畫面，請把手機轉成橫向。</div><button id="rotGo">不轉手機，直接橫向顯示</button></div>
+<script>window.__FLOOR=/*FLOOR*/null;window.__FACE=/*FACE*/"";</script>
+<script>/*BUNDLE*/</script>
+</body>
+</html>
