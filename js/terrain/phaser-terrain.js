@@ -92,7 +92,7 @@
    const img=floor?.tileAssets?.[floor.tiles[r*cols+c]];
    const tile=floor?.tiles[r*cols+c],broken=tile==='window'&&map.brokenWindows?.has?.(r*cols+c+1);
    const base=broken&&scene.textures.exists('zc-window-shattered')?'zc-window-shattered':img&&scene.textures.exists(assetKey(img))?assetKey(img):'zc-empty-cell';
-   const PROC=window.ZERO_CASE_PROCEDURAL_HOTEL,useProc=!!PROC?.enabled?.(floor);
+   const PROC=(window.ZERO_CASE_PROCEDURAL_STREET?.enabled?.(floor)?window.ZERO_CASE_PROCEDURAL_STREET:window.ZERO_CASE_PROCEDURAL_HOTEL),useProc=!!PROC?.enabled?.(floor);
    const texture=useProc?PROC.cellTexture(scene,floor,r,c,broken):floor&&STRUCTURE.has(tile)?rotatedTile(base,tileAngle(floor,r,c)):base;
    if(sprite.texture.key!==texture)sprite.setTexture(texture);
    sprite.setVisible(true).setPosition(x,y).setDisplaySize(bounds.width*dpr,bounds.height*dpr);
@@ -102,7 +102,7 @@
   const geom=window.ZERO_CASE_REGIONS?.hotelObjectGeometry;let objectsUsed=0;
   if(floor&&geom){for(const o of floor.objects){
     if(['spawn','enemy','exit'].includes(o.kind))continue;
-    const PROC=window.ZERO_CASE_PROCEDURAL_HOTEL;
+    const PROC=(window.ZERO_CASE_PROCEDURAL_STREET?.enabled?.(floor)?window.ZERO_CASE_PROCEDURAL_STREET:window.ZERO_CASE_PROCEDURAL_HOTEL);
     if(PROC?.enabled?.(floor)&&PROC.handles(o)){
      const g=geom(o,cols),ox=o.x-1,oy=o.y-1,open=o.kind==='door'&&!o.locked&&!map.walls.has((o.y-1)*cols+o.x);
      const pt=PROC.objectTexture(scene,o,g,open),drawW=g.w*strideX,drawH=g.h*strideY,edgeX=ox*strideX-left,edgeY=oy*strideY-top,upH=pt.up*strideY;
@@ -125,7 +125,7 @@
     ob.setOrigin(.5).setDepth(10+oy+g.h).setVisible(true).setPosition((edgeX+drawW/2+offsetX)*dpr,(edgeY+drawH/2+offsetY)*dpr).setDisplaySize(dw*dpr,dh*dpr);
   }}
   for(let i=objectsUsed;i<objectSprites.length;i++)objectSprites[i].setVisible(false);
-  const PROC=window.ZERO_CASE_PROCEDURAL_HOTEL;
+  const PROC=(window.ZERO_CASE_PROCEDURAL_STREET?.enabled?.(floor)?window.ZERO_CASE_PROCEDURAL_STREET:window.ZERO_CASE_PROCEDURAL_HOTEL);
   if(PROC?.enabled?.(floor)){const lt=PROC.lightTextures(scene,floor);
    lightSprite=lightSprite||scene.add.image(0,0,lt.light).setOrigin(0).setDepth(1000).setBlendMode(Phaser.BlendModes.MULTIPLY);
    glowSprite=glowSprite||scene.add.image(0,0,lt.glow).setOrigin(0).setDepth(1001).setBlendMode(Phaser.BlendModes.ADD);
