@@ -4,7 +4,9 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 
 // 樓層：每層一份地圖資料。setFloor() 切換時把下面這些變數整組換掉（第一次進入時才建造，之後沿用）
 export let F, W, H, SOLID, OPQ, DOORS, COMP, BLD, BH, LIGHTS, EMIT, FLAMES, SPOTMARK, OBJ, LIT, extraDecals, INDOOR = false, ROOT;
-let DOORSET, DECALS, doorMeshes;
+let DOORSET, DECALS, doorMeshes, WSH = null;
+export const WT = .085;   // 室內牆半厚（整面約 0.32 公尺）
+export const wallShape = i => WSH ? WSH[i] : null;
 export const I = (x, y) => y * W + x;
 export const inb = (x, y) => x >= 0 && y >= 0 && x < W && y < H;
 export const U = 1 / 1.9;                 // 一格約 1.9 公尺；1 公尺 = U 單位
@@ -29,10 +31,13 @@ applyDoors();
 }
 export function applyDoors() { for (const d of DOORS) { const i = I(d.x, d.y); SOLID[i] = d.open ? 0 : 1; OPQ[i] = d.open ? 0 : 1; } }
 export const solidAt = (x, y) => !inb(x, y) || SOLID[I(x, y)] === 1;
+// 精細判定：室內牆只有中間那條薄牆擋，其餘地板可以走、可以看
+export function opaqueP(x, z) { const gx = Math.floor(x), gz = Math.floor(z); if (!inb(gx, gz)) return true; const i = I(gx, gz); if (OPQ[i] !== 1) return false; const r = WSH && WSH[i]; if (!r) return true; for (const q of r) if (x >= q[0] && x <= q[2] && z >= q[1] && z <= q[3]) return true; return false; }
 export const opaqueAt = (x, y) => !inb(x, y) || OPQ[I(x, y)] === 1;
 export function los(ax, az, bx, bz) {
   const d = Math.hypot(bx - ax, bz - az), n = Math.ceil(d / 0.2);
   const sx = Math.floor(ax), sz = Math.floor(az), ex = Math.floor(bx), ez = Math.floor(bz);
+  if (WSH) { const m = Math.ceil(d / .07); for (let i = 1; i < m; i++) { const t = i / m, px = ax + (bx - ax) * t, pz = az + (bz - az) * t, x = Math.floor(px), z = Math.floor(pz); if (!opaqueAt(x, z)) continue; if (WSH[I(x, z)]) { if (opaqueP(px, pz)) return false; } else if (!((x === sx && z === sz) || (x === ex && z === ez))) return false; } return true; }
   for (let i = 1; i < n; i++) { const t = i / n, x = Math.floor(ax + (bx - ax) * t), z = Math.floor(az + (bz - az) * t); if ((x === sx && z === sz) || (x === ex && z === ez)) continue; if (opaqueAt(x, z)) return false; }
   return true;
 }
@@ -61,6 +66,23 @@ for (let i = 0; i < W * H; i++) {
     BH[j] = INDOOR ? WALL_IN : ((STYH[st] ?? 7) + v) * U;
   }
 }
+buildShapes();
+}
+function buildShapes() {
+  WSH = null; if (!INDOOR) return; WSH = new Array(W * H).fill(null);
+  const isW = (x, y) => inb(x, y) && F.tiles[I(x, y)] === 'wall', con = (x, y) => isW(x, y) || (inb(x, y) && DOORSET.has(I(x, y)));
+  const a = .5 - WT, b = .5 + WT;
+  for (let i = 0; i < W * H; i++) {
+    const x = i % W, y = (i / W) | 0;
+    if (F.tiles[i] === 'wall') {
+      const l = con(x - 1, y), r = con(x + 1, y), u = con(x, y - 1), d = con(x, y + 1), q = [];
+      if (l || r || !(u || d)) q.push([x + (l ? 0 : a), y + a, x + (r ? 1 : b), y + b]);
+      if (u || d) q.push([x + a, y + (u ? 0 : a), x + b, y + (d ? 1 : b)]);
+      WSH[i] = q;
+    } else if (DOORSET.has(i)) {
+      WSH[i] = isW(x - 1, y) || isW(x + 1, y) ? [[x, y + a, x + 1, y + b]] : [[x + a, y, x + b, y + 1]];
+    }
+  }
 }
 
 /* ---------------- 共用材質與貼圖 ---------------- */
@@ -123,7 +145,18 @@ function buildBuilding(b) {
   const quad = (k, a, bb, c, d, n, uv, col) => { for (const v of [a, bb, c, a, c, d]) P[k].push(...v); for (let i = 0; i < 6; i++) { N[k].push(...n); C[k].push(...col); } for (const t of [uv[0], uv[1], uv[2], uv[0], uv[2], uv[3]]) UV[k].push(...t); };
   const pu = 1 / (24 * U), pv = 1 / (15 * U), ru = 1 / 4;
   const hAt = (x, y) => inb(x, y) && COMP[I(x, y)] === b.id && F.tiles[I(x, y)] === 'wall' ? BH[I(x, y)] : 0;
-  for (const j of b.walls) {
+  if (INDOOR) for (const j of b.walls) {
+    const h = BH[j], st = (F.styles[j] || '').split(':')[0], col = st === 'window' ? [.2, .26, .34] : [.58, .53, .46];
+    const tv = .85 + hash((j % W) >> 2, ((j / W) | 0) >> 2, 3) * .3, tc = col.map(v => v * tv);
+    for (const [x0, z0, x1, z1] of WSH[j]) {
+      quad(1, [x0, h, z0], [x1, h, z0], [x1, h, z1], [x0, h, z1], [0, 1, 0], [[x0 * ru, z0 * ru], [x1 * ru, z0 * ru], [x1 * ru, z1 * ru], [x0 * ru, z1 * ru]], [.75, .75, .75]);
+      quad(0, [x1, 0, z1], [x1, 0, z0], [x1, h, z0], [x1, h, z1], [1, 0, 0], [[-z1 * pu, 0], [-z0 * pu, 0], [-z0 * pu, h * pv], [-z1 * pu, h * pv]], tc);
+      quad(0, [x0, 0, z0], [x0, 0, z1], [x0, h, z1], [x0, h, z0], [-1, 0, 0], [[z0 * pu, 0], [z1 * pu, 0], [z1 * pu, h * pv], [z0 * pu, h * pv]], tc);
+      quad(0, [x0, 0, z1], [x1, 0, z1], [x1, h, z1], [x0, h, z1], [0, 0, 1], [[x0 * pu, 0], [x1 * pu, 0], [x1 * pu, h * pv], [x0 * pu, h * pv]], tc);
+      quad(0, [x1, 0, z0], [x0, 0, z0], [x0, h, z0], [x1, h, z0], [0, 0, -1], [[-x1 * pu, 0], [-x0 * pu, 0], [-x0 * pu, h * pv], [-x1 * pu, h * pv]], tc);
+    }
+  }
+  else for (const j of b.walls) {
     const x = j % W, y = (j / W) | 0, h = BH[j], st = (F.styles[j] || '').split(':')[0], col = INDOOR ? (st === 'window' ? [.2, .26, .34] : [.58, .53, .46]) : SCOL[st] || SCOL[''];
     const tv = .85 + hash(x >> 2, y >> 2, 3) * .3, tc = col.map(v => v * tv);
     quad(1, [x, h, y], [x + 1, h, y], [x + 1, h, y + 1], [x, h, y + 1], [0, 1, 0], [[x * ru, y * ru], [(x + 1) * ru, y * ru], [(x + 1) * ru, (y + 1) * ru], [x * ru, (y + 1) * ru]], [.75, .75, .75]);
@@ -211,7 +244,13 @@ function paintChunk(cx, cy) {
   g.translate(-ox * PPM, -oy * PPM); rg.scale(8 / PPM, 8 / PPM); rg.translate(-ox * PPM, -oy * PPM);
   const pc = {}; for (const k in PATS) pc[k] = g.createPattern(PATS[k], 'repeat');
   for (let y = oy - 1; y <= oy + CH; y++) for (let x = ox - 1; x <= ox + CH; x++) {
-    const t = T(x, y), pk = PATS[t] ? t : 'walk';
+    const t = T(x, y);
+    if (INDOOR && t === 'wall') {   // 薄牆兩側露出的地板：每個角落取相鄰房間的地板
+      for (const qy of [0, 1]) for (const qx of [0, 1]) { const sx = qx ? 1 : -1, sy = qy ? 1 : -1; let k = [T(x + sx, y), T(x, y + sy), T(x + sx, y + sy)].find(n => n !== 'wall' && PATS[n]) || 'wall';
+        const px = (x + qx * .5) * PPM, py = (y + qy * .5) * PPM; g.fillStyle = pc[k]; g.fillRect(px, py, PPM / 2, PPM / 2); const rv = ROUGH[k] ?? 200; rg.fillStyle = `rgb(${rv},${rv},${rv})`; rg.fillRect(px, py, PPM / 2, PPM / 2); }
+      continue;
+    }
+    const pk = PATS[t] ? t : 'walk';
     g.fillStyle = pc[pk]; g.fillRect(x * PPM, y * PPM, PPM, PPM);
     const rv = ROUGH[pk] ?? 200; rg.fillStyle = `rgb(${rv},${rv},${rv})`; rg.fillRect(x * PPM, y * PPM, PPM, PPM);
   }
@@ -514,8 +553,8 @@ export function setFloor(f) {
     OBJ = new THREE.Group(); LIGHTS = []; EMIT = []; FLAMES = []; SPOTMARK = []; doorMeshes = [];
     buildObjects(); LIT = new Float32Array(W * H); computeLit();
     ROOT = new THREE.Group(); for (const b of BLD) { ROOT.add(b.mesh); if (b.roof) ROOT.add(b.roof); } ROOT.add(OBJ);
-    c = CACHE[f.id] = { F, W, H, SOLID, OPQ, DOORS, DOORSET, COMP, BLD, BH, DECALS, extraDecals, LIGHTS, EMIT, FLAMES, SPOTMARK, OBJ, doorMeshes, LIT, INDOOR, ROOT, fresh: true };
+    c = CACHE[f.id] = { F, W, H, SOLID, OPQ, DOORS, DOORSET, COMP, BLD, BH, DECALS, extraDecals, LIGHTS, EMIT, FLAMES, SPOTMARK, OBJ, doorMeshes, LIT, INDOOR, ROOT, WSH, fresh: true };
   } else c.fresh = false;
-  ({ F, W, H, SOLID, OPQ, DOORS, DOORSET, COMP, BLD, BH, DECALS, extraDecals, LIGHTS, EMIT, FLAMES, SPOTMARK, OBJ, doorMeshes, LIT, INDOOR, ROOT } = c);
+  ({ F, W, H, SOLID, OPQ, DOORS, DOORSET, COMP, BLD, BH, DECALS, extraDecals, LIGHTS, EMIT, FLAMES, SPOTMARK, OBJ, doorMeshes, LIT, INDOOR, ROOT, WSH } = c);
   return c;
 }

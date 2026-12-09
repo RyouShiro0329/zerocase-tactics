@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { ITEMS, WPN, MELEE, INV, add as invAdd, take as invTake, count as invCount, initAudio, play, groan, rain as rainLoop, setListener, bindBag, openBag, closeBag, bagOpen, renderBag } from './gear.js';
-import { F, W, H, I, inb, U, hash, SOLID, OPQ, DOORS, applyDoors, solidAt, opaqueAt, los, BLD, COMP, BH, CH, bakeChunk, LIGHTS, EMIT, FLAMES, SPOTMARK, animateDoors, LIT, M, box, extraDecals, setFloor, ROOT, INDOOR, CUT } from './world.js';
+import { F, W, H, I, inb, U, hash, SOLID, OPQ, DOORS, applyDoors, solidAt, opaqueAt, opaqueP, wallShape, los, BLD, COMP, BH, CH, bakeChunk, LIGHTS, EMIT, FLAMES, SPOTMARK, animateDoors, LIT, M, box, extraDecals, setFloor, ROOT, INDOOR, CUT } from './world.js';
 import { landFire, landGoo, initEnemies, spawnEnemy, updateEnemies, renderEnemies, hearNoise, provoke, inGoo, EDEF, hazards, clearHazards } from './enemies.js';
 
 // 樓層：從廢棄旅館三樓開始，走樓梯往下，出了一樓大門就是街區
@@ -186,8 +186,10 @@ function collide(u) {
   const x0 = Math.floor(u.x) - 1, z0 = Math.floor(u.z) - 1;
   for (let y = z0; y <= z0 + 2; y++) for (let x = x0; x <= x0 + 2; x++) {
     if (!solid(x, y)) continue;
-    const nx = clamp(u.x, x, x + 1), nz = clamp(u.z, y, y + 1), dx = u.x - nx, dz = u.z - nz, d = Math.hypot(dx, dz);
-    if (d < u.r) { if (d > 1e-5) { u.x = nx + dx / d * u.r; u.z = nz + dz / d * u.r; } else { u.x += (u.x - x - .5) > 0 ? .01 : -.01; } }
+    for (const [x0, z0, x1, z1] of (inb(x, y) && wallShape(I(x, y))) || [[x, y, x + 1, y + 1]]) {
+      const nx = clamp(u.x, x0, x1), nz = clamp(u.z, z0, z1), dx = u.x - nx, dz = u.z - nz, d = Math.hypot(dx, dz);
+      if (d < u.r) { if (d > 1e-5) { u.x = nx + dx / d * u.r; u.z = nz + dz / d * u.r; } else { const ox = u.x - (x0 + x1) / 2, oz = u.z - (z0 + z1) / 2; if (x1 - x0 < z1 - z0) u.x += ox >= 0 ? .02 : -.02; else u.z += oz >= 0 ? .02 : -.02; } }
+    }
   }
 }
 function moveUnit(u, dx, dz) { const steps = Math.ceil(Math.hypot(dx, dz) / .1) || 1; for (let i = 0; i < steps; i++) { u.x += dx / steps; u.z += dz / steps; collide(u); } }
@@ -211,7 +213,7 @@ function vision() {
   const ray = (ang, R) => {
     const cx = Math.cos(ang), cz = Math.sin(ang);
     for (let t = 0; t < R; t += .12) { const x = P.x + cx * t, z = P.z + cz * t; if (!inb(x | 0, z | 0)) return; const fx = Math.floor(x * FV), fz = Math.floor(z * FV); vis[fz * FW + fx] = 1;
-      const gx = Math.floor(x), gz = Math.floor(z); if (opaqueAt(gx, gz) && t > .25) { markCell(gx, gz); const c = COMP[I(gx, gz)]; if (c >= 0) BLD[c].vis = 1; return; } }
+      const gx = Math.floor(x), gz = Math.floor(z); if (opaqueAt(gx, gz) && t > .25 && opaqueP(x, z)) { if (!wallShape(I(gx, gz))) markCell(gx, gz); const c = COMP[I(gx, gz)]; if (c >= 0) BLD[c].vis = 1; return; } }
   };
   const cone = 1.2, R = 21;
   for (let i = 0; i <= 700; i++) ray(fa - cone + 2 * cone * i / 700, R);
@@ -248,7 +250,8 @@ function makeNoise(x, z, r, src) {
 const SOLIDAT = solidAt;
 /* =============== 尋路（A*，8 方向，不切牆角） =============== */
 function astar(sx, sz, tx, tz, solidAt = SOLIDAT) {
-  sx |= 0; sz |= 0; tx |= 0; tz |= 0; if (!inb(tx, tz) || solidAt(tx, tz)) return null;
+  const near = (fx, fz) => { let x = fx | 0, z = fz | 0; if (!inb(x, z) || !solidAt(x, z)) return [x, z]; let bd = 9; const r = [x, z]; for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, nz = z + dz; if (!inb(nx, nz) || solidAt(nx, nz)) continue; const d = Math.hypot(nx + .5 - fx, nz + .5 - fz); if (d < bd) { bd = d; r[0] = nx; r[1] = nz; } } return r; };
+  [sx, sz] = near(sx, sz); [tx, tz] = near(tx, tz); if (!inb(tx, tz) || solidAt(tx, tz)) return null;
   const N = W * H, g = new Float32Array(N).fill(1e9), from = new Int32Array(N).fill(-1), open = [], closed = new Uint8Array(N);
   const s = I(sx, sz), t = I(tx, tz); g[s] = 0; open.push([Math.hypot(tx - sx, tz - sz), s]); let it = 0;
   while (open.length && it++ < 3000) {
@@ -266,7 +269,7 @@ const fx3 = [];   // 彈道線、血花
 const lineMat = new THREE.LineBasicMaterial({ color: 0xffd890, transparent: true });
 function tracer(ax, az, bx, bz, col = 0xffd890) { const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(ax, .7, az), new THREE.Vector3(bx, .7, bz)]); const l = new THREE.Line(g, new THREE.LineBasicMaterial({ color: col, transparent: true })); scene.add(l); fx3.push({ o: l, t: 0, d: .12 }); }
 function raycast(ax, az, dx, dz, R, ignore) {
-  for (let t = .3; t < R; t += .05) { const x = ax + dx * t, z = az + dz * t; if (opaqueAt(Math.floor(x), Math.floor(z))) return { x, z, t, wall: true };
+  for (let t = .3; t < R; t += .05) { const x = ax + dx * t, z = az + dz * t; if (opaqueP(x, z)) return { x, z, t, wall: true };
     for (const e of Z.concat([P])) { if (e.dead || e.inv || (ignore && (ignore.has ? ignore.has(e) : e === ignore))) continue; if (Math.hypot(e.x - x, e.z - z) < e.r + (e === P ? .03 : .1)) return { x, z, t, unit: e }; } }
   return { x: ax + dx * R, z: az + dz * R, t: R };
 }
@@ -589,9 +592,8 @@ function startGame() {
   audio(); const el = document.documentElement;
   try { Promise.resolve(el.requestFullscreen ? el.requestFullscreen({ navigationUI: 'hide' }) : el.webkitRequestFullscreen?.()).then(() => screen.orientation?.lock?.('landscape')).catch(() => { }).finally(() => setTimeout(orient, 250)); } catch (e) { }
   started = true; last = performance.now(); $('load').remove();
-    log('左半邊拖曳移動，推到底是跑步；右半邊拖曳瞄準，放開開槍。拉回中間再放開可以取消。');
 }
 addEventListener('fullscreenchange', () => setTimeout(orient, 200));
 addEventListener('resize', orient); addEventListener('orientationchange', () => setTimeout(orient, 200));
 orient(); requestAnimationFrame(t => { last = t; frame(t); });
-window.__G = { get doors() { return DOORS; }, applyDoors, opaque: opaqueAt, astar: (...a) => astar(...a), enterFloor, get floor() { return F.id; }, get stairs() { return STAIRS; }, get spots() { return SPOTS; }, get switching() { return switching; }, landFire, landGoo, solid: solidAt, get gt() { return GT; }, P, Z, spawnEnemy, EDEF, hazards, get sighted() { return [...sighted]; }, aim, fire, punch, INV, equip, reload, useItem, openBag, closeBag, get paused() { return paused; }, CHUNKS, get fps() { return fps; }, get ground() { return gpuGround; }, renderer, cam, setView(v) { viewH = v; updateCam(); }, tp(x, z) { P.x = x; P.z = z; }, revealAll() { seen.fill(1); for (const b of BLD) b.seen = 1; }, stick, keys };
+window.__G = { get doors() { return DOORS; }, moveUnit, applyDoors, opaque: opaqueAt, astar: (...a) => astar(...a), enterFloor, get floor() { return F.id; }, get stairs() { return STAIRS; }, get spots() { return SPOTS; }, get switching() { return switching; }, landFire, landGoo, solid: solidAt, get gt() { return GT; }, P, Z, spawnEnemy, EDEF, hazards, get sighted() { return [...sighted]; }, aim, fire, punch, INV, equip, reload, useItem, openBag, closeBag, get paused() { return paused; }, CHUNKS, get fps() { return fps; }, get ground() { return gpuGround; }, renderer, cam, setView(v) { viewH = v; updateCam(); }, tp(x, z) { P.x = x; P.z = z; }, revealAll() { seen.fill(1); for (const b of BLD) b.seen = 1; }, stick, keys };
