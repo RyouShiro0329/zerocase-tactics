@@ -118,7 +118,7 @@ function engage(e) {
 }
 function radio(e) {
   const P = G.P; e.radioed = true;
-  G.play('boss_in', .75); G.play('radio', 1, e.x, e.z, { range: 40, delay: 1.4 });
+  G.play('boss_in', .9); G.play('radio', 1, e.x, e.z, { range: 40, delay: 1.4 });
   G.log(`${e.name}按下對講機：「都過來，人在這裡。」`, '#e0a46a');
   for (const o of G.Z) if (o !== e && o.t.human) alertTo(o, P.x, P.z);
   const pool = ['knife', 'pistol', 'shotgun', 'oldhunter', 'arsonist']; let n = 0;
@@ -229,7 +229,7 @@ export function landFire(x, z, src) {
   HAZ.push(h);
 }
 export function landGoo(x, z, src) {
-  const P = G.P; G.play('inc_fall', 1, x, z); G.play('acid', .5, x, z, { delay: .15 });
+  const P = G.P; G.play('inc_fall', 1, x, z); G.play('acid', .7, x, z, { delay: .15 });
   if (Math.hypot(P.x - x, P.z - z) < 1.1) { G.hurt(rint(...EDEF.incubator.dmg), '腐殖囊在你身邊炸開，黏液灼燒著皮膚。'); P.infect = Math.min(100, P.infect + 5); if (Math.random() < .35) injure('torso'); }
   const m = new THREE.Mesh(new THREE.CircleGeometry(1.1, 32), new THREE.MeshStandardMaterial({ color: 0x4a6018, emissive: 0x1a3004, emissiveIntensity: .5, transparent: true, opacity: .6, roughness: .2, depthWrite: false }));
   m.rotation.x = -Math.PI / 2; m.position.set(x, .03, z); G.scene.add(m);
@@ -317,7 +317,7 @@ function tick(e, dt) {
   }
   const fl = Math.hypot(e.fx, e.fz) || 1; e.fx /= fl; e.fz /= fl;
   e.moveSpeed = spd;
-  if (spd > .3 && (e.stepT = (e.stepT || 0) - dt * spd) <= 0) { e.stepT = t.vault ? .3 : .45; if (G.visibleAt(e.x, e.z) || d < 6) G.play(t.human ? 'step' : 'zstep', t.human ? .3 : .35, e.x, e.z, { range: 9 }); }
+  if (spd > .3 && (e.stepT = (e.stepT || 0) - dt * spd) <= 0) { e.stepT = t.vault ? .3 : .45; if (G.visibleAt(e.x, e.z) || d < 6) G.play(t.human ? 'step' : 'zstep', .4, e.x, e.z, { range: 9 }); }
   for (const o of G.Z) { if (o === e || o.dead) continue; const ox = e.x - o.x, oz = e.z - o.z, od = Math.hypot(ox, oz), mn = e.r + o.r - .02; if (od < mn && od > 1e-4) { const p = (mn - od) / 2; e.x += ox / od * p; e.z += oz / od * p; } }
   const mn = e.r + P.r - .04; if (d < mn) { e.x -= dx / d * (mn - d); e.z -= dz / d * (mn - d); }
   G.collide(e);

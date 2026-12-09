@@ -12,6 +12,9 @@ export function initAudio() {
   if (!loading) { loading = true; for (const [k, u] of Object.entries(DATA.sfx)) fetch(u).then(r => r.arrayBuffer()).then(b => AC.decodeAudioData(b)).then(buf => { BUF[k] = buf; if (k === 'rain' && rainWanted) rain(true); }).catch(() => { }); }
   return AC;
 }
+// 總線：輕度壓縮，避免多個聲音疊在一起時爆音
+let OUT = null;
+function out() { if (!OUT) { OUT = AC.createDynamicsCompressor(); OUT.threshold.value = -12; OUT.knee.value = 8; OUT.ratio.value = 4; OUT.attack.value = .003; OUT.release.value = .2; const m = AC.createGain(); m.gain.value = .9; OUT.connect(m); m.connect(AC.destination); } return OUT; }
 export const audioReady = k => !!BUF[k];
 const L = { x: 0, z: 0 };
 export function setListener(x, z) { L.x = x; L.z = z; }
@@ -21,18 +24,18 @@ export function play(k, vol = 1, x, z, opt = {}) {
   const s = AC.createBufferSource(); s.buffer = BUF[k]; s.loop = !!opt.loop;
   s.playbackRate.value = opt.rate || (1 + (Math.random() - .5) * (opt.jit ?? .08));
   const g = AC.createGain(); g.gain.value = vol * master; s.connect(g);
-  if (x !== undefined && AC.createStereoPanner) { const p = AC.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, ((x - L.x) - (z - L.z)) * .07)); g.connect(p); p.connect(AC.destination); }
-  else g.connect(AC.destination);
+  if (x !== undefined && AC.createStereoPanner) { const p = AC.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, ((x - L.x) - (z - L.z)) * .07)); g.connect(p); p.connect(out()); }
+  else g.connect(out());
   s.start(AC.currentTime + (opt.delay || 0)); return { s, g };
 }
 let rainNode = null, rainWanted = false;
-export function rain(on) { rainWanted = on; if (on && !rainNode && BUF.rain) rainNode = play('rain', .32, undefined, undefined, { loop: true, rate: 1 }); else if (!on && rainNode) { try { rainNode.s.stop(); } catch (e) { } rainNode = null; } }
+export function rain(on) { rainWanted = on; if (on && !rainNode && BUF.rain) rainNode = play('rain', .28, undefined, undefined, { loop: true, rate: 1 }); else if (!on && rainNode) { try { rainNode.s.stop(); } catch (e) { } rainNode = null; } }
 // 沒有素材的聲音（殭屍低吼）用合成
 export function groan(vol, x, z) {
   if (!AC) return; const d = Math.hypot(x - L.x, z - L.z); vol *= Math.max(0, 1 - d / 16); if (vol < .02) return;
   const t = AC.currentTime, o = AC.createOscillator(), f = AC.createBiquadFilter(), g = AC.createGain(), b = 60 + Math.random() * 45;
   o.type = 'sawtooth'; o.frequency.setValueAtTime(b, t); o.frequency.linearRampToValueAtTime(b * .68, t + 1.2); f.type = 'bandpass'; f.frequency.value = 420; f.Q.value = 2.5;
-  o.connect(f); f.connect(g); g.connect(AC.destination); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.16 * vol, t + .25); g.gain.linearRampToValueAtTime(0, t + 1.3); o.start(t); o.stop(t + 1.35);
+  o.connect(f); f.connect(g); g.connect(out()); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.32 * vol, t + .25); g.gain.linearRampToValueAtTime(0, t + 1.3); o.start(t); o.stop(t + 1.35);
 }
 
 /* ================= 武器（數值沿用舊版 weapon-registry；射速、裝填時間是即時制新增） ================= */
@@ -81,7 +84,7 @@ let sel = null, hooks = {};
 export function bindBag(h) { hooks = h; $('bagX').onclick = closeBag; $('bag').addEventListener('pointerdown', e => { if (e.target.id === 'bag') closeBag(); }); }
 export const bagOpen = () => !$('bag').hidden;
 export function openBag() { play('zipper', .7); $('bag').hidden = false; sel = sel && INV.items.includes(sel) ? sel : null; renderBag(); hooks.onOpen?.(); }
-export function closeBag() { if ($('bag').hidden) return; play('zipper', .5, undefined, undefined, { rate: 1.15 }); $('bag').hidden = true; hooks.onClose?.(); }
+export function closeBag() { if ($('bag').hidden) return; play('zipper', .6, undefined, undefined, { rate: 1.15 }); $('bag').hidden = true; hooks.onClose?.(); }
 function esc(s) { return String(s).replace(/[<>&"]/g, m => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[m])); }
 const equipped = id => INV.firearm === id || INV.melee === id;
 export function renderBag() {
@@ -93,7 +96,7 @@ export function renderBag() {
     h += `<button class="slot${sel === p.it ? ' sel' : ''}${equipped(p.it.id) ? ' eq' : ''}" data-i="${idx}" style="grid-row:${p.r + 1};grid-column:${p.c + 1}/span ${p.w}">${d.icon ? `<img src="${d.icon}" alt="">` : `<span class="noimg">${esc(d.name)}</span>`}${badge ? `<i>${badge}</i>` : ''}${equipped(p.it.id) ? '<em>裝備中</em>' : ''}</button>`;
   });
   g.innerHTML = h;
-  g.querySelectorAll('button.slot').forEach(b => b.onclick = () => { sel = INV.items[+b.dataset.i]; play('click', .35); renderBag(); });
+  g.querySelectorAll('button.slot').forEach(b => b.onclick = () => { sel = INV.items[+b.dataset.i]; play('click', .6); renderBag(); });
   $('bagCap').textContent = `${usedCells()} / ${INV.cols * INV.rows} 格`;
   renderDetail();
 }

@@ -9,16 +9,18 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 /* =============== 畫面方向 =============== */
 const root = $('root');
-let rotated = false;
+// 直拿手機時自動轉成橫向畫面；依手機往哪邊傾斜決定轉 90° 或 -90°（感測器不能用時，右上「翻轉」手動切）
+let rotated = 0, rotPref = 90, rotManual = false;
 function orient() {
-  const portrait = innerHeight > innerWidth;
-  $('rotq').style.display = portrait && !rotated ? 'flex' : 'none';
-  if (!portrait && rotated) { rotated = false; root.classList.remove('rot'); }
+  const want = innerHeight > innerWidth ? rotPref : 0;
+  if (want !== rotated) { rotated = want; root.classList.toggle('rot', rotated === 90); root.classList.toggle('rotL', rotated === -90); }
+  $('rotq').style.display = 'none'; $('mFlip').hidden = !rotated;
   resize();
 }
-$('rotGo').onclick = () => { rotated = true; root.classList.add('rot'); orient(); };
+addEventListener('deviceorientation', e => { if (rotManual || innerHeight <= innerWidth || e.gamma == null || Math.abs(e.gamma) < 40) return; const r = e.gamma < 0 ? 90 : -90; if (r !== rotPref) { rotPref = r; orient(); } });
+$('mFlip').onclick = () => { rotManual = true; rotPref = rotated === 90 ? -90 : 90; orient(); };
 const vw = () => rotated ? innerHeight : innerWidth, vh = () => rotated ? innerWidth : innerHeight;
-function local(e) { return rotated ? [e.clientY, innerWidth - e.clientX] : [e.clientX, e.clientY]; }
+function local(e) { return rotated === 90 ? [e.clientY, innerWidth - e.clientX] : rotated === -90 ? [innerHeight - e.clientY, e.clientX] : [e.clientX, e.clientY]; }
 
 /* =============== 渲染器 =============== */
 const canvas = $('c');
@@ -59,6 +61,7 @@ let HQ = true;
 function resize() {
   const w = vw(), h = vh(); dpr = Math.min(devicePixelRatio || 1, HQ ? 1.75 : 1.1);
   renderer.setPixelRatio(dpr); renderer.setSize(w, h, false);
+  root.style.setProperty('--k', clamp(Math.min(w / 800, h / 380), .7, 1.7).toFixed(3));   // 介面縮放
   canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
   const pw = Math.round(w * dpr), ph = Math.round(h * dpr);
   if (rt) { rt.depthTexture.dispose(); rt.dispose(); }
@@ -249,7 +252,7 @@ function shoot() {
   INV.mags[INV.firearm]--; P.burst--;
   const a0 = Math.atan2(aim.dz, aim.dx) + (Math.random() - .5) * 2 * spread();
   play(w.fire, 1, undefined, undefined, { jit: .05 }); muzzle.position.set(P.x + Math.cos(a0) * .5, .8, P.z + Math.sin(a0) * .5); muzzle.intensity = 34;
-  if (w.shell) play(w.shell, .35, undefined, undefined, { delay: .25 + Math.random() * .2 });
+  if (w.shell) play(w.shell, .5, undefined, undefined, { delay: .25 + Math.random() * .2 });
   const hits = new Map();
   for (let k = 0; k < w.pel; k++) {
     const a = a0 + (w.pel > 1 ? (Math.random() - .5) * 2 * w.pelSpread : 0), dx = Math.cos(a), dz = Math.sin(a);
@@ -263,15 +266,15 @@ function shoot() {
   else P.burstT = w.bi;
 }
 function damage(e, dm, dx, dz, head) {
-  if (e.armor > 0 && dm > 0) { dm = Math.round(dm * .7); e.armor--; play('bite', .7, e.x, e.z); if (visibleAt(e.x, e.z)) log(`硬化組織擋掉了部分傷害。（還剩 ${e.armor} 層）`, '#c0b0a0'); }
-  e.hp -= dm; e.stag = .45; moveUnit(e, dx * .25, dz * .25); play(head ? 'headshot' : 'flesh', head ? .9 : .7, e.x, e.z);
+  if (e.armor > 0 && dm > 0) { dm = Math.round(dm * .7); e.armor--; play('bite', .8, e.x, e.z); if (visibleAt(e.x, e.z)) log(`硬化組織擋掉了部分傷害。（還剩 ${e.armor} 層）`, '#c0b0a0'); }
+  e.hp -= dm; e.stag = .45; moveUnit(e, dx * .25, dz * .25); play(head ? 'headshot' : 'flesh', head ? .95 : .85, e.x, e.z);
   if (Math.random() < .6) { extraDecals.push({ k: 'blood', x: e.x + dx * .3, y: e.z + dz * .3, s: Math.random() * 1e9 }); rebakeAround(e.x, e.z); }
   if (e.hp <= 0 && !e.dead) { e.dead = true; e.deadT = 0; e.moveSpeed = 0; e.aimT = e.lockT = e.windup = e.shotQ = 0; if (visibleAt(e.x, e.z)) log(`${e.name}倒下了。`, '#c0b0a0'); } else if (!e.dead && e.state !== 'chase') provoke(e);
 }
 function punch() {
   const m = MELEE[INV.melee]; if (!m || P.punchCd > 0 || P.st < m.st || P.healT > 0 || P.swapT > 0) return; P.punchCd = m.cd; P.punchT = .3; P.st -= m.st;
   let best = null, bd = 1e9; for (const e of Z) { if (e.dead) continue; const dx = e.x - P.x, dz = e.z - P.z, d = Math.hypot(dx, dz); if (d > m.reach) continue; if ((dx * P.fx + dz * P.fz) / d < .45) continue; if (d < bd) { bd = d; best = e; } }
-  play(m.snd, best ? 1 : .45, undefined, undefined, { rate: best ? 1 : 1.25 });
+  play(m.snd, best ? 1 : .6, undefined, undefined, { rate: best ? 1 : 1.25 });
   if (best) { const dm = rint(...m.dmg); damage(best, dm, P.fx, P.fz); best.stag = m.stag; moveUnit(best, P.fx * .4, P.fz * .4); log(`${m.verb}${best.name}身上。（-${dm}）`, '#ffd0a0'); }
   makeNoise(P.x, P.z, 3.5);
 }
@@ -366,7 +369,7 @@ function update(dt, now) {
     if (run) P.st = Math.max(0, P.st - 14 * dt);
     const l = Math.hypot(mx, mz); moveUnit(P, mx / l * sp * dt, mz / l * sp * dt);
     if (!aim.on) { P.fx += (mx / l - P.fx) * Math.min(1, dt * 12); P.fz += (mz / l - P.fz) * Math.min(1, dt * 12); }
-    stepT -= dt * sp; if (stepT <= 0) { stepT = .55; play('step', run ? .55 : P.sneak ? .12 : .3); makeNoise(P.x, P.z, run ? 5 : P.sneak ? .9 : 2.2); }
+    stepT -= dt * sp; if (stepT <= 0) { stepT = .55; play('step', run ? .6 : P.sneak ? .2 : .4); makeNoise(P.x, P.z, run ? 5 : P.sneak ? .9 : 2.2); }
   }
   if (sp < 1.2) P.st = Math.min(100, P.st + (P.painT > 0 ? 15 : 9) * (P.hurtLimb === 'torso' ? .5 : 1) * dt);
   if (aim.on) { P.fx += (aim.dx - P.fx) * Math.min(1, dt * 16); P.fz += (aim.dz - P.fz) * Math.min(1, dt * 16); aim.t += dt; }
@@ -379,7 +382,7 @@ function update(dt, now) {
     if (P.relT > 0) { P.relT += dt;
       const rt = w.rt * (P.hurtLimb === 'arm' ? 1.4 : 1);
       if (w.reload === 'mag') { if (P.relT >= rt) { const n = invTake(w.ammo, Math.min(w.cap - magOf(), invCount(w.ammo))); INV.mags[INV.firearm] += n; P.relT = 0; } }
-      else if (P.relT >= rt) { P.relT = .001; if (magOf() < w.cap && invCount(w.ammo)) { invTake(w.ammo, 1); INV.mags[INV.firearm]++; play(w.rlEach, .55); } if (magOf() >= w.cap || !invCount(w.ammo)) { P.relT = 0; if (w.rlEnd) play(w.rlEnd, .7); else if (w.cyc) play(w.cyc, .7); } } } }
+      else if (P.relT >= rt) { P.relT = .001; if (magOf() < w.cap && invCount(w.ammo)) { invTake(w.ammo, 1); INV.mags[INV.firearm]++; play(w.rlEach, .75); } if (magOf() >= w.cap || !invCount(w.ammo)) { P.relT = 0; if (w.rlEnd) play(w.rlEnd, .7); else if (w.cyc) play(w.cyc, .7); } } } }
   if (P.bleed) { P.bleedT -= dt; if (P.bleedT <= 0) { P.bleedT = 1.5; P.hp = Math.max(1, P.hp - 1); if (Math.random() < .25) { extraDecals.push({ k: 'blood', x: P.x, y: P.z, s: Math.random() * 1e9 }); rebakeAround(P.x, P.z); } } }
   if (P.healT > 0) { P.healT -= dt; $('prog').style.display = 'block'; $('prog').firstChild.style.width = (1 - P.healT / P.healMax) * 100 + '%'; if (P.healT <= 0) { const id = P.healId; if (invTake(id, 1)) log(HEAL[id].run(), '#9fc79a'); $('prog').style.display = 'none'; } } else $('prog').style.display = 'none';
   // —— 敵人 ——
@@ -480,8 +483,8 @@ function firstSight(e) { if (sighted.has(e.type)) return; sighted.add(e.type); b
 function banners(dt) {
   if (banT > 0) { banT -= dt; if (banT <= 0) $('eban').hidden = true; return; }
   const e = banQ.shift(); if (!e) return; const d = e.def;
-  $('eban').innerHTML = `<img src="${d.img[e.variant] || d.img[0]}" alt=""><div><b>${d.name}</b><small>${d.threat}${d.weapon ? '・' + d.weapon : ''}</small><p>${esc(d.rt || d.trait)}</p><i>${esc(d.lore)}</i></div>`;
-  $('eban').hidden = false; banT = 6;
+  $('eban').innerHTML = `<img src="${d.img[e.variant] || d.img[0]}" alt=""><div><b>${d.name}</b><small>${d.threat}</small><p>${esc(d.rt || d.trait)}</p></div>`;
+  $('eban').hidden = false; banT = 4.5;
 }
 async function intro() {
   log('左半邊拖曳移動，推到底是跑步；右半邊拖曳瞄準，放開開槍。');

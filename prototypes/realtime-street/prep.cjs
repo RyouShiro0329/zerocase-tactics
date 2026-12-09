@@ -32,7 +32,18 @@ const S={
  exp_atk:T+'assets/audio/enemies/zombies/experiment-attack.wav',inc_throw:T+'assets/audio/enemies/zombies/incubator-throw.wav',inc_fall:T+'assets/audio/enemies/zombies/incubator-fall.wav',acid:T+'assets/audio/enemies/zombies/source/674223__silverillusionist__acid-breath-attack.wav',
  molo_throw:T+'assets/audio/molotov/throw-v5.10.2.wav',molo_hit:T+'assets/audio/molotov/impact-v5.10.3.wav',beretta_rl:T+'assets/extracted/audio/beretta-reload-sfx-001.mp3',rain:Z+'sfx/rain_outdoor_loop.ogg',stairs:T+'assets/extracted/audio/local-sfx-registry-004.mp3'};
 const sfx={};let tot=0;const TRIM={acid:2.2};
-for(const[k,src]of Object.entries(S)){const o='out/assets/sfx/'+k+'.mp3';if(!fs.existsSync(o))execSync(`ffmpeg -loglevel error -y -i "${src}" ${TRIM[k]?`-t ${TRIM[k]} -af afade=out:st=${(TRIM[k]-.4).toFixed(2)}:d=0.4`:''} -ac 1 -ar 44100 -b:a ${k==='rain'?'64k':'96k'} "${o}"`);sfx[k]='assets/sfx/'+k+'.mp3';tot+=fs.statSync(o).size;}
+// 音量統一：先量每個音效最響 400 毫秒的響度（EBU R128 瞬時響度），全部調到 TARGET LUFS，再用限幅器壓住峰值（-1 dBTP）
+const TARGET=-14,TMP='out/.tmp.wav';
+const mmax=f=>{const o=execSync(`ffmpeg -nostats -i "${f}" -af apad=pad_dur=1,ebur128 -f null - 2>&1`).toString();let m=-99;for(const x of o.matchAll(/M:\s*(-?[\d.]+)/g))if(isFinite(+x[1]))m=Math.max(m,+x[1]);return m;};
+for(const[k,src]of Object.entries(S)){const o='out/assets/sfx/'+k+'.mp3';if(!fs.existsSync(o)){
+ execSync(`ffmpeg -loglevel error -y -i "${src}" ${TRIM[k]?`-t ${TRIM[k]} -af afade=out:st=${(TRIM[k]-.4).toFixed(2)}:d=0.4`:''} -ac 1 -ar 44100 "${TMP}"`);
+ const g=Math.max(-20,Math.min(30,TARGET-mmax(TMP)));
+ const lim=`alimiter=limit=0.89:level=false`,T2='out/.tmp2.wav';
+ execSync(`ffmpeg -loglevel error -y -i "${TMP}" -af "volume=${g.toFixed(1)}dB,${lim}" "${T2}"`);
+ const g2=Math.max(0,Math.min(12,TARGET-mmax(T2)));   // 限幅後若變小聲，再補一次
+ execSync(`ffmpeg -loglevel error -y -i "${T2}" -af "volume=${g2.toFixed(1)}dB,${lim}" -b:a ${k==='rain'?'64k':'96k'} "${o}"`);fs.unlinkSync(T2);}
+ sfx[k]='assets/sfx/'+k+'.mp3';tot+=fs.statSync(o).size;}
+if(fs.existsSync(TMP))fs.unlinkSync(TMP);
 // 敵人：沿用 enemy-registry 的名稱、血量、傷害、說明；立繪縮成 webp
 const ER=window.ZERO_CASE_ENEMY_REGISTRY;fs.mkdirSync('out/assets/enemies',{recursive:true});
 const enemies={};

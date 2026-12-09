@@ -17,7 +17,13 @@ TYPE  Noto Sans TC
 html,body{margin:0;height:100%;background:#000;color:#e6e0d4;font-family:"Noto Sans TC","PingFang TC",sans-serif;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 #root{position:fixed;left:0;top:0;width:100vw;height:100vh;overflow:hidden}
 #root.rot{width:100vh;height:100vw;transform-origin:0 0;transform:rotate(90deg) translateY(-100%)}
+#root.rotL{width:100vh;height:100vw;transform-origin:0 0;transform:rotate(-90deg) translateX(-100%)}
 #c{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* 介面依螢幕大小等比縮放：以 800×380 為基準，--k 由程式算 */
+#root{--k:1}
+#hud{position:absolute;left:0;top:0;width:calc(100% / var(--k));height:calc(100% / var(--k));transform:scale(var(--k));transform-origin:0 0;pointer-events:none}
+#hud>*{pointer-events:auto}
+.stick{transform:scale(var(--k))}
 .zone{position:absolute;top:0;bottom:0}
 #lz{left:0;width:45%}#rz{right:0;width:55%}
 .stick{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:2px solid rgba(230,224,212,.25);background:rgba(0,0,0,.18);pointer-events:none;display:none}
@@ -37,6 +43,7 @@ html,body{margin:0;height:100%;background:#000;color:#e6e0d4;font-family:"Noto S
 #ammo{display:flex;align-items:center;gap:6px;line-height:1.1}#ammo img{height:30px;max-width:64px;object-fit:contain;border-radius:3px;background:rgba(0,0,0,.4)}
 #ammo small{font-size:11px;color:#9a9286;font-weight:400}
 button{font:inherit;color:#e6e0d4;background:rgba(18,17,15,.72);border:1px solid rgba(230,224,212,.25);border-radius:8px}
+#tr button[hidden]{display:none}
 #tr button{height:36px;min-width:40px;font-size:13px;padding:0 8px}
 button.on{border-color:#e0b050;color:#ffe2a0}
 #btns{position:absolute;right:10px;bottom:10px;display:grid;grid-template-columns:repeat(2,58px);gap:7px}
@@ -45,17 +52,16 @@ button.on{border-color:#e0b050;color:#ffe2a0}
 #bAct{grid-column:1/3;height:44px!important;border-color:rgba(120,230,150,.5)!important}
 #msg{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:min(52%,520px);text-align:center;font-size:13px;line-height:1.5;pointer-events:none;text-shadow:0 1px 3px #000}
 #msg div{transition:opacity 1s}
-#eban{position:absolute;left:10px;top:64px;display:flex;gap:10px;align-items:flex-start;width:min(46%,420px);background:linear-gradient(90deg,rgba(14,10,10,.92),rgba(14,10,10,.7));border-left:3px solid #a03a2a;border-radius:6px;padding:6px 10px 8px 4px;pointer-events:none;animation:ebin .35s ease-out}
-#eban img{height:104px;width:auto;flex:none;filter:drop-shadow(0 2px 4px #000)}
-#eban b{display:block;font-size:16px;color:#f2d6c8;letter-spacing:.05em}
-#eban small{display:block;font-size:11px;color:#e0806a;margin:1px 0 4px}
-#eban p{margin:0 0 4px;font-size:12px;line-height:1.45;color:#ddd}
-#eban i{display:block;font-size:11px;line-height:1.4;color:#a09890;font-style:normal}
-@keyframes ebin{from{transform:translateX(-30px);opacity:0}}
-@media (max-height:420px){#eban img{height:80px}#eban{top:52px}}
+#eban{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;width:max-content;max-width:min(58%,360px);background:rgba(14,10,10,.78);border-left:3px solid #a03a2a;border-radius:6px;padding:4px 10px 4px 4px;pointer-events:none;animation:ebin .3s ease-out}
+#eban[hidden]{display:none}
+#eban img{height:54px;width:auto;flex:none}
+#eban b{font-size:14px;color:#f2d6c8;letter-spacing:.05em;margin-right:6px}
+#eban small{font-size:11px;color:#e0806a}
+#eban p{margin:2px 0 0;font-size:11px;line-height:1.4;color:#cfc8bc;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@keyframes ebin{from{transform:translate(-50%,16px);opacity:0}}
 #obj{position:absolute;left:12px;top:62px;font-size:12px;color:#bff0c8;pointer-events:none;text-shadow:0 1px 3px #000;display:flex;align-items:center;gap:6px}
 #arrow{display:inline-block;width:16px;height:16px;transition:transform .2s}
-#act{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font-size:13px;color:#ffe2a0;pointer-events:none;text-shadow:0 1px 3px #000}
+#act{position:absolute;left:50%;bottom:74px;transform:translateX(-50%);font-size:13px;color:#ffe2a0;pointer-events:none;text-shadow:0 1px 3px #000}
 #prog{position:absolute;left:50%;top:58%;transform:translateX(-50%);width:140px;height:6px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden;display:none}
 #prog b{display:block;height:100%;width:0;background:#e6e0d4}
 #hurt{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px rgba(200,20,10,.0);transition:box-shadow .25s}
@@ -101,10 +107,11 @@ button.on{border-color:#e0b050;color:#ffe2a0}
  <div id="hurt"></div>
  <div class="zone" id="lz"></div><div class="zone" id="rz"></div>
  <div class="stick" id="stickL"><i></i></div><div class="stick" id="stickR"><i></i></div>
+ <div id="hud">
  <div class="hint" id="hl">左半邊拖曳：移動（推到底跑步）</div><div class="hint" id="hr">右半邊拖曳：瞄準，放開開槍</div>
  <div id="tl"><img id="face" alt=""><div><div class="bar"><b id="hpb"></b></div><div class="bar st"><b id="stb"></b></div><div id="status"></div></div></div>
  <div id="obj"><svg id="arrow" viewBox="0 0 16 16"><path d="M8 1 14 14 8 10 2 14Z" fill="#bff0c8"/></svg><span id="objt"></span></div>
- <div id="tr"><div id="ammo"></div><button id="mFl" class="on">手電筒</button><button id="mRain" class="on">雨</button><button id="mQ">畫質高</button><button id="zIn">＋</button><button id="zOut">－</button></div>
+ <div id="tr"><div id="ammo"></div><button id="mFlip" hidden>翻轉</button><button id="mFl" class="on">手電筒</button><button id="mRain" class="on">雨</button><button id="mQ">畫質高</button><button id="zIn">＋</button><button id="zOut">－</button></div>
  <div id="msg"></div>
  <div id="eban" hidden></div>
  <div id="act"></div>
@@ -114,6 +121,7 @@ button.on{border-color:#e0b050;color:#ffe2a0}
   <div class="bh"><b>背包</b><span id="bagCap"></span><span class="ps">時間暫停中</span><button id="bagX">關閉</button></div>
   <div class="bb"><div id="grid"></div><div id="det"></div></div></div></div>
  <div id="card" hidden><div><h3 id="ch"></h3><div id="cb"></div><button id="cx">繼續</button></div></div>
+ </div>
  <div id="load">正在建造街區…</div>
 </div>
 <div id="rotq"><svg viewBox="0 0 64 64"><rect x="20" y="6" width="24" height="44" rx="4" fill="none" stroke="#e6e0d4" stroke-width="3"/><path d="M50 40a18 18 0 0 1-18 18" fill="none" stroke="#e0b050" stroke-width="3"/><path d="M28 54l4 4-4 4" fill="none" stroke="#e0b050" stroke-width="3"/></svg><div>這個遊戲是橫向畫面，請把手機轉成橫向。</div><button id="rotGo">不轉手機，直接橫向顯示</button></div>
