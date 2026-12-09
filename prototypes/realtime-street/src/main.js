@@ -344,9 +344,8 @@ function useItem(id) {
   closeBag(); P.healT = h.t; P.healMax = h.t; P.healId = id; play(h.snd, .8); log(`你停下來處理傷勢……（${h.t} 秒，不能移動）`);
 }
 bindBag({
-  // 背包不暫停：左搖桿照常移動，裝填、流血、敵人都繼續（背包只蓋住右半邊，暫時不能瞄準）
-  onOpen() { if (stick.R) { stick.R = null; $('stickR').style.display = 'none'; } aim.on = false; aim.tgt = null; },
-  onClose() { hud(); },
+  onOpen() { paused = true; stick.L = stick.R = null; aim.on = false; document.querySelectorAll('.stick').forEach(e => e.style.display = 'none'); },
+  onClose() { paused = false; last = performance.now(); hud(); },
   equip, use: useItem,
   useLabel: id => HEAL[id]?.lbl,
   statusHtml: () => `<div class="st2">生命 ${P.hp}/${P.mhp}${P.bleed ? '　<b style="color:#e06a5a">流血中</b>' : ''}${P.infect ? `　感染 ${P.infect}%` : ''}${P.painT > 0 ? '　止痛中' : ''}<br>槍械：${ITEMS[INV.firearm].name}<br>近戰：${ITEMS[INV.melee].name}</div>`,
@@ -365,6 +364,14 @@ function bindZone(zone, side) {
   zone.addEventListener('pointerup', up); zone.addEventListener('pointercancel', up);
 }
 bindZone($('lz'), 'L'); bindZone($('rz'), 'R');
+// 多指操作：手機瀏覽器只對「第一根手指」發出 click。左手按著搖桿移動時，右手點按鈕是第二根手指，click 會被吞掉。
+// 這裡自己補：第二根以後的手指一按到按鈕就直接觸發（不等放開，邊走邊按反應比較快）
+const tappable = t => t?.closest?.('button, .slot, [data-tap]');
+let synth = null, synthAt = 0, synthing = false;
+addEventListener('pointerdown', e => { if (e.isPrimary || e.pointerType !== 'touch') return; const el = tappable(e.target); if (!el || el.disabled) return; e.preventDefault(); synth = el; synthAt = performance.now(); synthing = true; el.click(); synthing = false; }, true);
+// 有些瀏覽器其實會補發原生 click：已經代點過的就擋掉，避免開門又馬上關上
+addEventListener('click', e => { if (!synthing && synth && tappable(e.target) === synth && performance.now() - synthAt < 600) { e.stopImmediatePropagation(); e.preventDefault(); synth = null; } }, true);
+addEventListener('pointercancel', e => tapDown.delete(e.pointerId), true);
 const keys = {}; addEventListener('keydown', e => { keys[e.key.toLowerCase()] = 1; audio(); if (e.key === 'f') toggleFlash(); if (e.key === 'e') $('bAct').click(); if (e.key === 'q') punch(); if (e.key === 'r') $('bRel').click(); if (e.key === 'i' || e.key === 'tab') { e.preventDefault(); bagOpen() ? closeBag() : $('bBag').click(); } });
 addEventListener('keyup', e => keys[e.key.toLowerCase()] = 0);
 canvas.addEventListener('wheel', e => { e.preventDefault(); viewH = clamp(viewH * (e.deltaY > 0 ? 1.1 : 1 / 1.1), 6, 28); updateCam(); }, { passive: false });
