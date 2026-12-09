@@ -146,18 +146,19 @@ function think(e, d, dx, dz) {
     if (e.state === 'chase') { e.lostT += .25; if (e.lostT > (t.human ? 8 : 5)) e.state = 'investigate'; }
   }
   e.sees = vis && e.state === 'chase';
+  if (!e.sk && e.stag <= 0 && !(e.windup > 0) && !(e.aimT > 0) && !(e.shotQ > 0) && !(e.lockT > 0) && (e.sees || (e.state === 'chase' && SK[e.type]?.some(s => s.react)))) trySkill(e, d, dx, dz);
   if ((e.state === 'chase' || e.state === 'investigate') && e.tgt) {
     const [tx, tz] = e.sees ? [P.x, P.z] : e.tgt;
     // 直線「走得過去」才直衝；看得到但中間有車、櫃台、家具擋著時，改用 A* 繞路
     e.forceA = Math.max(0, (e.forceA || 0) - .25);
     if (!e.forceA && walkClear(e, tx, tz)) e.path = [[tx, tz]];
-    else if ((e.pathT -= .25) <= 0 || !e.path || e.path.length === 1 && !e.forceA) { const pth = G.astar(e.x, e.z, tx, tz, e.blk || undefined); e.pathT = .75; if (pth) e.path = pth; else if (!e.forceA) e.path = null; }
+    else if ((e.pathT -= .25) <= 0 || !e.path || e.path.length === 1 && !e.forceA) { const pth = G.astar(e.x, e.z, tx, tz, navBlk(e)); e.pathT = .75; if (pth) e.path = pth; else if (!e.forceA) e.path = null; }
   }
 }
 
 // 用身體寬度檢查一段直線上有沒有擋路的格子（看得到不代表走得過去）
 function walkClear(e, tx, tz) {
-  const solid = e.blk || G.solidAt, dx = tx - e.x, dz = tz - e.z, L = Math.hypot(dx, dz), n = Math.ceil(L / .15), r = e.r * .9, tcx = Math.floor(tx), tcz = Math.floor(tz);
+  const solid = navBlk(e), dx = tx - e.x, dz = tz - e.z, L = Math.hypot(dx, dz), n = Math.ceil(L / .15), r = e.r * .9, tcx = Math.floor(tx), tcz = Math.floor(tz);
   for (let i = 1; i <= n; i++) { const x = e.x + dx * i / n, z = e.z + dz * i / n;
     for (const [ox, oz] of [[r, r], [r, -r], [-r, r], [-r, -r]]) { const cx = Math.floor(x + ox), cz = Math.floor(z + oz); if (cx === tcx && cz === tcz) continue; if (solid(cx, cz)) return false; } }
   return true;
@@ -273,6 +274,241 @@ function updateHazards(dt) {
   }
 }
 
+
+/* ================= 門：感染者撞門、人類開門 ================= */
+const BASH = { infected: { cd: 1.3, dmg: 14 }, feral: { cd: .7, dmg: 18 }, experiment: { cd: 1.5, dmg: 70 }, harvester: { cd: 1.2, dmg: 24 }, incubator: { cd: 1.6, dmg: 8 } };
+const DOOR_HP = { door: 110, auto: 35, shutter: 500 };
+const closedDoorAt = (x, z) => { for (const d of G.DOORS) if (d.x === x && d.y === z) return d.open ? null : d; return null; };
+// 尋路時把「關著的門」當成可以通過（到了門前再撞開或打開）；人類打不開上鎖的門
+function navBlk(e) {
+  if (e._nav) return e._nav; const base = e.blk || G.solidAt;
+  return e._nav = (x, z) => { if (!base(x, z)) return false; const d = closedDoorAt(x, z); return !d || (e.t.human && !!d.o.locked); };
+}
+function doorAhead(e) {
+  const tgt = e.path?.[0] || (e.sees ? [G.P.x, G.P.z] : e.tgt); if (!tgt) return null;
+  let dx = tgt[0] - e.x, dz = tgt[1] - e.z; const l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l;
+  for (const k of [.35, .7]) { const d = closedDoorAt(Math.floor(e.x + dx * k), Math.floor(e.z + dz * k)); if (d) return d; }
+  return null;
+}
+function doorWork(e, d, dt) {
+  const cx = d.x + .5, cz = d.y + .5; e.fx = cx - e.x; e.fz = cz - e.z;
+  if (e.t.human) {
+    if (d.o.locked) return; e.doorT = (e.doorT || 0) + dt;
+    if (e.doorT > .7) { e.doorT = 0; d.open = true; d.a = d.a || 0; G.applyDoors(); G.play('door_open', .9, cx, cz, { range: 16 }); if (Math.hypot(G.P.x - cx, G.P.z - cz) < 9) G.log(`有人推開了${d.o.name || '門'}。`, '#e0a46a'); }
+    return;
+  }
+  e.bashAnim = .3; e.bashT = (e.bashT ?? .3) - dt; if (e.bashT > 0) return;
+  const B = BASH[e.type] || BASH.infected, glass = d.o.variant === 'auto'; e.bashT = B.cd;
+  d.hp ??= DOOR_HP[d.o.variant] ?? 110; d.hp -= B.dmg; d.shakeT = .3;
+  G.play('bang', glass ? .55 : 1, cx, cz, { range: 24, rate: glass ? 1.7 : rnd(.85, 1.1) }); G.makeNoise(cx, cz, 7, e);
+  if (!d.warned && Math.hypot(G.P.x - cx, G.P.z - cz) < 10) { d.warned = true; G.log(`有東西在撞${d.o.name || '門'}……`, '#e0a46a'); }
+  if (d.hp <= 0) breakDoor(d, e);
+}
+export function breakDoor(d, e) {
+  const cx = d.x + .5, cz = d.y + .5, glass = d.o.variant === 'auto';
+  d.open = true; d.broken = true; d.a = 1; G.applyDoors();
+  G.play(glass ? 'glass' : 'crack', 1, cx, cz, { range: 30 }); G.makeNoise(cx, cz, 10, e);
+  if (d.mesh) { d.mesh.leaf.visible = false; if (!glass) { const b = new THREE.Mesh(new THREE.BoxGeometry(.85, .05, .45), new THREE.MeshStandardMaterial({ color: 0x4a3424, roughness: .9 })); b.position.set(cx + rnd(-.2, .2), .03, cz + rnd(-.2, .2)); b.rotation.y = rnd(0, 3); b.castShadow = true; G.scene.add(b); } }
+  if (glass) G.decal('glass', cx, cz);
+  if (Math.hypot(G.P.x - cx, G.P.z - cz) < 12) G.log(glass ? `玻璃門被撞得粉碎！` : `${d.o.name || '門'}被撞爛了！`, '#e06a5a');
+}
+
+/* ================= 玩家受控狀態 ================= */
+function knockdown(t, msg) { const P = G.P; P.downT = Math.max(P.downT || 0, t); P.healT = 0; P.burst = 0; G.play('thud', 1); G.shake(.25); if (msg) G.log(msg, '#e06a5a'); }
+function knockback(dx, dz, dist) { const l = Math.hypot(dx, dz) || 1; G.moveUnit(G.P, dx / l * dist, dz / l * dist); }
+const inCone = (e, s, x, z, r, ang) => { const dx = x - e.x, dz = z - e.z, d = Math.hypot(dx, dz); if (d > r) return false; if (d < .3) return true; return (dx * s.ax + dz * s.az) / d > Math.cos(ang); };
+const inLine = (e, s, x, z, len, w) => { const dx = x - s.ox, dz = z - s.oz, along = dx * s.ax + dz * s.az, side = Math.abs(-dx * s.az + dz * s.ax); return along > -.3 && along < len + .3 && side < w / 2 + .2; };
+
+/* ================= 預警範圍（地上的紅色區域） ================= */
+const TELES = [];
+function tele(kind, e, s, p) {
+  let geo;
+  if (kind === 'line') { geo = new THREE.PlaneGeometry(p.len, p.w); geo.translate(p.len / 2, 0, 0); }
+  else if (kind === 'circle') geo = new THREE.CircleGeometry(p.r, 40);
+  else geo = new THREE.CircleGeometry(p.r, 24, -p.ang, p.ang * 2);
+  geo.rotateX(-Math.PI / 2);
+  const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: p.col || 0xff3a1a, transparent: true, opacity: .3, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }));
+  m.renderOrder = 5; m.userData = { e, s, kind, at: p.at }; G.scene.add(m); TELES.push(m); placeTele(m); return m;
+}
+function placeTele(m) { const { e, s, kind, at } = m.userData; const x = at ? at[0] : kind === 'circle' ? e.x : e.x, z = at ? at[1] : e.z; m.position.set(x, .045, z); m.rotation.y = -Math.atan2(s.az, s.ax); }
+function dropTele(m) { if (!m) return; m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); const i = TELES.indexOf(m); if (i >= 0) TELES.splice(i, 1); }
+
+/* ================= 技能 ================= */
+// 每招：name 招式名、min／max 發動距離、p 每 0.25 秒判定的機率、cd 冷卻、wind 蓄力（預警）秒數、
+// tele 預警形狀、go 蓄力完成時、act 之後持續的動作（回傳 true 結束）
+const sayLog = (e, txt) => { if (G.visibleAt(e.x, e.z) || Math.hypot(G.P.x - e.x, G.P.z - e.z) < 7) G.log(txt, '#ff9a6a'); };
+function dash(e, s, dt, spd, onHit, onWall) {
+  const sx = e.x, sz = e.z, step = spd * dt; G.moveUnit(e, s.ax * step, s.az * step); s.dist = (s.dist || 0) + step; e.moveSpeed = spd;
+  const P = G.P; if (!s.hit && Math.hypot(P.x - e.x, P.z - e.z) < e.r + P.r + .15) { s.hit = true; onHit(); return true; }
+  if (Math.hypot(e.x - sx, e.z - sz) < step * .35) { const d = closedDoorAt(Math.floor(e.x + s.ax * .5), Math.floor(e.z + s.az * .5)); if (d && s.smash) { breakDoor(d, e); return false; } onWall?.(); return true; }
+  return s.dist >= s.max;
+}
+function gunShot(e, p, dmg, msg) { const P = G.P, g = e.t.gun, ok = G.los(e.x, e.z, P.x, P.z) && Math.random() < p; G.play(g.snd, 1, e.x, e.z, { range: 34, jit: .06 }); G.makeNoise(e.x, e.z, g.noise, e); G.muzzle(e.x + e.fx * .45, e.z + e.fz * .45); G.tracer(e.x, e.z, P.x + (ok ? 0 : rnd(-.8, .8)), P.z + (ok ? 0 : rnd(-.8, .8)), 0xffa070); if (ok) G.hurt(dmg, msg); else G.log('子彈從你身邊擦過。'); return ok; }
+const SK = {
+  infected: [
+    { id: 'grab', name: '撲抱', min: 0, max: 1.4, p: .3, cd: 7, wind: .5, tele: (e, s) => tele('line', e, s, { len: 1.5, w: .6 }), say: '張開雙臂撲了過來——',
+      act(e, s, dt) {
+        const P = G.P;
+        if (!s.hold) return dash(e, s, dt, 4, () => { s.hold = true; s.bt = .7; P.grabT = 2.4; P.grabBy = e; G.hurt(rint(6, 9), '感染者撲上來死死抱住你！（連按「近戰」掙脫，或直接開槍）'); G.play('bite', 1, e.x, e.z); }) && !s.hold;
+        if (P.grabBy !== e || P.grabT <= 0 || e.stag > 0) { if (P.grabBy === e) { P.grabT = 0; P.grabBy = null; G.log('你掙脫了感染者。', '#9fc79a'); } return true; }
+        const dx = P.x - e.x, dz = P.z - e.z, d = Math.hypot(dx, dz) || 1; e.fx = dx / d; e.fz = dz / d; if (d > .5) G.moveUnit(e, dx / d * (d - .45), dz / d * (d - .45));
+        if ((s.bt -= dt) <= 0) { s.bt = .8; G.hurt(rint(5, 8), '感染者死命往你脖子咬。'); P.infect = Math.min(100, P.infect + 2); G.play('bite', .8, e.x, e.z); }
+        return false;
+      } },
+    { id: 'call', name: '嘶吼召集', min: 0, max: 8, p: .25, cd: 999, wind: .9, need: e => G.Z.some(o => o !== e && !o.dead && !o.t.human && o.state !== 'chase' && Math.hypot(o.x - e.x, o.z - e.z) < 10), say: '仰起頭，喉嚨裡擠出長長的嘶吼——',
+      start: e => G.play('roar', 1, e.x, e.z, { range: 30, rate: rnd(.9, 1.1) }),
+      go(e) { let n = 0; for (const o of G.Z) if (o !== e && !o.dead && !o.t.human && Math.hypot(o.x - e.x, o.z - e.z) < 10) { alertTo(o, G.P.x, G.P.z); n++; } G.makeNoise(e.x, e.z, 10, e); if (n) G.log(`附近有 ${n} 隻感染者被嘶吼聲吸引過來。`, '#e06a5a'); } },
+  ],
+  feral: [
+    { id: 'pounce', name: '飛撲', min: 2.2, max: 5.5, p: .4, cd: 6, wind: .6, need: e => walkClear(e, G.P.x, G.P.z), tele: (e, s) => tele('line', e, s, { len: s.d0 + .8, w: .7 }), say: '伏低身體，後腿繃緊——',
+      start: e => G.play('roar', .7, e.x, e.z, { rate: 1.6 }),
+      act: (e, s, dt) => dash(e, s, dt, 7.5, () => { G.hurt(rint(25, 35), '獵食者整個撲上來，把你撞倒在地！'); knockdown(1.4); knockback(s.ax, s.az, .5); if (Math.random() < .5) startBleed(); }, () => { e.stag = .6; }) },
+    { id: 'flurry', name: '連爪', min: 0, max: .95, p: .35, cd: 5, wind: .3, tele: (e, s) => tele('cone', e, s, { r: 1.1, ang: .9 }), say: '揚起兩隻前爪——',
+      act(e, s, dt) { s.k = (s.k || 0) + dt; s.n ??= 0; if (s.k < .18) return false; s.k = 0; s.n++; const P = G.P; G.play('claw', .9, e.x, e.z, { rate: 1 + s.n * .1 });
+        if (inCone(e, s, P.x, P.z, 1.15, .9)) { G.hurt(rint(9, 14), `獵食者連續撕抓（${s.n}/3）。`); if (s.n === 2) startBleed(); } return s.n >= 3; } },
+  ],
+  experiment: [
+    { id: 'charge', name: '蓄力衝撞', min: 2.5, max: 7, p: .35, cd: 9, wind: 1.3, track: .9, tele: (e, s) => tele('line', e, s, { len: 6.2, w: 1.1 }), say: '壓低肩膀，地面被它踩得發顫——要衝過來了！',
+      start: e => G.play('roar', 1, e.x, e.z, { range: 26, rate: .7 }),
+      act: (e, s, dt) => { s.smash = true; return dash(e, s, dt, 6, () => { G.hurt(rint(45, 55), '巨噬者整個撞上來，你被撞飛出去！'); knockback(s.ax, s.az, 1.6); knockdown(2.2); G.P.dazeT = 2; }, () => { G.play('bang', 1, e.x, e.z); G.shake(.3); e.stag = 1.8; sayLog(e, '巨噬者一頭撞上障礙，暫時動不了——趁現在！'); }); } },
+    { id: 'slam', name: '地裂踐踏', min: 0, max: 2.1, p: .3, cd: 8, wind: 1.1, tele: (e, s) => tele('circle', e, s, { r: 2.3 }), say: '高高舉起雙臂——',
+      go(e) { const P = G.P, d = Math.hypot(P.x - e.x, P.z - e.z); G.play('boom', .8, e.x, e.z, { rate: 1.4 }); G.play('bang', 1, e.x, e.z); G.shake(.35); G.makeNoise(e.x, e.z, 9, e);
+        if (d < 2.3) { G.hurt(rint(28, 38), '巨噬者重重踏地，衝擊把你震了出去。'); knockback(P.x - e.x, P.z - e.z, 1.2); P.dazeT = 2.5; if (d < 1.2) knockdown(1.2); } } },
+  ],
+  harvester: [
+    { id: 'hook', name: '鉤拽', min: 2.6, max: 4.8, p: .35, cd: 7, wind: .75, track: .5, need: e => G.los(e.x, e.z, G.P.x, G.P.z), tele: (e, s) => tele('line', e, s, { len: 5, w: .45 }), say: '肢體像鞭子一樣甩向後方——',
+      go(e, s) { const P = G.P; G.play('whoosh', 1, e.x, e.z); if (!inLine(e, s, P.x, P.z, 5, .45) || !G.los(e.x, e.z, P.x, P.z)) { sayLog(e, '收割者的肢體擦過你身邊。'); return; }
+        const dx = e.x - P.x, dz = e.z - P.z, d = Math.hypot(dx, dz); G.moveUnit(P, dx / d * (d - 1), dz / d * (d - 1)); G.hurt(rint(12, 18), '收割者的肢體勾住你，把你硬拖過去！'); P.dazeT = Math.max(P.dazeT, .8); G.play('flesh', 1); } },
+    { id: 'sweep', name: '旋斬', min: 0, max: 1.9, p: .3, cd: 6, wind: .65, tele: (e, s) => tele('circle', e, s, { r: 2 }), say: '身體扭轉，肢體繞著它甩開——',
+      go(e) { const P = G.P; G.play('whoosh', 1, e.x, e.z, { rate: .8 }); if (Math.hypot(P.x - e.x, P.z - e.z) < 2) { G.hurt(rint(20, 28), '收割者的旋斬劃開了你的身體。'); startBleed(); } } },
+  ],
+  incubator: [
+    { id: 'spit', name: '孢子噴吐', min: 0, max: 3, p: .35, cd: 6, wind: .6, tele: (e, s) => tele('cone', e, s, { r: 3, ang: .45, col: 0x80ff40 }), say: '鼓起脖子，嘴裡溢出黃綠色的霧——',
+      go(e, s) { const P = G.P; G.play('acid', .9, e.x, e.z); if (inCone(e, s, P.x, P.z, 3, .45) && G.los(e.x, e.z, P.x, P.z)) { G.hurt(rint(8, 12), '孢子噴在你臉上，嗆得你睜不開眼。'); P.infect = Math.min(100, P.infect + 8); P.dazeT = Math.max(P.dazeT, 1.2); } } },
+  ],
+  knife: [
+    { id: 'lunge', name: '突刺', min: 1.4, max: 3.4, p: .4, cd: 5, wind: .35, need: e => walkClear(e, G.P.x, G.P.z), tele: (e, s) => tele('line', e, s, { len: s.d0 + .5, w: .5 }), say: '反手握刀，猛地往前一竄——',
+      act: (e, s, dt) => dash(e, s, dt, 6, () => { G.play('knife', 1, e.x, e.z); G.hurt(rint(25, 32) * (negStatus() ? 2 : 1), '割喉者的刀一下捅進你身體。'); startBleed(); }) },
+    { id: 'trip', name: '絆摔', min: 0, max: .95, p: .3, cd: 7, wind: .3, tele: (e, s) => tele('cone', e, s, { r: 1.1, ang: .7 }), say: '壓低重心——',
+      go(e, s) { const P = G.P; G.play('whoosh', .8, e.x, e.z); if (inCone(e, s, P.x, P.z, 1.15, .7)) { G.hurt(rint(5, 8), '割喉者一腳掃過你的腳踝，你重重摔在地上。'); knockdown(1.3); } } },
+  ],
+  pistol: [
+    { id: 'fan', name: '扇擊連射', min: 0, max: 4, p: .3, cd: 10, wind: .4, need: e => e.mag >= 3 && e.relT <= 0 && G.los(e.x, e.z, G.P.x, G.P.z), say: '左手掌連拍擊鎚——',
+      act(e, s, dt) { s.k = (s.k ?? 0) - dt; if (s.k > 0) return false; s.k = .13; e.fx = G.P.x - e.x; e.fz = G.P.z - e.z; e.mag--; gunShot(e, .42, rint(...e.def.dmg), '快槍手的連射打中你。'); return e.mag <= 0 || (s.n = (s.n || 0) + 1) >= 4; } },
+    { id: 'roll', name: '翻滾閃避', min: 0, max: 9, p: .5, cd: 6, wind: 0, react: true, need: e => G.aimTgt() === e && G.aimT() > .2,
+      start(e, s) { const sd = Math.random() < .5 ? 1 : -1; s.ax2 = -s.az * sd; s.az2 = s.ax * sd; s.ax = s.ax2; s.az = s.az2; e.inv = true; G.play('whoosh', .7, e.x, e.z); },
+      act: (e, s, dt) => { const done = dash(e, s, dt, 5, () => { }, null) || s.dist >= 1.6; if (done) e.inv = false; return done; }, say: '察覺你在瞄準，往旁邊一滾——' },
+  ],
+  shotgun: [
+    { id: 'bash', name: '槍托重擊', min: 0, max: 1.3, p: .6, cd: 5, wind: .35, tele: (e, s) => tele('cone', e, s, { r: 1.4, ang: .6 }), say: '倒轉槍身——',
+      go(e, s) { const P = G.P; G.play('fist', 1, e.x, e.z); if (inCone(e, s, P.x, P.z, 1.45, .6)) { G.hurt(rint(12, 18), '索命客用槍托砸在你臉上。'); knockback(P.x - e.x, P.z - e.z, 1.1); P.dazeT = Math.max(P.dazeT, 1.2); } } },
+    { id: 'slug', name: '獨頭彈', min: 2.5, max: 7.5, p: .3, cd: 12, wind: 1.4, track: 1.1, need: e => G.los(e.x, e.z, G.P.x, G.P.z), tele: (e, s) => tele('line', e, s, { len: 8, w: .22 }), say: '退出霰彈、塞進一發獨頭彈，穩穩舉槍——',
+      start: e => { e.relT = 0; G.play('sg_shell', .8, e.x, e.z); },
+      go(e, s) { const P = G.P; e.mag = 0; const ok = inLine(e, s, P.x, P.z, 8, .22) && gunShot(e, .85, rint(45, 55), '獨頭彈正中你身體，衝擊把你打倒在地！'); if (ok) { knockdown(1); if (Math.random() < .4) injure(); } } },
+  ],
+  owlchief: [
+    { id: 'nade', name: '手榴彈', min: 3, max: 7, p: .25, cd: 14, wind: .6, say: '拔掉保險插銷——',
+      go(e) { const P = G.P; G.play('whoosh', .9, e.x, e.z); const m = new THREE.Mesh(new THREE.SphereGeometry(.07, 8, 6), new THREE.MeshStandardMaterial({ color: 0x3a4a2a })); G.scene.add(m);
+        NADES.push({ m, ax: e.x, az: e.z, bx: P.x + rnd(-.4, .4), bz: P.z + rnd(-.4, .4), t: 0, T: .8, fuse: 1.2, src: e }); } },
+  ],
+  arsonist: [
+    { id: 'wall', name: '火牆', min: 2, max: 5, p: .3, cd: 12, wind: .8, need: e => G.los(e.x, e.z, G.P.x, G.P.z), say: '把燃燒瓶往你們中間一甩——',
+      tele: (e, s) => tele('line', e, s, { len: 3, w: .9, at: wallCells(e, s).mid }),
+      start(e, s) { const w = wallCells(e, s); s.cells = w.cells; },
+      go(e, s) { G.play('molo_hit', 1, e.x, e.z, { range: 28 }); addFire(s.cells.filter(([x, z]) => !G.solidAt(x, z))); } },
+    { id: 'spray', name: '噴火', min: 0, max: 2.2, p: .35, cd: 7, wind: .5, tele: (e, s) => tele('cone', e, s, { r: 2.4, ang: .4 }), say: '舉起噴霧罐和打火機——',
+      go(e, s) { const P = G.P; G.play('molo_throw', .9, e.x, e.z, { rate: .7 }); G.muzzle(e.x + s.ax, e.z + s.az); if (inCone(e, s, P.x, P.z, 2.4, .4) && G.los(e.x, e.z, P.x, P.z)) { G.hurt(rint(10, 16), '火舌捲過你的手臂和衣服。'); P.burnT = Math.max(P.burnT, 3); } } },
+  ],
+  oldhunter: [
+    { id: 'leg', name: '瞄腿射擊', min: 3, max: 11, p: .25, cd: 12, wind: 1.8, track: 1.6, laser: true, need: e => G.los(e.x, e.z, G.P.x, G.P.z), say: '把槍口壓低，瞄準你的腿——',
+      go(e) { if (gunShot(e, .75, rint(22, 30), '老獵人一槍打穿你的腿。')) { injure('leg'); G.P.rootT = Math.max(G.P.rootT || 0, .6); } } },
+    { id: 'trap', name: '捕獸夾', min: 2, max: 9, p: .3, cd: 15, wind: 1, need: () => HAZ.filter(h => h.k === 'trap').length < 2, say: '蹲下來，在地上擺弄著什麼——',
+      go(e, s) { for (const f of [.5, .4, .6, .3]) { const x = Math.floor(e.x + (G.P.x - e.x) * f), z = Math.floor(e.z + (G.P.z - e.z) * f); if (G.solidAt(x, z) || HAZ.some(h => h.k === 'trap' && h.cx === x && h.cz === z)) continue; addTrap(x, z); break; } } },
+  ],
+};
+// 招式說明（第一次遇到時的介紹卡用）
+export const MOVES = {
+  infected: ['撕咬：貼身咬人，可能流血、感染', '撲抱：撲上來抱住你，不能移動並持續被咬；連按「近戰」或開槍掙脫', '嘶吼召集：引來附近的感染者；也會撞門'],
+  feral: ['撲咬：極快的近身攻擊', '飛撲：伏低蓄力後直線撲來，命中會倒地', '連爪：貼身三連抓，第二下必定流血；能翻越矮障礙'],
+  experiment: ['震盪重擊：兩格內重擊，暈眩', '蓄力衝撞：紅色長條預警後直線衝刺，撞到倒地並被撞飛；撞牆會自己暈住', '地裂踐踏：紅圈範圍內震傷、擊退，太近會倒地'],
+  harvester: ['延伸撕裂：3 格內攻擊，必定重傷', '鉤拽：細長預警線，被勾中會拖到它身邊', '旋斬：周圍一圈範圍攻擊，必定流血'],
+  incubator: ['腐殖囊：鎖定位置後投擲黏液', '孢子噴吐：前方扇形，感染＋暈眩', '臨死爆裂：死掉時會炸開，離遠一點'],
+  knife: ['撕裂：每刀必定流血', '突刺：直線竄過來捅一刀', '絆摔：貼身掃腿，讓你倒地'],
+  pistol: ['雙連射：3 格內連開兩槍', '扇擊連射：快速打空彈巢，準度低', '翻滾閃避：被你瞄準時會翻滾躲開，翻滾中打不到'],
+  shotgun: ['霰彈：近距離極致命', '槍托重擊：貼身擊退＋暈眩', '獨頭彈：細紅線預警後遠距離重擊，命中倒地'],
+  owlchief: ['雙發速射：每次兩槍', '手榴彈：落地後閃爍約 1.2 秒才爆炸，快跑出紅圈', '號令增援：對講機召來 3 名劫匪'],
+  arsonist: ['燃燒瓶：鎖定腳下丟火', '火牆：在你和它之間點起一排火擋路', '噴火：近距離扇形燒傷'],
+  oldhunter: ['精準射擊：紅色雷射瞄準後開槍', '瞄腿射擊：打中必定腿部重傷，暫時定住', '捕獸夾：在路上放夾子，踩到會受傷、腿傷並被夾住'],
+};
+for (const k in MOVES) if (EDEF[k]) EDEF[k].moves = MOVES[k];
+function wallCells(e, s) { const P = G.P, mx = (e.x + P.x) / 2, mz = (e.z + P.z) / 2, px = -s.az, pz = s.ax; return { mid: [mx - px * 1.5, mz - pz * 1.5], cells: [-1, 0, 1].map(k => [Math.floor(mx + px * k), Math.floor(mz + pz * k)]) }; }
+function addFire(cells) {
+  if (!cells.length) return; const [cx, cz] = cells[0];
+  const h = { k: 'fire', cells, t: 0, sprites: [], spread: true, round: 0 };
+  for (const [x, z] of cells) fireSprite(h, x, z);
+  h.light = { x: cx + .5, y: .8, z: cz + .5, col: new THREE.Color(1, .55, .2), int: 12, range: 5, k: 'fire', ph: Math.random() * 6 }; G.LIGHTS.push(h.light); HAZ.push(h);
+}
+function addTrap(x, z) {
+  const g = new THREE.Group(), mt = new THREE.MeshStandardMaterial({ color: 0x5a5650, metalness: .7, roughness: .5 });
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(.14, .015, 6, 16), mt); ring.rotation.x = Math.PI / 2; g.add(ring);
+  for (let i = 0; i < 8; i++) { const t = new THREE.Mesh(new THREE.ConeGeometry(.015, .05, 4), mt); const a = i / 8 * 6.283; t.position.set(Math.cos(a) * .13, .02, Math.sin(a) * .13); g.add(t); }
+  g.position.set(x + .5 + rnd(-.15, .15), .01, z + .5 + rnd(-.15, .15)); G.scene.add(g);
+  HAZ.push({ k: 'trap', cx: x, cz: z, x: g.position.x, z: g.position.z, m: g, t: 0 });
+}
+const NADES = [];
+function updateSkillHazards(dt) {
+  const P = G.P;
+  for (let i = NADES.length - 1; i >= 0; i--) {
+    const n = NADES[i]; n.t += dt; const k = Math.min(1, n.t / n.T);
+    if (k < 1) n.m.position.set(n.ax + (n.bx - n.ax) * k, .9 + 2 * k * (1 - k), n.az + (n.bz - n.az) * k);
+    else {
+      if (!n.tele) { n.m.position.set(n.bx, .07, n.bz); G.play('bang', .4, n.bx, n.bz, { rate: 2.2 }); n.tele = tele('circle', { x: n.bx, z: n.bz }, { ax: 1, az: 0 }, { r: 2, at: [n.bx, n.bz] }); n.tele.userData.nade = true; }
+      n.fuse -= dt; n.tele.material.opacity = .2 + .3 * ((n.fuse * 8 | 0) % 2);
+      if (n.fuse <= 0) {
+        dropTele(n.tele); n.m.removeFromParent(); NADES.splice(i, 1); G.play('boom', 1, n.bx, n.bz, { range: 40 }); G.shake(.5); G.makeNoise(n.bx, n.bz, 22, n.src); G.muzzle(n.bx, n.bz); G.decal('oil', n.bx, n.bz); G.decal('debris', n.bx + .3, n.bz - .2);
+        for (const u of [P, ...G.Z]) { if (u.dead) continue; const d = Math.hypot(u.x - n.bx, u.z - n.bz); if (d > 2.2 || !G.los(n.bx, n.bz, u.x, u.z)) continue; const dm = Math.round(rint(35, 50) * (1 - d / 2.6));
+          if (u === P) { G.hurt(dm, '手榴彈在你身邊爆炸，破片打進身體。'); knockback(P.x - n.bx, P.z - n.bz, 1); if (d < 1.5) knockdown(1.5); if (Math.random() < .5) injure(); } else G.damage(u, dm, (u.x - n.bx) / (d || 1), (u.z - n.bz) / (d || 1)); }
+      }
+    }
+  }
+  for (let i = HAZ.length - 1; i >= 0; i--) {
+    const h = HAZ[i]; if (h.k !== 'trap') continue;
+    h.m.visible = G.visibleAt(h.x, h.z) && Math.hypot(P.x - h.x, P.z - h.z) < 4.5;
+    if (Math.hypot(P.x - h.x, P.z - h.z) < .35) { G.play('trap', 1, h.x, h.z); G.hurt(rint(25, 35), '捕獸夾猛地咬住你的腳踝！'); injure('leg'); startBleed(); P.rootT = Math.max(P.rootT || 0, 2.5); h.m.removeFromParent(); HAZ.splice(i, 1); }
+  }
+  for (const m of TELES) { if (m.userData.nade) continue; placeTeleTrack(m); m.material.opacity = .22 + .18 * Math.sin(performance.now() / 70); }
+}
+function placeTeleTrack(m) { const { e } = m.userData; if (m.userData.at) return; m.position.set(e.x, .045, e.z); m.rotation.y = -Math.atan2(m.userData.s.az, m.userData.s.ax); }
+// 臨死爆裂（孵化者）
+function deathBurst(e, dt) {
+  if (e.burstDone) return; e.burstT ??= .9;
+  if (!e.burstTele) { e.burstTele = tele('circle', e, { ax: 1, az: 0 }, { r: 1.7, col: 0x80ff40, at: [e.x, e.z] }); sayLog(e, '孵化者倒下的身體還在鼓脹——快離開！'); }
+  if ((e.burstT -= dt) > 0) return; e.burstDone = true; dropTele(e.burstTele);
+  landGoo(e.x, e.z, e); const P = G.P; if (Math.hypot(P.x - e.x, P.z - e.z) < 1.7) { G.hurt(rint(12, 18), '孵化者的屍體爆開，腐液濺了你一身。'); P.infect = Math.min(100, P.infect + 6); }
+}
+function trySkill(e, d, dx, dz) {
+  const list = SK[e.type]; if (!list) return; e.skCd ||= {};
+  for (const sd of [...list].sort(() => Math.random() - .5)) {
+    if ((e.skCd[sd.id] ?? (e.skCd[sd.id] = rnd(1.5, 4))) > 0) continue;
+    if (d < sd.min || d > sd.max || (sd.need && !sd.need(e, d)) || Math.random() > sd.p) continue;
+    const s = e.sk = { def: sd, t: 0, ph: 'wind', ax: dx / d, az: dz / d, d0: d, ox: e.x, oz: e.z, max: sd.max0 || sd.max };
+    if (sd.id === 'pounce' || sd.id === 'lunge') s.max = d + .8; if (sd.id === 'charge') s.max = 6; if (sd.id === 'roll') s.max = 1.6;
+    e.fx = s.ax; e.fz = s.az; e.windup = 0;
+    sd.start?.(e, s); if (sd.tele) s.m = sd.tele(e, s); if (sd.say) sayLog(e, `${e.name}${sd.say}【${sd.name}】`);
+    return true;
+  }
+}
+function runSkill(e, dt) {
+  const s = e.sk, sd = s.def, P = G.P; s.t += dt; e.moveSpeed = 0;
+  if (s.ph === 'wind') {
+    if (sd.track && s.t < sd.track) { const dx = P.x - e.x, dz = P.z - e.z, d = Math.hypot(dx, dz) || 1; s.ax = dx / d; s.az = dz / d; s.ox = e.x; s.oz = e.z; }
+    e.fx = s.ax; e.fz = s.az;
+    if (s.t < sd.wind) return; s.ph = 'act'; s.t = 0; s.ox = e.x; s.oz = e.z; sd.go?.(e, s); if (!sd.act) return endSkill(e);
+  }
+  if (sd.act(e, s, dt)) endSkill(e);
+}
+function endSkill(e) { const s = e.sk; if (!s) return; dropTele(s.m); e.skCd[s.def.id] = s.def.cd; e.cd = Math.max(e.cd, .5); e.inv = false; e.sk = null; }
+
 /* ---------------- 每幀更新 ---------------- */
 function keepMove(e, d, dx, dz, dt) {
   const [a, b] = e.t.keep;
@@ -289,13 +525,15 @@ function followPath(e, fr) {
 }
 function tick(e, dt) {
   const P = G.P, t = e.t;
-  if (e.dead) { e.deadT += dt; if (e.mark) { dropMark(e.mark); e.mark = null; } return; }
+  if (e.dead) { e.deadT += dt; if (e.mark) { dropMark(e.mark); e.mark = null; } if (e.sk) endSkill(e); if (e.type === 'incubator') deathBurst(e, dt); return; }
+  if (e.skCd) for (const k in e.skCd) e.skCd[k] -= dt;
   e.cd = Math.max(0, e.cd - dt); e.stag = Math.max(0, e.stag - dt); e.warnT = (e.warnT || 0) - dt;
   const dx = P.x - e.x, dz = P.z - e.z, d = Math.hypot(dx, dz) || 1e-4;
   e.think -= dt; if (e.think <= 0 && !P.dead) { e.think = .25; think(e, d, dx, dz); }
   const face = () => { e.fx = dx / d; e.fz = dz / d; }, fr = t.frenzy && negStatus();
   let mv = null, busy = false;
-  if (t.gun) {
+  if (e.sk) { busy = true; runSkill(e, dt); }
+  else if (t.gun) {
     if (e.relT > 0) { e.relT -= dt; if (e.relT <= 0) e.mag = t.gun.cap; }
     if (e.shotQ > 0) { face(); busy = true; e.shotT -= dt; if (e.shotT <= 0) enemyShot(e, d); }
     else if (e.aimT > 0) { face(); busy = true; if (!e.sees || e.stag > 0) e.aimT = 0; else if ((e.aimT -= dt) <= 0) { e.shotQ = t.gun.shots || (t.gun.double && d <= t.gun.double ? 2 : 1); e.shotN = 0; e.shotT = 0; } }
@@ -304,8 +542,9 @@ function tick(e, dt) {
   else if (e.windup > 0) { face(); if ((e.windup -= dt) <= 0) meleeHit(e, d); }
   else if (e.lockT > 0) { face(); if ((e.lockT -= dt) <= 0) throwLob(e); }
   else if (e.state === 'chase' || e.state === 'investigate') {
-    const on = e.state === 'chase' && e.sees, m = t.melee;
-    if (on && m && d < m.reach && e.cd <= 0 && (m.reach < 1.2 || G.los(e.x, e.z, P.x, P.z))) { e.windup = m.wind * (fr ? .7 : 1); G.play(m.snd, .8, e.x, e.z); if (m.reach > 1.2 && G.visibleAt(e.x, e.z)) G.log(`${e.name}${e.type === 'harvester' ? '的肢體猛然伸長——' : '掄起手臂——'}`, '#e06a5a'); }
+    const on = e.state === 'chase' && e.sees, m = t.melee, dr = doorAhead(e);
+    if (dr) doorWork(e, dr, dt);
+    else if (on && m && d < m.reach && e.cd <= 0 && (m.reach < 1.2 || G.los(e.x, e.z, P.x, P.z))) { e.windup = m.wind * (fr ? .7 : 1); G.play(m.snd, .8, e.x, e.z); if (m.reach > 1.2 && G.visibleAt(e.x, e.z)) G.log(`${e.name}${e.type === 'harvester' ? '的肢體猛然伸長——' : '掄起手臂——'}`, '#e06a5a'); }
     else if (on && t.gun && e.relT <= 0 && e.cd <= 0 && d <= t.gun.range) { if (e.mag <= 0) startReload(e); else startAim(e, d); }
     else if (on && t.lob && e.cd <= 0 && d <= t.lob.range) startLock(e);
     else if (on && t.keep) { mv = keepMove(e, d, dx, dz, dt) || followPath(e, fr); if (mv?.back) face(); }
@@ -323,7 +562,7 @@ function tick(e, dt) {
     const moved = Math.hypot(e.x - sx, e.z - sz);
     if (moved < spd * dt * .3) { if (e.state === 'wander') e.wanderT = 0; if (mv.back) e.strafe = -e.strafe || 1;
       // 卡住超過 0.4 秒：接下來 2 秒強制用 A* 找路
-      else if ((e.stuckT = (e.stuckT || 0) + dt) > .4) { e.stuckT = 0; e.forceA = 2; e.pathT = 0; e.path = G.astar(e.x, e.z, ...(e.sees ? [G.P.x, G.P.z] : e.tgt || [G.P.x, G.P.z]), e.blk || undefined) || e.path; } }
+      else if ((e.stuckT = (e.stuckT || 0) + dt) > .4) { e.stuckT = 0; e.forceA = 2; e.pathT = 0; e.path = G.astar(e.x, e.z, ...(e.sees ? [G.P.x, G.P.z] : e.tgt || [G.P.x, G.P.z]), navBlk(e)) || e.path; } }
     else e.stuckT = 0;
     spd = moved / dt;
   }
@@ -337,7 +576,7 @@ function tick(e, dt) {
 }
 export function updateEnemies(dt) {
   for (const e of G.Z) tick(e, dt);
-  updateHazards(dt);
+  updateHazards(dt); updateSkillHazards(dt);
 }
 
 /* ---------------- 繪製 ---------------- */
@@ -352,6 +591,8 @@ function postAnim(e, now) {
   if (T === 'harvester' && e.windup > 0) { d.armL.rotation.x = d.armR.rotation.x = -1.55; }
   if (T === 'incubator') { const k = e.lockT > 0 ? 1 + .12 * Math.sin(now / 70) : 1; for (const s of d.sac) s.scale.setScalar(k); }
   if (T === 'arsonist') d.armR.rotation.x = e.lockT > 0 ? 2.6 : d.armR.rotation.x;
+  if (e.bashAnim > 0) { e.bashAnim -= .016; d.armL.rotation.x = d.armR.rotation.x = -1.6 + Math.sin(now / 60) * .4; }
+  if (e.sk) { const k = Math.min(1, e.sk.t / Math.max(.01, e.sk.def.wind)); if (e.sk.ph === 'wind') { d.body.rotation.x = .25 * k; d.armL.rotation.x = d.armR.rotation.x = -.6 - 1.2 * k; } }
   if (e.t.gun && (e.shotQ > 0 || e.aimT > 0)) { d.armL.rotation.x = d.armR.rotation.x = -1.4; d.armL.rotation.y = .45; if (d.gun) d.gun.rotation.x = 0; }
   else if (d.armL) d.armL.rotation.y = 0;
 }
@@ -366,19 +607,21 @@ export function renderEnemies(dt, now) {
     const b = e.bar; b.visible = vis && !e.dead && (e.hp < e.mhp || !!e.def.boss);
     if (b.visible) { const k = Math.max(0, e.hp / e.mhp), s = e.mesh.scale.y; b.position.set(e.x, (e.type === 'feral' ? .62 : 1.08) * s + .12, e.z); b.quaternion.copy(cam.quaternion); b.userData.fg.scale.x = .58 * k; b.userData.fg.position.x = -.29 * (1 - k); }
     if (e.t.gun?.laser) {
-      const on = vis && !e.dead && e.aimT > 0;
+      const on = vis && !e.dead && (e.aimT > 0 || !!e.sk?.def.laser);
       if (on && !e.laser) { e.laser = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), laserMat); G.scene.add(e.laser); }
-      if (e.laser) { e.laser.visible = on; if (on) { const p = e.laser.geometry.attributes.position; p.setXYZ(0, e.x + e.fx * .4, .72, e.z + e.fz * .4); p.setXYZ(1, P.x, .72, P.z); p.needsUpdate = true; e.laser.geometry.computeBoundingSphere(); laserMat.opacity = .35 + .4 * (1 - e.aimT / e.t.gun.aim); } }
+      if (e.laser) { e.laser.visible = on; if (on) { const p = e.laser.geometry.attributes.position; p.setXYZ(0, e.x + e.fx * .4, .72, e.z + e.fz * .4); p.setXYZ(1, P.x, .72, P.z); p.needsUpdate = true; e.laser.geometry.computeBoundingSphere(); laserMat.opacity = e.sk?.def.laser ? .35 + .4 * Math.min(1, e.sk.t / e.sk.def.wind) : .35 + .4 * (1 - e.aimT / e.t.gun.aim); } }
     }
   }
   for (const h of HAZ) if (h.k === 'fire') for (const s of h.sprites) { s.quaternion.copy(cam.quaternion); const f = Math.floor(now / 90 + s.userData.ph) % 8; s.material.map.offset.set((f % 4) * .25, f < 4 ? .5 : 0); }
   for (const m of MARKS) m.material.opacity = .45 + .4 * Math.sin(now / 90);
+  for (const d of G.DOORS) if (d.mesh && !d.broken) { if (d.shakeT > 0) { d.shakeT -= dt; d.mesh.leaf.rotation.z = rnd(-.04, .04); } else d.mesh.leaf.rotation.z = 0; }
 }
 export const hazards = () => ({ fires: HAZ.filter(h => h.k === 'fire').length, goo: HAZ.filter(h => h.k === 'goo').length, lobs: LOBS.length });
 // 換樓層：清掉地上的火、黏液、飛行中的投擲物（要在切換樓層「之前」呼叫，才會從舊樓層的光源表移除）
 export function clearHazards() {
   for (const l of LOBS) l.m.removeFromParent(); LOBS.length = 0;
+  for (const m of [...TELES]) dropTele(m); for (const n of NADES) n.m.removeFromParent(); NADES.length = 0;
   for (const h of HAZ) { if (h.k === 'fire') { for (const s of h.sprites) s.removeFromParent(); const i = G.LIGHTS.indexOf(h.light); if (i >= 0) G.LIGHTS.splice(i, 1); } else h.m.removeFromParent(); } HAZ.length = 0;
   for (const m of MARKS) m.removeFromParent(); MARKS.length = 0;
-  for (const u of [G.P, ...G.Z]) { u.fireKey = null; if (u.mark) u.mark = null; u.lockT = 0; }
+  for (const u of [G.P, ...G.Z]) { u.fireKey = null; if (u.mark) u.mark = null; u.lockT = 0; if (u.sk) { u.sk = null; u.inv = false; } u.burstTele = null; }
 }

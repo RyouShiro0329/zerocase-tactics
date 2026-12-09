@@ -9,8 +9,30 @@ const BUF = {};
 export function initAudio() {
   if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } }
   if (AC.state === 'suspended') AC.resume();
-  if (!loading) { loading = true; for (const [k, u] of Object.entries(DATA.sfx)) fetch(u).then(r => r.arrayBuffer()).then(b => AC.decodeAudioData(b)).then(buf => { BUF[k] = buf; if (k === 'rain' && rainWanted) rain(true); }).catch(() => { }); }
+  if (!loading) { synthAll(); loading = true; for (const [k, u] of Object.entries(DATA.sfx)) fetch(u).then(r => r.arrayBuffer()).then(b => AC.decodeAudioData(b)).then(buf => { BUF[k] = buf; if (k === 'rain' && rainWanted) rain(true); }).catch(() => { }); }
   return AC;
+}
+// 舊版沒有的聲音用程式合成：撞門、木門碎裂、玻璃、爆炸、嘶吼、捕獸夾、揮擊破風、倒地
+function synthAll() {
+  const R = AC.sampleRate, mk = (sec, f) => { const n = Math.floor(sec * R), b = AC.createBuffer(1, n, R), d = b.getChannelData(0); let lp = 0, ph = 0; for (let i = 0; i < n; i++) { const t = i / R; const r = f(t, Math.random() * 2 - 1, v => (lp += (v - lp) * .08), dph => (ph += dph / R)); d[i] = r; } let m = 0; for (let i = 0; i < n; i++) m = Math.max(m, Math.abs(d[i])); for (let i = 0; i < n; i++) d[i] *= .89 / (m || 1); return b; };
+  const env = (t, a, k) => (t < a ? t / a : Math.exp(-(t - a) * k));
+  // 撞門：低頻悶響＋木頭共鳴
+  BUF.bang = mk(.45, (t, w, lp, ph) => { const p = ph(70 * Math.exp(-t * 6) + 45); return (Math.sin(p * 6.283) * .9 + lp(w) * 1.6 + Math.sin(ph(0) * 6.283 * 3.1) * .2) * env(t, .004, 11); });
+  // 木門碎裂：多次短促的劈裂聲
+  BUF.crack = mk(.9, (t, w, lp) => { let s = 0; for (const c of [0, .05, .11, .2, .32]) if (t > c) s += w * Math.exp(-(t - c) * 40) * (1 - c); return s + lp(w) * 1.4 * env(t, .005, 5); });
+  // 玻璃碎裂：高頻噪音＋許多隨機叮噹
+  const tones = Array.from({ length: 14 }, () => [.02 + Math.random() * .5, 2500 + Math.random() * 5000]);
+  BUF.glass = mk(1.1, (t, w) => { let s = w * .9 * env(t, .002, 14) * (w > 0 ? 1 : .6); for (const [c, f] of tones) if (t > c) s += Math.sin((t - c) * f * 6.283) * .22 * Math.exp(-(t - c) * 28); return s; });
+  // 爆炸：低通噪音長尾
+  BUF.boom = mk(1.8, (t, w, lp, ph) => (lp(w) * 2.4 + Math.sin(ph(50 * Math.exp(-t * 3) + 25) * 6.283) * .9) * env(t, .006, 2.6));
+  // 嘶吼：鋸齒波＋顫動
+  BUF.roar = mk(1.4, (t, w, lp, ph) => { const p = ph(95 + 25 * Math.sin(t * 31) + 18 * Math.sin(t * 7)); return ((p % 1) * 2 - 1) * .6 * Math.min(1, t * 8) * Math.min(1, (1.4 - t) * 3) + w * .35 * Math.min(1, (1.4 - t) * 3); });
+  // 捕獸夾：金屬咬合
+  BUF.trap = mk(.6, (t, w) => (Math.sin(t * 1870 * 6.283) * .5 + Math.sin(t * 2730 * 6.283) * .35 + w * .6 * Math.exp(-t * 60)) * env(t, .001, 9));
+  // 揮擊破風
+  BUF.whoosh = mk(.4, (t, w, lp) => lp(w) * 3 * Math.sin(Math.min(1, t / .4) * Math.PI));
+  // 倒地
+  BUF.thud = mk(.35, (t, w, lp, ph) => (Math.sin(ph(60 * Math.exp(-t * 8) + 35) * 6.283) + lp(w) * 1.2) * env(t, .003, 14));
 }
 // 總線：輕度壓縮，避免多個聲音疊在一起時爆音
 let OUT = null;
