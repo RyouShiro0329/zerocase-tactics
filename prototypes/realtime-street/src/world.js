@@ -312,7 +312,8 @@ export function bakeChunk(cx, cy) {
 
 /* ---------------- 物件模型 ---------------- */
 const mats = new Map();
-export function M(color, o = {}, cut = true) { const k = color + JSON.stringify(o) + cut; if (!mats.has(k)) { const m = new THREE.MeshStandardMaterial({ color, roughness: .7, ...o }); mats.set(k, cut ? cutMat(m) : m); } return mats.get(k); }
+export function M(color, o = {}, cut = false) {   // 家具、障礙物預設不被剖切；只有牆、門、天花板燈會被切掉
+ const k = color + JSON.stringify(o) + cut; if (!mats.has(k)) { const m = new THREE.MeshStandardMaterial({ color, roughness: .7, ...o }); mats.set(k, cut ? cutMat(m) : m); } return mats.get(k); }
 export function box(w, h, d, mat, x = 0, y = 0, z = 0, parent) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y + h / 2, z); m.castShadow = m.receiveShadow = true; parent && parent.add(m); return m; }
 function cyl(r1, r2, h, mat, x, y, z, parent, seg = 10) { const m = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, seg), mat); m.position.set(x, y + h / 2, z); m.castShadow = m.receiveShadow = true; parent && parent.add(m); return m; }
 const GLASS = M(0x1c242e, { roughness: .1, metalness: .3 });
@@ -363,9 +364,9 @@ export function buildObjects() {
     const horiz = T(d.x - 1, d.y) === 'wall' || T(d.x + 1, d.y) === 'wall';
     const g = new THREE.Group(); g.userData.dyn = true; g.position.set(d.x + .5, 0, d.y + .5); if (!horiz) g.rotation.y = Math.PI / 2; OBJ.add(g);
     const v = d.o.variant, hh = 2.1 * U;
-    box(1, .12, .14, M(0x2a2622), -0, hh, 0, g);
+    box(1, .12, .14, M(0x2a2622, {}, true), -0, hh, 0, g);
     const pivot = new THREE.Group(); pivot.position.set(-.48, 0, 0); g.add(pivot);
-    const leaf = box(.94, hh, .05, v === 'auto' ? M(0x9fc0d0, { transparent: true, opacity: .35, roughness: .05 }) : v === 'shutter' ? M(0x6c6e70, { metalness: .5, roughness: .5 }) : M(0x5a3a24), .47, 0, 0, pivot);
+    const leaf = box(.94, hh, .05, v === 'auto' ? M(0x9fc0d0, { transparent: true, opacity: .35, roughness: .05 }, true) : v === 'shutter' ? M(0x6c6e70, { metalness: .5, roughness: .5 }, true) : M(0x5a3a24, {}, true), .47, 0, 0, pivot);
     d.mesh = { g, pivot, leaf, v }; doorMeshes.push(d);
   }
   for (const o of F.objects) {
@@ -512,7 +513,7 @@ function indoorObj(o, g, x0, y0, cx, cz, L, Wd, rot) {
       const t = signTexture(o.name, '#f0e8d0', '#3a2a20'), sg = new THREE.Mesh(new THREE.PlaneGeometry(.7, .22), new THREE.MeshBasicMaterial({ map: t, side: THREE.DoubleSide })); sg.position.set(0, WALL_IN * .78, -o.h * .45); g.add(sg);
       place(g, cx, cz, 0); return true;
     }
-    case 'light': box(.3, .04, .3, M(0xfff0c8, { emissive: 0xffe0a0, emissiveIntensity: 2 }), 0, WALL_IN - .06, 0, g); place(g, cx, cz, 0); LIGHTS.push({ x: cx, y: WALL_IN - .15, z: cz, col: new THREE.Color(1, .85, .62), int: 7, range: 5.5, k: 'neon', ph: r() * 9 }); return true;
+    case 'light': box(.3, .04, .3, M(0xfff0c8, { emissive: 0xffe0a0, emissiveIntensity: 2 }, true), 0, WALL_IN - .06, 0, g); place(g, cx, cz, 0); LIGHTS.push({ x: cx, y: WALL_IN - .15, z: cz, col: new THREE.Color(1, .85, .62), int: 7, range: 5.5, k: 'neon', ph: r() * 9 }); return true;
   }
   return false;
 }
