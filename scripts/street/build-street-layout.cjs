@@ -66,7 +66,7 @@ bld(43,25,7,6,'conc');bld(43,32,7,8,'conc');bld(43,41,7,9,'conc');
 // 牆面：窗戶、旅館大門、消防局車庫
 for(const B of BLDS){const fy=B.y0+B.h-1;for(let x=B.x0;x<B.x0+B.w;x++){const i=I(x,fy);if(tiles[i]!=='wall')continue;
  if(B.st==='hotel'&&(x===8||x===9))decos[i]='hoteldoor';else if(B.st==='fire'&&x>=37&&x<=40)decos[i]='garage';else if(B.st==='mall')decos[i]=x%2?'shopwin':'';else decos[i]=(x+fy)%2===0||B.st==='hotel'?((x*7+fy*3)%5<2?'winlit':'win'):'';}
- if(B.sign)obj('sign',B.x0,B.st==='mall'?B.y0:fy,B.w,1,B.sign,{move:false,variant:B.st==='hotel'?'':B.st});}
+ if(B.sign)obj('sign',B.x0,(B.st==='mall'||B.st==='police')?B.y0:fy,B.w,1,B.sign,{move:false,variant:B.st==='hotel'?'':B.st});}
 obj('sign',22,34,10,1,'24H MART',{move:false,variant:'store'});obj('sign',8,34,5,1,'✚ PHARMACY',{move:false,variant:'pharm'});
 obj('tank',26,14,3,2,'',{move:false});obj('escape',25,12,1,8,'',{move:false});obj('escape',35,20,1,8,'',{move:false});
 obj('streetname',2,31,6,1,'MAPLE ST.',{move:false});obj('streetname',17,5,8,1,'HARBOR BLVD.',{move:false});obj('streetname',39,38,1,5,'7TH ST.',{move:false});obj('streetname',15,43,1,4,'ELM ST.',{move:false});
@@ -134,7 +134,26 @@ for(const[k,x,y]of[['infected',12,31],['infected',20,27],['infected',3,32],['inf
 /* ---------- 光源（繪圖用） ---------- */
 const lights=[];
 for(const[x0,y0,w,h]of ROADS){if(w>h)for(let x=x0+3;x<x0+w;x+=8){lights.push([x,y0-1,3.2,[255,194,122]]);lights.push([x+4,y0+h,3.2,[255,194,122]]);}else for(let y=y0+3;y<y0+h;y+=8){lights.push([x0-1,y,3.2,[255,194,122]]);lights.push([x0+w,y+4,3.2,[255,194,122]]);}}
+const nRoadLights=lights.length;
 lights.push([9,29,3.5,[255,217,160]],[10,34,2.5,[191,255,208]],[25,34,4,[168,240,255]],[33,35,3.5,[240,240,255]],[39,1,3,[255,207,160]],[32,31,4.5,[255,138,58]],[38,21,2.4,[232,240,255]],[40,18,2.4,[232,240,255]],[38,13,3,[240,240,255]],[24,26,1.5,[255,64,48]]);
+
+/* ---------- 路燈與地面雜物（只畫圖，不擋路、不影響規則） ---------- */
+{const taken=new Set();for(const o of objects)for(let j=0;j<o.h;j++)for(let i=0;i<o.w;i++)taken.add(I(o.x-1+i,o.y-1+j));
+ for(const L of lights.slice(0,nRoadLights)){const[x,y]=L;if(inb(x,y)&&tiles[I(x,y)]==='walk'&&!taken.has(I(x,y))){obj('lamp',x,y,1,1,'',{move:false});taken.add(I(x,y));}else L[2]=0;}
+ for(let i=lights.length-1;i>=0;i--)if(!lights[i][2])lights.splice(i,1);
+ let sd=20251209;const RN=()=>(sd=(sd*16807)%2147483647)/2147483647;
+ const near=(x,y,x0,y0,x1,y1)=>x>=x0&&x<=x1&&y>=y0&&y<=y1;
+ const nb=(x,y,t)=>[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>inb(x+dx,y+dy)&&tiles[I(x+dx,y+dy)]===t);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const t=tiles[I(x,y)];if(t==='wall'||taken.has(I(x,y)))continue;const r=RN();let v='';
+  if(near(x,y,27,28,36,34)&&r<.35)v=r<.18?'glass':'debris';
+  else if(near(x,y,36,9,41,25)&&r<.07)v='casings';
+  else if(t==='road'){if((x*7+y*13)%41===0)v='manhole';else if(nb(x,y,'walk')&&(x+y)%9===0)v='drain';else if(r<.05)v='puddle';else if(r<.075)v='oil';else if(r<.09)v='skid';}
+  else if(t==='walk'){if(r<.04)v='trash';else if(r<.08)v='paper';else if(r<.1)v='puddle';else if(r<.115)v='leaves';}
+  else if(t==='alley'){if(r<.14)v='trash';else if(r<.26)v='puddle';else if(r<.32)v='paper';}
+  else if(t==='lot'){if(r<.07)v='oil';else if(r<.12)v='puddle';else if(r<.15)v='paper';}
+  else if(t==='grass'){if(r<.14)v='leaves';}
+  else if(t==='tile'){if(r<.1)v='paper';else if(r<.14)v='glass';}
+  if(v){obj('decal',x,y,1,1,'',{move:false,variant:v});taken.add(I(x,y));}}}
 
 /* ---------- 檢查 ---------- */
 const solid=new Set();tiles.forEach((t,i)=>{if(t==='wall')solid.add(i);});for(const o of objects)if(o.kind!=='door'&&(o.blocksMove||o.blocksLOS))for(let j=0;j<o.h;j++)for(let i=0;i<o.w;i++)solid.add(I(o.x-1+i,o.y-1+j));

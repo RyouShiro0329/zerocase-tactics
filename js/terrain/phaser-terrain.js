@@ -109,7 +109,7 @@
      if(edgeX+drawW<0||edgeY+drawH<0||edgeX>width||edgeY-upH>height)continue;
      const ob=objectSprites[objectsUsed]||(objectSprites[objectsUsed]=scene.add.image(0,0,pt.key));objectsUsed++;
      if(ob.texture.key!==pt.key)ob.setTexture(pt.key);
-     ob.setOrigin(.5,1).setDepth(10+oy+g.h+(['blood','bloodtrail','body','stairs'].includes(o.kind)?-50:0)).setVisible(true).setPosition((edgeX+drawW/2)*dpr,(edgeY+drawH)*dpr).setDisplaySize(drawW*dpr,(drawH+upH)*dpr);
+     ob.setOrigin(.5,1).setDepth(10+oy+g.h+(['blood','bloodtrail','body','stairs','decal','streetname'].includes(o.kind)?-50:0)).setVisible(true).setPosition((edgeX+drawW/2)*dpr,(edgeY+drawH)*dpr).setDisplaySize(drawW*dpr,(drawH+upH)*dpr);
      continue;}
     let src=o.assetPath;if(!src||!src.startsWith('assets/procedural/'))continue;
     if(o.kind==='door'&&!o.locked&&!map.walls.has((o.y-1)*cols+o.x))src='assets/procedural/door-open-d0.png';
