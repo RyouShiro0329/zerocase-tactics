@@ -47,7 +47,7 @@ const RT_TRAIT = {
 for (const k in RT_TRAIT) if (EDEF[k]) EDEF[k].rt = RT_TRAIT[k];
 const LIMB = { arm: '手臂', leg: '腿', torso: '軀幹' };
 
-let G = null, fireTex = null;
+let G = null, fireTex = null, EIDN = 0, TIDN = 0;
 const HAZ = [], LOBS = [], MARKS = [];
 export function initEnemies(g) {
   G = g; fireTex = new THREE.TextureLoader().load('assets/fire.webp'); fireTex.colorSpace = THREE.SRGBColorSpace; fireTex.repeat.set(.25, .5);
@@ -63,7 +63,7 @@ export function spawnEnemy(type, x, z, opt = {}) {
     state: opt.state || (t.human || t.ambush || t.lob ? 'idle' : Math.random() < .35 ? 'wander' : 'idle'),
     cd: 0, windup: 0, stag: 0, path: null, pathT: 0, think: Math.random() * .3, tgt: null, lostT: 0, aimT: 0, wanderT: 0, groanT: rnd(2, 8),
     dead: false, deadT: 0, alert: 0, mag: t.gun ? t.gun.cap : 0, relT: 0, shotQ: 0, shotT: 0, shotN: 0, armor: t.armor || 0, lockT: 0,
-    strafe: 1, strafeT: 0, blk: t.vault ? blkVault : null, variant: def.img.length > 1 ? (Math.random() * def.img.length | 0) : 0, moveSpeed: 0 };
+    strafe: 1, strafeT: 0, blk: t.vault ? blkVault : null, variant: opt.variant ?? (def.img.length > 1 ? (Math.random() * def.img.length | 0) : 0), moveSpeed: 0, id: opt.id ?? ++EIDN };
   e.mesh = buildModel(e); G.scene.add(e.mesh); e.bar = makeBar(e);
   G.Z.push(e); return e;
 }
@@ -207,7 +207,7 @@ function enemyShot(e, d) {
 }
 function addMark(x, z, col, r) {
   const m = new THREE.Mesh(new THREE.RingGeometry(r * .78, r, 40), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: .8, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }));
-  m.rotation.x = -Math.PI / 2; m.position.set(x, .04, z); G.scene.add(m); MARKS.push(m); return m;
+  m.rotation.x = -Math.PI / 2; m.position.set(x, .04, z); m.userData = { id: ++TIDN, kind: 'ring', p: { r, col } }; G.scene.add(m); MARKS.push(m); return m;
 }
 function dropMark(m) { if (!m) return; G.scene.remove(m); m.geometry.dispose(); m.material.dispose(); const i = MARKS.indexOf(m); if (i >= 0) MARKS.splice(i, 1); }
 function startLock(e) {
@@ -221,6 +221,13 @@ function throwLob(e) {
   G.play(L.fire ? 'molo_throw' : 'inc_throw', 1, e.x, e.z);
   const m = new THREE.Mesh(new THREE.SphereGeometry(L.fire ? .07 : .12, 8, 6), new THREE.MeshStandardMaterial(L.fire ? { color: 0x3a6a30, emissive: 0xff6010, emissiveIntensity: 2 } : { color: 0x7a8a40, emissive: 0x405010, emissiveIntensity: .8 }));
   G.scene.add(m); LOBS.push({ m, ax: e.x, az: e.z, bx: e.lockX, bz: e.lockZ, t: 0, T: .75, fire: L.fire, mark: e.mark, src: e }); e.mark = null;
+  G.onHaz?.('lob', [e.x, e.z, e.lockX, e.lockZ, L.fire ? 1 : 0]);
+}
+// 連線：隊友畫面上只有拋物線動畫，落地效果等房主通知
+export function lobVis(ax, az, bx, bz, fire) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(fire ? .07 : .12, 8, 6), new THREE.MeshStandardMaterial(fire ? { color: 0x3a6a30, emissive: 0xff6010, emissiveIntensity: 2 } : { color: 0x7a8a40, emissive: 0x405010, emissiveIntensity: .8 }));
+  G.play(fire ? 'molo_throw' : 'inc_throw', 1, ax, az, { local: 1 });
+  G.scene.add(m); LOBS.push({ m, ax, az, bx, bz, t: 0, T: .75, fire, mark: null, src: null, vis: true });
 }
 
 /* ---------------- 地面危險：火、腐殖 ---------------- */
@@ -229,18 +236,18 @@ function fireSprite(h, cx, cz) {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(1.05, 1.05), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, color: new THREE.Color(1.6, 1.4, 1.2) }));
   m.position.set(cx + .5, .42, cz + .5); m.userData.ph = Math.random() * 8; G.scene.add(m); h.sprites.push(m);
 }
-export function landFire(x, z, src) {
+export function landFire(x, z, src, vis, handled) {   // vis：隊友端只畫效果；handled：房主已經替這位隊友算過落地傷害
   const P = G.P, cx = Math.floor(x), cz = Math.floor(z);
-  G.play('molo_hit', 1, x, z, { range: 28 }); G.makeNoise(x, z, 8, src);
+  if (!vis) { G.onHaz?.('fire', [x, z, P.remote ? P.id : 0]); G.play('molo_hit', 1, x, z, { range: 28 }); G.makeNoise(x, z, 8, src); } else G.play('molo_hit', 1, x, z, { range: 28, local: 1 });
   const h = { k: 'fire', cells: [[cx, cz]], t: 0, sprites: [], spread: false, round: 0 };
   fireSprite(h, cx, cz);
   h.light = { x: cx + .5, y: .8, z: cz + .5, col: new THREE.Color(1, .55, .2), int: 12, range: 5, k: 'fire', ph: Math.random() * 6 }; G.LIGHTS.push(h.light);
-  for (const u of [P, ...G.Z]) { if (u.dead || Math.floor(u.x) !== cx || Math.floor(u.z) !== cz) continue; const dm = rint(15, 25); u.fireKey = cx + ',' + cz; if (u === P) { G.hurt(dm, '燃燒瓶在你腳邊炸開，火舌捲上身。'); P.burnT = 2; } else G.damage(u, dm, 0, 0); }
+  for (const u of [P, ...(G.isClient ? [] : G.Z)]) { if (u.dead || Math.floor(u.x) !== cx || Math.floor(u.z) !== cz) continue; const dm = rint(15, 25); u.fireKey = cx + ',' + cz; if (vis && handled) continue; if (u === P) { G.hurt(dm, '燃燒瓶在你腳邊炸開，火舌捲上身。'); P.burnT = 2; } else G.damage(u, dm, 0, 0); }
   HAZ.push(h);
 }
-export function landGoo(x, z, src) {
-  const P = G.P; G.play('inc_fall', 1, x, z); G.play('acid', .7, x, z, { delay: .15 });
-  if (Math.hypot(P.x - x, P.z - z) < 1.1) { G.hurt(rint(...EDEF.incubator.dmg), '腐殖囊在你身邊炸開，黏液灼燒著皮膚。'); P.infect = Math.min(100, P.infect + 5); if (Math.random() < .35) injure('torso'); }
+export function landGoo(x, z, src, vis, handled) {
+  const P = G.P; if (!vis) G.onHaz?.('goo', [x, z, P.remote ? P.id : 0]); G.play('inc_fall', 1, x, z, vis ? { local: 1 } : undefined); G.play('acid', .7, x, z, { delay: .15, local: vis ? 1 : 0 });
+  if (!(vis && handled) && Math.hypot(P.x - x, P.z - z) < 1.1) { G.hurt(rint(...EDEF.incubator.dmg), '腐殖囊在你身邊炸開，黏液灼燒著皮膚。'); P.infect = Math.min(100, P.infect + 5); if (Math.random() < .35) injure('torso'); }
   const m = new THREE.Mesh(new THREE.CircleGeometry(1.1, 32), new THREE.MeshStandardMaterial({ color: 0x4a6018, emissive: 0x1a3004, emissiveIntensity: .5, transparent: true, opacity: .6, roughness: .2, depthWrite: false }));
   m.rotation.x = -Math.PI / 2; m.position.set(x, .03, z); G.scene.add(m);
   HAZ.push({ k: 'goo', x, z, r: 1.1, t: 0, m });
@@ -251,7 +258,7 @@ function updateHazards(dt) {
   for (let i = LOBS.length - 1; i >= 0; i--) {
     const l = LOBS[i]; l.t += dt; const k = Math.min(1, l.t / l.T);
     l.m.position.set(l.ax + (l.bx - l.ax) * k, .9 + 2.4 * k * (1 - k), l.az + (l.bz - l.az) * k); l.m.rotation.x += dt * 12;
-    if (k >= 1) { G.scene.remove(l.m); dropMark(l.mark); LOBS.splice(i, 1); (l.fire ? landFire : landGoo)(l.bx, l.bz, l.src); }
+    if (k >= 1) { G.scene.remove(l.m); dropMark(l.mark); LOBS.splice(i, 1); if (!l.vis) (l.fire ? landFire : landGoo)(l.bx, l.bz, l.src); }
   }
   for (let i = HAZ.length - 1; i >= 0; i--) {
     const h = HAZ[i]; h.t += dt;
@@ -259,7 +266,7 @@ function updateHazards(dt) {
       // 舊版：落地單格 → 下一輪蔓延成十字 → 再維持一輪後一起熄滅；一輪換算成 3 秒
       if (!h.spread && h.t >= 3) { h.spread = true; const [x0, z0] = h.cells[0]; for (const [ox, oz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const x = x0 + ox, z = z0 + oz; if (!G.inb(x, z) || G.opaqueAt(x, z)) continue; h.cells.push([x, z]); fireSprite(h, x, z); } }
       const round = h.t >= 6 ? 2 : h.t >= 3 ? 1 : 0, tick = round > h.round; h.round = round;
-      for (const u of [P, ...G.Z]) {
+      for (const u of [P, ...(G.isClient ? [] : G.Z)]) {
         if (u.dead) continue; const cx = Math.floor(u.x), cz = Math.floor(u.z), on = h.cells.some(c => c[0] === cx && c[1] === cz), key = on ? cx + ',' + cz : null;
         if (on) { if (u.fireKey !== key || tick) { if (u === P) { G.hurt(15, tick ? '火焰還在燒，你被燙傷了。' : '你踩進火裡。'); P.burnT = 2; } else G.damage(u, 15, 0, 0); } u.fireKey = key; }
         else if (h.cells.some(c => u.fireKey === c[0] + ',' + c[1])) u.fireKey = null;
@@ -304,12 +311,12 @@ function doorWork(e, d, dt) {
   if (!d.warned && Math.hypot(G.P.x - cx, G.P.z - cz) < 10) { d.warned = true; G.log(`有東西在撞${d.o.name || '門'}……`, '#e0a46a'); }
   if (d.hp <= 0) breakDoor(d, e);
 }
-export function breakDoor(d, e) {
+export function breakDoor(d, e, vis) {
   const cx = d.x + .5, cz = d.y + .5, glass = d.o.variant === 'auto';
   d.open = true; d.broken = true; d.a = 1; G.applyDoors();
-  G.play(glass ? 'glass' : 'crack', 1, cx, cz, { range: 30 }); G.makeNoise(cx, cz, 10, e);
+  if (!vis) { G.play(glass ? 'glass' : 'crack', 1, cx, cz, { range: 30 }); G.makeNoise(cx, cz, 10, e); }
   if (d.mesh) { d.mesh.leaf.visible = false; if (!glass) { const b = new THREE.Mesh(new THREE.BoxGeometry(.85, .05, .45), new THREE.MeshStandardMaterial({ color: 0x4a3424, roughness: .9 })); b.position.set(cx + rnd(-.2, .2), .03, cz + rnd(-.2, .2)); b.rotation.y = rnd(0, 3); b.castShadow = true; G.scene.add(b); } }
-  if (glass) G.decal('glass', cx, cz);
+  if (glass && !vis) G.decal('glass', cx, cz);
   if (Math.hypot(G.P.x - cx, G.P.z - cz) < 12) G.log(glass ? `玻璃門被撞得粉碎！` : `${d.o.name || '門'}被撞爛了！`, '#e06a5a');
 }
 
@@ -321,6 +328,21 @@ const inLine = (e, s, x, z, len, w) => { const dx = x - s.ox, dz = z - s.oz, alo
 
 /* ================= 預警範圍（地上的紅色區域） ================= */
 const TELES = [];
+// 連線：地面預警（紅色範圍、鎖定圈）的形狀，給隊友的畫面照著畫
+export function markerGeo(kind, p) {
+  let geo;
+  if (kind === 'ring') { geo = new THREE.RingGeometry(p.r * .78, p.r, 40); geo.rotateX(-Math.PI / 2); return geo; }
+  if (kind === 'line') { geo = new THREE.PlaneGeometry(p.len, p.w); geo.translate(p.len / 2, 0, 0); }
+  else if (kind === 'circle') geo = new THREE.CircleGeometry(p.r, 40);
+  else geo = new THREE.CircleGeometry(p.r, 24, -p.ang, p.ang * 2);
+  geo.rotateX(-Math.PI / 2); return geo;
+}
+export function markerList(near) {
+  const out = [];
+  for (const m of TELES) if (m.parent && near(m.position.x, m.position.z)) out.push({ i: m.userData.id, k: m.userData.kind, p: m.userData.p, x: +m.position.x.toFixed(2), z: +m.position.z.toFixed(2), ry: +m.rotation.y.toFixed(3) });
+  for (const m of MARKS) if (m.parent && near(m.position.x, m.position.z)) out.push({ i: m.userData.id, k: 'ring', p: m.userData.p, x: +m.position.x.toFixed(2), z: +m.position.z.toFixed(2), ry: 0 });
+  return out;
+}
 function tele(kind, e, s, p) {
   let geo;
   if (kind === 'line') { geo = new THREE.PlaneGeometry(p.len, p.w); geo.translate(p.len / 2, 0, 0); }
@@ -328,7 +350,7 @@ function tele(kind, e, s, p) {
   else geo = new THREE.CircleGeometry(p.r, 24, -p.ang, p.ang * 2);
   geo.rotateX(-Math.PI / 2);
   const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: p.col || 0xff3a1a, transparent: true, opacity: .3, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }));
-  m.renderOrder = 5; m.userData = { e, s, kind, at: p.at }; G.scene.add(m); TELES.push(m); placeTele(m); return m;
+  m.renderOrder = 5; m.userData = { e, s, kind, at: p.at, p: { len: p.len, w: p.w, r: p.r, ang: p.ang, col: p.col }, id: ++TIDN }; G.scene.add(m); TELES.push(m); placeTele(m); return m;
 }
 function placeTele(m) { const { e, s, kind, at } = m.userData; const x = at ? at[0] : kind === 'circle' ? e.x : e.x, z = at ? at[1] : e.z; m.position.set(x, .045, z); m.rotation.y = -Math.atan2(s.az, s.ax); }
 function dropTele(m) { if (!m) return; m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); const i = TELES.indexOf(m); if (i >= 0) TELES.splice(i, 1); }
@@ -408,8 +430,7 @@ const SK = {
   ],
   owlchief: [
     { id: 'nade', name: '手榴彈', min: 3, max: 7, p: .25, cd: 14, wind: .6, say: '拔掉保險插銷——',
-      go(e) { const P = G.P; G.play('whoosh', .9, e.x, e.z); const m = new THREE.Mesh(new THREE.SphereGeometry(.07, 8, 6), new THREE.MeshStandardMaterial({ color: 0x3a4a2a })); G.scene.add(m);
-        NADES.push({ m, ax: e.x, az: e.z, bx: P.x + rnd(-.4, .4), bz: P.z + rnd(-.4, .4), t: 0, T: .8, fuse: 1.2, src: e }); } },
+      go(e) { const P = G.P; G.play('whoosh', .9, e.x, e.z); const bx = P.x + rnd(-.4, .4), bz = P.z + rnd(-.4, .4); G.onHaz?.('nade', [e.x, e.z, bx, bz]); nadeAdd(e.x, e.z, bx, bz, e); } },
   ],
   arsonist: [
     { id: 'wall', name: '火牆', min: 2, max: 5, p: .3, cd: 12, wind: .8, need: e => G.los(e.x, e.z, G.P.x, G.P.z), say: '把燃燒瓶往你們中間一甩——',
@@ -442,20 +463,21 @@ export const MOVES = {
 };
 for (const k in MOVES) if (EDEF[k]) EDEF[k].moves = MOVES[k];
 function wallCells(e, s) { const P = G.P, mx = (e.x + P.x) / 2, mz = (e.z + P.z) / 2, px = -s.az, pz = s.ax; return { mid: [mx - px * 1.5, mz - pz * 1.5], cells: [-1, 0, 1].map(k => [Math.floor(mx + px * k), Math.floor(mz + pz * k)]) }; }
-function addFire(cells) {
-  if (!cells.length) return; const [cx, cz] = cells[0];
+export function addFire(cells, vis) {
+  if (!cells.length) return; const [cx, cz] = cells[0]; if (!vis) G.onHaz?.('wall', cells);
   const h = { k: 'fire', cells, t: 0, sprites: [], spread: true, round: 0 };
   for (const [x, z] of cells) fireSprite(h, x, z);
   h.light = { x: cx + .5, y: .8, z: cz + .5, col: new THREE.Color(1, .55, .2), int: 12, range: 5, k: 'fire', ph: Math.random() * 6 }; G.LIGHTS.push(h.light); HAZ.push(h);
 }
-function addTrap(x, z) {
+export function addTrap(x, z, at) {
   const g = new THREE.Group(), mt = new THREE.MeshStandardMaterial({ color: 0x5a5650, metalness: .7, roughness: .5 });
   const ring = new THREE.Mesh(new THREE.TorusGeometry(.14, .015, 6, 16), mt); ring.rotation.x = Math.PI / 2; g.add(ring);
   for (let i = 0; i < 8; i++) { const t = new THREE.Mesh(new THREE.ConeGeometry(.015, .05, 4), mt); const a = i / 8 * 6.283; t.position.set(Math.cos(a) * .13, .02, Math.sin(a) * .13); g.add(t); }
-  g.position.set(x + .5 + rnd(-.15, .15), .01, z + .5 + rnd(-.15, .15)); G.scene.add(g);
+  g.position.set(at ? at[0] : x + .5 + rnd(-.15, .15), .01, at ? at[1] : z + .5 + rnd(-.15, .15)); G.scene.add(g); if (!at) G.onHaz?.('trap', [x, z, g.position.x, g.position.z]);
   HAZ.push({ k: 'trap', cx: x, cz: z, x: g.position.x, z: g.position.z, m: g, t: 0 });
 }
 const NADES = [];
+export function nadeAdd(ax, az, bx, bz, src) { const m = new THREE.Mesh(new THREE.SphereGeometry(.07, 8, 6), new THREE.MeshStandardMaterial({ color: 0x3a4a2a })); G.scene.add(m); NADES.push({ m, ax, az, bx, bz, t: 0, T: .8, fuse: 1.2, src }); }
 function updateSkillHazards(dt) {
   const P = G.P;
   for (let i = NADES.length - 1; i >= 0; i--) {
@@ -466,7 +488,7 @@ function updateSkillHazards(dt) {
       n.fuse -= dt; n.tele.material.opacity = .2 + .3 * ((n.fuse * 8 | 0) % 2);
       if (n.fuse <= 0) {
         dropTele(n.tele); n.m.removeFromParent(); NADES.splice(i, 1); G.play('boom', 1, n.bx, n.bz, { range: 40 }); G.shake(.5); G.makeNoise(n.bx, n.bz, 22, n.src); G.muzzle(n.bx, n.bz); G.decal('oil', n.bx, n.bz); G.decal('debris', n.bx + .3, n.bz - .2);
-        for (const u of [P, ...G.Z]) { if (u.dead) continue; const d = Math.hypot(u.x - n.bx, u.z - n.bz); if (d > 2.2 || !G.los(n.bx, n.bz, u.x, u.z)) continue; const dm = Math.round(rint(35, 50) * (1 - d / 2.6));
+        for (const u of [P, ...(G.isClient ? [] : G.Z)]) { if (u.dead) continue; const d = Math.hypot(u.x - n.bx, u.z - n.bz); if (d > 2.2 || !G.los(n.bx, n.bz, u.x, u.z)) continue; const dm = Math.round(rint(35, 50) * (1 - d / 2.6));
           if (u === P) { G.hurt(dm, '手榴彈在你身邊爆炸，破片打進身體。'); knockback(P.x - n.bx, P.z - n.bz, 1); if (d < 1.5) knockdown(1.5); if (Math.random() < .5) injure(); } else G.damage(u, dm, (u.x - n.bx) / (d || 1), (u.z - n.bz) / (d || 1)); }
       }
     }
@@ -474,7 +496,7 @@ function updateSkillHazards(dt) {
   for (let i = HAZ.length - 1; i >= 0; i--) {
     const h = HAZ[i]; if (h.k !== 'trap') continue;
     h.m.visible = G.visibleAt(h.x, h.z) && Math.hypot(P.x - h.x, P.z - h.z) < 4.5;
-    if (Math.hypot(P.x - h.x, P.z - h.z) < .35) { G.play('trap', 1, h.x, h.z); G.hurt(rint(25, 35), '捕獸夾猛地咬住你的腳踝！'); injure('leg'); startBleed(); P.rootT = Math.max(P.rootT || 0, 2.5); h.m.removeFromParent(); HAZ.splice(i, 1); }
+    if (Math.hypot(P.x - h.x, P.z - h.z) < .35) { G.play('trap', 1, h.x, h.z); G.hurt(rint(25, 35), '捕獸夾猛地咬住你的腳踝！'); injure('leg'); startBleed(); P.rootT = Math.max(P.rootT || 0, 2.5); h.m.removeFromParent(); HAZ.splice(i, 1); G.onHaz?.('trapRm', [h.x, h.z]); }
   }
   for (const m of TELES) { if (m.userData.nade) continue; placeTeleTrack(m); m.material.opacity = .22 + .18 * Math.sin(performance.now() / 70); }
 }
@@ -575,7 +597,7 @@ function tick(e, dt) {
   if ((e.type === 'infected' || e.type === 'feral') && e.state === 'chase' && (e.groanT -= dt) <= 0) { e.groanT = rnd(3, 7); G.groan(.7, e.x, e.z); }
 }
 export function updateEnemies(dt) {
-  for (const e of G.Z) tick(e, dt);
+  for (const e of G.Z) { if (G.asP) G.asP(e, () => tick(e, dt)); else tick(e, dt); }
   updateHazards(dt); updateSkillHazards(dt);
 }
 
@@ -618,6 +640,11 @@ export function renderEnemies(dt, now) {
 }
 export const hazards = () => ({ fires: HAZ.filter(h => h.k === 'fire').length, goo: HAZ.filter(h => h.k === 'goo').length, lobs: LOBS.length });
 // 換樓層：清掉地上的火、黏液、飛行中的投擲物（要在切換樓層「之前」呼叫，才會從舊樓層的光源表移除）
+export const skillDef = (t, id) => SK[t]?.find(s => s.id === id);
+export function dropEnemy(e) { e.mesh.removeFromParent(); e.bar.removeFromParent(); const i = G.Z.indexOf(e); if (i >= 0) G.Z.splice(i, 1); }
+export function trapRemove(x, z) { const i = HAZ.findIndex(h => h.k === 'trap' && Math.hypot(h.x - x, h.z - z) < .05); if (i >= 0) { HAZ[i].m.removeFromParent(); HAZ.splice(i, 1); } }
+// 連線（隊友端）：不跑敵人 AI，只更新地面危險的動畫與自己的受傷判定
+export function updateHazardsOnly(dt) { updateHazards(dt); updateSkillHazards(dt); }
 export function clearHazards() {
   for (const l of LOBS) l.m.removeFromParent(); LOBS.length = 0;
   for (const m of [...TELES]) dropTele(m); for (const n of NADES) n.m.removeFromParent(); NADES.length = 0;
