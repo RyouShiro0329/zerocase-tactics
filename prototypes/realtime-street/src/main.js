@@ -229,28 +229,40 @@ function astar(sx, sz, tx, tz, solidAt = SOLIDAT) {
 }
 
 /* =============== 射擊 =============== */
-const aim = { on: false, t: 0, dx: 1, dz: 0 };
+const aim = { on: false, t: 0, dx: 1, dz: 0, rx: 1, rz: 0, tgt: null, shotTgt: null };
 const fx3 = [];   // 彈道線、血花
 const lineMat = new THREE.LineBasicMaterial({ color: 0xffd890, transparent: true });
 function tracer(ax, az, bx, bz, col = 0xffd890) { const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(ax, .7, az), new THREE.Vector3(bx, .7, bz)]); const l = new THREE.Line(g, new THREE.LineBasicMaterial({ color: col, transparent: true })); scene.add(l); fx3.push({ o: l, t: 0, d: .12 }); }
 function raycast(ax, az, dx, dz, R, ignore) {
   for (let t = .3; t < R; t += .05) { const x = ax + dx * t, z = az + dz * t; if (opaqueAt(Math.floor(x), Math.floor(z))) return { x, z, t, wall: true };
-    for (const e of Z.concat([P])) { if (e.dead || (ignore && (ignore.has ? ignore.has(e) : e === ignore))) continue; if (Math.hypot(e.x - x, e.z - z) < e.r + .03) return { x, z, t, unit: e }; } }
+    for (const e of Z.concat([P])) { if (e.dead || (ignore && (ignore.has ? ignore.has(e) : e === ignore))) continue; if (Math.hypot(e.x - x, e.z - z) < e.r + (e === P ? .03 : .1)) return { x, z, t, unit: e }; } }
   return { x: ax + dx * R, z: az + dz * R, t: R };
 }
 const W0 = () => WPN[INV.firearm];
+function pickTarget() {
+  const R = W0().range * 1.4, ra = Math.atan2(aim.rz, aim.rx); let best = null, bs = 1e9;
+  for (const e of Z) {
+    if (e.dead || !visibleAt(e.x, e.z)) continue; const dx = e.x - P.x, dz = e.z - P.z, d = Math.hypot(dx, dz); if (d > R || d < .05) continue;
+    let da = Math.abs(Math.atan2(dz, dx) - ra); if (da > Math.PI) da = 2 * Math.PI - da;
+    const cone = (e === aim.tgt ? .6 : .4) + Math.min(.4, .6 / d);   // 已鎖定的目標比較黏；近的目標角度放寬
+    if (da > cone || !los(P.x, P.z, e.x, e.z)) continue;
+    const sc = da + d * .03; if (sc < bs) { bs = sc; best = e; }
+  }
+  return best;
+}
 const spread = () => { const w = W0(), mv = P.moveSpeed > .05 ? .08 : 0, k = clamp(aim.t / w.aimTime, 0, 1); return (P.hurtLimb === 'arm' ? .06 : 0) + (P.dazeT > 0 ? .1 : 0) + w.spread[0] + (w.spread[1] - w.spread[0]) * k + mv + P.kick; };
 const magOf = () => INV.mags[INV.firearm] || 0;
 function fire() {
   const w = W0(); if (!w || P.cyc > 0 || P.swapT > 0 || P.healT > 0 || P.burst > 0) return;
   if (P.relT > 0) { if (w.reload === 'single' && magOf() > 0) { P.relT = 0; } else return; }
   if (magOf() <= 0) { log(invCount(w.ammo) ? '沒子彈了，先裝填。' : '沒子彈了，背包裡也沒有這種彈藥。', '#e0a46a'); play('dryfire', .8); return; }
-  P.burst = w.mode === 'burst' ? w.burst : 1; P.burstT = 0;
+  P.burst = w.mode === 'burst' ? w.burst : 1; P.burstT = 0; aim.shotTgt = aim.tgt;
 }
 function shoot() {
   const w = W0(); if (magOf() <= 0) { P.burst = 0; play('dryfire', .7); return; }
   INV.mags[INV.firearm]--; P.burst--;
-  const a0 = Math.atan2(aim.dz, aim.dx) + (Math.random() - .5) * 2 * spread();
+  const st = aim.shotTgt; if (st && !st.dead && los(P.x, P.z, st.x, st.z)) { const dx = st.x - P.x, dz = st.z - P.z, l = Math.hypot(dx, dz) || 1; aim.dx = dx / l; aim.dz = dz / l; }
+  const a0 = Math.atan2(aim.dz, aim.dx) + (Math.random() + Math.random() - 1) * spread();   // 兩個亂數相加：子彈多半落在中間
   play(w.fire, 1, undefined, undefined, { jit: .05 }); muzzle.position.set(P.x + Math.cos(a0) * .5, .8, P.z + Math.sin(a0) * .5); muzzle.intensity = 34;
   if (w.shell) play(w.shell, .5, undefined, undefined, { delay: .25 + Math.random() * .2 });
   const hits = new Map();
@@ -319,7 +331,7 @@ function bindZone(zone, side) {
   const el = $(side === 'L' ? 'stickL' : 'stickR');
   zone.addEventListener('pointerdown', e => { audio(); if (paused) return; zone.setPointerCapture(e.pointerId); const [x, y] = local(e); stick[side] = { id: e.pointerId, ox: x, oy: y, x: 0, y: 0 }; el.style.display = 'block'; el.style.left = x + 'px'; el.style.top = y + 'px'; el.firstChild.style.transform = ''; $('hl').style.display = $('hr').style.display = 'none'; if (side === 'R') { aim.on = true; aim.t = 0; } });
   zone.addEventListener('pointermove', e => { const s = stick[side]; if (!s || s.id !== e.pointerId) return; const [x, y] = local(e); let dx = x - s.ox, dy = y - s.oy; const d = Math.hypot(dx, dy), m = 55; if (d > m) { dx *= m / d; dy *= m / d; } s.x = dx / m; s.y = dy / m; el.firstChild.style.transform = `translate(${dx}px,${dy}px)`; });
-  const up = e => { const s = stick[side]; if (!s || s.id !== e.pointerId) return; if (side === 'R') { if (Math.hypot(s.x, s.y) > .35 && !paused) fire(); aim.on = false; aim.t = 0; } stick[side] = null; el.style.display = 'none'; };
+  const up = e => { const s = stick[side]; if (!s || s.id !== e.pointerId) return; if (side === 'R') { if (Math.hypot(s.x, s.y) > .35 && !paused) fire(); else if (!paused) log('取消射擊。', '#9a9286'); aim.on = false; aim.t = 0; aim.tgt = null; } stick[side] = null; el.style.display = 'none'; };
   zone.addEventListener('pointerup', up); zone.addEventListener('pointercancel', up);
 }
 bindZone($('lz'), 'L'); bindZone($('rz'), 'R');
@@ -350,7 +362,7 @@ $('bAct').onclick = async () => {
 };
 
 /* =============== 遊戲迴圈 =============== */
-let qChecked = false, qN = 0, last = performance.now(), visT = 0, uiT = 0, stepT = 0, won = false, frames = 0, fpsT = 0, fps = 0, started = false;
+let qChecked = false, qN = 0, last = performance.now(), visT = 0, uiT = 0, stepT = 0, won = false, frames = 0, fpsT = 0, fps = 0, started = false, ready = false;
 const PITCH_TAN = 1.25 / Math.SQRT2;
 let GT = 0;
 function update(dt, now) {
@@ -359,7 +371,10 @@ function update(dt, now) {
   let mx = 0, mz = 0, mag = 0;
   if (stick.L) { [mx, mz] = scr2w(stick.L.x, stick.L.y); mag = Math.hypot(stick.L.x, stick.L.y); }
   const kx = (keys.d ? 1 : 0) - (keys.a ? 1 : 0), ky = (keys.s ? 1 : 0) - (keys.w ? 1 : 0); if (kx || ky) { [mx, mz] = scr2w(kx, ky); const l = Math.hypot(mx, mz); mx /= l; mz /= l; mag = keys.shift ? 1 : .8; }
-  if (stick.R) { const [ax, az] = scr2w(stick.R.x, stick.R.y), l = Math.hypot(ax, az); if (l > .15) { aim.dx = ax / l; aim.dz = az / l; } }
+  if (stick.R) { const [ax, az] = scr2w(stick.R.x, stick.R.y), l = Math.hypot(ax, az); if (l > .3) { aim.rx = ax / l; aim.rz = az / l; } }
+  // 瞄準輔助：搖桿只要大致指向敵人就鎖定，槍口自動對準；沒有敵人時才是自由瞄準
+  if (aim.on) { const t = pickTarget(); if (t !== aim.tgt) { if (aim.tgt && t) aim.t *= .5; aim.tgt = t; }
+    if (t) { const dx = t.x - P.x, dz = t.z - P.z, l = Math.hypot(dx, dz) || 1; aim.dx = dx / l; aim.dz = dz / l; } else { aim.dx = aim.rx; aim.dz = aim.rz; } }
   const busy = P.healT > 0 || P.dead;
   let sp = 0;
   if (mag > .12 && !busy) {
@@ -424,7 +439,7 @@ function frame(now) {
   visT -= dt; if (visT <= 0 || !started) { visT = .1; vision(); }
   fogStep(dt || .016);
   // 鏡頭
-  const look = aim.on ? 2.2 : .8; camT.x += (P.x + P.fx * look - camT.x) * Math.min(1, (dt || .016) * 4); camT.z += (P.z + P.fz * look - camT.z) * Math.min(1, (dt || .016) * 4); camT.y = 0;
+  const look = aim.on ? (aim.tgt ? Math.min(1.6, Math.hypot(aim.tgt.x - P.x, aim.tgt.z - P.z) * .4) : 1.6) : .8; camT.x += (P.x + P.fx * look - camT.x) * Math.min(1, (dt || .016) * 4); camT.z += (P.z + P.fz * look - camT.z) * Math.min(1, (dt || .016) * 4); camT.y = 0;
   if (!started) camT.set(P.x, 0, P.z);
   updateCam();
   const pending = chunksFor(now);
@@ -451,14 +466,18 @@ function frame(now) {
   renderer.render(postScene, postCam);
   uiT -= dt || .016; if (uiT <= 0) { uiT = .15; hud(); }
   frames++; if (now - fpsT > 1000) { fps = Math.round(frames * 1000 / (now - fpsT)); frames = 0; fpsT = now; if (started && HQ && !qChecked && (qN = (qN || 0) + 1) >= 4) { qChecked = true; if (fps < 28) { setQ(false); log('畫面有點卡，已自動降低畫質。（右上可以切回）', '#e0a46a'); } } }
-  if (!started && pending === 0) { started = true; $('load').remove(); intro(); }
-  else if (!started) $('load').textContent = `正在建造街區…（地面 ${CHUNKS.size} 塊）`;
+  if (!started && pending === 0 && !ready) { ready = true; $('load').innerHTML = '<div class="ttl">零號病例<small>即時街區原型</small></div><button id="go">進入遊戲</button><span class="tip">建議戴耳機</span>'; $('go').onclick = startGame; }
+  else if (!started && !ready) $('load').textContent = `正在建造街區…（地面 ${CHUNKS.size} 塊）`;
 }
 
 const aimGeo = new THREE.BufferGeometry(); aimGeo.setAttribute('position', new THREE.Float32BufferAttribute(new Array(9).fill(0), 3));
 const aimMesh = new THREE.Mesh(aimGeo, new THREE.MeshBasicMaterial({ color: 0xff5040, transparent: true, opacity: .22, depthWrite: false, side: THREE.DoubleSide })); scene.add(aimMesh);
 const laser = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), new THREE.LineBasicMaterial({ color: 0xff3020, transparent: true, opacity: .7 })); scene.add(laser);
+const ret = new THREE.Mesh(new THREE.RingGeometry(.34, .42, 32), new THREE.MeshBasicMaterial({ color: 0xff3020, transparent: true, opacity: .9, depthTest: false, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }));
+ret.rotation.x = -Math.PI / 2; ret.renderOrder = 997; scene.add(ret);
 function aimLine() {
+  const t = aim.on && aim.tgt; ret.visible = !!t;
+  if (t) { const w = W0(), k = clamp(aim.t / w.aimTime, 0, 1); ret.position.set(t.x, .06, t.z); ret.scale.setScalar(1.6 - .6 * k); ret.material.color.setHex(k >= 1 ? 0xff2010 : 0xffa040); ret.rotation.z = performance.now() / 600; }
   aimMesh.visible = laser.visible = aim.on && !P.dead; if (!aim.on) return;
   const a = Math.atan2(aim.dz, aim.dx), s = spread(), h = raycast(P.x, P.z, aim.dx, aim.dz, 26, P), L = Math.min(h.t, 9);
   const p = aimGeo.attributes.position; p.setXYZ(0, P.x, .05, P.z); p.setXYZ(1, P.x + Math.cos(a - s) * L, .05, P.z + Math.sin(a - s) * L); p.setXYZ(2, P.x + Math.cos(a + s) * L, .05, P.z + Math.sin(a + s) * L); p.needsUpdate = true; aimGeo.computeBoundingSphere();
@@ -486,10 +505,15 @@ function banners(dt) {
   $('eban').innerHTML = `<img src="${d.img[e.variant] || d.img[0]}" alt=""><div><b>${d.name}</b><small>${d.threat}</small><p>${esc(d.rt || d.trait)}</p></div>`;
   $('eban').hidden = false; banT = 4.5;
 }
-async function intro() {
-  log('左半邊拖曳移動，推到底是跑步；右半邊拖曳瞄準，放開開槍。');
-  const j = SPOTS.find(s => Math.hypot(s.x + .5 - P.x, s.y + .5 - P.z) < 1.1); if (j) { j.done = true; j.m.visible = false; await card(j.name, j.text); }
+// 按「進入遊戲」：開全螢幕、鎖橫向（瀏覽器不允許時，改用畫面旋轉）
+function startGame() {
+  audio(); const el = document.documentElement;
+  try { Promise.resolve(el.requestFullscreen ? el.requestFullscreen({ navigationUI: 'hide' }) : el.webkitRequestFullscreen?.()).then(() => screen.orientation?.lock?.('landscape')).catch(() => { }).finally(() => setTimeout(orient, 250)); } catch (e) { }
+  started = true; last = performance.now(); $('load').remove();
+  const j = SPOTS.find(s => Math.hypot(s.x + .5 - P.x, s.y + .5 - P.z) < 1.1); if (j) { j.done = true; j.m.visible = false; }
+  log('左半邊拖曳移動，推到底是跑步；右半邊拖曳瞄準，放開開槍。拉回中間再放開可以取消。');
 }
+addEventListener('fullscreenchange', () => setTimeout(orient, 200));
 addEventListener('resize', orient); addEventListener('orientationchange', () => setTimeout(orient, 200));
 orient(); requestAnimationFrame(t => { last = t; frame(t); });
 window.__G = { landFire, landGoo, solid: solidAt, get gt() { return GT; }, P, Z, spawnEnemy, EDEF, hazards, get sighted() { return [...sighted]; }, aim, fire, punch, INV, equip, reload, useItem, openBag, closeBag, get paused() { return paused; }, CHUNKS, get fps() { return fps; }, get ground() { return gpuGround; }, renderer, cam, setView(v) { viewH = v; updateCam(); }, tp(x, z) { P.x = x; P.z = z; }, revealAll() { seen.fill(1); for (const b of BLD) b.seen = 1; }, stick, keys };
