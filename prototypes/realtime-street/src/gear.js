@@ -123,13 +123,14 @@ export function renderBag() {
   renderDetail();
 }
 function renderDetail() {
-  const D = $('det'); if (!sel) { D.innerHTML = `<p class="hint2">點一個物品查看。<br>背包打開時，時間是停止的。</p>${hooks.statusHtml?.() || ''}`; return; }
+  const D = $('det'); if (!sel) { D.innerHTML = `<p class="hint2">點一個物品查看。<br>${hooks.hint?.() || '背包打開時，時間是停止的。'}</p>${hooks.statusHtml?.() || ''}`; return; }
   const d = ITEMS[sel.id], wd = WPN[sel.id], m = MELEE[sel.id];
   let info = '', acts = [];
   if (wd) { info = `槍內 ${INV.mags[sel.id] ?? 0} / ${wd.cap} 發　・　備用 ${count(wd.ammo)} 發<br>${{ bolt: '栓動，每發手動拉槍機', semi: '半自動', burst: wd.burst + ' 發點放', pump: '泵動，每發手動上膛' }[wd.mode]}　・　${wd.reload === 'single' ? '逐發填彈' : '更換彈匣'}`; if (INV.firearm !== sel.id) acts.push(['equip', '裝備']); }
   else if (m) { if (INV.melee !== sel.id) acts.push(['equip', '裝備']); }
   else if (d.cat === 'ammunition') { const who = Object.entries(WPN).filter(([, w]) => w.ammo === sel.id).map(([k]) => ITEMS[k]?.name).filter(Boolean); info = `${count(sel.id)} 發${who.length ? '　・　' + who.join('、') + ' 使用' : ''}`; }
   else { info = d.stack > 1 ? `${count(sel.id)} 個` : ''; const u = hooks.useLabel?.(sel.id); if (u) acts.push(['use', u]); }
+  if (hooks.drop && !equipped(sel.id)) acts.push(['drop', '丟在地上']);
   D.innerHTML = `<div class="dh">${d.icon ? `<img src="${d.icon}" alt="">` : ''}<div><b>${esc(d.name)}</b><small>${info}</small></div></div><p>${esc(d.desc || '')}</p><div class="acts">${acts.map(([k, t]) => `<button data-a="${k}">${t}</button>`).join('')}</div>`;
-  D.querySelectorAll('button[data-a]').forEach(b => b.onclick = () => { const a = b.dataset.a, id = sel.id; if (a === 'equip') hooks.equip?.(id); if (a === 'use') hooks.use?.(id); if (!INV.items.includes(sel)) sel = null; if (!bagOpen()) return; renderBag(); });
+  D.querySelectorAll('button[data-a]').forEach(b => b.onclick = () => { const a = b.dataset.a, id = sel.id; if (a === 'equip') hooks.equip?.(id); if (a === 'use') hooks.use?.(id); if (a === 'drop') hooks.drop?.(sel); if (!INV.items.includes(sel)) sel = null; if (!bagOpen()) return; renderBag(); });
 }

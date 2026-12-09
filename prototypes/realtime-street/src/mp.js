@@ -2,12 +2,13 @@
    房主說了算：敵人 AI、門、地面危險都由房主的手機計算，每秒 15 次把畫面狀態送給隊友。
    隊友：自己的移動、瞄準、開槍在自己手機上算（手感不延遲），打中敵人時把傷害送給房主結算。
    敵人打隊友：房主算出傷害與效果（倒地、抱住、流血…），送給那位隊友套用。
-   第一階段還沒做：搜刮同步、各自背包以外的物品同步、倒地扶起、隊友自己換樓層、房主斷線接任。 */
+   第二階段：搜刮與地上物品由房主判定（先到先得），每人各自一個背包，搜索進度條隊友看得到。
+   還沒做：倒地扶起、隊友自己換樓層、房主斷線接任。 */
 import * as THREE from 'three';
 import { openNet } from './net.js';
 import { markerGeo, markerList, lobVis, landFire, landGoo, addFire, addTrap, nadeAdd, trapRemove, spawnEnemy, dropEnemy, skillDef, breakDoor, updateHazardsOnly } from './enemies.js';
 
-export const MP = { on: false, host: false, client: false, net: null, name: '', R: new Map(), cur: null, started: false, bq: [], q: new Map(), sendT: 0, doorHold: new Map(), lastSnap: 0, order: [] };
+export const MP = { on: false, host: false, client: false, net: null, name: '', R: new Map(), cur: null, started: false, bq: [], q: new Map(), sendT: 0, syncT: 0, doorHold: new Map(), lastSnap: 0, order: [] };
 let H = null;
 export function initMP(h) { H = h; }
 const MAXP = 4, RATE = 1 / 15;
@@ -29,9 +30,14 @@ function remote(id, name) {
   R = { id, name: name || '隊友', x: H.P.x, z: H.P.z, vx: H.P.x, vz: H.P.z, fx: 1, fz: 0, moveSpeed: 0, aimT: 0, hp: 200, mhp: 200, dead: false, downT: 0, grabT: 0, grabBy: null, rootT: 0, bleed: 0, bleedT: 0, burnT: 0, dazeT: 0, hurtLimb: 0, infect: 0, healT: 0, burst: 0, sneak: false, fl: true, r: .22, remote: true, isPlayer: true, f: H.floor(), at: 0, downA: 0 };
   R.mesh = H.makeHuman({ pants: 0x262626, shirt: COLS[idx % COLS.length], skin: 0xd8b49a, hair: 0x2a2018, gun: true }); H.scene.add(R.mesh);
   R.tag = nameTag(R.name); H.scene.add(R.tag);
+  R.pb = progBar(); H.scene.add(R.pb);
   MP.R.set(id, R); return R;
 }
-function dropRemote(id) { const R = MP.R.get(id); if (!R) return; R.mesh.removeFromParent(); R.tag.removeFromParent(); MP.R.delete(id); }
+function progBar() {
+  const g = new THREE.Group(), mk = (c, o) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ color: c, opacity: o, transparent: true, depthTest: false, depthWrite: false, toneMapped: false })); m.renderOrder = 1001; m.center.set(0, .5); return m; };
+  const bg = mk(0x000000, .6), fg = mk(0xe6e0d4, 1); bg.scale.set(.8, .07, 1); bg.position.x = -.4; fg.scale.set(.001, .045, 1); fg.position.x = -.39; g.add(bg, fg); g.userData.fg = fg; g.visible = false; return g;
+}
+function dropRemote(id) { const R = MP.R.get(id); if (!R) return; R.mesh.removeFromParent(); R.tag.removeFromParent(); R.pb.removeFromParent(); MP.R.delete(id); }
 export function renderRemotes(dt) {
   const k = Math.min(1, (dt || .016) * 12);
   for (const R of MP.R.values()) {
@@ -44,6 +50,7 @@ export function renderRemotes(dt) {
     if (R.dead) { m.rotation.order = 'YXZ'; m.rotation.x = -Math.PI / 2 * .95; m.position.y = .12; }
     else { R.downA += ((R.downT > 0 ? 1 : 0) - R.downA) * Math.min(1, (dt || .016) * 10); m.rotation.order = 'YXZ'; m.rotation.x = -1.4 * R.downA; m.position.y = .1 * R.downA; }
     R.tag.position.set(R.vx, 1.25, R.vz);
+    R.pb.visible = here && !R.dead && R.sr > 0; if (R.pb.visible) { R.pb.position.set(R.vx, 1.43, R.vz); R.pb.userData.fg.scale.x = Math.max(.001, .78 * Math.min(1, R.sr)); }
   }
 }
 // 敵人挑目標：最近、還活著、同一層的玩家；追擊中的目標不輕易換
@@ -65,6 +72,7 @@ export function asP(e, fn) {
   if (Math.abs(t.x - x0) > .001 || Math.abs(t.z - z0) > .001) { v.dx = r3(t.x - x0); v.dz = r3(t.z - z0); ch = true; }
   if (ch) toP(t, ['pfx', v]);
 }
+export function hostOut(ev) { if (MP.host && MP.started) MP.bq.push(ev); }
 const toP = (R, ev) => { if (!R || !R.remote) return; let a = MP.q.get(R.id); if (!a) MP.q.set(R.id, a = []); a.push(ev); };
 // 房主：敵人的效果要不要轉給隊友
 export const curRemote = () => MP.cur && MP.cur.remote ? MP.cur : null;
@@ -86,11 +94,11 @@ export function tick(dt) {
 function myState() {
   const P = H.P, a = H.aim;
   return { k: 'st', f: H.floor(), x: r2(P.x), z: r2(P.z), fx: r2(P.fx), fz: r2(P.fz), ms: r2(P.moveSpeed), a: a.on ? 1 : 0, at: a.on && a.tgt ? a.tgt.id : 0, aT: r2(a.t), hp: Math.round(P.hp), mh: P.mhp, d: P.dead ? 1 : 0,
-    dn: r2(P.downT), gb: r2(P.grabT), gbi: P.grabBy ? P.grabBy.id : 0, rt: r2(P.rootT), bl: P.bleed ? 1 : 0, inf: r2(P.infect), hl: P.hurtLimb || 0, sn: P.sneak ? 1 : 0, fl: H.flOn() ? 1 : 0, bu: r2(P.burnT), dz2: r2(P.dazeT), hT: r2(P.healT) };
+    dn: r2(P.downT), gb: r2(P.grabT), gbi: P.grabBy ? P.grabBy.id : 0, rt: r2(P.rootT), bl: P.bleed ? 1 : 0, inf: r2(P.infect), hl: P.hurtLimb || 0, sn: P.sneak ? 1 : 0, fl: H.flOn() ? 1 : 0, bu: r2(P.burnT), dz2: r2(P.dazeT), hT: r2(P.healT), sr: r2(H.srch()) };
 }
 function snapshot() {
-  const P = H.P, a = H.aim, ps = [{ i: MP.net.me, n: MP.name, f: H.floor(), x: r2(P.x), z: r2(P.z), fx: r2(P.fx), fz: r2(P.fz), ms: r2(P.moveSpeed), a: a.on ? 1 : 0, hp: Math.round(P.hp), mh: P.mhp, d: P.dead ? 1 : 0, dn: r2(P.downT), sn: P.sneak ? 1 : 0 }];
-  for (const R of MP.R.values()) ps.push({ i: R.id, n: R.name, f: R.f, x: r2(R.x), z: R.z, fx: R.fx, fz: R.fz, ms: R.moveSpeed, a: R.aimT > 0 ? 1 : 0, hp: R.hp, mh: R.mhp, d: R.dead ? 1 : 0, dn: R.downT, sn: R.sneak ? 1 : 0 });
+  const P = H.P, a = H.aim, ps = [{ i: MP.net.me, n: MP.name, f: H.floor(), x: r2(P.x), z: r2(P.z), fx: r2(P.fx), fz: r2(P.fz), ms: r2(P.moveSpeed), a: a.on ? 1 : 0, hp: Math.round(P.hp), mh: P.mhp, d: P.dead ? 1 : 0, dn: r2(P.downT), sn: P.sneak ? 1 : 0, sr: r2(H.srch()) }];
+  for (const R of MP.R.values()) ps.push({ i: R.id, n: R.name, f: R.f, x: r2(R.x), z: R.z, fx: R.fx, fz: R.fz, ms: R.moveSpeed, a: R.aimT > 0 ? 1 : 0, hp: R.hp, mh: R.mhp, d: R.dead ? 1 : 0, dn: R.downT, sn: R.sneak ? 1 : 0, sr: R.sr || 0 });
   const pl = players().concat(H.P.dead ? [H.P] : []);
   const near = (x, z) => pl.some(u => Math.hypot(u.x - x, u.z - z) < 24);
   const es = [];
@@ -99,7 +107,8 @@ function snapshot() {
     es.push({ i: e.id, t: e.type, x: r2(e.x), z: r2(e.z), fx: r2(e.fx), fz: r2(e.fz), h: Math.round(e.hp), m: e.mhp, d: e.dead ? 1 : 0, dT: r2(e.deadT || 0), s: e.state, ms: r2(e.moveSpeed || 0), w: r2(e.windup || 0),
       sk: e.sk ? [e.sk.def.id, e.sk.ph, r2(e.sk.t)] : 0, at: r2(e.aimT || 0), sq: e.shotQ || 0, lk: r2(e.lockT || 0), ba: r2(e.bashAnim || 0), sg: r2(e.stag || 0), iv: e.inv ? 1 : 0, v: e.variant, ar: e.armor || 0 });
   }
-  return { k: 'sn', f: H.floor(), ps, es, dr: H.DOORS().map(d => d.broken ? 2 : d.open ? 1 : 0).join(''), mk: markerList(near) };
+  const lt = (MP.syncT -= RATE) <= 0 ? (MP.syncT = 1, H.lootSync()) : 0;
+  return { k: 'sn', f: H.floor(), ps, es, lt, dr: H.DOORS().map(d => d.broken ? 2 : d.open ? 1 : 0).join(''), mk: markerList(near) };
 }
 
 /* ---------- 隊友端：套用房主的畫面 ---------- */
@@ -110,7 +119,7 @@ function applySnap(s) {
   // 玩家
   const seen = new Set();
   for (const p of s.ps) { if (p.i === MP.net.me) continue; seen.add(p.i); const R = remote(p.i, p.n);
-    Object.assign(R, { f: p.f, x: p.x, z: p.z, fx: p.fx, fz: p.fz, moveSpeed: p.ms, aimT: p.a ? 1 : 0, hp: p.hp, mhp: p.mh, dead: !!p.d, downT: p.dn, sneak: !!p.sn }); }
+    Object.assign(R, { f: p.f, x: p.x, z: p.z, fx: p.fx, fz: p.fz, moveSpeed: p.ms, aimT: p.a ? 1 : 0, hp: p.hp, mhp: p.mh, dead: !!p.d, downT: p.dn, sneak: !!p.sn, sr: p.sr || 0 }); }
   for (const id of [...MP.R.keys()]) if (!seen.has(id)) dropRemote(id);
   // 敵人
   const now = performance.now(), byId = new Map(H.Z.map(e => [e.id, e]));
@@ -122,6 +131,7 @@ function applySnap(s) {
     if (q.sk) { const def = skillDef(e.type, q.sk[0]); e.sk = def ? { def, ph: q.sk[1], t: q.sk[2] } : null; } else e.sk = null;
   }
   for (const e of [...H.Z]) if (now - (e.snapAt || 0) > 1500) dropEnemy(e);
+  if (s.lt) H.applyLootSync(s.lt);
   // 門
   const D = H.DOORS(); let ch = false;
   for (let i = 0; i < D.length && i < s.dr.length; i++) { const d = D[i], v = +s.dr[i]; if ((MP.doorHold.get(i) || 0) > now) continue;
@@ -149,7 +159,7 @@ export function clientUpdate(dt) {
 function onMsg(from, o) {
   if (o.k === 'sn') { if (MP.client && from === MP.net.hostId) applySnap(o); return; }
   if (o.k === 'st') { if (!MP.host) return; const R = remote(from, (MP.net.roster.find(x => x.id === from) || {}).name);
-    Object.assign(R, { f: o.f, x: o.x, z: o.z, fx: o.fx, fz: o.fz, moveSpeed: o.ms, aimT: o.a ? 1 : 0, at: o.at, aT: o.aT, hp: o.hp, mhp: o.mh, dead: !!o.d, downT: o.dn, grabT: o.gb, rootT: o.rt, bleed: o.bl, infect: o.inf, hurtLimb: o.hl, sneak: !!o.sn, fl: !!o.fl, burnT: o.bu, dazeT: o.dz2, healT: o.hT });
+    Object.assign(R, { f: o.f, x: o.x, z: o.z, fx: o.fx, fz: o.fz, moveSpeed: o.ms, aimT: o.a ? 1 : 0, at: o.at, aT: o.aT, hp: o.hp, mhp: o.mh, dead: !!o.d, downT: o.dn, grabT: o.gb, rootT: o.rt, bleed: o.bl, infect: o.inf, hurtLimb: o.hl, sneak: !!o.sn, fl: !!o.fl, burnT: o.bu, dazeT: o.dz2, healT: o.hT, sr: o.sr || 0 });
     R.grabBy = o.gbi ? H.Z.find(e => e.id === o.gbi) || null : null; return; }
   if (o.k === 'ev') { for (const ev of o.a) try { MP.host ? hostEv(from, ev) : clientEv(ev); } catch (e) { console.error(e); } return; }
   if (o.k === 'start' && MP.client) return startClient(o);
@@ -163,6 +173,7 @@ function hostEv(from, ev) {
   else if (t === 'door') { const d = H.DOORS()[ev[1]]; if (d && !d.broken) { d.open = !!ev[2]; H.applyDoors(); H.play(d.open ? 'door_open' : 'door_close', .9, d.x + .5, d.y + .5); } }
   else if (t === 'shot') { showShot(ev[1], ev[2], ev[3], R); for (const o of MP.R.values()) if (o.id !== from) toP(o, ['shot', from, ev[1], ev[2], ev[3]]); }
   else if (t === 'hz' && ev[1] === 'trapRm') { trapRemove(...ev[2]); for (const o of MP.R.values()) if (o.id !== from) toP(o, ev); }
+  else if (t === 'loot' || t === 'gpick' || t === 'gdrop') { const r = H.hostLoot(ev); if (r && R) toP(R, r); }
   else if (t === 'free') { const e = H.Z.find(e => e.id === ev[1]); if (e && !e.dead) { e.stag = .9; H.moveUnit(e, ev[2], ev[3]); } }
 }
 function clientEv(ev) {
@@ -180,6 +191,7 @@ function clientEv(ev) {
   else if (t === 'hz') { const [, k, a] = ev;
     if (k === 'fire') landFire(a[0], a[1], null, true, a[2] === MP.net.me); else if (k === 'goo') landGoo(a[0], a[1], null, true, a[2] === MP.net.me); else if (k === 'wall') addFire(a, true);
     else if (k === 'trap') addTrap(a[0], a[1], [a[2], a[3]]); else if (k === 'trapRm') trapRemove(a[0], a[1]); else if (k === 'nade') nadeAdd(a[0], a[1], a[2], a[3], null); else if (k === 'lob') lobVis(a[0], a[1], a[2], a[3], !!a[4]); }
+  else if (t === 'spot' || t === 'gadd' || t === 'grm' || t === 'lootR' || t === 'gpickR') H.clientLoot(ev);
   else if (t === 'floor') { const [, id, ax, az, text] = ev; const o = MP.order.indexOf(MP.net.me), off = [[.5, 0], [0, .5], [-.5, 0], [0, -.5]][Math.max(0, o) % 4]; clearMarkers(); H.enterFloor(id, ax + off[0], az + off[1], text, true); }
 }
 function showShot(snd, trs, mz, R) {
