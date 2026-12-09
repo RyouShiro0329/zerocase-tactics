@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>零號病例・新渲染器原型（街區 50×50）</title>
+<meta name="claude:search" content="雨夜街區的回合制戰術遊戲原型，用 WebGL 繪製 50×50 格的街道、建築與角色。玩家點格子移動、射擊感染者、調查地點，畫面有動態火光、警燈、手電筒光錐、戰爭迷霧與雨水反光。可拖曳平移與雙指縮放。">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0b0b0b;color:#d8d2c4;font-family:"Noto Serif TC","Noto Sans TC","PingFang TC",serif;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+#app{display:flex;flex-direction:column;height:100%;max-width:640px;margin:0 auto;padding:6px 8px 6px;gap:5px}
+#hd{display:flex;align-items:baseline;gap:10px;padding:2px 10px 5px;border-bottom:1px solid #3a352d}
+#hd small{letter-spacing:.2em;color:#8b8578;font-size:10px}#hd b{white-space:nowrap;font-size:16px;font-weight:500;letter-spacing:.06em}#perf{margin-left:auto;white-space:nowrap;font-size:10px;color:#6f6a60;font-family:monospace}
+#sub{font-size:11px;color:#b8b0a0;padding:0 2px}
+#mapw{position:relative;flex:1 1 auto;min-height:220px;border:1px solid #3a352d;border-radius:6px;overflow:hidden;background:#000}
+#gl,#ov{position:absolute;inset:0;width:100%;height:100%}
+#zb{position:absolute;right:6px;top:6px;display:flex;flex-direction:column;gap:5px}
+#zb button{width:38px;height:38px;background:rgba(15,14,12,.78);border:1px solid #4a4438;color:#d8d2c4;border-radius:5px;font:inherit;font-size:15px}
+#zb button.on{border-color:#c9a45a;color:#ffe2a0}
+#load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#000;color:#9a9286;font-size:14px;letter-spacing:.1em}
+#msg{border:1px solid #3a352d;border-radius:6px;padding:5px;background:#0f0e0c}
+#msgi{border:1px solid #2c2923;border-radius:3px;padding:5px 9px;height:64px;overflow:auto;font-size:13px;line-height:1.6;color:#9fc79a}
+#msgi .w{color:#e0a46a}#msgi .b{color:#e06a5a}#msgi .t{color:#d8d2c4}
+#st{border:1px solid #3a352d;border-radius:6px;padding:6px 12px;background:linear-gradient(#171512,#0f0e0c);font-size:12px;display:grid;grid-template-columns:auto 1fr auto 1fr auto 1fr;gap:2px 8px;align-items:center}
+#st .hp{grid-column:1/7;font-size:15px;display:flex;align-items:center;gap:8px}#st .hp i{flex:1;height:7px;background:#2a2620;border-radius:3px;overflow:hidden}#st .hp i b{display:block;height:100%;background:#4f86c6}
+#st span{color:#8b8578}#st em{font-style:normal;text-align:right;color:#e8e2d4}
+#bt{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+#bt button{height:40px;background:linear-gradient(#1d1b17,#121110);border:1px solid #3e392f;color:#d8d2c4;border-radius:4px;font:inherit;font-size:15px}
+#bt button:disabled{opacity:.35}#bt button.on{border-color:#c0503c;color:#ffd8cc;background:#3a1712}
+#card{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;z-index:9;padding:16px}
+#card[hidden]{display:none}
+#card>div{max-width:520px;max-height:80%;overflow:auto;background:#12100e;border:1px solid #4a4236;border-top:3px solid #8c3a2e;border-radius:5px;padding:14px 16px}
+#card h3{margin:0 0 8px;font-weight:500;letter-spacing:.08em}#card p{margin:0 0 .8em;line-height:1.8;font-size:14px;white-space:pre-wrap}
+#card button{width:100%;height:40px;margin-top:4px;background:#1d1b17;border:1px solid #4a4236;color:#d8d2c4;border-radius:4px;font:inherit}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="hd"><small>PROTOTYPE</small><b>街區・新渲染器</b><span id="perf"></span></div>
+ <div id="sub"></div>
+ <div id="mapw"><canvas id="gl"></canvas><canvas id="ov"></canvas>
+  <div id="zb"><button id="zi">＋</button><button id="zo">－</button><button id="ct">◎</button><button id="bRain" class="on">雨</button><button id="bFl" class="on">燈</button></div>
+  <div id="load">正在繪製街區…</div></div>
+ <div id="msg"><div id="msgi"></div></div>
+ <div id="st"></div>
+ <div id="bt"><button id="bAtk">射擊</button><button id="bAct">調查</button><button id="bRel">裝填</button><button id="bMed">包紮</button><button id="bWait">待機</button><button id="bEnd">結束回合</button></div>
+</div>
+<div id="card" hidden><div><h3 id="ch"></h3><div id="cb"></div><button id="cx">繼續</button></div></div>
+<script>
+/*ART*/
+</script>
+<script>
+const FLOOR=/*FLOOR*/null,SPR=/*SPR*/{};
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const F=FLOOR,W=F.cols,H=F.rows,I=(x,y)=>y*W+x,inb=(x,y)=>x>=0&&y>=0&&x<W&&y<H;
+const ART=window.ZERO_CASE_PROCEDURAL_STREET;
+const TEX=new Map(),scene={textures:{exists:k=>TEX.has(k),addCanvas:(k,c)=>TEX.set(k,c),get:()=>({setFilter(){}})}};
+const rint=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* =========================================================
+   規則資料（全部由地圖資料推出來，和舊版的規則一致）
+   ========================================================= */
+const SOLID=new Uint8Array(W*H),OPQ=new Uint8Array(W*H);
+F.tiles.forEach((t,i)=>{if(t==='wall'){SOLID[i]=1;OPQ[i]=1;}});
+const DOORS=new Map();
+for(const o of F.objects){const x0=o.x-1,y0=o.y-1;
+ if(o.kind==='door'){DOORS.set(I(x0,y0),{o,x:x0,y:y0,open:o.state==='open'});continue;}
+ if(['spawn','enemy','exit','investigation','stairs'].includes(o.kind))continue;
+ for(let j=0;j<o.h;j++)for(let i=0;i<o.w;i++){if(o.blocksMove)SOLID[I(x0+i,y0+j)]=1;if(o.blocksLOS)OPQ[I(x0+i,y0+j)]=1;}}
+function applyDoors(){for(const d of DOORS.values()){const i=I(d.x,d.y);SOLID[i]=d.open?0:1;OPQ[i]=d.open?0:1;}}
+applyDoors();
+const solid=(x,y)=>!inb(x,y)||SOLID[I(x,y)]===1,opaque=(x,y)=>!inb(x,y)||OPQ[I(x,y)]===1;
+const SPOTS=F.objects.filter(o=>o.kind==='investigation'&&o.interaction?.text).map(o=>({x:o.x-1,y:o.y-1,name:o.name,text:o.interaction.text,rewards:o.interaction.rewards||[],done:false}));
+const STAIRS=F.objects.filter(o=>o.kind==='stairs').map(o=>({x:o.x-1,y:o.y-1,ax:o.arrivalX-1,ay:o.arrivalY-1,name:o.name,v:o.variant}));
+const EXIT=F.objects.find(o=>o.kind==='exit'),SPAWN=F.objects.find(o=>o.kind==='spawn');
+const RW={cloth:'布料',med:'急救藥',chemicals:'化學品',bandage:'繃帶',fuel:'燃料',painkiller:'止痛藥',splint:'夾板',electronics:'電子零件',metal_parts:'金屬零件',gunpowder:'火藥',antibiotic:'抗生素',ammo9:'9mm 子彈'};
+const DEF={infm:['感染者',90,3,[15,25],1],inff:['感染者',80,3,[14,24],1],col:['索命客',120,3,[30,50],4],cut:['割喉者',100,4,[25,35],1]};
+let alt=0;
+const FOES=F.objects.filter(o=>o.kind==='enemy').map((o,i)=>{const k=o.enemyId==='shotgun'?'col':o.enemyId==='knife'?'cut':(alt++%2?'inff':'infm'),D=DEF[k];
+ return{k,name:D[0],img:k,x:o.x-1,y:o.y-1,hp:D[1],mhp:D[1],mv:D[2],dmg:D[3],rng:D[4],st:(k==='col'||k==='cut')?'busy':(i%4===2?'wander':'sleep'),side:1};});
+const ME={name:'麥琪',img:'maggie',x:SPAWN.x-1,y:SPAWN.y-1,hp:200,mhp:200,ap:2,mag:5,res:25,band:1,med:0,side:0,fx:1,fy:0};
+let turn=1,phase='me',busy=false,aim=false,won=false,RE=null;
+const occ=(x,y)=>(ME.hp>0&&ME.x===x&&ME.y===y)?ME:FOES.find(f=>f.hp>0&&f.x===x&&f.y===y);
+
+/* =========================================================
+   WebGL2：一張畫布畫全部
+   ========================================================= */
+const glc=$('gl'),ovc=$('ov'),ov=ovc.getContext('2d');
+const gl=glc.getContext('webgl2',{antialias:false,alpha:false,premultipliedAlpha:false,powerPreference:'high-performance'});
+if(!gl){$('load').textContent='這支手機的瀏覽器不支援 WebGL2。';return;}
+function shader(t,src){const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;}
+function program(vs,fs){const p=gl.createProgram();gl.attachShader(p,shader(gl.VERTEX_SHADER,vs));gl.attachShader(p,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));
+ const u={};const n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const a=gl.getActiveUniform(p,i),nm=a.name.replace(/\[0\]$/,'');u[nm]=gl.getUniformLocation(p,a.name);}return{p,u};}
+const SPR_P=program(`#version 300 es
+layout(location=0) in vec2 a;
+uniform vec4 uRect;uniform vec2 uCam;uniform float uZ;uniform vec2 uRes;
+out vec2 v;
+void main(){vec2 w=uRect.xy+a*uRect.zw;vec2 s=(w-uCam)*uZ;gl_Position=vec4(s.x/(uRes.x*.5),-s.y/(uRes.y*.5),0.,1.);v=a;}`,
+`#version 300 es
+precision mediump float;uniform sampler2D uT;uniform float uA;in vec2 v;out vec4 o;
+void main(){vec4 c=texture(uT,v);o=vec4(c.rgb,c.a*uA);}`);
+const COMP_P=program(`#version 300 es
+layout(location=0) in vec2 a;out vec2 v;void main(){v=a;gl_Position=vec4(a*2.-1.,0.,1.);}`,
+`#version 300 es
+precision highp float;
+uniform sampler2D uScene,uLight,uGlow,uFog,uOcc,uWet;
+uniform vec2 uRes,uCam;uniform float uZ,uTime,uRain,uDim;
+uniform int uN;uniform vec4 uL[24];uniform vec3 uLC[24];
+uniform vec4 uFl;uniform float uFlOn;
+in vec2 v;out vec4 o;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float occ(vec2 p){return texture(uOcc,(floor(p)+.5)/vec2(${W}.,${H}.)).r;}
+void main(){
+ vec2 px=vec2(v.x,1.-v.y)*uRes;vec2 wp=uCam+(px-uRes*.5)/uZ;vec2 M=vec2(${W}.,${H}.);
+ vec3 sc=texture(uScene,v).rgb;vec2 wuv=wp/M;
+ vec3 L=texture(uLight,wuv).rgb,dyn=vec3(0.);vec4 g4=texture(uGlow,wuv);vec3 G=g4.rgb*g4.a;
+ for(int i=0;i<24;i++){if(i>=uN)break;float d=length(wp-uL[i].xy);float a=clamp(1.-d/uL[i].z,0.,1.);dyn+=uLC[i]*(a*a)*uL[i].w;}
+ if(uFlOn>.5){vec2 d=wp-uFl.xy;float dist=length(d);
+  if(dist<7.5){float c=dot(d/max(dist,1e-3),uFl.zw);float cone=smoothstep(.80,.93,c)*clamp(1.-dist/7.5,0.,1.);float near=clamp(1.-dist/1.9,0.,1.)*.5;float a=max(cone,near);
+   if(a>.004){float sh=1.;vec2 cell=floor(wp);for(int k=1;k<22;k++){vec2 q=uFl.xy+d*(float(k)/22.);if(floor(q)==cell)break;if(occ(q)>.5){sh=0.;break;}}
+    dyn+=vec3(1.,.93,.8)*a*sh*1.2;}}}
+ float wet=texture(uWet,wuv).r*uRain;
+ vec4 r1=texture(uGlow,(wp-vec2(0.,.55))/M),r2=texture(uGlow,(wp-vec2(0.,1.15))/M);vec3 refl=(r1.rgb*r1.a+r2.rgb*r2.a*.7+dyn*.04)*wet;
+ float shim=.55+.45*sin(wp.y*38.+uTime*2.6+hash(floor(wp*7.))*6.);
+ vec3 col=sc*(L*1.35+vec3(.03,.035,.05)+dyn)+G+refl*shim*.6;
+ float f=texture(uFog,wuv).r;float vis=smoothstep(.55,.95,f),seen=smoothstep(.06,.3,f);
+ float lum=dot(col,vec3(.3,.59,.11));vec3 mem=mix(vec3(lum),col,.3)*.42*seen;col=mix(mem,col,vis);
+ if(uRain>.5){vec3 r=vec3(0.);for(int k=0;k<3;k++){float s=1.+float(k)*.7;vec2 g=px/vec2(9.*s,64.*s);g.y-=uTime*(5.+float(k)*1.6);g.x+=g.y*.2;vec2 cl=floor(g),fr=fract(g);float h=.15+.7*hash(cl+float(k)*17.);float on=step(.5,hash(cl+3.1));
+   float ln=smoothstep(.045,0.,abs(fr.x-h))*smoothstep(0.,.35,fr.y)*smoothstep(1.,.55,fr.y);r+=vec3(.55,.62,.72)*ln*on*(.17-float(k)*.04);}col+=r;}
+ vec2 q=v-.5;col*=(1.-dot(q,q)*.75)*uDim;col+=(hash(px+fract(uTime))-.5)*.022;
+ o=vec4(col,1.);}`);
+const quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,1,1]),gl.STATIC_DRAW);
+const vao=gl.createVertexArray();gl.bindVertexArray(vao);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+let gpuBytes=0;
+function texFrom(src,mip=true){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);
+ if(mip){gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);}else gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ t.bytes=(src.width*src.height*4)*(mip?1.34:1);gpuBytes+=t.bytes;return t;}
+function freeTex(t){if(!t)return;gpuBytes-=t.bytes||0;gl.deleteTexture(t);}
+function dataTex(data,filter){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,W,H,0,gl.RED,gl.UNSIGNED_BYTE,data);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,filter);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,filter);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t;}
+function updData(t,data){gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,W,H,gl.RED,gl.UNSIGNED_BYTE,data);}
+
+/* ---------- 地面區塊：每 8×8 格烘成一張貼圖，看不到的就釋放 ---------- */
+const CH=8,CP=96,MAXCH=16,CHUNKS=new Map();
+const FLATK=new Set(['blood','body','gap','bikes','streetname','escape','cart','decal']);
+const FLATS=F.objects.filter(o=>FLATK.has(o.kind)).sort((a,b)=>(a.kind==='decal'?0:1)-(b.kind==='decal'?0:1));
+function trimCache(){if(TEX.size<220)return;for(const k of[...TEX.keys()])if(/^st2-(g|face|roof|in)-/.test(k))TEX.delete(k);}
+function bake(cx,cy){const c=document.createElement('canvas');c.width=c.height=CH*CP;const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,c.width,c.height);
+ for(let y=cy*CH;y<Math.min(H,cy*CH+CH);y++)for(let x=cx*CH;x<Math.min(W,cx*CH+CH);x++){const k=ART.cellTexture(scene,F,y,x,false);g.drawImage(TEX.get(k),(x-cx*CH)*CP,(y-cy*CH)*CP,CP,CP);}
+ for(const o of FLATS){const x0=o.x-1,y0=o.y-1;if(x0+o.w<cx*CH||x0>cx*CH+CH||y0+o.h<cy*CH||y0>cy*CH+CH)continue;const t=ART.objectTexture(scene,o,{w:o.w,h:o.h},false);g.drawImage(TEX.get(t.key),(x0-cx*CH)*CP,(y0-t.up-cy*CH)*CP,o.w*CP,(o.h+t.up)*CP);TEX.delete(t.key);}
+ trimCache();return texFrom(c);}
+function chunk(cx,cy,now){const k=cx+','+cy;let ch=CHUNKS.get(k);if(!ch){ch={tex:bake(cx,cy),cx,cy};CHUNKS.set(k,ch);}ch.last=now;return ch;}
+function evict(now){if(CHUNKS.size<=MAXCH)return;const arr=[...CHUNKS.values()].sort((a,b)=>a.last-b.last);while(CHUNKS.size>MAXCH){const c=arr.shift();if(c.last===now)break;freeTex(c.tex);CHUNKS.delete(c.cx+','+c.cy);}}
+
+/* ---------- 立起來的物件：車、樹、帳篷、門…（依南北前後排序） ---------- */
+const SPRO=F.objects.filter(o=>ART.handles(o)&&!FLATK.has(o.kind)&&o.kind!=='investigation');
+const STEX=new Map();
+function objTex(o,open){const g={w:o.w,h:o.h},t=ART.objectTexture(scene,o,g,open);let e=STEX.get(t.key);if(!e){e={tex:texFrom(TEX.get(t.key)),up:t.up};STEX.set(t.key,e);TEX.delete(t.key);}e.last=performance.now();return e;}
+function evictSprites(now){if(STEX.size<=70)return;for(const[k,e]of STEX)if(now-e.last>1500){freeTex(e.tex);STEX.delete(k);}}
+/* ---------- 有屋頂的室內：從外面看是屋頂，走進去屋頂淡出 ---------- */
+const ROOMS=[];{const seen=new Uint8Array(W*H);for(let i=0;i<W*H;i++){if(seen[i]||!(F.styles[i]||'').endsWith(':in'))continue;const q=[i];seen[i]=1;let x0=99,y0=99,x1=-1,y1=-1;const st=F.styles[i].split(':')[0];
+  while(q.length){const j=q.pop(),x=j%W,y=(j/W)|0;x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(!inb(nx,ny))continue;const k=I(nx,ny);if(!seen[k]&&(F.styles[k]||'').endsWith(':in')){seen[k]=1;q.push(k);}}}
+  ROOMS.push({x0,y0,x1,y1,st,a:1});}}
+function roofTex(R){const f2={...F,tiles:F.tiles.slice(),styles:F.styles.slice(),decos:F.decos.slice()};
+ for(let y=R.y0;y<=R.y1;y++)for(let x=R.x0;x<=R.x1;x++){f2.tiles[I(x,y)]='wall';f2.styles[I(x,y)]=R.st;f2.decos[I(x,y)]=y===R.y1?((x*3+y)%4===0?'winlit':(x+y)%2?'win':''):'';}
+ const c=document.createElement('canvas');c.width=(R.x1-R.x0+1)*CP;c.height=(R.y1-R.y0+1)*CP;const g=c.getContext('2d');
+ for(let y=R.y0;y<=R.y1;y++)for(let x=R.x0;x<=R.x1;x++){if(y===R.y1&&DOORS.has(I(x,y)))continue;const k=ART.cellTexture(scene,f2,y,x,false);g.drawImage(TEX.get(k),(x-R.x0)*CP,(y-R.y0)*CP,CP,CP);}
+ trimCache();return texFrom(c);}
+for(const R of ROOMS)R.tex=null;
+
+/* ---------- 光：靜態光照圖（會被建築擋）＋會動的光（火、警燈、霓虹、手電筒） ---------- */
+const Fs={...F,objects:F.objects.filter(o=>o.kind!=='fire'&&o.kind!=='police')};
+const lt=ART.lightTextures(scene,Fs),LIGHT=texFrom(TEX.get(lt.light),false),GLOW=texFrom(TEX.get(lt.glow),false);
+const LIT=new Float32Array(W*H);{const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(TEX.get(lt.light),0,0,W,H);const d=g.getImageData(0,0,W,H).data;for(let i=0;i<W*H;i++)LIT[i]=(d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11)/255;}
+TEX.delete(lt.light);TEX.delete(lt.glow);
+const DYN=[];{const cl=new Map();for(const o of F.objects)if(o.kind==='fire'){const k=((o.x-1)/2|0)+','+((o.y-1)/2|0);const e=cl.get(k)||{x:0,y:0,n:0};e.x+=o.x-.5;e.y+=o.y-.5;e.n++;cl.set(k,e);}
+ for(const e of cl.values())DYN.push({x:e.x/e.n,y:e.y/e.n,r:3.2,c:[1.25,.55,.18],k:'fire',ph:Math.random()*9});
+ for(const o of F.objects){if(o.kind==='police')DYN.push({x:o.x-1+o.w/2,y:o.y-.6,r:2.6,c:[1,.15,.12],k:'police',ph:0});
+  if(o.kind==='sign'&&o.variant&&o.variant!=='fire')DYN.push({x:o.x-1+o.w/2,y:o.y+.2,r:2.2,c:{store:[.3,.8,1],pharm:[.3,1,.5],police:[.4,.5,1],mall:[1,.6,.25]}[o.variant]||[.8,.7,.5],k:'neon',ph:Math.random()*9});}}
+const occData=new Uint8Array(W*H),wetData=new Uint8Array(W*H),fogData=new Uint8Array(W*H);
+function updOcc(){for(let i=0;i<W*H;i++)occData[i]=OPQ[i]?255:0;}
+updOcc();F.tiles.forEach((t,i)=>wetData[i]=['road','walk','lot','alley'].includes(t)?255:t==='grass'?60:0);
+const OCC=dataTex(occData,gl.NEAREST),WET=dataTex(wetData,gl.LINEAR),FOG=dataTex(fogData,gl.LINEAR);
+
+/* ---------- 角色立繪 ---------- */
+const UTEX={};for(const k in SPR){const im=new Image();im.onload=()=>{UTEX[k]={tex:texFrom(im),w:im.width,h:im.height};};im.src=SPR[k];}
+
+/* ---------- 視野（舊版：5 格；有光的地方看得更遠） ---------- */
+const VIS=new Uint8Array(W*H),SEEN=new Uint8Array(W*H);
+function los(ax,ay,bx,by){const n=Math.ceil(Math.hypot(bx-ax,by-ay)*3);for(let i=1;i<n;i++){const t=i/n,x=Math.round(ax+(bx-ax)*t),y=Math.round(ay+(by-ay)*t);if((x===ax&&y===ay)||(x===bx&&y===by))continue;if(opaque(x,y))return false;}return true;}
+function losEdge(x,y){for(const[dx,dy]of[[0,1],[0,-1],[1,0],[-1,0]]){const a=x+dx,b=y+dy;if(inb(a,b)&&!opaque(a,b)&&Math.hypot(a-ME.x,b-ME.y)<=Math.hypot(x-ME.x,y-ME.y)&&los(ME.x,ME.y,a,b))return true;}return false;}
+function vision(){VIS.fill(0);for(let y=ME.y-9;y<=ME.y+9;y++)for(let x=ME.x-9;x<=ME.x+9;x++){if(!inb(x,y))continue;const d=Math.hypot(x-ME.x,y-ME.y),r=LIT[I(x,y)]>.5?8.5:5.5;
+  if(d<=r&&(d<1.5||los(ME.x,ME.y,x,y)||(opaque(x,y)&&losEdge(x,y)))){VIS[I(x,y)]=1;SEEN[I(x,y)]=1;}}
+ for(let i=0;i<W*H;i++)fogData[i]=VIS[i]?255:SEEN[i]?80:0;updData(FOG,fogData);}
+
+/* ---------- 鏡頭 ---------- */
+let cw=1,chh=1,dpr=1,fbo=null,fboTex=null;const cam={x:ME.x+.5,y:ME.y+.5,z:62};let camGoal=null;
+function resize(){const r=$('mapw').getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);cw=r.width;chh=r.height;
+ for(const c of[glc,ovc]){c.width=Math.round(cw*dpr);c.height=Math.round(chh*dpr);}
+ if(fboTex)gl.deleteTexture(fboTex);fboTex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,fboTex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,glc.width,glc.height,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ if(!fbo)fbo=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,fboTex,0);gl.bindFramebuffer(gl.FRAMEBUFFER,null);}
+const zMin=()=>Math.min(cw,chh)/W*1.02,zMax=170;
+const w2s=(wx,wy)=>[(wx-cam.x)*cam.z+cw/2,(wy-cam.y)*cam.z+chh/2],s2w=(sx,sy)=>[(sx-cw/2)/cam.z+cam.x,(sy-chh/2)/cam.z+cam.y];
+const follow=()=>{camGoal=[ME.x+.5,ME.y+.5];};
+
+/* ---------- 每一幀 ---------- */
+let rainOn=true,flOn=true,fx=[],frames=0,fpsT=0,fps=0,dimT=1;
+const SP=SPR_P.u,CU=COMP_P.u;
+function drawRect(tex,x,y,w,h,a=1){gl.bindTexture(gl.TEXTURE_2D,tex);gl.uniform4f(SP.uRect,x,y,w,h);gl.uniform1f(SP.uA,a);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
+function frame(t){requestAnimationFrame(frame);
+ if(camGoal){cam.x+=(camGoal[0]-cam.x)*.16;cam.y+=(camGoal[1]-cam.y)*.16;if(Math.hypot(camGoal[0]-cam.x,camGoal[1]-cam.y)<.01)camGoal=null;}
+ const[ax,ay]=s2w(0,0),[bx,by]=s2w(cw,chh);
+ // 1) 場景
+ gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.viewport(0,0,glc.width,glc.height);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);
+ gl.useProgram(SPR_P.p);gl.bindVertexArray(vao);gl.uniform2f(SP.uCam,cam.x,cam.y);gl.uniform1f(SP.uZ,cam.z*dpr);gl.uniform2f(SP.uRes,glc.width,glc.height);gl.uniform1i(SP.uT,0);gl.activeTexture(gl.TEXTURE0);
+ gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+ const c0=Math.max(0,Math.floor(ax/CH)),c1=Math.min(Math.ceil(W/CH)-1,Math.floor(bx/CH)),r0=Math.max(0,Math.floor(ay/CH)),r1=Math.min(Math.ceil(H/CH)-1,Math.floor(by/CH));let baked=0;
+ for(let cy=r0;cy<=r1;cy++)for(let cx=c0;cx<=c1;cx++){const k=cx+','+cy;if(!CHUNKS.has(k)&&baked>=1&&loaded)continue;if(!CHUNKS.has(k))baked++;const c=chunk(cx,cy,t);drawRect(c.tex,cx*CH,cy*CH,CH,CH);}
+ evict(t);evictSprites(t);
+ const L=[];
+ for(const o of SPRO){const x0=o.x-1,y0=o.y-1;if(x0+o.w<ax-1||x0>bx+1||y0+o.h<ay-1||y0-2>by)continue;const open=o.kind==='door'?DOORS.get(I(x0,y0))?.open:false;L.push({b:y0+o.h,o:0,f:()=>{const e=objTex(o,open);drawRect(e.tex,x0,y0-e.up,o.w,o.h+e.up);}});}
+ for(const u of[ME,...FOES]){if(u.hp<=0||(u!==ME&&!VIS[I(u.x,u.y)]))continue;const ux=u.dx??u.x,uy=u.dy??u.y;L.push({b:uy+1,o:1,f:()=>{const e=UTEX[u.img];if(!e)return;const hh=1.32,ww=Math.min(1.15,hh*e.w/e.h),h2=ww/(e.w/e.h);drawRect(e.tex,ux+.5-ww/2,uy+.97-h2,ww,h2);}});}
+ for(const R of ROOMS){if(R.x1<ax-1||R.x0>bx+1||R.y1<ay-1||R.y0>by+1){if(R.tex&&(R.x1<ax-12||R.x0>bx+12||R.y1<ay-12||R.y0>by+12)){freeTex(R.tex);R.tex=null;}continue;}const inside=ME.x>=R.x0-1&&ME.x<=R.x1+1&&ME.y>=R.y0-1&&ME.y<=R.y1+1;R.a+=((inside?0:1)-R.a)*.12;if(R.a<.02)continue;if(!R.tex)R.tex=roofTex(R);L.push({b:R.y1+1,o:.5,f:()=>drawRect(R.tex,R.x0,R.y0,R.x1-R.x0+1,R.y1-R.y0+1,R.a)});}
+ L.sort((a,b)=>a.b-b.b||a.o-b.o);for(const e of L)e.f();
+ // 2) 打光、迷霧、雨
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.disable(gl.BLEND);gl.useProgram(COMP_P.p);
+ const tx=[[CU.uScene,fboTex],[CU.uLight,LIGHT],[CU.uGlow,GLOW],[CU.uFog,FOG],[CU.uOcc,OCC],[CU.uWet,WET]];tx.forEach(([u,tt],i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tt);gl.uniform1i(u,i);});gl.activeTexture(gl.TEXTURE0);
+ gl.uniform2f(CU.uRes,glc.width,glc.height);gl.uniform2f(CU.uCam,cam.x,cam.y);gl.uniform1f(CU.uZ,cam.z*dpr);gl.uniform1f(CU.uTime,t/1000);gl.uniform1f(CU.uRain,rainOn?1:0);
+ dimT+=((phase==='foe'?.86:1)-dimT)*.08;gl.uniform1f(CU.uDim,dimT);
+ const Ls=new Float32Array(96),Lc=new Float32Array(72);let n=0;const s=t/1000;
+ const pushL=(x,y,r,i,c)=>{if(n>=24)return;Ls.set([x,y,r,i],n*4);Lc.set(c,n*3);n++;};
+ for(const d of DYN){if(d.x<ax-4||d.x>bx+4||d.y<ay-4||d.y>by+4)continue;
+  if(d.k==='fire')pushL(d.x,d.y,d.r*(1+.06*Math.sin(s*9+d.ph)),.75+.18*Math.sin(s*11+d.ph)+.1*Math.sin(s*23+d.ph*2),d.c);
+  else if(d.k==='police'){const on=(s*2.2|0)%2;pushL(d.x,d.y,d.r,.85,on?[1,.12,.1]:[.15,.3,1]);}
+  else{const fl=(Math.sin(s*1.3+d.ph)>.93&&Math.sin(s*37)>0)?.15:1;pushL(d.x,d.y,d.r,.45*fl,d.c);}}
+ pushL(ME.x+.5,ME.y+.5,2.2,.32,[1,.9,.75]);
+ gl.uniform1i(CU.uN,n);gl.uniform4fv(CU.uL,Ls);gl.uniform3fv(CU.uLC,Lc);
+ gl.uniform4f(CU.uFl,(ME.dx??ME.x)+.5,(ME.dy??ME.y)+.5,ME.fx,ME.fy);gl.uniform1f(CU.uFlOn,flOn?1:0);
+ gl.bindVertexArray(vao);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+ // 3) 介面層
+ overlay(t);
+ frames++;if(t-fpsT>1000){fps=Math.round(frames*1000/(t-fpsT));frames=0;fpsT=t;$('perf').textContent=`${fps}fps・塊${CHUNKS.size}・${Math.round(gpuBytes/1048576)}MB`;}}
+function overlay(t){const g=ov;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,cw,chh);const z=cam.z;
+ const cell=(x,y)=>w2s(x,y);
+ if(RE&&phase==='me'&&!busy&&!aim){for(const n of RE.values()){if(n.c===0)continue;const[sx,sy]=cell(n.x,n.y);g.fillStyle='rgba(80,140,230,.2)';g.fillRect(sx+2,sy+2,z-4,z-4);g.strokeStyle='rgba(130,180,255,.5)';g.lineWidth=1.5;g.strokeRect(sx+3,sy+3,z-6,z-6);}}
+ if(aim)for(const f of FOES)if(f.hp>0&&VIS[I(f.x,f.y)]&&canHit(f)){const[sx,sy]=cell(f.x,f.y);g.strokeStyle='#e05040';g.lineWidth=2.5;g.strokeRect(sx+3,sy+3,z-6,z-6);}
+ const pulse=.55+.35*Math.sin(t/300);
+ for(const sp of SPOTS){if(sp.done||!SEEN[I(sp.x,sp.y)])continue;const[sx,sy]=cell(sp.x+.5,sp.y+.5),r=z*.16;g.fillStyle=`rgba(255,215,120,${pulse})`;g.beginPath();g.moveTo(sx,sy-r);g.lineTo(sx+r,sy);g.lineTo(sx,sy+r);g.lineTo(sx-r,sy);g.fill();}
+ {const[sx,sy]=cell(EXIT.x-.5,EXIT.y-.5);g.strokeStyle=`rgba(120,230,150,${pulse})`;g.lineWidth=2;g.beginPath();g.arc(sx,sy,z*.35,0,7);g.stroke();g.font='bold 12px serif';g.textAlign='center';g.fillStyle='#bff0c8';g.fillText('十字路口',sx,sy-z*.45);}
+ for(const st of STAIRS){if(!SEEN[I(st.x,st.y)])continue;const[sx,sy]=cell(st.x+.5,st.y+.85);g.font='bold 11px serif';g.textAlign='center';g.lineWidth=3;g.strokeStyle='#000';g.strokeText(st.name,sx,sy);g.fillStyle='#cfe0ff';g.fillText(st.name,sx,sy);}
+ for(const u of[ME,...FOES]){if(u.hp<=0||(u!==ME&&!VIS[I(u.x,u.y)]))continue;const ux=u.dx??u.x,uy=u.dy??u.y,[sx,sy]=cell(ux,uy);
+  g.fillStyle='rgba(0,0,0,.6)';g.fillRect(sx+4,sy+z-6,z-8,4);g.fillStyle=u.side?'#c0392b':'#4f86c6';g.fillRect(sx+4,sy+z-6,(z-8)*u.hp/u.mhp,4);
+  if(z>34){g.font=`bold ${Math.min(14,z*.2)|0}px serif`;g.textAlign='center';g.lineWidth=3;g.strokeStyle='#000';g.strokeText(u.name,sx+z/2,sy+z-10);g.fillStyle=u.side?(u.st==='alert'?'#ffb0a0':'#e8d8c8'):'#fff';g.fillText(u.name,sx+z/2,sy+z-10);}
+  if(u.side&&u.st!=='alert'&&u.st!=='wander'){g.fillStyle='#9ab';g.font='12px serif';g.fillText('z',sx+z-8,sy+12);}}
+ fx=fx.filter(f=>t-f.t0<f.d);for(const f of fx){const k=(t-f.t0)/f.d;if(f.k==='line'){const[a1,a2]=cell(f.a[0]+.5,f.a[1]+.5),[b1,b2]=cell(f.b[0]+.5,f.b[1]+.5);g.strokeStyle=`rgba(255,220,140,${1-k})`;g.lineWidth=2.5;g.beginPath();g.moveTo(a1,a2);g.lineTo(b1,b2);g.stroke();}
+  else{const[sx,sy]=cell(f.x+.5,f.y);g.font='bold 17px serif';g.textAlign='center';g.lineWidth=4;g.strokeStyle='#000';g.strokeText(f.s,sx,sy-k*24);g.fillStyle=f.c;g.fillText(f.s,sx,sy-k*24);}}}
+
+/* =========================================================
+   遊戲規則（沿用舊版：行動值 2、視野 5、回合制）
+   ========================================================= */
+const MOVE=4;
+function reach(u,mv){const D=new Map(),k=(x,y)=>x+','+y;D.set(k(u.x,u.y),{c:0,p:null,x:u.x,y:u.y});const q=[[u.x,u.y]];
+ while(q.length){q.sort((a,b)=>D.get(k(...a)).c-D.get(k(...b)).c);const[x,y]=q.shift(),cur=D.get(k(x,y));
+  for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(solid(nx,ny))continue;const o=occ(nx,ny);if(o&&o!==u)continue;const c=cur.c+1;if(c>mv)continue;const kk=k(nx,ny);if(!D.has(kk)||D.get(kk).c>c){D.set(kk,{c,p:cur,x:nx,y:ny});q.push([nx,ny]);}}}
+ return D;}
+function path(n){const p=[];while(n){p.unshift([n.x,n.y]);n=n.p;}return p.slice(1);}
+function coverBetween(a,t){const dx=Math.sign(a.x-t.x),dy=Math.sign(a.y-t.y);for(const[x,y]of[[t.x+dx,t.y],[t.x,t.y+dy]]){if(inb(x,y)&&SOLID[I(x,y)])return true;}return false;}
+const chance=(a,t,ranged)=>{if(!ranged)return .85;const d=Math.hypot(t.x-a.x,t.y-a.y);let c=.8-Math.max(0,d-5)*.05;if(coverBetween(a,t))c-=.25;return Math.max(.1,c);};
+const word=p=>p>=.7?'高':p>=.45?'中':'低';
+const LOG=[];function log(t,c=''){LOG.push(`<div class="${c}">${t}</div>`);if(LOG.length>40)LOG.shift();$('msgi').innerHTML=LOG.join('');$('msgi').scrollTop=1e6;}
+const TN={road:'車道',walk:'人行道',alley:'巷子',lot:'停車場',grass:'草地',tile:'磁磚地板',wood:'木地板'};
+const spotNear=()=>SPOTS.find(s=>!s.done&&Math.abs(s.x-ME.x)+Math.abs(s.y-ME.y)<=1);
+const stairsHere=()=>STAIRS.find(s=>s.x===ME.x&&s.y===ME.y);
+function ui(){let ex=0;for(let i=0;i<W*H;i++)ex+=SEEN[i];
+ $('sub').textContent=`第 ${turn} 回合　・　${phase==='me'?'我方行動':'敵方行動'}　・　視野 5　・　已探索 ${ex} / ${W*H}`;
+ $('st').innerHTML=`<div class="hp">❤️ ${ME.hp}/${ME.mhp}<i><b style="width:${ME.hp/ME.mhp*100}%"></b></i></div><span>槍械</span><em>Model 70</em><span>彈倉</span><em>${ME.mag}/5</em><span>備彈</span><em>${ME.res}</em><span>行動值</span><em>${ME.ap}/2</em><span>繃帶</span><em>${ME.band}</em><span>急救藥</span><em>${ME.med}</em>`;
+ const s=stairsHere(),sp=spotNear(),me=phase==='me'&&!busy;$('bAct').textContent=s?(s.v==='ladder'?'爬防火梯':'下地鐵'):'調查';$('bAct').disabled=!me||ME.ap<1||!(s||sp);
+ $('bAtk').disabled=!me||ME.ap<1;$('bAtk').classList.toggle('on',aim);$('bRel').disabled=!me||ME.ap<1||ME.mag>=5||ME.res<1;$('bMed').disabled=!me||ME.ap<1||(ME.band<1&&ME.med<1)||ME.hp>=ME.mhp;$('bWait').disabled=$('bEnd').disabled=!me;}
+function terrainLine(){const d=Math.abs(ME.x-(EXIT.x-1))+Math.abs(ME.y-(EXIT.y-1));log(`地形：${TN[F.tiles[I(ME.x,ME.y)]]||'—'}　・　逃離點（十字路口）距離 ${d} 格`);}
+const esc=s=>s.replace(/[<>&]/g,m=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[m]));
+function card(title,body){return new Promise(r=>{$('ch').textContent=title;$('cb').innerHTML=body.split(/\n\s*\n/).map(p=>`<p>${esc(p)}</p>`).join('');$('card').hidden=false;$('cx').onclick=()=>{$('card').hidden=true;r();};});}
+const canHit=f=>{const d=Math.max(Math.abs(f.x-ME.x),Math.abs(f.y-ME.y));if(d===1)return true;return ME.mag>0&&Math.hypot(f.x-ME.x,f.y-ME.y)<=10&&los(ME.x,ME.y,f.x,f.y);};
+async function walk(u,p){for(const[nx,ny]of p){const ox=u.x,oy=u.y;if(u===ME){ME.fx=Math.sign(nx-ox);ME.fy=Math.sign(ny-oy);}
+  for(let k=1;k<=5;k++){u.dx=ox+(nx-ox)*k/5;u.dy=oy+(ny-oy)*k/5;if(u===ME)camGoal=[u.dx+.5,u.dy+.5];await sleep(22);}u.x=nx;u.y=ny;delete u.dx;delete u.dy;if(u===ME)vision();}}
+function noise(x0,y0,r,why){let n=0;for(const f of FOES)if(f.hp>0&&f.st!=='alert'&&Math.hypot(f.x-x0,f.y-y0)<=r){f.st='alert';n++;}if(n&&why)log(`${why}——附近有東西被驚動了。`,'w');}
+const pop=(x0,y0,s,c)=>fx.push({k:'t',x:x0,y:y0,s,c,t0:performance.now(),d:900});
+async function attack(f){const melee=Math.max(Math.abs(f.x-ME.x),Math.abs(f.y-ME.y))===1,p=chance(ME,f,!melee);busy=true;ME.ap--;ME.fx=Math.sign(f.x-ME.x);ME.fy=Math.sign(f.y-ME.y);
+ if(melee){if(Math.random()<p){const dm=rint(30,45);f.hp-=dm;pop(f.x,f.y,'-'+dm,'#ffd0a0');log(`冠軍指虎打中${f.name}。`,'t');}else{pop(f.x,f.y,'落空','#aaa');log(`拳頭擦過${f.name}的臉。`);}noise(ME.x,ME.y,3);}
+ else{ME.mag--;fx.push({k:'line',a:[ME.x,ME.y],b:[f.x,f.y],t0:performance.now(),d:220});DYN.push({x:ME.x+.5,y:ME.y+.5,r:4,c:[1.6,1.2,.6],k:'flash',ph:0,t0:performance.now()});
+  if(Math.random()<p){const dm=rint(80,110);f.hp-=dm;pop(f.x,f.y,'-'+dm,'#ffd0a0');log(`Model 70 的槍聲在街上迴盪。命中${f.name}。`,'t');}else{pop(f.x,f.y,'落空','#aaa');log(`子彈打在${f.name}旁邊的地上。`);}noise(ME.x,ME.y,14,'槍聲傳得很遠');}
+ if(f.hp<=0)log(`${f.name}倒下了。`,'t');else f.st='alert';aim=false;await sleep(250);busy=false;afterAct();}
+async function tapTile(tx,ty){if(busy||phase!=='me'||won||!inb(tx,ty))return;
+ const f=FOES.find(e=>e.hp>0&&e.x===tx&&e.y===ty&&VIS[I(tx,ty)]);
+ if(f){if(ME.ap<1)return log('行動值不夠了。');if(!canHit(f))return log(ME.mag<1?'彈倉空了，靠近一點用拳頭，或先裝填。':'射線被擋住，或距離太遠。','w');
+  const melee=Math.max(Math.abs(f.x-ME.x),Math.abs(f.y-ME.y))===1;log(`${melee?'近戰':'射擊'}：命中機會 ${word(chance(ME,f,!melee))}`);return attack(f);}
+ if(aim){aim=false;ui();return;}
+ const d=DOORS.get(I(tx,ty));if(d&&Math.abs(tx-ME.x)+Math.abs(ty-ME.y)===1){if(ME.ap<1)return;if(d.open&&occ(tx,ty))return;d.open=!d.open;ME.ap--;applyDoors();updOcc();updData(OCC,occData);log(d.open?`你推開了${d.o.name||'門'}。`:`你把${d.o.name||'門'}關上。`);noise(ME.x,ME.y,2);vision();return afterAct();}
+ const n=RE&&RE.get(tx+','+ty);if(!n||n.c===0||ME.ap<1)return;busy=true;ME.ap--;await walk(ME,path(n));busy=false;terrainLine();afterAct();}
+async function afterAct(){vision();for(const f of FOES)if(f.hp>0&&f.st!=='alert'&&VIS[I(f.x,f.y)]&&Math.hypot(f.x-ME.x,f.y-ME.y)<=2.5){f.st='alert';log(`${f.name}發現你了。`,'b');}
+ if(Math.abs(ME.x-(EXIT.x-1))<=2&&Math.abs(ME.y-(EXIT.y-1))<=2&&!won){won=true;await card('抵達十字路口','你穿過燒焦的公車和十字路口，躲進對面的巷子。\n\n（新渲染器原型到這裡結束。）');}
+ RE=ME.ap>0?reach(ME,MOVE):null;ui();if(ME.ap<=0&&!won)setTimeout(endTurn,350);}
+$('bAtk').onclick=()=>{aim=!aim;if(aim)log('點紅框裡的敵人：相鄰用拳頭，遠的用步槍。');ui();};
+$('bRel').onclick=()=>{const n=Math.min(5-ME.mag,ME.res);ME.mag+=n;ME.res-=n;ME.ap--;log('你把子彈一顆一顆壓進彈倉。');afterAct();};
+$('bMed').onclick=()=>{if(ME.med>0){ME.med--;ME.hp=Math.min(ME.mhp,ME.hp+80);log('你用急救藥處理傷口。','t');}else{ME.band--;ME.hp=Math.min(ME.mhp,ME.hp+40);log('你用繃帶把傷口纏緊。','t');}ME.ap--;afterAct();};
+$('bWait').onclick=()=>{log('你屏住呼吸，等。');ME.ap=0;afterAct();};
+$('bEnd').onclick=()=>{ME.ap=0;afterAct();};
+$('bAct').onclick=async()=>{if(busy)return;const s=stairsHere();
+ if(s){ME.ap=0;await card(s.v==='ladder'?'防火梯 → 屋頂':'地鐵站',s.v==='ladder'?'你爬上屋頂，從隔壁那棟的防火梯爬下去，落在第七街。':'你走下樓梯，穿過漆黑的月台，從 4 號出口爬回地面。');ME.x=s.ax;ME.y=s.ay;vision();follow();terrainLine();return afterAct();}
+ const sp=spotNear();if(!sp)return;sp.done=true;ME.ap--;let t=sp.text;if(sp.rewards.length){t+='\n\n你找到：'+sp.rewards.map(r=>(RW[r.kind]||r.kind)+(r.quantity>1?' ×'+r.quantity:'')).join('、')+'。';for(const r of sp.rewards){if(r.kind==='bandage')ME.band+=r.quantity||1;if(r.kind==='med')ME.med+=r.quantity||1;}}
+ await card(sp.name,t);noise(ME.x,ME.y,2);afterAct();};
+
+/* ---------- 敵方回合 ---------- */
+async function endTurn(){if(phase!=='me'||won)return;phase='foe';RE=null;aim=false;ui();
+ for(const f of FOES){if(f.hp<=0||ME.hp<=0)continue;
+  if(f.st!=='alert'){const d=Math.hypot(f.x-ME.x,f.y-ME.y),seeR=f.st==='sleep'?2:LIT[I(ME.x,ME.y)]>.5?7:4.5;if(d<=seeR&&los(f.x,f.y,ME.x,ME.y)){f.st='alert';if(VIS[I(f.x,f.y)])log(`${f.name}轉過頭來看著你。`,'b');continue;}
+   if(f.st==='wander'&&Math.random()<.5){const R=reach(f,1),ks=[...R.values()].filter(n=>n.c>0);if(ks.length){const n=ks[(Math.random()*ks.length)|0];f.x=n.x;f.y=n.y;}}continue;}
+  const dist=()=>Math.max(Math.abs(f.x-ME.x),Math.abs(f.y-ME.y));
+  if(f.rng>1&&dist()<=f.rng&&los(f.x,f.y,ME.x,ME.y)){await foeHit(f,true);continue;}
+  if(dist()>1){const R=reach(f,f.mv);let best=null,bd=1e9;for(const n of R.values()){const d=Math.abs(n.x-ME.x)+Math.abs(n.y-ME.y);if(d<bd){bd=d;best=n;}}
+   if(best&&best.c>0){if(VIS[I(f.x,f.y)]||VIS[I(best.x,best.y)]){camGoal=[best.x+.5,best.y+.5];await walk(f,path(best));}else{f.x=best.x;f.y=best.y;}}}
+  if(dist()===1)await foeHit(f,false);else if(f.rng>1&&dist()<=f.rng&&los(f.x,f.y,ME.x,ME.y))await foeHit(f,true);}
+ if(ME.hp<=0){await card('倒下','麥琪倒在街上。\n\n（重新整理可以重來。）');return;}
+ turn++;phase='me';ME.ap=2;follow();vision();RE=reach(ME,MOVE);ui();}
+async function foeHit(f,ranged){const p=ranged?chance(f,ME,true)*.85:.7;camGoal=[(f.x+ME.x)/2+.5,(f.y+ME.y)/2+.5];await sleep(200);
+ if(ranged){fx.push({k:'line',a:[f.x,f.y],b:[ME.x,ME.y],t0:performance.now(),d:220});noise(f.x,f.y,10);}
+ if(Math.random()<p){const dm=rint(...f.dmg);ME.hp=Math.max(0,ME.hp-dm);pop(ME.x,ME.y,'-'+dm,'#ff7a6a');log(`${f.name}${ranged?'開槍打中了你':'撲上來咬住你'}。`,'b');}else{pop(ME.x,ME.y,'閃開','#ccc');log(`${f.name}${ranged?'的子彈打在你身邊':'撲了個空'}。`);}
+ ui();await sleep(380);}
+// 槍口閃光：短暫的動態光
+setInterval(()=>{const now=performance.now();for(let i=DYN.length-1;i>=0;i--)if(DYN[i].k==='flash'&&now-DYN[i].t0>140)DYN.splice(i,1);},50);
+{const orig=Array.prototype.push;}
+
+/* ---------- 觸控：拖曳平移、雙指縮放、點格子行動 ---------- */
+const Pm=new Map();let drag=null,pinch=null;
+ovc.addEventListener('pointerdown',e=>{ovc.setPointerCapture(e.pointerId);const r=ovc.getBoundingClientRect();Pm.set(e.pointerId,[e.clientX-r.left,e.clientY-r.top]);if(Pm.size===1)drag={x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y,m:false};else{const[a,b]=[...Pm.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),z:cam.z};drag=null;}});
+ovc.addEventListener('pointermove',e=>{if(!Pm.has(e.pointerId))return;const r=ovc.getBoundingClientRect();Pm.set(e.pointerId,[e.clientX-r.left,e.clientY-r.top]);
+ if(pinch&&Pm.size===2){const[a,b]=[...Pm.values()];cam.z=Math.max(zMin(),Math.min(zMax,pinch.z*Math.hypot(a[0]-b[0],a[1]-b[1])/pinch.d));}
+ else if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>7)drag.m=true;if(drag.m){camGoal=null;cam.x=Math.max(0,Math.min(W,drag.cx-dx/cam.z));cam.y=Math.max(0,Math.min(H,drag.cy-dy/cam.z));}}});
+ovc.addEventListener('pointerup',e=>{const r=ovc.getBoundingClientRect();if(drag&&!drag.m&&Pm.size===1){const[wx,wy]=s2w(e.clientX-r.left,e.clientY-r.top);tapTile(Math.floor(wx),Math.floor(wy));}Pm.delete(e.pointerId);if(Pm.size<2)pinch=null;if(!Pm.size)drag=null;});
+ovc.addEventListener('pointercancel',e=>{Pm.delete(e.pointerId);drag=null;pinch=null;});
+ovc.addEventListener('wheel',e=>{e.preventDefault();cam.z=Math.max(zMin(),Math.min(zMax,cam.z*(e.deltaY<0?1.12:1/1.12)));},{passive:false});
+$('zi').onclick=()=>cam.z=Math.min(zMax,cam.z*1.25);$('zo').onclick=()=>cam.z=Math.max(zMin(),cam.z/1.25);$('ct').onclick=follow;
+$('bRain').onclick=()=>{rainOn=!rainOn;$('bRain').classList.toggle('on',rainOn);};$('bFl').onclick=()=>{flOn=!flOn;$('bFl').classList.toggle('on',flOn);};
+addEventListener('resize',resize);if(window.ResizeObserver)new ResizeObserver(resize).observe($('mapw'));
+
+let loaded=false;
+resize();vision();RE=reach(ME,MOVE);ui();terrainLine();
+log('點藍色格子移動（1 點行動值最多 4 格），點敵人攻擊，點相鄰的門開關門。拖曳看地圖，雙指縮放。右上「雨」「燈」可以開關雨夜與手電筒。');
+requestAnimationFrame(t=>{frame(t);loaded=true;$('load').remove();
+ const j=SPOTS.find(s=>s.x===ME.x&&s.y===ME.y);if(j){j.done=true;setTimeout(()=>card(j.name,j.text),300);}});
+window.__S={ME,FOES,cam,tapTile,endTurn,vision,ui,SEEN,VIS,CHUNKS,ROOMS,get fps(){return fps;},get gpu(){return gpuBytes;},teleport(x,y){ME.x=x;ME.y=y;vision();follow();cam.x=x+.5;cam.y=y+.5;RE=reach(ME,MOVE);ui();},revealAll(){SEEN.fill(1);VIS.fill(1);for(let i=0;i<W*H;i++)fogData[i]=255;updData(FOG,fogData);}};
+})();
+</script>
+</body>
+</html>

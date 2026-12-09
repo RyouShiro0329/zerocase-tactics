@@ -1,0 +1,10 @@
+const fs=require('fs'),path=require('path'),R=path.resolve(__dirname,'../..')+'/';process.chdir(__dirname);
+const window={ZERO_CASE_HOTEL_LAYOUT:{floors:[]}};
+new Function('window',fs.readFileSync(R+'js/exploration/street-layout-data.js','utf8'))(window);
+const F=window.ZERO_CASE_HOTEL_LAYOUT.floors.find(f=>f.id==='district_street')||window.ZERO_CASE_STREET_LAYOUT;
+const art=fs.readFileSync(R+'js/terrain/procedural-street-art.js','utf8');
+const spr=JSON.parse(fs.readFileSync('spr.json','utf8'));
+let t=fs.readFileSync('tpl.html','utf8');
+t=t.replace('/*ART*/',()=>art).replace('/*FLOOR*/null',()=>JSON.stringify(F)).replace('/*SPR*/{}',()=>JSON.stringify(spr));
+fs.mkdirSync('out',{recursive:true});fs.writeFileSync('out/index.html',t);
+console.log('ok',F.id,F.cols,F.rows,F.objects.length,(t.length/1024|0)+'KB',Object.keys(spr));
